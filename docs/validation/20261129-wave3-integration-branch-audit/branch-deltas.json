@@ -1,0 +1,1151 @@
+[
+  {
+    "branch": "agent/team-orchestration-20261018",
+    "head": "4cc398049cf47a5c2e81dd537d6b3c9a2625ef3a",
+    "compare": "diverged",
+    "ahead": 6,
+    "behind": 51,
+    "files": [
+      {
+        "path": ".agents/agents/dana.md",
+        "status": "added",
+        "branchBlob": "6e179ea234efbe179884749f5c906615060da5ed",
+        "branchMode": "100644",
+        "branchBytes": 860,
+        "selectedBlob": "6e179ea234efbe179884749f5c906615060da5ed",
+        "selectedMode": "100644",
+        "selectedBytes": 860,
+        "exact": true
+      },
+      {
+        "path": ".agents/agents/eitan.md",
+        "status": "added",
+        "branchBlob": "e18941461e40fcac7c3bfe0ade02f6eab7e8ebf0",
+        "branchMode": "100644",
+        "branchBytes": 860,
+        "selectedBlob": "e18941461e40fcac7c3bfe0ade02f6eab7e8ebf0",
+        "selectedMode": "100644",
+        "selectedBytes": 860,
+        "exact": true
+      },
+      {
+        "path": ".agents/agents/maya.md",
+        "status": "added",
+        "branchBlob": "d2e9ee3f432de13571662582c4f2ace1bce6b971",
+        "branchMode": "100644",
+        "branchBytes": 829,
+        "selectedBlob": "d2e9ee3f432de13571662582c4f2ace1bce6b971",
+        "selectedMode": "100644",
+        "selectedBytes": 829,
+        "exact": true
+      },
+      {
+        "path": ".agents/agents/noam.md",
+        "status": "added",
+        "branchBlob": "6192753368af0cceea84259a3a4ac9388fb3aff6",
+        "branchMode": "100644",
+        "branchBytes": 838,
+        "selectedBlob": "6192753368af0cceea84259a3a4ac9388fb3aff6",
+        "selectedMode": "100644",
+        "selectedBytes": 838,
+        "exact": true
+      },
+      {
+        "path": ".agents/agents/roni.md",
+        "status": "added",
+        "branchBlob": "be66a370a1fa163b54f37aa8f6651c2703720f43",
+        "branchMode": "100644",
+        "branchBytes": 862,
+        "selectedBlob": "be66a370a1fa163b54f37aa8f6651c2703720f43",
+        "selectedMode": "100644",
+        "selectedBytes": 862,
+        "exact": true
+      },
+      {
+        "path": ".agents/agents/tomer.md",
+        "status": "added",
+        "branchBlob": "87ef9fdcdd2e4942ca3e2b1c59bb99c41df08498",
+        "branchMode": "100644",
+        "branchBytes": 840,
+        "selectedBlob": "87ef9fdcdd2e4942ca3e2b1c59bb99c41df08498",
+        "selectedMode": "100644",
+        "selectedBytes": 840,
+        "exact": true
+      },
+      {
+        "path": ".agents/agents/yael.md",
+        "status": "added",
+        "branchBlob": "c5f8781ff56de5fed6ba003c31f8e7c99f273924",
+        "branchMode": "100644",
+        "branchBytes": 829,
+        "selectedBlob": "c5f8781ff56de5fed6ba003c31f8e7c99f273924",
+        "selectedMode": "100644",
+        "selectedBytes": 829,
+        "exact": true
+      },
+      {
+        "path": ".agents/roles/dana.md",
+        "status": "added",
+        "branchBlob": "dcd9fd5d0277d3f0c16058e9b31ae966082ff77f",
+        "branchMode": "100644",
+        "branchBytes": 859,
+        "selectedBlob": "dcd9fd5d0277d3f0c16058e9b31ae966082ff77f",
+        "selectedMode": "100644",
+        "selectedBytes": 859,
+        "exact": true
+      },
+      {
+        "path": ".agents/roles/eitan.md",
+        "status": "added",
+        "branchBlob": "7473b706c2badb392ef2419ab41b48756a5bce65",
+        "branchMode": "100644",
+        "branchBytes": 841,
+        "selectedBlob": "7473b706c2badb392ef2419ab41b48756a5bce65",
+        "selectedMode": "100644",
+        "selectedBytes": 841,
+        "exact": true
+      },
+      {
+        "path": ".agents/roles/maya.md",
+        "status": "added",
+        "branchBlob": "4ccd59466880a94e60e2fa7008273043b3482cf0",
+        "branchMode": "100644",
+        "branchBytes": 844,
+        "selectedBlob": "4ccd59466880a94e60e2fa7008273043b3482cf0",
+        "selectedMode": "100644",
+        "selectedBytes": 844,
+        "exact": true
+      },
+      {
+        "path": ".agents/roles/noam.md",
+        "status": "added",
+        "branchBlob": "3be1a49a9a4f3d691a54ffa10089b78e13f7a449",
+        "branchMode": "100644",
+        "branchBytes": 844,
+        "selectedBlob": "3be1a49a9a4f3d691a54ffa10089b78e13f7a449",
+        "selectedMode": "100644",
+        "selectedBytes": 844,
+        "exact": true
+      },
+      {
+        "path": ".agents/roles/roni.md",
+        "status": "added",
+        "branchBlob": "820cbf129d0a60452c9429734329dccaaf852e7a",
+        "branchMode": "100644",
+        "branchBytes": 868,
+        "selectedBlob": "820cbf129d0a60452c9429734329dccaaf852e7a",
+        "selectedMode": "100644",
+        "selectedBytes": 868,
+        "exact": true
+      },
+      {
+        "path": ".agents/roles/tomer.md",
+        "status": "added",
+        "branchBlob": "7802249746d60227ef132508b8c0c229b13ec865",
+        "branchMode": "100644",
+        "branchBytes": 837,
+        "selectedBlob": "7802249746d60227ef132508b8c0c229b13ec865",
+        "selectedMode": "100644",
+        "selectedBytes": 837,
+        "exact": true
+      },
+      {
+        "path": ".agents/roles/yael.md",
+        "status": "added",
+        "branchBlob": "d3ba6ee80767001873a2da09fadec6e5e5f032a5",
+        "branchMode": "100644",
+        "branchBytes": 846,
+        "selectedBlob": "d3ba6ee80767001873a2da09fadec6e5e5f032a5",
+        "selectedMode": "100644",
+        "selectedBytes": 846,
+        "exact": true
+      },
+      {
+        "path": ".agents/rules/ai-team-router.md",
+        "status": "added",
+        "branchBlob": "85370464d6c616ceed5132b7f96f9f78b12d2952",
+        "branchMode": "100644",
+        "branchBytes": 2053,
+        "selectedBlob": "85370464d6c616ceed5132b7f96f9f78b12d2952",
+        "selectedMode": "100644",
+        "selectedBytes": 2053,
+        "exact": true
+      },
+      {
+        "path": ".agents/skills/asana-team-coordination/SKILL.md",
+        "status": "added",
+        "branchBlob": "52a6215593df1b2f9eef2fe12bcc6be1bf68f63c",
+        "branchMode": "100644",
+        "branchBytes": 2196,
+        "selectedBlob": "52a6215593df1b2f9eef2fe12bcc6be1bf68f63c",
+        "selectedMode": "100644",
+        "selectedBytes": 2196,
+        "exact": true
+      },
+      {
+        "path": ".codex/agents/dana.toml",
+        "status": "added",
+        "branchBlob": "2d6158f9f3331f8ad6b96c09dfb85f333a56784c",
+        "branchMode": "100644",
+        "branchBytes": 749,
+        "selectedBlob": "2d6158f9f3331f8ad6b96c09dfb85f333a56784c",
+        "selectedMode": "100644",
+        "selectedBytes": 749,
+        "exact": true
+      },
+      {
+        "path": ".codex/agents/eitan.toml",
+        "status": "added",
+        "branchBlob": "75c7e10e34bfd171d5cc9953e59e6edb07abd58d",
+        "branchMode": "100644",
+        "branchBytes": 766,
+        "selectedBlob": "75c7e10e34bfd171d5cc9953e59e6edb07abd58d",
+        "selectedMode": "100644",
+        "selectedBytes": 766,
+        "exact": true
+      },
+      {
+        "path": ".codex/agents/maya.toml",
+        "status": "added",
+        "branchBlob": "8f24be2e4546f3f31a32d739ecd4e5066c5f8127",
+        "branchMode": "100644",
+        "branchBytes": 707,
+        "selectedBlob": "8f24be2e4546f3f31a32d739ecd4e5066c5f8127",
+        "selectedMode": "100644",
+        "selectedBytes": 707,
+        "exact": true
+      },
+      {
+        "path": ".codex/agents/noam.toml",
+        "status": "added",
+        "branchBlob": "73b7bcd59db2fbbfa6fe9193d9ac0c9facd9edd6",
+        "branchMode": "100644",
+        "branchBytes": 728,
+        "selectedBlob": "73b7bcd59db2fbbfa6fe9193d9ac0c9facd9edd6",
+        "selectedMode": "100644",
+        "selectedBytes": 728,
+        "exact": true
+      },
+      {
+        "path": ".codex/agents/roni.toml",
+        "status": "added",
+        "branchBlob": "8f989fce75200797ae400ba84fe24ba682931f8b",
+        "branchMode": "100644",
+        "branchBytes": 762,
+        "selectedBlob": "8f989fce75200797ae400ba84fe24ba682931f8b",
+        "selectedMode": "100644",
+        "selectedBytes": 762,
+        "exact": true
+      },
+      {
+        "path": ".codex/agents/tomer.toml",
+        "status": "added",
+        "branchBlob": "7ae01fafa82c988fb41770cd8f3357033b005eee",
+        "branchMode": "100644",
+        "branchBytes": 730,
+        "selectedBlob": "7ae01fafa82c988fb41770cd8f3357033b005eee",
+        "selectedMode": "100644",
+        "selectedBytes": 730,
+        "exact": true
+      },
+      {
+        "path": ".codex/agents/yael.toml",
+        "status": "added",
+        "branchBlob": "154edd867b5574fed856273bd41e18a9eddb8060",
+        "branchMode": "100644",
+        "branchBytes": 737,
+        "selectedBlob": "154edd867b5574fed856273bd41e18a9eddb8060",
+        "selectedMode": "100644",
+        "selectedBytes": 737,
+        "exact": true
+      },
+      {
+        "path": "AGENTS.md",
+        "status": "modified",
+        "branchBlob": "023d4ff741a52f26d40641227a26983c1f24dbea",
+        "branchMode": "100644",
+        "branchBytes": 3551,
+        "selectedBlob": "ccc53d3a630ca44c3ecb1667d3828e2c88294dd6",
+        "selectedMode": "100644",
+        "selectedBytes": 5032,
+        "exact": false
+      },
+      {
+        "path": "GEMINI.md",
+        "status": "added",
+        "branchBlob": "cff753443ec9d54de9ee93377b77f005dbdd6319",
+        "branchMode": "100644",
+        "branchBytes": 1534,
+        "selectedBlob": "cff753443ec9d54de9ee93377b77f005dbdd6319",
+        "selectedMode": "100644",
+        "selectedBytes": 1534,
+        "exact": true
+      },
+      {
+        "path": "docs/ai-team/ASANA_POLICY.md",
+        "status": "added",
+        "branchBlob": "01d7b8aec78d69032942b7d5a60142a73755b0c7",
+        "branchMode": "100644",
+        "branchBytes": 6375,
+        "selectedBlob": "01d7b8aec78d69032942b7d5a60142a73755b0c7",
+        "selectedMode": "100644",
+        "selectedBytes": 6375,
+        "exact": true
+      },
+      {
+        "path": "docs/ai-team/BRANCH_INTEGRATION.md",
+        "status": "added",
+        "branchBlob": "9d29019587fa2dcda8dd2fd9873670ba2ce6bb21",
+        "branchMode": "100644",
+        "branchBytes": 747,
+        "selectedBlob": "9d29019587fa2dcda8dd2fd9873670ba2ce6bb21",
+        "selectedMode": "100644",
+        "selectedBytes": 747,
+        "exact": true
+      },
+      {
+        "path": "docs/ai-team/INSTALL_ON_WORK_BRANCH_PROMPT.md",
+        "status": "added",
+        "branchBlob": "d51e80c50cd679f353ff3e5b8489b6390d4fd0e7",
+        "branchMode": "100644",
+        "branchBytes": 1619,
+        "exact": false
+      },
+      {
+        "path": "docs/ai-team/PLATFORMS.md",
+        "status": "added",
+        "branchBlob": "53fe52d0ceb22893ead87305cc0d99d3b1e88675",
+        "branchMode": "100644",
+        "branchBytes": 2134,
+        "selectedBlob": "53fe52d0ceb22893ead87305cc0d99d3b1e88675",
+        "selectedMode": "100644",
+        "selectedBytes": 2134,
+        "exact": true
+      },
+      {
+        "path": "docs/ai-team/PROJECT_ASSIGNMENTS.md",
+        "status": "added",
+        "branchBlob": "0605fa7af86e6eede33967ed0fe5ca2189c10c50",
+        "branchMode": "100644",
+        "branchBytes": 2753,
+        "selectedBlob": "0605fa7af86e6eede33967ed0fe5ca2189c10c50",
+        "selectedMode": "100644",
+        "selectedBytes": 2753,
+        "exact": true
+      },
+      {
+        "path": "docs/ai-team/TASK_HANDOFF_TEMPLATE.md",
+        "status": "added",
+        "branchBlob": "d4a323800f2e16a0a7dffff73b4d36c6e24d26c6",
+        "branchMode": "100644",
+        "branchBytes": 1418,
+        "selectedBlob": "d4a323800f2e16a0a7dffff73b4d36c6e24d26c6",
+        "selectedMode": "100644",
+        "selectedBytes": 1418,
+        "exact": true
+      },
+      {
+        "path": "docs/ai-team/TEAM.md",
+        "status": "added",
+        "branchBlob": "d8737263b648ccd823aa98e70e43a74078dec18f",
+        "branchMode": "100644",
+        "branchBytes": 6628,
+        "selectedBlob": "306473f9c3527790aff5a2834d5d68ad4eca623d",
+        "selectedMode": "100644",
+        "selectedBytes": 7008,
+        "exact": false
+      },
+      {
+        "path": "docs/ai-team/VALIDATION.md",
+        "status": "added",
+        "branchBlob": "fdada970338a1a49e342da280a00e54b923746a3",
+        "branchMode": "100644",
+        "branchBytes": 1828,
+        "selectedBlob": "fdada970338a1a49e342da280a00e54b923746a3",
+        "selectedMode": "100644",
+        "selectedBytes": 1828,
+        "exact": true
+      },
+      {
+        "path": "tools/ai-team/ensure-team.ps1",
+        "status": "added",
+        "branchBlob": "6da00b7dac0c5a564aadcc2a5d22c1a7c4a6f543",
+        "branchMode": "100644",
+        "branchBytes": 1732,
+        "selectedBlob": "6da00b7dac0c5a564aadcc2a5d22c1a7c4a6f543",
+        "selectedMode": "100644",
+        "selectedBytes": 1732,
+        "exact": true
+      }
+    ]
+  },
+  {
+    "branch": "codex/chatgpt-wave15-ui-20261118",
+    "head": "63955b388b0084e228448a9ba738a27adfe2e775",
+    "compare": "diverged",
+    "ahead": 1,
+    "behind": 19,
+    "files": [
+      {
+        "path": "AGENTS.md",
+        "status": "modified",
+        "branchBlob": "b8d95858941146ff4e3d188ebb875b005f95945f",
+        "branchMode": "100644",
+        "branchBytes": 5565,
+        "selectedBlob": "ccc53d3a630ca44c3ecb1667d3828e2c88294dd6",
+        "selectedMode": "100644",
+        "selectedBytes": 5032,
+        "exact": false
+      },
+      {
+        "path": "CLAUDE.md",
+        "status": "added",
+        "branchBlob": "b7ff337f1ef3cb8d0931819733a88a83fdbe4f4f",
+        "branchMode": "100644",
+        "branchBytes": 785,
+        "exact": false
+      }
+    ]
+  },
+  {
+    "branch": "codex/chatgpt-wave15-wave2-reader-component-evidence-20261127",
+    "head": "e77c9d448882b74ddcf6c3d30622708ae25a21ba",
+    "compare": "diverged",
+    "ahead": 1,
+    "behind": 1,
+    "files": [
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/README.md",
+        "status": "added",
+        "branchBlob": "cb8aaa9291c1f830717e6923d5b102291718b26d",
+        "branchMode": "100644",
+        "branchBytes": 5801,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/actual-compiler-filelists-readback.json",
+        "status": "added",
+        "branchBlob": "ed035e72662b0610be0a881d800ffbbe8a379815",
+        "branchMode": "100644",
+        "branchBytes": 2788,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/actual-readback.json",
+        "status": "added",
+        "branchBlob": "e5a0ce137f903dd083b296ccd466dd2085125d79",
+        "branchMode": "100644",
+        "branchBytes": 2571,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/compiler-filelists/TorahInspectorUI.SwiftFileList",
+        "status": "added",
+        "branchBlob": "8981e0486f9cef600ab54ecf57eb7ea997a87f90",
+        "branchMode": "100644",
+        "branchBytes": 123,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/compiler-filelists/TorahInspectorUITests.SwiftFileList",
+        "status": "added",
+        "branchBlob": "700ef37f2a27a1878da5fc824e86d8dd586edebb",
+        "branchMode": "100644",
+        "branchBytes": 337,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/compiler-filelists/TorahInspectorUITests_test_runner.SwiftFileList",
+        "status": "added",
+        "branchBlob": "63c5aba130fe84b07f8c685ab2bc1eadd58fa6ae",
+        "branchMode": "100644",
+        "branchBytes": 221,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/compiler-filelists/test_anchor.swift",
+        "status": "added",
+        "branchBlob": "a8edff271963b3d1eadd8555457aa08389adfa75",
+        "branchMode": "100644",
+        "branchBytes": 52,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/compiler-filelists/test_entry_point.swift",
+        "status": "added",
+        "branchBlob": "cb9be739a9eafbd2d3b38bd12f1589c5cdfdb1af",
+        "branchMode": "100644",
+        "branchBytes": 18972,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/independent-component-review.json",
+        "status": "added",
+        "branchBlob": "187b3d16ef0742c4310c8c0863c6d064673891d0",
+        "branchMode": "100644",
+        "branchBytes": 13093,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/interfaces-inspection-output-truncation.json",
+        "status": "added",
+        "branchBlob": "d974973806ce7d8ede88a534fab58e7d5c808cb5",
+        "branchMode": "100644",
+        "branchBytes": 7066,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/invocation.json",
+        "status": "added",
+        "branchBlob": "5b0eb409d564f059387ab3f80018d4a61c8f5ba8",
+        "branchMode": "100644",
+        "branchBytes": 604,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/packet-manifest.json",
+        "status": "added",
+        "branchBlob": "5fe5297546409abdc1291c10fee9881de4f2985d",
+        "branchMode": "100644",
+        "branchBytes": 13223,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/process.json",
+        "status": "added",
+        "branchBlob": "b4a0438b78e8a91f7b6243b2bd80df45aa4b03bb",
+        "branchMode": "100644",
+        "branchBytes": 100,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/base-commit.json",
+        "status": "added",
+        "branchBlob": "8dd22772ef6c3ee951bac5e7570634109e3996c3",
+        "branchMode": "100644",
+        "branchBytes": 1967,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/base-tree.json",
+        "status": "added",
+        "branchBlob": "a49259e3a69557b667605f62fe30a7d4066101d9",
+        "branchMode": "100644",
+        "branchBytes": 65245,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/default-ref.json",
+        "status": "added",
+        "branchBlob": "abed30100239835b035af2a58e0e9536a31537a6",
+        "branchMode": "100644",
+        "branchBytes": 482,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/default-workflow-list.json",
+        "status": "added",
+        "branchBlob": "665fc1bb523e33351db15627941527ecb1a306f7",
+        "branchMode": "100644",
+        "branchBytes": 2507,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/packet-preparation-correction.json",
+        "status": "added",
+        "branchBlob": "e7e5d21cd556ba88b179ae39a28d1504ec9d2801",
+        "branchMode": "100644",
+        "branchBytes": 10239,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/prior-packet-manifest.invalid-gitblob.json",
+        "status": "added",
+        "branchBlob": "48138bd34b15c1531a83600e031ea837a8fbca9d",
+        "branchMode": "100644",
+        "branchBytes": 12085,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/prior-packet-preparation.json",
+        "status": "added",
+        "branchBlob": "f6943146ba14f295547a46bb509fc627f6990250",
+        "branchMode": "100644",
+        "branchBytes": 528,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/workflow-preflight.json",
+        "status": "added",
+        "branchBlob": "73c90712a5d31227769c207918b0557e53cf77c8",
+        "branchMode": "100644",
+        "branchBytes": 2225,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/workflows/base-ci.yml",
+        "status": "added",
+        "branchBlob": "cc30087de87f0d03658cb1b42dc3d5e2be942048",
+        "branchMode": "100644",
+        "branchBytes": 1817,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/workflows/base-common-sdk-focused.yml",
+        "status": "added",
+        "branchBlob": "cbf8844a7b32f8e80e7c8e09a4f70f2167f1bca1",
+        "branchMode": "100644",
+        "branchBytes": 1027,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/workflows/base-ios27-side-sheet.yml",
+        "status": "added",
+        "branchBlob": "d5a89047b87b31f0a40e448c9df4c8683b8a2e2e",
+        "branchMode": "100644",
+        "branchBytes": 6198,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/workflows/default-ci.yml",
+        "status": "added",
+        "branchBlob": "75bb46ca883ed9dc4fac66c88e959d6fdaad2b94",
+        "branchMode": "100644",
+        "branchBytes": 1198,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/workflows/default-live-activity-bridge.yml",
+        "status": "added",
+        "branchBlob": "b762796c3e2228ae2c197d63319f35907b112707",
+        "branchMode": "100644",
+        "branchBytes": 1223,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/receipt.json",
+        "status": "added",
+        "branchBlob": "128391aeeb4eacd86b39e5e60e7873810e9feea0",
+        "branchMode": "100644",
+        "branchBytes": 7318,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/resource-samples.json",
+        "status": "added",
+        "branchBlob": "4665ae4bbdedbad5d771d376ac20dd27d5fbb55a",
+        "branchMode": "100644",
+        "branchBytes": 4220,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/root-first-compile-log-inspection.json",
+        "status": "added",
+        "branchBlob": "c6e74f848f672dee0af8e0eebfab199d57075404",
+        "branchMode": "100644",
+        "branchBytes": 856,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/root-qualification.json",
+        "status": "added",
+        "branchBlob": "085d2975782361318529168db941bc7fa12b4ed7",
+        "branchMode": "100644",
+        "branchBytes": 5797,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/sentinel-job.json",
+        "status": "added",
+        "branchBlob": "74aa4a13fa46d33203dfd2df0ea42a70eb3d90da",
+        "branchMode": "100644",
+        "branchBytes": 1534,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/source-inputs-after.json",
+        "status": "added",
+        "branchBlob": "933e6d79e0c6256662f3f963d231ac7efb558018",
+        "branchMode": "100644",
+        "branchBytes": 474,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/source-inputs-before.json",
+        "status": "added",
+        "branchBlob": "933e6d79e0c6256662f3f963d231ac7efb558018",
+        "branchMode": "100644",
+        "branchBytes": 474,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/stderr.original.log",
+        "status": "added",
+        "branchBlob": "65a18fa25e9e31ae8ced6590cbc6312b56c91e41",
+        "branchMode": "100644",
+        "branchBytes": 61852,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/stdout.original.log",
+        "status": "added",
+        "branchBlob": "7519767a382b07e4e5e24fdeee3b215c573a6fdc",
+        "branchMode": "100644",
+        "branchBytes": 3491,
+        "exact": false
+      },
+      {
+        "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/toolchain.original.log",
+        "status": "added",
+        "branchBlob": "062b0e447a79048ef55ad68f303ad5b56af665f8",
+        "branchMode": "100644",
+        "branchBytes": 76,
+        "exact": false
+      }
+    ]
+  },
+  {
+    "branch": "codex/shared-torah-inspector",
+    "head": "2127287f537e78d3c01b062b8b46425b246274c2",
+    "compare": "diverged",
+    "ahead": 7,
+    "behind": 74,
+    "files": [
+      {
+        "path": ".agents/agents/dana.md",
+        "status": "added",
+        "branchBlob": "6e179ea234efbe179884749f5c906615060da5ed",
+        "branchMode": "100644",
+        "branchBytes": 860,
+        "selectedBlob": "6e179ea234efbe179884749f5c906615060da5ed",
+        "selectedMode": "100644",
+        "selectedBytes": 860,
+        "exact": true
+      },
+      {
+        "path": ".agents/agents/eitan.md",
+        "status": "added",
+        "branchBlob": "e18941461e40fcac7c3bfe0ade02f6eab7e8ebf0",
+        "branchMode": "100644",
+        "branchBytes": 860,
+        "selectedBlob": "e18941461e40fcac7c3bfe0ade02f6eab7e8ebf0",
+        "selectedMode": "100644",
+        "selectedBytes": 860,
+        "exact": true
+      },
+      {
+        "path": ".agents/agents/maya.md",
+        "status": "added",
+        "branchBlob": "d2e9ee3f432de13571662582c4f2ace1bce6b971",
+        "branchMode": "100644",
+        "branchBytes": 829,
+        "selectedBlob": "d2e9ee3f432de13571662582c4f2ace1bce6b971",
+        "selectedMode": "100644",
+        "selectedBytes": 829,
+        "exact": true
+      },
+      {
+        "path": ".agents/agents/noam.md",
+        "status": "added",
+        "branchBlob": "6192753368af0cceea84259a3a4ac9388fb3aff6",
+        "branchMode": "100644",
+        "branchBytes": 838,
+        "selectedBlob": "6192753368af0cceea84259a3a4ac9388fb3aff6",
+        "selectedMode": "100644",
+        "selectedBytes": 838,
+        "exact": true
+      },
+      {
+        "path": ".agents/agents/roni.md",
+        "status": "added",
+        "branchBlob": "be66a370a1fa163b54f37aa8f6651c2703720f43",
+        "branchMode": "100644",
+        "branchBytes": 862,
+        "selectedBlob": "be66a370a1fa163b54f37aa8f6651c2703720f43",
+        "selectedMode": "100644",
+        "selectedBytes": 862,
+        "exact": true
+      },
+      {
+        "path": ".agents/agents/tomer.md",
+        "status": "added",
+        "branchBlob": "87ef9fdcdd2e4942ca3e2b1c59bb99c41df08498",
+        "branchMode": "100644",
+        "branchBytes": 840,
+        "selectedBlob": "87ef9fdcdd2e4942ca3e2b1c59bb99c41df08498",
+        "selectedMode": "100644",
+        "selectedBytes": 840,
+        "exact": true
+      },
+      {
+        "path": ".agents/agents/yael.md",
+        "status": "added",
+        "branchBlob": "c5f8781ff56de5fed6ba003c31f8e7c99f273924",
+        "branchMode": "100644",
+        "branchBytes": 829,
+        "selectedBlob": "c5f8781ff56de5fed6ba003c31f8e7c99f273924",
+        "selectedMode": "100644",
+        "selectedBytes": 829,
+        "exact": true
+      },
+      {
+        "path": ".agents/roles/dana.md",
+        "status": "added",
+        "branchBlob": "dcd9fd5d0277d3f0c16058e9b31ae966082ff77f",
+        "branchMode": "100644",
+        "branchBytes": 859,
+        "selectedBlob": "dcd9fd5d0277d3f0c16058e9b31ae966082ff77f",
+        "selectedMode": "100644",
+        "selectedBytes": 859,
+        "exact": true
+      },
+      {
+        "path": ".agents/roles/eitan.md",
+        "status": "added",
+        "branchBlob": "7473b706c2badb392ef2419ab41b48756a5bce65",
+        "branchMode": "100644",
+        "branchBytes": 841,
+        "selectedBlob": "7473b706c2badb392ef2419ab41b48756a5bce65",
+        "selectedMode": "100644",
+        "selectedBytes": 841,
+        "exact": true
+      },
+      {
+        "path": ".agents/roles/maya.md",
+        "status": "added",
+        "branchBlob": "4ccd59466880a94e60e2fa7008273043b3482cf0",
+        "branchMode": "100644",
+        "branchBytes": 844,
+        "selectedBlob": "4ccd59466880a94e60e2fa7008273043b3482cf0",
+        "selectedMode": "100644",
+        "selectedBytes": 844,
+        "exact": true
+      },
+      {
+        "path": ".agents/roles/noam.md",
+        "status": "added",
+        "branchBlob": "3be1a49a9a4f3d691a54ffa10089b78e13f7a449",
+        "branchMode": "100644",
+        "branchBytes": 844,
+        "selectedBlob": "3be1a49a9a4f3d691a54ffa10089b78e13f7a449",
+        "selectedMode": "100644",
+        "selectedBytes": 844,
+        "exact": true
+      },
+      {
+        "path": ".agents/roles/roni.md",
+        "status": "added",
+        "branchBlob": "820cbf129d0a60452c9429734329dccaaf852e7a",
+        "branchMode": "100644",
+        "branchBytes": 868,
+        "selectedBlob": "820cbf129d0a60452c9429734329dccaaf852e7a",
+        "selectedMode": "100644",
+        "selectedBytes": 868,
+        "exact": true
+      },
+      {
+        "path": ".agents/roles/tomer.md",
+        "status": "added",
+        "branchBlob": "7802249746d60227ef132508b8c0c229b13ec865",
+        "branchMode": "100644",
+        "branchBytes": 837,
+        "selectedBlob": "7802249746d60227ef132508b8c0c229b13ec865",
+        "selectedMode": "100644",
+        "selectedBytes": 837,
+        "exact": true
+      },
+      {
+        "path": ".agents/roles/yael.md",
+        "status": "added",
+        "branchBlob": "d3ba6ee80767001873a2da09fadec6e5e5f032a5",
+        "branchMode": "100644",
+        "branchBytes": 846,
+        "selectedBlob": "d3ba6ee80767001873a2da09fadec6e5e5f032a5",
+        "selectedMode": "100644",
+        "selectedBytes": 846,
+        "exact": true
+      },
+      {
+        "path": ".agents/rules/ai-team-router.md",
+        "status": "added",
+        "branchBlob": "85370464d6c616ceed5132b7f96f9f78b12d2952",
+        "branchMode": "100644",
+        "branchBytes": 2053,
+        "selectedBlob": "85370464d6c616ceed5132b7f96f9f78b12d2952",
+        "selectedMode": "100644",
+        "selectedBytes": 2053,
+        "exact": true
+      },
+      {
+        "path": ".agents/skills/asana-team-coordination/SKILL.md",
+        "status": "added",
+        "branchBlob": "52a6215593df1b2f9eef2fe12bcc6be1bf68f63c",
+        "branchMode": "100644",
+        "branchBytes": 2196,
+        "selectedBlob": "52a6215593df1b2f9eef2fe12bcc6be1bf68f63c",
+        "selectedMode": "100644",
+        "selectedBytes": 2196,
+        "exact": true
+      },
+      {
+        "path": ".codex/agents/dana.toml",
+        "status": "added",
+        "branchBlob": "2d6158f9f3331f8ad6b96c09dfb85f333a56784c",
+        "branchMode": "100644",
+        "branchBytes": 749,
+        "selectedBlob": "2d6158f9f3331f8ad6b96c09dfb85f333a56784c",
+        "selectedMode": "100644",
+        "selectedBytes": 749,
+        "exact": true
+      },
+      {
+        "path": ".codex/agents/eitan.toml",
+        "status": "added",
+        "branchBlob": "75c7e10e34bfd171d5cc9953e59e6edb07abd58d",
+        "branchMode": "100644",
+        "branchBytes": 766,
+        "selectedBlob": "75c7e10e34bfd171d5cc9953e59e6edb07abd58d",
+        "selectedMode": "100644",
+        "selectedBytes": 766,
+        "exact": true
+      },
+      {
+        "path": ".codex/agents/maya.toml",
+        "status": "added",
+        "branchBlob": "8f24be2e4546f3f31a32d739ecd4e5066c5f8127",
+        "branchMode": "100644",
+        "branchBytes": 707,
+        "selectedBlob": "8f24be2e4546f3f31a32d739ecd4e5066c5f8127",
+        "selectedMode": "100644",
+        "selectedBytes": 707,
+        "exact": true
+      },
+      {
+        "path": ".codex/agents/noam.toml",
+        "status": "added",
+        "branchBlob": "73b7bcd59db2fbbfa6fe9193d9ac0c9facd9edd6",
+        "branchMode": "100644",
+        "branchBytes": 728,
+        "selectedBlob": "73b7bcd59db2fbbfa6fe9193d9ac0c9facd9edd6",
+        "selectedMode": "100644",
+        "selectedBytes": 728,
+        "exact": true
+      },
+      {
+        "path": ".codex/agents/roni.toml",
+        "status": "added",
+        "branchBlob": "8f989fce75200797ae400ba84fe24ba682931f8b",
+        "branchMode": "100644",
+        "branchBytes": 762,
+        "selectedBlob": "8f989fce75200797ae400ba84fe24ba682931f8b",
+        "selectedMode": "100644",
+        "selectedBytes": 762,
+        "exact": true
+      },
+      {
+        "path": ".codex/agents/tomer.toml",
+        "status": "added",
+        "branchBlob": "7ae01fafa82c988fb41770cd8f3357033b005eee",
+        "branchMode": "100644",
+        "branchBytes": 730,
+        "selectedBlob": "7ae01fafa82c988fb41770cd8f3357033b005eee",
+        "selectedMode": "100644",
+        "selectedBytes": 730,
+        "exact": true
+      },
+      {
+        "path": ".codex/agents/yael.toml",
+        "status": "added",
+        "branchBlob": "154edd867b5574fed856273bd41e18a9eddb8060",
+        "branchMode": "100644",
+        "branchBytes": 737,
+        "selectedBlob": "154edd867b5574fed856273bd41e18a9eddb8060",
+        "selectedMode": "100644",
+        "selectedBytes": 737,
+        "exact": true
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "status": "modified",
+        "branchBlob": "75bb46ca883ed9dc4fac66c88e959d6fdaad2b94",
+        "branchMode": "100644",
+        "branchBytes": 1198,
+        "selectedBlob": "cc30087de87f0d03658cb1b42dc3d5e2be942048",
+        "selectedMode": "100644",
+        "selectedBytes": 1817,
+        "exact": false
+      },
+      {
+        "path": ".github/workflows/live-activity-bridge.yml",
+        "status": "added",
+        "branchBlob": "b762796c3e2228ae2c197d63319f35907b112707",
+        "branchMode": "100644",
+        "branchBytes": 1223,
+        "exact": false
+      },
+      {
+        "path": "AGENTS.md",
+        "status": "added",
+        "branchBlob": "023d4ff741a52f26d40641227a26983c1f24dbea",
+        "branchMode": "100644",
+        "branchBytes": 3551,
+        "selectedBlob": "ccc53d3a630ca44c3ecb1667d3828e2c88294dd6",
+        "selectedMode": "100644",
+        "selectedBytes": 5032,
+        "exact": false
+      },
+      {
+        "path": "GEMINI.md",
+        "status": "added",
+        "branchBlob": "cff753443ec9d54de9ee93377b77f005dbdd6319",
+        "branchMode": "100644",
+        "branchBytes": 1534,
+        "selectedBlob": "cff753443ec9d54de9ee93377b77f005dbdd6319",
+        "selectedMode": "100644",
+        "selectedBytes": 1534,
+        "exact": true
+      },
+      {
+        "path": "PROJECT_BOARD.md",
+        "status": "added",
+        "branchBlob": "720b9a33fd3eb2ee8ccf466e98ef8ce4af8f9e08",
+        "branchMode": "100644",
+        "branchBytes": 1330,
+        "selectedBlob": "24fe50c0e54c51a3534b0bc2d591c09d08aa3f3a",
+        "selectedMode": "100644",
+        "selectedBytes": 3987,
+        "exact": false
+      },
+      {
+        "path": "docs/ai-team/ASANA_POLICY.md",
+        "status": "added",
+        "branchBlob": "01d7b8aec78d69032942b7d5a60142a73755b0c7",
+        "branchMode": "100644",
+        "branchBytes": 6375,
+        "selectedBlob": "01d7b8aec78d69032942b7d5a60142a73755b0c7",
+        "selectedMode": "100644",
+        "selectedBytes": 6375,
+        "exact": true
+      },
+      {
+        "path": "docs/ai-team/BRANCH_INTEGRATION.md",
+        "status": "added",
+        "branchBlob": "9d29019587fa2dcda8dd2fd9873670ba2ce6bb21",
+        "branchMode": "100644",
+        "branchBytes": 747,
+        "selectedBlob": "9d29019587fa2dcda8dd2fd9873670ba2ce6bb21",
+        "selectedMode": "100644",
+        "selectedBytes": 747,
+        "exact": true
+      },
+      {
+        "path": "docs/ai-team/PLATFORMS.md",
+        "status": "added",
+        "branchBlob": "53fe52d0ceb22893ead87305cc0d99d3b1e88675",
+        "branchMode": "100644",
+        "branchBytes": 2134,
+        "selectedBlob": "53fe52d0ceb22893ead87305cc0d99d3b1e88675",
+        "selectedMode": "100644",
+        "selectedBytes": 2134,
+        "exact": true
+      },
+      {
+        "path": "docs/ai-team/PROJECT_ASSIGNMENTS.md",
+        "status": "added",
+        "branchBlob": "0605fa7af86e6eede33967ed0fe5ca2189c10c50",
+        "branchMode": "100644",
+        "branchBytes": 2753,
+        "selectedBlob": "0605fa7af86e6eede33967ed0fe5ca2189c10c50",
+        "selectedMode": "100644",
+        "selectedBytes": 2753,
+        "exact": true
+      },
+      {
+        "path": "docs/ai-team/TASK_HANDOFF_TEMPLATE.md",
+        "status": "added",
+        "branchBlob": "d4a323800f2e16a0a7dffff73b4d36c6e24d26c6",
+        "branchMode": "100644",
+        "branchBytes": 1418,
+        "selectedBlob": "d4a323800f2e16a0a7dffff73b4d36c6e24d26c6",
+        "selectedMode": "100644",
+        "selectedBytes": 1418,
+        "exact": true
+      },
+      {
+        "path": "docs/ai-team/TEAM.md",
+        "status": "added",
+        "branchBlob": "d8737263b648ccd823aa98e70e43a74078dec18f",
+        "branchMode": "100644",
+        "branchBytes": 6628,
+        "selectedBlob": "306473f9c3527790aff5a2834d5d68ad4eca623d",
+        "selectedMode": "100644",
+        "selectedBytes": 7008,
+        "exact": false
+      },
+      {
+        "path": "docs/ai-team/VALIDATION.md",
+        "status": "added",
+        "branchBlob": "fdada970338a1a49e342da280a00e54b923746a3",
+        "branchMode": "100644",
+        "branchBytes": 1828,
+        "selectedBlob": "fdada970338a1a49e342da280a00e54b923746a3",
+        "selectedMode": "100644",
+        "selectedBytes": 1828,
+        "exact": true
+      },
+      {
+        "path": "scripts/validate-project-board.sh",
+        "status": "added",
+        "branchBlob": "830231a8479d23b1b6cc86c17317d73b11289f81",
+        "branchMode": "100755",
+        "branchBytes": 500,
+        "selectedBlob": "830231a8479d23b1b6cc86c17317d73b11289f81",
+        "selectedMode": "100755",
+        "selectedBytes": 500,
+        "exact": true
+      },
+      {
+        "path": "tools/ai-team/ensure-team.ps1",
+        "status": "added",
+        "branchBlob": "6da00b7dac0c5a564aadcc2a5d22c1a7c4a6f543",
+        "branchMode": "100644",
+        "branchBytes": 1732,
+        "selectedBlob": "6da00b7dac0c5a564aadcc2a5d22c1a7c4a6f543",
+        "selectedMode": "100644",
+        "selectedBytes": 1732,
+        "exact": true
+      }
+    ]
+  },
+  {
+    "branch": "fix/inspector-grouping-preview-2026-10-15",
+    "head": "480734f2a6ee53b58858e25cb70cbcb1a7b71d06",
+    "compare": "diverged",
+    "ahead": 1,
+    "behind": 43,
+    "files": [
+      {
+        "path": "Sources/TorahInspectorUI/TorahInspectorView.swift",
+        "status": "modified",
+        "branchBlob": "f981f3c1e47a48b8f5846e2cd910abaf8ccbb114",
+        "branchMode": "100644",
+        "branchBytes": 14622,
+        "selectedBlob": "2dcad60b33cfa81ce3ba54e6e47deffd6fb5283b",
+        "selectedMode": "100644",
+        "selectedBytes": 30948,
+        "exact": false
+      },
+      {
+        "path": "Sources/TorahInspectorUI/TorahSegmentDetailView.swift",
+        "status": "modified",
+        "branchBlob": "5bcfcf5919774816f0b860bceeb3dfcd3e2b4546",
+        "branchMode": "100644",
+        "branchBytes": 34743,
+        "selectedBlob": "0b54c2e1d7c5cc52ea88431526464d7d95a5ad63",
+        "selectedMode": "100644",
+        "selectedBytes": 63385,
+        "exact": false
+      }
+    ]
+  }
+]
