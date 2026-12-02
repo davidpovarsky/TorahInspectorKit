@@ -18,6 +18,7 @@ public struct TorahStudyToolID: RawRepresentable, Hashable, Identifiable, Sendab
     public static let links = Self(rawValue: "links")
     public static let notes = Self(rawValue: "notes")
     public static let relatedDocuments = Self(rawValue: "relatedDocuments")
+    public static let ai = Self(rawValue: "ai")
 
     public func localizedTitle(locale: Locale) -> String {
         switch self {
@@ -25,6 +26,7 @@ public struct TorahStudyToolID: RawRepresentable, Hashable, Identifiable, Sendab
         case .links: TorahStrings.text("Links", locale: locale)
         case .notes: TorahStrings.text("Notes", locale: locale)
         case .relatedDocuments: TorahStrings.text("In Documents", locale: locale)
+        case .ai: TorahStrings.text("AI", locale: locale)
         default: rawValue
         }
     }

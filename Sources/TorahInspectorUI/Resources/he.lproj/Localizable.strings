@@ -59,3 +59,8 @@
 "Showing previous results; refresh failed" = "מוצגות תוצאות קודמות; הרענון נכשל.";
 "Refreshing related documents" = "מרענן מסמכים קשורים";
 "Indexed documents and blocks in this Space; results may be incomplete" = "מסמכים ובלוקים שנוספו לאינדקס במרחב זה; ייתכן שהתוצאות אינן מלאות.";
+
+"AI" = "בינה";
+"AI context" = "מקור לשיחה";
+"AI is unavailable" = "העוזר אינו זמין";
+"Source context is unavailable" = "יש לפתוח מקור פעיל כדי להשתמש בעוזר.";

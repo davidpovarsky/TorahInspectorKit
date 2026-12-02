@@ -59,3 +59,8 @@
 "Showing previous results; refresh failed" = "Showing previous results; refresh failed.";
 "Refreshing related documents" = "Refreshing related documents";
 "Indexed documents and blocks in this Space; results may be incomplete" = "Indexed documents and blocks in this Space; results may be incomplete.";
+
+"AI" = "AI";
+"AI context" = "Source for this conversation";
+"AI is unavailable" = "AI is unavailable";
+"Source context is unavailable" = "Open a current source to use the assistant.";

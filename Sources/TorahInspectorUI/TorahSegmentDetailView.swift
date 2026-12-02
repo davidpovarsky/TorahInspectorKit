@@ -74,7 +74,7 @@ public struct TorahSegmentDetailView: View {
             selectedTool: bridged,
             chrome: chrome,
             configuration: .legacy,
-            actions: actions
+            actions: actions.legacyToolActions
         )
         self.legacyInitializer = true
     }
@@ -208,7 +208,7 @@ public struct TorahSegmentDetailView: View {
             loadingSourceIDs.removeAll()
             loadingSnippetIDs.removeAll()
         }
-        .onChange(of: configuration.availableTools) { _, _ in ensureValidSelectedTool() }
+        .onChange(of: configuration.availableTools(actions: actions)) { _, _ in ensureValidSelectedTool() }
         .onReceive(NotificationCenter.default.publisher(for: .torahInspectorRelatedDocumentsAccessDidChange)) { notification in
             guard let owner = notification.object as? TorahInspectorRepository,
                   owner === repository else { return }
@@ -261,7 +261,7 @@ public struct TorahSegmentDetailView: View {
             if case .loaded = notesState { ready.insert(.notes) }
         }
         let finite: [TorahStudyToolID] = [.commentaries, .links, .notes]
-        var targets = finite.filter { configuration.availableTools.contains($0) }.map {
+        var targets = finite.filter { configuration.availableTools(actions: actions).contains($0) }.map {
             TorahInspectorNavigationTarget(anchor: .tool($0),
                 title: $0.localizedTitle(locale: locale), tool: $0)
         }
@@ -311,7 +311,7 @@ public struct TorahSegmentDetailView: View {
             if usesLegacyDetailLayout {
                 panelHeader
                 Divider().opacity(0.45)
-            } else if selectorState.visibility == .visible {
+            } else if selectedTool == .ai || selectorState.visibility == .visible {
                 toolSelector
                 Divider().opacity(0.45)
             }
@@ -352,7 +352,7 @@ public struct TorahSegmentDetailView: View {
             selectedSegmentCard
 
             Picker(TorahStrings.studyTools, selection: $selectedTool) {
-                ForEach(configuration.availableTools) { tool in
+                ForEach(configuration.availableTools(actions: actions)) { tool in
                     Text(tool.localizedTitle(locale: locale)).tag(tool)
                 }
             }
@@ -392,7 +392,7 @@ public struct TorahSegmentDetailView: View {
 
     private var toolSelector: some View {
         Picker(TorahStrings.text("Study Tools", locale: locale), selection: $selectedTool) {
-            ForEach(configuration.availableTools) { tool in
+            ForEach(configuration.availableTools(actions: actions)) { tool in
                 Text(tool.localizedTitle(locale: locale)).tag(tool)
             }
         }
@@ -449,7 +449,19 @@ public struct TorahSegmentDetailView: View {
         }
     }
 
+    @ViewBuilder
     private var toolContent: some View {
+        if selectedTool == .ai, let capability = actions.ai {
+            TorahInspectorAISurface(
+                capability: capability, focus: focus, repository: repository,
+                theme: configuration.theme, selectedTool: $selectedTool
+            )
+        } else {
+            sourceToolContent
+        }
+    }
+
+    private var sourceToolContent: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 14) {
                 switch selectedTool {
@@ -1344,8 +1356,8 @@ public struct TorahSegmentDetailView: View {
     }
 
     private func ensureValidSelectedTool() {
-        guard !configuration.availableTools.contains(selectedTool),
-              let first = configuration.availableTools.first else { return }
+        guard !configuration.availableTools(actions: actions).contains(selectedTool),
+              let first = configuration.availableTools(actions: actions).first else { return }
         selectedTool = first
     }
 }

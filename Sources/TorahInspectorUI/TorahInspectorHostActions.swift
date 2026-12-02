@@ -52,6 +52,7 @@ public struct TorahInspectorHostActions {
     public var onOpenRelatedDocument: ((TorahRelatedDocument) -> Void)?
     public var onUnlinkRelatedDocument: ((TorahRelatedDocument, TorahInspectorSelection, @escaping NotesDidChange) -> Void)?
     public var search: TorahInspectorSearchCapability?
+    public var ai: TorahInspectorAICapability?
     public var showsCloseButton: Bool
     var onRequestSearch: (() -> Void)?
 
@@ -66,6 +67,7 @@ public struct TorahInspectorHostActions {
         onOpenRelatedDocument: ((TorahRelatedDocument) -> Void)? = nil,
         onUnlinkRelatedDocument: ((TorahRelatedDocument, TorahInspectorSelection, @escaping NotesDidChange) -> Void)? = nil,
         search: TorahInspectorSearchCapability? = nil,
+        ai: TorahInspectorAICapability? = nil,
         showsCloseButton: Bool? = nil
     ) {
         self.onClose = onClose
@@ -78,6 +80,7 @@ public struct TorahInspectorHostActions {
         self.onOpenRelatedDocument = onOpenRelatedDocument
         self.onUnlinkRelatedDocument = onUnlinkRelatedDocument
         self.search = search
+        self.ai = ai
         self.showsCloseButton = showsCloseButton ?? (onClose != nil)
     }
 }

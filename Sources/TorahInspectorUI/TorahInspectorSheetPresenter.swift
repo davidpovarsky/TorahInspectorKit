@@ -80,7 +80,7 @@ public struct TorahInspectorSheetPresenter: ViewModifier {
             selectedTool: toolID,
             selectedDetent: selectedDetent,
             configuration: .legacy,
-            actions: actions
+            actions: actions.legacyToolActions
         )
     }
 
@@ -144,7 +144,7 @@ public extension View {
             selectedTool: toolID,
             selectedDetent: selectedDetent,
             configuration: .legacy,
-            actions: actions
+            actions: actions.legacyToolActions
         ))
     }
 
@@ -196,6 +196,7 @@ private struct TorahInspectorSheetContent: View {
                     pendingSearchRequest: $pendingSearchRequest,
                     onSearchPresentationChanged: searchPresentationChanged
                 )
+                .environment(\.torahInspectorAIVisible, selectedDetent != .peek)
                 .opacity(selectedDetent == .peek ? 0 : 1)
                 .allowsHitTesting(selectedDetent != .peek)
                 .accessibilityHidden(selectedDetent == .peek)
@@ -282,7 +283,7 @@ private struct TorahInspectorSheetPeekView: View {
             }
 
             Picker(TorahStrings.text("Study Tools", locale: locale), selection: $selectedTool) {
-                ForEach(configuration.availableTools) { tool in
+                ForEach(configuration.availableTools(actions: actions)) { tool in
                     Text(tool.localizedTitle(locale: locale)).tag(tool)
                 }
             }
@@ -293,11 +294,16 @@ private struct TorahInspectorSheetPeekView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
-        .onAppear {
-            if !configuration.availableTools.contains(selectedTool),
-               let first = configuration.availableTools.first {
-                selectedTool = first
-            }
+        .onAppear(perform: ensureValidSelectedTool)
+        .onChange(of: configuration.availableTools(actions: actions)) { _, _ in
+            ensureValidSelectedTool()
+        }
+    }
+
+    private func ensureValidSelectedTool() {
+        if !configuration.availableTools(actions: actions).contains(selectedTool),
+           let first = configuration.availableTools(actions: actions).first {
+            selectedTool = first
         }
     }
 

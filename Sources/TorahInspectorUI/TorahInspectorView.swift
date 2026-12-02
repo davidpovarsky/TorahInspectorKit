@@ -51,7 +51,7 @@ public struct TorahInspectorView: View {
         self.externalSelectedToolID = nil
         self.pendingSearchRequest = nil
         self.onSearchPresentationChanged = { _ in }
-        self.actions = actions
+        self.actions = actions.legacyToolActions
     }
 
     public init(
@@ -413,13 +413,32 @@ private struct _InspectorSourceReaderEntry: View {
 
     var body: some View {
         NavigationStack(path: originalNavigationPath) {
-            TorahSourceReaderView(
-                selection: selection,
-                repository: repository,
-                actions: rootActions,
-                session: readerSession,
-                theme: configuration.theme
-            )
+            ZStack {
+                // Retain the original reader and its viewport/load state while
+                // the AI tool uses this same navigation stack.
+                TorahSourceReaderView(
+                    selection: selection,
+                    repository: repository,
+                    actions: readerActions,
+                    session: readerSession,
+                    theme: configuration.theme
+                )
+                .opacity(showsRootAI ? 0 : 1)
+                .allowsHitTesting(!showsRootAI)
+                .accessibilityHidden(showsRootAI)
+
+                if showsRootAI {
+                    TorahSegmentDetailView(
+                        focus: rootAIFocus,
+                        repository: repository,
+                        selectedTool: $selectedTool,
+                        chrome: chrome,
+                        configuration: configuration,
+                        actions: rootActions
+                    )
+                    .environment(\.torahInspectorNavigationScope, originalRootAIScope)
+                }
+            }
                 .modifier(_InspectorNavigationDestinations(
                     selection: selection,
                     repository: repository,
@@ -432,6 +451,8 @@ private struct _InspectorSourceReaderEntry: View {
                 ))
         }
         .environment(\.torahInspectorNavigationStack, originalNavigationStack)
+        .onAppear(perform: ensureAvailableAITool)
+        .onChange(of: actions.ai?.id) { _, _ in ensureAvailableAITool() }
         .onAppear(perform: consumePendingSearchRequest)
         .onChange(of: pendingSearchRequest?.wrappedValue ?? false) { _, requested in
             if requested { consumePendingSearchRequest() }
@@ -439,6 +460,41 @@ private struct _InspectorSourceReaderEntry: View {
         .onChange(of: path) { oldPath, newPath in
             searchPathDidChange(from: oldPath, to: newPath)
         }
+    }
+
+    private func ensureAvailableAITool() {
+        guard selectedTool == .ai, actions.ai == nil else { return }
+        selectedTool = configuration.availableTools(actions: actions).first ?? .commentaries
+    }
+
+    private var showsRootAI: Bool {
+        path.isEmpty && selectedTool == .ai && actions.ai != nil
+    }
+
+    private var rootAIFocus: TorahInspectorFocus {
+        // A source reference supplies scope without claiming text was fetched.
+        // The host's explicit tools fetch and verify an edition before citation.
+        TorahInspectorFocus(
+            selection: selection,
+            displayRef: selection.displayMetadata?.english ?? selection.canonicalRef,
+            hebrewDisplayRef: selection.displayMetadata?.hebrew
+        )
+    }
+
+    private var originalRootAIScope: TorahInspectorNavigationScope? {
+        guard let navigationLifetime else { return nil }
+        return TorahInspectorNavigationScope(lifetime: navigationLifetime) { candidate in
+            showsRootAI && candidate == rootAIFocus
+        }
+    }
+
+    private var readerActions: TorahInspectorHostActions {
+        var result = rootActions
+        if showsRootAI {
+            result.showsCloseButton = false
+            result.onRequestSearch = nil
+        }
+        return result
     }
 
     private var originalNavigationPath: Binding<[TorahInspectorRoute]> {
