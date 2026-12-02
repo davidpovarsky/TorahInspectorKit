@@ -1,0 +1,145 @@
+{
+  "at": "2026-12-02T08:15:06.272385+00:00",
+  "files": [
+    {
+      "bytes": 52310,
+      "path": "native-root-retirement-r1-inputs.json",
+      "sha256": "d6253375cdc5611d61850637cd058beb4d79907cd61679caafc50ecf967d8e02"
+    },
+    {
+      "bytes": 3128,
+      "path": "native-root-retirement-r1-result.json",
+      "sha256": "cd31119316d4182285c29346598c8fecb91e02e3112706dd7611230175e3f437"
+    },
+    {
+      "bytes": 52310,
+      "path": "native-root-retirement-r2-inputs.json",
+      "sha256": "d6253375cdc5611d61850637cd058beb4d79907cd61679caafc50ecf967d8e02"
+    },
+    {
+      "bytes": 4261,
+      "path": "native-root-retirement-r2-launch.json",
+      "sha256": "dc14880e8467dfe63cf255745c619d6d338a5c5d1731863418f82952578c8e70"
+    },
+    {
+      "bytes": 3392,
+      "path": "native-root-retirement-r2-qualification.json",
+      "sha256": "77edcb5066dc6ff29ab5272ad3dcb46f7277bc913f4fd6761eedd14c2e46ca11"
+    },
+    {
+      "bytes": 4965,
+      "path": "native-root-retirement-r2-result.json",
+      "sha256": "bf7e76e57413d1f21f5770a3750751786c8ceb27b8efd7d5915f9feb12850a6e"
+    },
+    {
+      "bytes": 180,
+      "path": "native-root-retirement-r2-swift-testing.xml",
+      "sha256": "bfa112ca6a9cd0d42df2b1bf83d551d4aeb906923d87aea5f4fa29b44d0bc54a"
+    },
+    {
+      "bytes": 3985,
+      "path": "native-root-retirement-r2.log",
+      "sha256": "e2df78cf1b2362e9155aface096f7384bde4368acf0d779c17809dae0d1c9464"
+    },
+    {
+      "bytes": 8658,
+      "path": "paired-kit-native-r1-inputs.json",
+      "sha256": "7c1003422577f9a470b4678b74e343e467d98bda8219ea863b08c794f59d7a71"
+    },
+    {
+      "bytes": 3259,
+      "path": "paired-kit-native-r1-launch.json",
+      "sha256": "e01e292fd5d4c420956897f8703bc2d46a7c529e833187298624766841a4a7bd"
+    },
+    {
+      "bytes": 5737,
+      "path": "paired-kit-native-r1-result.json",
+      "sha256": "465c5e83548bd192a7a4fef160536d99ad75e8f6defb5d5ce467315acf7b3a6a"
+    },
+    {
+      "bytes": 1012,
+      "path": "paired-kit-native-r1-swift-testing.xml",
+      "sha256": "bf3a789a58d33187ca47bb776dc34f8224d5edaea0c5d3774fe64caea724015b"
+    },
+    {
+      "bytes": 7619,
+      "path": "paired-kit-native-r1.log",
+      "sha256": "e6db3ebd6e133d85c236063bc2e9e8fdf7f967c67cfc2f65d439fe25396c9332"
+    },
+    {
+      "bytes": 10197,
+      "path": "paired-producer-native-r1-compile.log",
+      "sha256": "fd308d94891e461ca616f3e5152252c8e16a93d3b002d79a1e47484a1553e228"
+    },
+    {
+      "bytes": 2628,
+      "path": "paired-producer-native-r1-input.json",
+      "sha256": "201a8ecfa167d36390a89e908d81145d39cc22c155ad3b83950c80fd3ba576da"
+    },
+    {
+      "bytes": 10152,
+      "path": "paired-producer-native-r1-launch.json",
+      "sha256": "8d9b7b39c8f6604e958dc04f445bca5d6c61fedfafe82014120c82f2f7de0364"
+    },
+    {
+      "bytes": 10721,
+      "path": "paired-producer-native-r1-result.json",
+      "sha256": "ac47b5c8d28e0721e50ff012fa66b39b0976ed20baa103b78e754e436d733dc5"
+    },
+    {
+      "bytes": 5519,
+      "path": "paired-producer-source-r1.json",
+      "sha256": "c747e7c2ff2a66e9352b592b96029b8e6be00bf58a888fce9a137a438b587c5d"
+    },
+    {
+      "bytes": 0,
+      "path": "paired-producer-native-r2-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1107,
+      "path": "paired-producer-native-r2-controls.log",
+      "sha256": "babf54410cc172c44f3d99b1064a58708d7011a4a5d1e7314fb00d024a0e454d"
+    },
+    {
+      "bytes": 2628,
+      "path": "paired-producer-native-r2-input.json",
+      "sha256": "b82db3a0a77a3947dbc5ad1cc787133c79368881a93f98adbedf5fcc9e7027ba"
+    },
+    {
+      "bytes": 10160,
+      "path": "paired-producer-native-r2-launch.json",
+      "sha256": "23c4496dc162342232147530885100847471ce0aa8c7aca0d243b766bbdc3fe1"
+    },
+    {
+      "bytes": 13088,
+      "path": "paired-producer-native-r2-result.json",
+      "sha256": "22e9f8d48db9120c1636c156005d2bad4108a9c8cb498fa7108e8b765ed01c10"
+    },
+    {
+      "bytes": 5692,
+      "path": "paired-producer-source-r2.json",
+      "sha256": "2b4fdfda138663c7e08d27f6b53429f3caa6165a1cf3127cb06b1b68f8d3f488"
+    },
+    {
+      "bytes": 2187,
+      "path": "native96-plus10-incremental-qualification.json",
+      "sha256": "c3154b11dc2da382382bf8bec51bb2c436e23e1f28e24698e4eaa60deb1ac577"
+    },
+    {
+      "bytes": 1654,
+      "path": "native96-plus10-audit-r1-result.json",
+      "sha256": "5faad740bb49072bc0d3cd58ca66c6859d6b09d51f6ed220f2b08b64803d059f"
+    },
+    {
+      "bytes": 6942,
+      "path": "native96-plus10-audit-r1.py",
+      "sha256": "ad36893529e16095af31ba10a4778ffd3c2066dd4cd21aded9d24ed14b69e9a5"
+    },
+    {
+      "bytes": 9462,
+      "path": "native96-plus10-audit-r2.py",
+      "sha256": "3ab23277f187eeeb697bffc77f0845602ba2b38f84ad37681945843b46ccf525"
+    }
+  ]
+}

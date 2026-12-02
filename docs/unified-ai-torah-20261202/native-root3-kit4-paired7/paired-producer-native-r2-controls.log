@@ -1,0 +1,9 @@
+{"case":"group_commit_and_expiring_original_admission","status":"PASS"}
+{"case":"activation_failure_restores_both_members","status":"PASS"}
+{"case":"failed_first_search_preserves_standalone_database","status":"PASS"}
+{"case":"actual_killed_writer_recovers_previous_pair","status":"PASS"}
+{"case":"unknown_publication_outcome_retains_every_member","status":"PASS"}
+{"case":"two_live_reader_processes_continue_after_update","status":"PASS"}
+2026-12-02 09:08:30.455 corpus-generation-controls[18343:45437723] ITorahSharedContainer: Committed corpus backups retained for recovery: “zayit-search-index.migration-backup.CF9D4F39-CF3F-4691-A5B6-95350AD40772” couldn’t be removed because you don’t have permission to access it.
+{"case":"committed_cleanup_failure_never_rolls_back","status":"PASS"}
+{"actual_process_crash_control_selected":true,"failed":0,"fixture_root":"\/Users\/m1\/builds\/pro02-torah-20261202\/paired-producer-native-r2\/fixtures","native_index_engine":false,"passed":7,"power_loss":false,"real_corpus":false,"signed_device":false,"skipped":0,"two_process_reader_control_selected":true}
