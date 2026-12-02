@@ -1,0 +1,59 @@
+{
+  "schema": "pro02-existing-zayit-current-bytes-binding-v1",
+  "recorded_at": "2026-12-02T03:31:51.758669+00:00",
+  "status": "CURRENT_OBSERVED_FIVE_FILES_MATCH_ORIGINAL_PRODUCER_AND_EXTRACTION_RECEIPTS",
+  "observer": "conv-9711320d9a5b44cbb05adb2b22a25b70",
+  "observation": "Root single bounded Sentinel Mac read earlier in this session; all five files hashed once, no compiler or artifact mutation. This record joins that observation to subsequently recovered original receipts.",
+  "target": "/Users/m1/builds/otzaria-system-integration-20261130/native-r6-6b1a7b943132/Vendor/ZayitSearchPort/build/MaktabahZayitSearch.xcframework",
+  "producer": {
+    "source": "99f7927e4da72f2463417f5c2de2c4d20c6aa168",
+    "run": 44661774024,
+    "job": 136041463406,
+    "artifact_id": 14595389912
+  },
+  "original_build_trees": {
+    "Vendor/ZayitSearchPort/Rust": "13cb3a06c609b05ad6e48c630d8d2cbb18bdfde8",
+    "Vendor/ZayitSearchPort/Scripts": "5143cd28fac55a139638bb86147387353b9a31b8",
+    "Vendor/ZayitSearchPort/Upstream": "db6dc60006a51db83ec2c6feed1158e4da1a617b"
+  },
+  "consumer_candidate": "ff3e4110215fe2d4e5634616fff806ffa512436f",
+  "consumer_packaging_only_delta": [
+    "A\tVendor/ZayitSearchPort/Rust/include/module.modulemap"
+  ],
+  "members": [
+    {
+      "path": "Info.plist",
+      "bytes": 1312,
+      "sha256": "7ba1ef00316a26af92c556e8319fda3d4f5a4c58694da30da8c23e48ad7f661e"
+    },
+    {
+      "path": "ios-arm64/Headers/maktabah_zayit_search.h",
+      "bytes": 423,
+      "sha256": "e2708de44e7f6cb43d656b1fe7824a6febf6729a19e6a0789311930b528acbba"
+    },
+    {
+      "path": "ios-arm64/libmaktabah_zayit_search.a",
+      "bytes": 41467680,
+      "sha256": "d69d4f5f0f6a79617deaa559762c1612e259982bec5081c8f429e2d5d54225ef"
+    },
+    {
+      "path": "ios-arm64_x86_64-simulator/Headers/maktabah_zayit_search.h",
+      "bytes": 423,
+      "sha256": "e2708de44e7f6cb43d656b1fe7824a6febf6729a19e6a0789311930b528acbba"
+    },
+    {
+      "path": "ios-arm64_x86_64-simulator/libmaktabah_zayit_search.a",
+      "bytes": 82250744,
+      "sha256": "02955b2f1a6752d05f7ae31243f01c7eac52e015932ed4b335b2ba5fca1e7c26"
+    }
+  ],
+  "bytes": 123720582,
+  "original_provenance_sha256": "550e1ec1a4221c67655c9148b926415cf4a57e9f868ad66207131241d7419e48",
+  "extraction_join_sha256": "ab7e3966253311dc1a9b3f51ad3f8c4503740ebecf492c57ee768fd520270467",
+  "limits": [
+    "Historical workflow failed outside successful Zayit framework job.",
+    "No live index, installed corpus, engine execution, signed app or device acceptance.",
+    "New package-side modulemap is metadata, not a new binary producer.",
+    "No new binary build, download, framework copy or rehash was performed by this join."
+  ]
+}
