@@ -233,7 +233,8 @@ private struct _InspectorNavigationDestinations: ViewModifier {
                     focus: TorahInspectorFocus(
                         segment: segment,
                         providerID: selection.providerID,
-                        sectionRef: selection.canonicalRef
+                        sectionRef: selection.canonicalRef,
+                        sourceContext: selection.expectedSource ?? selection.sourceContext
                     ),
                     repository: repository,
                     selectedTool: $selectedTool,
@@ -241,6 +242,11 @@ private struct _InspectorNavigationDestinations: ViewModifier {
                     configuration: configuration,
                     actions: destinationActions
                 )
+                .environment(\.torahInspectorNavigationScope, originalNavigationScope(for: route))
+            case .resolvedSegment(let focus):
+                TorahSegmentDetailView(focus: focus, repository: repository,
+                    selectedTool: $selectedTool, chrome: chrome,
+                    configuration: configuration, actions: destinationActions)
                 .environment(\.torahInspectorNavigationScope, originalNavigationScope(for: route))
             case .source(let nextSelection):
                 _InspectorLinkedSourceEntry(
@@ -281,7 +287,10 @@ private struct _InspectorNavigationDestinations: ViewModifier {
             switch route {
             case .segment(let segment):
                 return focus == TorahInspectorFocus(segment: segment,
-                    providerID: selection.providerID, sectionRef: selection.canonicalRef)
+                    providerID: selection.providerID, sectionRef: selection.canonicalRef,
+                    sourceContext: selection.expectedSource ?? selection.sourceContext)
+            case .resolvedSegment(let originalFocus):
+                return focus == originalFocus
             case .source:
                 // The linked entry additionally binds its actual document-load
                 // request and resolved original segment before it exposes a panel.
@@ -312,6 +321,7 @@ private struct _InspectorLinkedSourceEntry: View {
     let actions: TorahInspectorHostActions
 
     @State private var segment: TorahTextSegment?
+    @State private var resolvedSource: TorahSourceReference?
     @State private var errorMessage: String?
     @State private var documentLoads = TorahDocumentLoadLifetime()
     @Environment(\.locale) private var locale
@@ -324,7 +334,8 @@ private struct _InspectorLinkedSourceEntry: View {
                     focus: TorahInspectorFocus(
                         segment: segment,
                         providerID: selection.providerID,
-                        sectionRef: selection.canonicalRef
+                        sectionRef: selection.canonicalRef,
+                        sourceContext: resolvedSource ?? selection.expectedSource ?? selection.sourceContext
                     ),
                     repository: repository,
                     selectedTool: $selectedTool,
@@ -360,7 +371,8 @@ private struct _InspectorLinkedSourceEntry: View {
             guard documentLoads.isCurrent(request), let segment,
                   inheritedNavigationScope.isCurrent(candidate) else { return false }
             let expected = TorahInspectorFocus(segment: segment,
-                providerID: selection.providerID, sectionRef: selection.canonicalRef)
+                providerID: selection.providerID, sectionRef: selection.canonicalRef,
+                sourceContext: resolvedSource ?? selection.expectedSource ?? selection.sourceContext)
             return candidate == expected && documentLoads.isCurrent(request)
         }
     }
@@ -373,13 +385,11 @@ private struct _InspectorLinkedSourceEntry: View {
     private func loadSegment(_ request: TorahDocumentLoadLifetime.Request) async {
         guard documentLoads.isCurrent(request), !Task.isCancelled else { return }
         segment = nil
+        resolvedSource = nil
         errorMessage = nil
         do {
             let document = try await documentLoads.load(for: request) {
-                try await repository.document(
-                    for: selection.canonicalRef,
-                    providerID: selection.providerID
-                )
+                try await repository.document(for: selection)
             }
             guard documentLoads.isCurrent(request), !Task.isCancelled else { return }
             guard let resolved = TorahInspectorSegmentResolver.segment(
@@ -389,6 +399,7 @@ private struct _InspectorLinkedSourceEntry: View {
                 throw TorahError.noText
             }
             segment = resolved
+            resolvedSource = document.resolvedSource
         } catch is CancellationError {
         } catch {
             guard documentLoads.isCurrent(request), !Task.isCancelled else { return }
@@ -731,10 +742,7 @@ private struct _InspectorRelationshipsEntry: View {
         errorMessage = nil
         do {
             let document = try await documentLoads.load(for: request) {
-                try await repository.document(
-                    for: selection.canonicalRef,
-                    providerID: selection.providerID
-                )
+                try await repository.document(for: selection)
             }
             guard documentLoads.isCurrent(request), !Task.isCancelled else { return }
             switch selection.scope {
@@ -749,11 +757,17 @@ private struct _InspectorRelationshipsEntry: View {
                 focus = TorahInspectorFocus(
                     segment: resolved,
                     providerID: selection.providerID,
-                    sectionRef: selection.canonicalRef
+                    sectionRef: selection.canonicalRef,
+                    sourceContext: document.resolvedSource ?? selection.expectedSource ?? selection.sourceContext
                 )
             case .section:
+                let actualSelection = document.resolvedSource.map {
+                    TorahInspectorSelection(providerID: $0.providerID, canonicalRef: $0.canonicalRef,
+                        preferredSegmentRef: selection.preferredSegmentRef, scope: .section,
+                        displayMetadata: selection.displayMetadata, expectedSource: $0)
+                } ?? selection
                 focus = TorahInspectorFocus(
-                    selection: selection,
+                    selection: actualSelection,
                     displayRef: document.sectionRef,
                     hebrewDisplayRef: document.hebrewSectionRef,
                     text: document.segments.map(\.text).joined(separator: "\n")

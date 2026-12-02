@@ -288,7 +288,11 @@ public struct TorahSourceReaderView: View {
     @ViewBuilder
     private func segmentRow(_ segment: TorahTextSegment, in section: TorahTextDocument) -> some View {
         let transfer = TorahSourceTransfer(segment: segment, document: section)
-        NavigationLink(value: TorahInspectorRoute.segment(segment)) {
+        let route: TorahInspectorRoute = section.resolvedSource.map {
+            .resolvedSegment(TorahInspectorFocus(segment: segment,
+                providerID: section.providerID, sectionRef: section.sectionRef, sourceContext: $0))
+        } ?? .segment(segment)
+        NavigationLink(value: route) {
             theme.text(segment.text, role: .sourceBody)
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -321,7 +325,7 @@ public struct TorahSourceReaderView: View {
             Button { TorahPlatformClipboard.copy(segment.text) } label: {
                 Label(TorahStrings.text("Copy", locale: locale), systemImage: "doc.on.doc")
             }
-            NavigationLink(value: TorahInspectorRoute.segment(segment)) {
+            NavigationLink(value: route) {
                 Label(TorahStrings.text("View details", locale: locale), systemImage: "info.circle")
             }
         } preview: {
@@ -382,7 +386,16 @@ public struct TorahSourceReaderView: View {
         errorMessage = nil
         defer { if documentLoads.isCurrent(request) { isLoading = false } }
         do {
-            if let snapshot = session.snapshot(for: selection) {
+            // A bound source re-enters its original provider before restoring
+            // saved rows. A remembered viewport is never generation authority.
+            let checked: TorahTextDocument?
+            if selection.requiresExactSource {
+                checked = try await documentLoads.load(for: request) {
+                    try await repository.document(for: selection)
+                }
+            } else { checked = nil }
+            guard documentLoads.isCurrent(request), !Task.isCancelled else { return }
+            if let snapshot = session.snapshot(for: selection, validatedSource: checked?.resolvedSource) {
                 sections = snapshot.sections
                 pendingViewport = snapshot.viewport
                 _ = stateMachine.onInitialLoadComplete(
@@ -392,8 +405,12 @@ public struct TorahSourceReaderView: View {
                 )
                 return
             }
-            let document = try await documentLoads.load(for: request) {
-                try await repository.document(for: selection.canonicalRef, providerID: selection.providerID)
+            let document: TorahTextDocument
+            if let checked { document = checked }
+            else {
+                document = try await documentLoads.load(for: request) {
+                    try await repository.document(for: selection)
+                }
             }
             guard documentLoads.isCurrent(request), !Task.isCancelled else { return }
             sections = [document]
@@ -425,9 +442,10 @@ public struct TorahSourceReaderView: View {
         loadingPrevious = true
         defer { if documentLoads.isCurrent(request) { loadingPrevious = false } }
         let anchorViewport = currentViewportSnapshot()
+        let continuation = sections.first?.resolvedSource.map { TorahInspectorSelection(source: $0) } ?? selection
         do {
             let document = try await documentLoads.load(for: request) {
-                try await repository.document(for: reference, providerID: selection.providerID)
+                try await repository.document(for: reference, continuing: continuation)
             }
             guard documentLoads.isCurrent(request), !Task.isCancelled else { return }
             guard !sections.contains(where: { $0.sectionRef == document.sectionRef }) else {
@@ -456,9 +474,10 @@ public struct TorahSourceReaderView: View {
         loadingNext = true
         defer { if documentLoads.isCurrent(request) { loadingNext = false } }
         let anchorViewport = currentViewportSnapshot()
+        let continuation = sections.last?.resolvedSource.map { TorahInspectorSelection(source: $0) } ?? selection
         do {
             let document = try await documentLoads.load(for: request) {
-                try await repository.document(for: reference, providerID: selection.providerID)
+                try await repository.document(for: reference, continuing: continuation)
             }
             guard documentLoads.isCurrent(request), !Task.isCancelled else { return }
             guard !sections.contains(where: { $0.sectionRef == document.sectionRef }) else {

@@ -11,7 +11,12 @@ public extension UTType {
 #endif
 
 public struct TorahSourceTransfer: Codable, Hashable, Sendable, Identifiable {
-    public var id: String { "\(providerID):\(canonicalRef)" }
+    public var id: String {
+        let legacy = "\(providerID):\(canonicalRef)"
+        guard let sourceContext else { return legacy }
+        let identity = [providerID, canonicalRef, sourceContext.identityKey]
+        return "torah-transfer:" + ((try? JSONEncoder().encode(identity)) ?? Data()).base64EncodedString()
+    }
     public let providerID: String
     public let canonicalRef: String
     public let hebrewRef: String?
@@ -22,6 +27,9 @@ public struct TorahSourceTransfer: Codable, Hashable, Sendable, Identifiable {
     public let direction: String?
     public let rawProviderPayload: String
     public let retrievedAt: Date
+    /// The actual read's source; canonicalRef identifies the selected segment
+    /// inside it. Consumers must re-read before authorizing a durable quote.
+    public let sourceContext: TorahSourceReference?
 
     public init(
         providerID: String,
@@ -33,7 +41,8 @@ public struct TorahSourceTransfer: Codable, Hashable, Sendable, Identifiable {
         license: String? = nil,
         direction: String? = nil,
         rawProviderPayload: String = "{}",
-        retrievedAt: Date = Date()
+        retrievedAt: Date = Date(),
+        sourceContext: TorahSourceReference? = nil
     ) {
         self.providerID = providerID
         self.canonicalRef = canonicalRef
@@ -45,6 +54,7 @@ public struct TorahSourceTransfer: Codable, Hashable, Sendable, Identifiable {
         self.direction = direction
         self.rawProviderPayload = rawProviderPayload
         self.retrievedAt = retrievedAt
+        self.sourceContext = sourceContext
     }
 
     public init(segment: TorahTextSegment, document: TorahTextDocument) {
@@ -57,7 +67,8 @@ public struct TorahSourceTransfer: Codable, Hashable, Sendable, Identifiable {
             versionTitle: document.version.versionTitle,
             license: document.version.license,
             direction: document.version.direction,
-            rawProviderPayload: document.rawProviderPayload
+            rawProviderPayload: document.rawProviderPayload,
+            sourceContext: document.resolvedSource
         )
     }
 

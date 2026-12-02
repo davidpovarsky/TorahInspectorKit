@@ -64,6 +64,18 @@ public struct TorahSourceReference: Hashable, Codable, Sendable {
 
     public func hash(into hasher: inout Hasher) { hasher.combine(identityBytes) }
 
+    /// A lossless key for navigation/cache identity, not a content permission.
+    public var identityKey: String { identityBytes.base64EncodedString() }
+
+    /// Address-independent equality for documents already read from one exact
+    /// edition. A different installation generation is never equivalent here.
+    public func hasSameEdition(as other: Self) -> Bool {
+        let comparable = Self(providerID: other.providerID, stableBookID: other.stableBookID,
+            editionID: other.editionID, profileID: other.profileID, generationID: other.generationID,
+            canonicalRef: canonicalRef, sectionRef: sectionRef, startLine: startLine, endLine: endLine)
+        return self == comparable
+    }
+
     private var identityBytes: Data {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
@@ -119,13 +131,17 @@ public struct TorahSourceAttribution: Hashable, Codable, Sendable {
 public struct TorahReadRequest: Sendable {
     public let reference: String
     public let expectedSource: TorahSourceReference?
+    /// An original returned adjacent/segment reference can be read within this
+    /// book and edition without inventing its provider-specific range metadata.
+    public let sourceContext: TorahSourceReference?
     public let textRequest: TorahTextRequest
 
     public init(reference: String, expectedSource: TorahSourceReference? = nil,
-                textRequest: TorahTextRequest = .init()) {
+                textRequest: TorahTextRequest = .init(), sourceContext: TorahSourceReference? = nil) {
         self.reference = reference
         self.expectedSource = expectedSource
         self.textRequest = textRequest
+        self.sourceContext = sourceContext
     }
 
     public init(source: TorahSourceReference, textRequest: TorahTextRequest = .init()) {

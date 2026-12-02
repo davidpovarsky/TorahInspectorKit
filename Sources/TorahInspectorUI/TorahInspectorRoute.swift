@@ -4,6 +4,8 @@ import TorahInspectorCore
 public enum TorahInspectorRoute: Hashable, Sendable {
     case search
     case segment(TorahTextSegment)
+    /// A segment from a registry-validated document retains its actual edition.
+    case resolvedSegment(TorahInspectorFocus)
     case source(TorahInspectorSelection)
     case fullSource(TorahInspectorSelection)
 }

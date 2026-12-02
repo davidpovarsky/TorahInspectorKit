@@ -50,6 +50,12 @@ public actor TorahProviderRegistry {
                 throw TorahProviderError.invalidRequest("Source identity does not match the read request.")
             }
         }
+        if let context = request.sourceContext {
+            try context.validate()
+            guard torahExact(context.providerID, providerID) else {
+                throw TorahProviderError.invalidRequest("Source context belongs to another provider.")
+            }
+        }
         let entry = try admitted(providerID, capability: .text, allowNetwork: allowNetwork)
         guard let fetch = entry.registration.read else { throw TorahProviderError.capabilityUnavailable(providerID) }
         let result = try await fetch(request)
@@ -79,7 +85,20 @@ public actor TorahProviderRegistry {
                 startLine: actual.startLine, endLine: actual.endLine)
             guard expected == comparable else { throw TorahProviderError.staleSource }
         }
-        return result
+        if let context = request.sourceContext {
+            let actual = result.source
+            let comparable = TorahSourceReference(providerID: actual.providerID,
+                stableBookID: actual.stableBookID, editionID: actual.editionID,
+                profileID: actual.profileID,
+                generationID: context.generationID == nil ? nil : actual.generationID,
+                canonicalRef: context.canonicalRef, sectionRef: context.sectionRef,
+                startLine: context.startLine, endLine: context.endLine)
+            guard context == comparable,
+                  torahExact(actual.canonicalRef, request.reference) else {
+                throw TorahProviderError.staleSource
+            }
+        }
+        return .init(source: result.source, document: result.document.resolvingSource(result.source))
     }
 
     public func links(for source: TorahSourceReference,
@@ -227,6 +246,7 @@ public actor TorahProviderRegistry {
                     try hit.source.validate()
                     guard torahExact(hit.searchProviderID, id),
                           hit.title.utf8.count <= 4_096, hit.snippet.utf8.count <= 65_536,
+                          (hit.editionDisplayName?.utf8.count ?? 0) <= 4_096,
                           let sourceDescriptor = entries[hit.source.providerID]?.registration.descriptor,
                           sourceDescriptor.capabilities.contains(.text) else {
                         throw TorahProviderError.invalidResponse("A search hit has no exact registered text provider.")

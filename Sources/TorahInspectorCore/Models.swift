@@ -67,6 +67,9 @@ public struct TorahTextDocument: Identifiable, Hashable, Codable, Sendable {
     public let nextSectionRef: String?
     public let version: TorahTextVersionMetadata
     public let rawProviderPayload: String
+    /// Exact provenance returned and checked by the shared registry. Legacy
+    /// providers may omit it; omission never authorizes an edition-bound read.
+    public let resolvedSource: TorahSourceReference?
 
     public init(
         providerID: String,
@@ -79,7 +82,8 @@ public struct TorahTextDocument: Identifiable, Hashable, Codable, Sendable {
         previousSectionRef: String? = nil,
         nextSectionRef: String? = nil,
         version: TorahTextVersionMetadata,
-        rawProviderPayload: String = "{}"
+        rawProviderPayload: String = "{}",
+        resolvedSource: TorahSourceReference? = nil
     ) {
         self.providerID = providerID
         self.requestedRef = requestedRef
@@ -92,6 +96,15 @@ public struct TorahTextDocument: Identifiable, Hashable, Codable, Sendable {
         self.nextSectionRef = nextSectionRef
         self.version = version
         self.rawProviderPayload = rawProviderPayload
+        self.resolvedSource = resolvedSource
+    }
+
+    func resolvingSource(_ source: TorahSourceReference) -> Self {
+        .init(providerID: providerID, requestedRef: requestedRef, canonicalRef: canonicalRef,
+              hebrewRef: hebrewRef, sectionRef: sectionRef, hebrewSectionRef: hebrewSectionRef,
+              segments: segments, previousSectionRef: previousSectionRef,
+              nextSectionRef: nextSectionRef, version: version,
+              rawProviderPayload: rawProviderPayload, resolvedSource: source)
     }
 }
 
@@ -289,7 +302,11 @@ public struct TorahReferenceDisplayMetadata: Hashable, Sendable {
 
 public struct TorahInspectorSelection: Identifiable, Hashable, Sendable {
     public var id: String {
-        "\(providerID):\(scope.rawValue):\(canonicalRef):\(preferredSegmentRef ?? "")"
+        let legacy = "\(providerID):\(scope.rawValue):\(canonicalRef):\(preferredSegmentRef ?? "")"
+        guard expectedSource != nil || sourceContext != nil else { return legacy }
+        let identity: [String?] = [providerID, scope.rawValue, canonicalRef, preferredSegmentRef,
+                                   expectedSource?.identityKey, sourceContext?.identityKey]
+        return "torah-source:" + ((try? JSONEncoder().encode(identity)) ?? Data()).base64EncodedString()
     }
     public let providerID: String
     /// The document/section reference used to establish reading context.
@@ -298,20 +315,38 @@ public struct TorahInspectorSelection: Identifiable, Hashable, Sendable {
     public let preferredSegmentRef: String?
     public let scope: TorahInspectorSelectionScope
     public let displayMetadata: TorahReferenceDisplayMetadata?
+    /// Opening a search result must reproduce this exact source, including its
+    /// edition/profile and any specified installation generation.
+    public let expectedSource: TorahSourceReference?
+    /// A real adjacent/segment reference may resolve within this original
+    /// book/edition. The registry validates the returned address and provenance.
+    public let sourceContext: TorahSourceReference?
 
     public init(
         providerID: String,
         canonicalRef: String,
         preferredSegmentRef: String? = nil,
         scope: TorahInspectorSelectionScope? = nil,
-        displayMetadata: TorahReferenceDisplayMetadata? = nil
+        displayMetadata: TorahReferenceDisplayMetadata? = nil,
+        expectedSource: TorahSourceReference? = nil,
+        sourceContext: TorahSourceReference? = nil
     ) {
         self.providerID = providerID
         self.canonicalRef = canonicalRef
         self.preferredSegmentRef = preferredSegmentRef
         self.scope = scope ?? (preferredSegmentRef == nil ? .section : .segment)
         self.displayMetadata = displayMetadata
+        self.expectedSource = expectedSource
+        self.sourceContext = sourceContext
     }
+
+    public init(source: TorahSourceReference, displayMetadata: TorahReferenceDisplayMetadata? = nil) {
+        self.init(providerID: source.providerID, canonicalRef: source.canonicalRef,
+                  preferredSegmentRef: source.canonicalRef, scope: .segment,
+                  displayMetadata: displayMetadata, expectedSource: source)
+    }
+
+    public var requiresExactSource: Bool { expectedSource != nil || sourceContext != nil }
 
     public var relationshipRef: String {
         switch scope {
@@ -327,17 +362,23 @@ public struct TorahInspectorSelection: Identifiable, Hashable, Sendable {
     }
 
     public static func == (lhs: Self, rhs: Self) -> Bool {
-        lhs.providerID == rhs.providerID
+        if lhs.requiresExactSource || rhs.requiresExactSource { return lhs.id == rhs.id }
+        return lhs.providerID == rhs.providerID
             && lhs.canonicalRef == rhs.canonicalRef
             && lhs.preferredSegmentRef == rhs.preferredSegmentRef
             && lhs.scope == rhs.scope
+            && lhs.expectedSource == rhs.expectedSource
+            && lhs.sourceContext == rhs.sourceContext
     }
 
     public func hash(into hasher: inout Hasher) {
+        if requiresExactSource { hasher.combine(id); return }
         hasher.combine(providerID)
         hasher.combine(canonicalRef)
         hasher.combine(preferredSegmentRef)
         hasher.combine(scope)
+        hasher.combine(expectedSource)
+        hasher.combine(sourceContext)
     }
 }
 
@@ -360,12 +401,17 @@ public struct TorahInspectorFocus: Identifiable, Hashable, Sendable {
         self.text = text
     }
 
-    public init(segment: TorahTextSegment, providerID: String, sectionRef: String? = nil) {
+    public init(segment: TorahTextSegment, providerID: String, sectionRef: String? = nil,
+                sourceContext: TorahSourceReference? = nil) {
         selection = TorahInspectorSelection(
             providerID: providerID,
-            canonicalRef: sectionRef ?? segment.canonicalRef,
+            canonicalRef: sourceContext == nil ? sectionRef ?? segment.canonicalRef : segment.canonicalRef,
             preferredSegmentRef: segment.canonicalRef,
-            scope: .segment
+            scope: .segment,
+            expectedSource: sourceContext.flatMap {
+                torahExact($0.canonicalRef, segment.canonicalRef) ? $0 : nil
+            },
+            sourceContext: sourceContext
         )
         displayRef = segment.canonicalRef
         hebrewDisplayRef = segment.hebrewRef

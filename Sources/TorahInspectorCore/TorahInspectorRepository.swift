@@ -15,6 +15,10 @@ public final class TorahInspectorRepository {
     private let notesFetcher: NotesFetcher
     private let snippetsFetcher: SnippetsFetcher
     private let relatedDocumentsFetcher: RelatedDocumentsFetcher
+    /// The host's existing shared registry. A bound selection never falls back
+    /// to the legacy reference-only fetcher or its unversioned aliases.
+    public let sourceRegistry: TorahProviderRegistry?
+    private let sourceAllowsNetwork: Bool
     public let documentCapacity: Int
     public let relationshipCapacity: Int
     public let snippetCapacity: Int
@@ -45,9 +49,13 @@ public final class TorahInspectorRepository {
         textFetcher: @escaping TextFetcher,
         linksFetcher: @escaping LinksFetcher = { _, _ in [] },
         topicsFetcher: @escaping TopicsFetcher = { _, _ in [] },
-        notesFetcher: @escaping NotesFetcher = { _ in [] },
+        notesFetcher: @escaping NotesFetcher = { selection in
+            throw TorahProviderError.capabilityUnavailable(selection.providerID)
+        },
         snippetsFetcher: @escaping SnippetsFetcher = { _ in [:] },
-        relatedDocumentsFetcher: @escaping RelatedDocumentsFetcher = { _ in .unavailable }
+        relatedDocumentsFetcher: @escaping RelatedDocumentsFetcher = { _ in .unavailable },
+        sourceRegistry: TorahProviderRegistry? = nil,
+        allowNetwork: Bool = false
     ) {
         self.textFetcher = textFetcher
         self.linksFetcher = linksFetcher
@@ -55,6 +63,8 @@ public final class TorahInspectorRepository {
         self.notesFetcher = notesFetcher
         self.snippetsFetcher = snippetsFetcher
         self.relatedDocumentsFetcher = relatedDocumentsFetcher
+        self.sourceRegistry = sourceRegistry
+        self.sourceAllowsNetwork = allowNetwork
         self.documentCapacity = max(0, documentCapacity)
         self.relationshipCapacity = max(0, relationshipCapacity)
         self.snippetCapacity = max(0, snippetCapacity)
@@ -86,8 +96,7 @@ public final class TorahInspectorRepository {
                     throw TorahError.missingProvider
                 }
                 return try await provider.topics(for: reference)
-            },
-            notesFetcher: { _ in [] }
+            }
         )
     }
 
@@ -126,6 +135,64 @@ public final class TorahInspectorRepository {
             inFlightDocuments.removeValue(forKey: key)
             throw error
         }
+    }
+
+    public func document(for selection: TorahInspectorSelection) async throws -> TorahTextDocument {
+        guard selection.requiresExactSource else {
+            return try await document(for: selection.canonicalRef, providerID: selection.providerID)
+        }
+        guard let sourceRegistry else { throw TorahProviderError.capabilityUnavailable(selection.providerID) }
+        let result = try await sourceRegistry.read(.init(reference: selection.canonicalRef,
+            expectedSource: selection.expectedSource,
+            textRequest: .init(fillInMissingSegments: false), sourceContext: selection.sourceContext),
+            providerID: selection.providerID, allowNetwork: sourceAllowsNetwork)
+        try Task.checkCancellation()
+        return result.document
+    }
+
+    /// `reference` must come from the original returned document (an adjacent
+    /// section or an actual segment). No provider-specific address is invented.
+    public func document(for reference: String, continuing selection: TorahInspectorSelection) async throws -> TorahTextDocument {
+        if torahExact(reference, selection.canonicalRef) { return try await document(for: selection) }
+        guard let context = selection.expectedSource ?? selection.sourceContext else {
+            return try await document(for: reference, providerID: selection.providerID)
+        }
+        guard let sourceRegistry else { throw TorahProviderError.capabilityUnavailable(selection.providerID) }
+        let result = try await sourceRegistry.read(.init(reference: reference,
+            textRequest: .init(fillInMissingSegments: false), sourceContext: context),
+            providerID: selection.providerID, allowNetwork: sourceAllowsNetwork)
+        try Task.checkCancellation()
+        return result.document
+    }
+
+    public func cachedLinks(for selection: TorahInspectorSelection) -> [TorahLinkedSource]? {
+        selection.requiresExactSource ? nil : cachedLinks(for: selection.relationshipRef, providerID: selection.providerID)
+    }
+
+    public func links(for selection: TorahInspectorSelection) async throws -> [TorahLinkedSource] {
+        guard selection.requiresExactSource else {
+            return try await links(for: selection.relationshipRef, providerID: selection.providerID)
+        }
+        let document = try await document(for: selection.relationshipRef, continuing: selection)
+        guard let sourceRegistry, let source = document.resolvedSource else {
+            throw TorahProviderError.capabilityUnavailable(selection.providerID)
+        }
+        return try await sourceRegistry.links(for: source, allowNetwork: sourceAllowsNetwork)
+    }
+
+    public func cachedTopics(for selection: TorahInspectorSelection) -> [TorahLinkedTopic]? {
+        selection.requiresExactSource ? nil : cachedTopics(for: selection.relationshipRef, providerID: selection.providerID)
+    }
+
+    public func topics(for selection: TorahInspectorSelection) async throws -> [TorahLinkedTopic] {
+        guard selection.requiresExactSource else {
+            return try await topics(for: selection.relationshipRef, providerID: selection.providerID)
+        }
+        let document = try await document(for: selection.relationshipRef, continuing: selection)
+        guard let sourceRegistry, let source = document.resolvedSource else {
+            throw TorahProviderError.capabilityUnavailable(selection.providerID)
+        }
+        return try await sourceRegistry.topics(for: source, allowNetwork: sourceAllowsNetwork)
     }
 
     private func storeDocument(_ document: TorahTextDocument, requestedRef: String, providerID: String?) {

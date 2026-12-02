@@ -15,6 +15,9 @@ public struct TorahSegmentDetailView: View {
     @State private var topicsState = TorahPanelLoadState<[TorahLinkedTopic]>.idle
     @State private var notesState = TorahPanelLoadState<[TorahInspectorNote]>.idle
     @State private var relatedDocumentsState = TorahPanelLoadState<TorahRelatedDocumentsSnapshot>.idle
+    @State private var linksAllowsRetry = true
+    @State private var topicsAllowsRetry = true
+    @State private var notesAllowsRetry = true
     @State private var loadedFocusID: String?
     @State private var navigationLifetime = TorahInspectorNavigationLifetime()
     @State private var selectorState = TorahToolSelectorStateMachine()
@@ -502,7 +505,7 @@ public struct TorahSegmentDetailView: View {
         if loadingLinks {
             loadingRow
         } else if let linksError {
-            retryCard(linksError) { Task { await loadLinks(force: true) } }
+            retryCard(linksError, allowsRetry: linksAllowsRetry) { Task { await loadLinks(force: true) } }
         } else if groups.commentaryGroups.isEmpty && groups.quotingCommentaryGroups.isEmpty {
             emptyRow(TorahStrings.text("No results", locale: locale))
         } else {
@@ -679,7 +682,7 @@ public struct TorahSegmentDetailView: View {
             loadingRow
         } else {
             if let linksError {
-                retryCard(linksError) { Task { await loadLinks(force: true) } }
+                retryCard(linksError, allowsRetry: linksAllowsRetry) { Task { await loadLinks(force: true) } }
             }
             ForEach(groups.linkedSources) { source in
                 expandableSourceRow(source, commentary: false)
@@ -918,7 +921,7 @@ public struct TorahSegmentDetailView: View {
         if loadingTopics {
             loadingRow
         } else if let topicsError {
-            retryCard(topicsError) { Task { await loadTopics(force: true) } }
+            retryCard(topicsError, allowsRetry: topicsAllowsRetry) { Task { await loadTopics(force: true) } }
         } else if !topics.isEmpty {
             VStack(alignment: .leading, spacing: 9) {
                 Text(TorahStrings.text("Topics", locale: locale))
@@ -961,7 +964,7 @@ public struct TorahSegmentDetailView: View {
         if loadingNotes {
             loadingRow
         } else if let notesError {
-            retryCard(notesError) { Task { await refreshNotes() } }
+            retryCard(notesError, allowsRetry: notesAllowsRetry) { Task { await refreshNotes() } }
         } else if notes.isEmpty {
             emptyRow(TorahStrings.text("No notes", locale: locale))
         } else {
@@ -1140,15 +1143,23 @@ public struct TorahSegmentDetailView: View {
             .padding(.vertical, 24)
     }
 
-    private func retryCard(_ message: String, action: @escaping () -> Void) -> some View {
+    private func retryCard(_ message: String, allowsRetry: Bool = true, action: @escaping () -> Void) -> some View {
         VStack(spacing: 8) {
             Text(message).font(.caption).foregroundStyle(.secondary)
-            Button(TorahStrings.text("Retry", locale: locale), action: action)
+            if allowsRetry {
+                Button(TorahStrings.text("Retry", locale: locale), action: action)
+            }
         }
         .frame(maxWidth: .infinity)
         .padding(16)
         .background(Color.torahSecondarySystemBackground)
         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+
+    private func isUnavailableCapability(_ error: Error) -> Bool {
+        guard let error = error as? TorahProviderError,
+              case .capabilityUnavailable = error else { return false }
+        return true
     }
 
     private var segmentDisplayRef: String {
@@ -1209,6 +1220,9 @@ public struct TorahSegmentDetailView: View {
         linksState.reset()
         topicsState.reset()
         notesState.reset()
+        linksAllowsRetry = true
+        topicsAllowsRetry = true
+        notesAllowsRetry = true
         relatedDocumentsState.reset()
         expandedSourceIDs.removeAll()
         expandedSourceText.removeAll()
@@ -1239,8 +1253,9 @@ public struct TorahSegmentDetailView: View {
         if !force, case .loaded = linksState { return }
         navigationLifetime.contentWillChange()
         let request = linksState.begin(focusID: focus.id)
+        linksAllowsRetry = true
         do {
-            let fetched = try await repository.links(for: selection.relationshipRef, providerID: providerID)
+            let fetched = try await repository.links(for: selection)
             try Task.checkCancellation()
             let snapshot = TorahLinksSnapshot(
                 sources: fetched,
@@ -1257,11 +1272,14 @@ public struct TorahSegmentDetailView: View {
             originalContentWillPublish(linksState, request: request)
             linksState.cancel(request)
         } catch {
+            guard !Task.isCancelled, loadedFocusID == request.focusID,
+                  case .loading(let current, _) = linksState,
+                  current == request else { return }
             originalContentWillPublish(linksState, request: request)
-            linksState.fail(
-                TorahStrings.text("Could not load related sources", locale: locale),
-                for: request
-            )
+            linksAllowsRetry = !isUnavailableCapability(error)
+            let message = TorahStrings.message(for: error, locale: locale)
+            if linksAllowsRetry { linksState.fail(message, for: request) }
+            else { linksState.discardPreviousValue(message) }
         }
     }
 
@@ -1270,11 +1288,9 @@ public struct TorahSegmentDetailView: View {
         if !force, case .loaded = topicsState { return }
         navigationLifetime.contentWillChange()
         let request = topicsState.begin(focusID: focus.id)
+        topicsAllowsRetry = true
         do {
-            let fetched = try await repository.topics(
-                for: selection.relationshipRef,
-                providerID: providerID
-            )
+            let fetched = try await repository.topics(for: selection)
             try Task.checkCancellation()
             originalContentWillPublish(topicsState, request: request)
             topicsState.publish(fetched, for: request)
@@ -1282,11 +1298,14 @@ public struct TorahSegmentDetailView: View {
             originalContentWillPublish(topicsState, request: request)
             topicsState.cancel(request)
         } catch {
+            guard !Task.isCancelled, loadedFocusID == request.focusID,
+                  case .loading(let current, _) = topicsState,
+                  current == request else { return }
             originalContentWillPublish(topicsState, request: request)
-            topicsState.fail(
-                TorahStrings.text("Could not load related sources", locale: locale),
-                for: request
-            )
+            topicsAllowsRetry = !isUnavailableCapability(error)
+            let message = TorahStrings.message(for: error, locale: locale)
+            if topicsAllowsRetry { topicsState.fail(message, for: request) }
+            else { topicsState.discardPreviousValue(message) }
         }
     }
 
@@ -1295,6 +1314,7 @@ public struct TorahSegmentDetailView: View {
         if !force, case .loaded = notesState { return }
         navigationLifetime.contentWillChange()
         let request = notesState.begin(focusID: focus.id)
+        notesAllowsRetry = true
         do {
             let fetched = try await repository.notes(for: selection)
             try Task.checkCancellation()
@@ -1304,11 +1324,16 @@ public struct TorahSegmentDetailView: View {
             originalContentWillPublish(notesState, request: request)
             notesState.cancel(request)
         } catch {
+            guard !Task.isCancelled, loadedFocusID == request.focusID,
+                  case .loading(let current, _) = notesState,
+                  current == request else { return }
             originalContentWillPublish(notesState, request: request)
-            notesState.fail(
-                TorahStrings.text("Could not load notes", locale: locale),
-                for: request
-            )
+            notesAllowsRetry = !isUnavailableCapability(error)
+            let message = notesAllowsRetry
+                ? TorahStrings.message(for: error, locale: locale)
+                : TorahStrings.text("Notes are unavailable in this app.", locale: locale)
+            if notesAllowsRetry { notesState.fail(message, for: request) }
+            else { notesState.discardPreviousValue(message) }
         }
     }
 

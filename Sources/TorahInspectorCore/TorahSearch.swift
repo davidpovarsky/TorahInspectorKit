@@ -72,14 +72,18 @@ public struct TorahSearchHit: Codable, Hashable, Sendable {
     public let title: String
     public let snippet: String
     public let sourceURL: URL?
+    /// A label from the actual provider response, never decoded from editionID.
+    public let editionDisplayName: String?
 
     public init(searchProviderID: String, source: TorahSourceReference,
-                title: String, snippet: String, sourceURL: URL? = nil) {
+                 title: String, snippet: String, sourceURL: URL? = nil,
+                 editionDisplayName: String? = nil) {
         self.searchProviderID = searchProviderID
         self.source = source
         self.title = title
         self.snippet = snippet
         self.sourceURL = sourceURL
+        self.editionDisplayName = editionDisplayName
     }
 }
 

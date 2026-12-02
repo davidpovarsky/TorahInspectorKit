@@ -153,4 +153,10 @@ public struct TorahCorpusAvailability: Sendable {
     public let status: TorahCorpusStatus
     public let generation: TorahCorpusGeneration?
     public let error: TorahCorpusAccessError?
+
+    public init(status: TorahCorpusStatus, generation: TorahCorpusGeneration?, error: TorahCorpusAccessError?) {
+        self.status = status
+        self.generation = generation
+        self.error = error
+    }
 }

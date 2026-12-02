@@ -12,8 +12,14 @@ public final class TorahReaderSessionState {
 
     public init() {}
 
-    func snapshot(for selection: TorahInspectorSelection) -> Snapshot? {
-        snapshots[selection.id]
+    func snapshot(for selection: TorahInspectorSelection, validatedSource: TorahSourceReference? = nil) -> Snapshot? {
+        guard let snapshot = snapshots[selection.id] else { return nil }
+        if selection.requiresExactSource {
+            guard let validatedSource, snapshot.sections.allSatisfy({
+                $0.resolvedSource?.hasSameEdition(as: validatedSource) == true
+            }) else { return nil }
+        }
+        return snapshot
     }
 
     func save(

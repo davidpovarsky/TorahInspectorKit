@@ -15,6 +15,30 @@ public enum TorahStrings {
     public static var expand: String { text("Expand") }
 
     public static func message(for error: Error, locale: Locale = .autoupdatingCurrent) -> String {
+        if let provider = error as? TorahProviderError {
+            switch provider {
+            case .staleSource:
+                return text("This source edition or library generation has changed.", locale: locale)
+            case .staleProvider:
+                return text("The source provider changed. Search again.", locale: locale)
+            case .networkDisabled:
+                return text("Online access is disabled.", locale: locale)
+            case .unavailable:
+                return text("This provider is unavailable.", locale: locale)
+            case .capabilityUnavailable:
+                return text("This source capability is unavailable.", locale: locale)
+            default: return text("Could not load source", locale: locale)
+            }
+        }
+        if let corpus = error as? TorahCorpusAccessError {
+            switch corpus {
+            case .missing: return corpusStatus(.missing, locale: locale)
+            case .staleGeneration: return corpusStatus(.updating, locale: locale)
+            case .corrupt: return corpusStatus(.corrupt, locale: locale)
+            case .incompatible: return corpusStatus(.incompatible, locale: locale)
+            default: return text("The local library could not be validated.", locale: locale)
+            }
+        }
         guard let torah = error as? TorahError else { return text("Could not load source", locale: locale) }
         switch torah {
         case .invalidReference: return text("The reference is not valid.", locale: locale)
@@ -25,6 +49,19 @@ public enum TorahStrings {
         case .malformedResponse, .network: return text("Could not load source", locale: locale)
         case .storage: return text("Torah storage is unavailable.", locale: locale)
         }
+    }
+
+    public static func corpusStatus(_ status: TorahCorpusStatus, locale: Locale = .autoupdatingCurrent) -> String {
+        let key: String
+        switch status {
+        case .missing: key = "Local library is not installed."
+        case .installing: key = "Installing local library…"
+        case .updating: key = "Updating local library…"
+        case .incompatible: key = "Local library is incompatible."
+        case .ready: key = "Local library is ready."
+        case .corrupt: key = "Local library needs repair."
+        }
+        return text(key, locale: locale)
     }
 
     public static func text(_ key: String.LocalizationValue) -> String {

@@ -14,6 +14,8 @@ Potential improvements, features, optimizations, or architectural ideas.
 
 ## Discoveries & Tips
 
+- Search hits must retain exact source/edition identity through the original Sheet reader. The shared-registry search capability and selection-aware repository reads avoid legacy reference-only cache aliases; adjacent references use an explicit original source context. Missing notes capability is distinct from a genuine empty result. See `docs/INSPECTOR_UNIFIED_SEARCH.md`. App adoption and physical accessibility/corpus acceptance remain separate from the nine new source controls.
+
 - Optional AI is composed through the original Inspector host actions, with a source-lifetime context and no Hanlin dependency. Use extensible TorahStudyToolID bindings; legacy enum bindings cannot represent the new tool. See docs/INSPECTOR_AI_HOSTING.md. Live model, native interaction and physical-device acceptance remain separate from the focused lifecycle tests.
 
 - Reader document requests need an explicit mounted-owner lifetime in addition to provider cancellation. The November 27 G04 correction captures Retry/pagination ownership before scheduling, rejects late success and error at each publication boundary, invalidates expanded/snippet ownership on disappearance, and preserves the reader session/viewport state. Six new helper methods/nine cases are recorded separately from full SwiftUI/App/visual acceptance. See `docs/validation/20261127-reader-document-lifetime`.
