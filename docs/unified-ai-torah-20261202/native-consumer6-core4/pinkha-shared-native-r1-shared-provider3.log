@@ -1,0 +1,84 @@
+Fetching https://github.com/facebook/zstd.git from cache
+Fetched https://github.com/facebook/zstd.git from cache (0.81s)
+Computing version for https://github.com/facebook/zstd.git
+Computed https://github.com/facebook/zstd.git at 1.5.7 (1.36s)
+Removing https://github.com/lukilabs/elk-swift
+Removing https://github.com/lukilabs/beautiful-mermaid-swift
+Removing https://github.com/mgriebling/SwiftMath
+Creating working copy for https://github.com/facebook/zstd.git
+Working copy of https://github.com/facebook/zstd.git resolved at 1.5.7
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 362]
+[Planning deferred tasks]
+[1 / 208]
+[5 / 199] TorahInspectorCore
+[18 / 210] TorahInspectorCore
+[44 / 211] TorahInspectorCore
+[45 / 211] libzstd-product
+[47 / 211] TorahInspectorCore
+[48 / 211] TorahInspectorCore
+[49 / 211] TorahInspectorCore
+[50 / 211] TorahInspectorCore
+[51 / 211] TorahInspectorCore
+[52 / 211] TorahInspectorCore
+[54 / 213] PinkhaKit
+[64 / 223] PinkhaKit
+[71 / 226] PinkhaKit
+[76 / 226] PinkhaKit
+[77 / 226] PinkhaKitTests-product
+[78 / 226] PinkhaKitTests-product
+[80 / 226] PinkhaKit
+[81 / 226] PinkhaKit
+[82 / 226] PinkhaKit
+[83 / 226] PinkhaKit
+[84 / 226] PinkhaKit
+[84 / 226] OtzariaSharedCorpus
+[92 / 226] libzstd
+[94 / 226] libzstd
+[99 / 237]
+[105 / 237] libzstd
+[109 / 237]
+[112 / 237] libzstd
+[115 / 237] libzstd
+[117 / 237] libzstd
+[121 / 237] libzstd
+[128 / 237] libzstd
+[132 / 237] libzstd
+[138 / 237] libzstd
+[144 / 237] libzstd
+[149 / 237] libzstd
+[156 / 237] libzstd
+[163 / 237]
+[185 / 239] OtzariaSharedCorpus
+[185 / 254] OtzariaSharedCorpus
+[186 / 266]
+[188 / 266]
+[189 / 266] OtzariaSharedCorpus
+[190 / 266]
+error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /Users/m1/builds/pro02-torah-20261202/Anytype/Modules
+    
+/Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahInspectorRepositoryBridgeTests.swift:208:76: [1;31merror: [1;39m'TorahProviderRegistry' is ambiguous for type lookup in this context[0;0m
+[0;36m206 |[0;0m     }
+[0;36m207 |[0;0m 
+[0;36m208 |[0;0m     private func makeRegistry(_ provider: BridgeFixtureProvider) throws -> [4;39mTorahProviderRegistry[0;0m {
+    [0;36m|[0;0m                                                                            `- [1;31merror: [1;39m'TorahProviderRegistry' is ambiguous for type lookup in this context[0;0m
+[0;36m209 |[0;0m         try TorahProviderRegistry(
+[0;36m210 |[0;0m             referenceProviders: [provider],
+
+TorahInspectorCore.TorahProviderRegistry:1:14: [1;39mnote: [1;39mfound this candidate[0;0m
+ [0;36m1 |[0;0m public actor TorahProviderRegistry {
+   [0;36m|[0;0m              `- [1;39mnote: [1;39mfound this candidate[0;0m
+ [0;36m2 |[0;0m     public init()
+ [0;36m3 |[0;0m     public func register(_ registration: TorahInspectorCore.TorahProviderRegistration) throws
+
+PinkhaKit.TorahProviderRegistry:1:15: [1;39mnote: [1;39mfound this candidate[0;0m
+ [0;36m1 |[0;0m public struct TorahProviderRegistry : Sendable {
+   [0;36m|[0;0m               `- [1;39mnote: [1;39mfound this candidate[0;0m
+ [0;36m2 |[0;0m     public let defaultProviderID: String
+ [0;36m3 |[0;0m     public var referenceProviderIDs: [String] { get }
+Failed frontend command:
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -emit-module -experimental-skip-non-inlinable-function-bodies-without-types /Users/m1/builds/pro02-torah-20261202/.build-notebook/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/DerivedSources/resource_bundle_accessor.swift /Users/m1/builds/pro02-torah-20261202/.build-notebook/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/DerivedSources/test_entry_point.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Editor/PinkhaSemanticTextAnchorTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Editor/PinkhaSemanticTypingContinuationTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Editor/PinkhaSerialTextEditQueueTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Editor/PinkhaTextInputRenderPolicyTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Hierarchy/PinkhaHierarchyCodecTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Hierarchy/PinkhaHierarchyReconciliationTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Hierarchy/PinkhaHierarchyTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaBootstrapOperationsTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaBootstrapRecoveryTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPrivateDirectoryMigrationTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaSpaceBootstrapEngineTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaSpaceManifestTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/RTL/PinkhaNavigationDirectionPolicyTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/RTL/PinkhaTextDirectionMarkerTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/RTL/PinkhaWritingDirectionPolicyTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaHierarchyTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaReferenceProviderTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaRelationshipProviderTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaTextProviderTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaTopicLexicalProviderTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahAssociationConcurrencyProbeTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahAssociationIdentityTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahAssociationPayloadCodecTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahCanonicalAssociationsTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahImmutableAssociationPolicyTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahSourceJSONGuardTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5BlockReachabilityTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5ExpandedRelatedDocumentsQueryTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5ExpandedRelatedTargetsTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5NativeRelatedLookupCapabilityTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5NoteCreationFlowTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5SpaceRelatedDocumentsQueryTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahAuthorizedOperationReadTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahDerivedQueryProjectionTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahDocumentPropertyProjectionTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahHTTPTransportTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahInspectorRepositoryBridgeTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNativeSchemaProvisionerTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahSemanticAnchorAssociationTests.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahTestSupport.swift /Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/TorahLegacyAssociationCutoverPlanTests.swift -target arm64-apple-macos14.0 -module-can-import-version Testing 2084 0 -module-can-import-version XCTest 25228 0 -disable-cross-import-overlay-search -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/AppKit.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreGraphics.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreImage.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreTransferable.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/Foundation.swiftoverlay -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing/libTestingMacros.dylib\#\#TestingMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/m1/builds/pro02-torah-20261202/.build-notebook/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/Objects-normal/arm64/PinkhaKitTests-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -I /Users/m1/builds/pro02-torah-20261202/.build-notebook/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/pro02-torah-20261202/.build-notebook/out/Products/Debug/PackageFrameworks -F /Users/m1/builds/pro02-torah-20261202/.build-notebook/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -module-cache-path /Users/m1/builds/pro02-torah-20261202/.build-notebook/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -color-diagnostics -Xcc -fcolor-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/pro02-torah-20261202/.build-notebook/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/m1/builds/pro02-torah-20261202/Anytype/Modules -enable-anonymous-context-mangled-names -file-compilation-dir /Users/m1/builds/pro02-torah-20261202/Anytype/Modules -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/m1/builds/pro02-torah-20261202/.build-notebook/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/Users/m1/builds/pro02-torah-20261202/.build-notebook/out/Products/Debug/include -Xcc -I/Users/m1/builds/pro02-torah-20261202/.build-notebook/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/pro02-torah-20261202/.build-notebook/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/pro02-torah-20261202/.build-notebook/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name PinkhaKitTests -package-name pinkhakit -const-gather-protocols-file /Users/m1/builds/pro02-torah-20261202/.build-notebook/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/Objects-normal/arm64/PinkhaKitTests_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.0 -target-sdk-version 27.0 -target-sdk-name macosx27.0 -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -emit-module-doc-path /Users/m1/builds/pro02-torah-20261202/.build-notebook/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/Objects-normal/arm64/PinkhaKitTests.swiftdoc -emit-module-source-info-path /Users/m1/builds/pro02-torah-20261202/.build-notebook/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/Objects-normal/arm64/PinkhaKitTests.swiftsourceinfo -serialize-diagnostics-path /Users/m1/builds/pro02-torah-20261202/.build-notebook/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/Objects-normal/arm64/PinkhaKitTests-primary-emit-module.dia -emit-dependencies-path /Users/m1/builds/pro02-torah-20261202/.build-notebook/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/Objects-normal/arm64/PinkhaKitTests-primary-emit-module.d -parse-as-library -o /Users/m1/builds/pro02-torah-20261202/.build-notebook/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/Objects-normal/arm64/PinkhaKitTests.swiftmodule -emit-abi-descriptor-path /Users/m1/builds/pro02-torah-20261202/.build-notebook/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/Objects-normal/arm64/PinkhaKitTests.abi.json
+[195 / 266] OtzariaSharedCorpus
+error: Build failed
+error: fatalError
