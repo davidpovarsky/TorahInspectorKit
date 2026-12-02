@@ -45,6 +45,36 @@ struct TorahInspectorUnifiedSearchTests {
         model.retire()
     }
 
+    @Test func continuedPageSuppressesOnlyByteIdenticalHits() async throws {
+        let registry = TorahProviderRegistry()
+        try await registry.register(searchTextRegistration())
+        let repeated = searchHit(provider: "zayit", reference: "Book 1")
+        let composed = TorahSearchHit(searchProviderID: "zayit", source: repeated.source,
+            title: repeated.title, snippet: "Caf\u{00E9}")
+        let decomposed = TorahSearchHit(searchProviderID: "zayit", source: repeated.source,
+            title: repeated.title, snippet: "Cafe\u{0301}")
+        try await registry.register(.init(descriptor: .init(id: "zayit", displayName: "Zayit",
+            connectivity: .local, capabilities: [.search], attribution: .init(title: "Fixture"), corpusID: "otzaria"),
+            search: { request in
+                if request.cursor == nil {
+                    return .init(hits: [repeated, composed], nextCursor: "overlap")
+                }
+                if request.cursor == "overlap" {
+                    return .init(hits: [repeated, decomposed], nextCursor: "duplicates-only")
+                }
+                return .init(hits: [repeated, composed, decomposed])
+            }))
+        let model = TorahInspectorSearchModel(registry: registry, allowNetwork: false, corpus: nil, validate: {})
+        await model.activate()?.value
+        await model.setQuery("Book")?.value
+        await model.loadMore()?.value
+        #expect(model.hits.map { Data($0.snippet.utf8) } == [repeated, composed, decomposed].map { Data($0.snippet.utf8) })
+        #expect(model.nextCursors == ["zayit": "duplicates-only"])
+        await model.loadMore()?.value
+        #expect(model.hits.count == 3 && model.nextCursors.isEmpty)
+        model.retire()
+    }
+
     @Test func cancelledHeldSearchCannotReplaceCurrentResultsOrOpenAfterRetirement() async throws {
         let gate = InspectorSearchGate()
         let registry = TorahProviderRegistry()

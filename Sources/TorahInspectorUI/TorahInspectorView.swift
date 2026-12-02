@@ -791,10 +791,8 @@ enum TorahInspectorSearchRouteCoordinator {
         _ selection: TorahInspectorSelection,
         path: inout [TorahInspectorRoute]
     ) {
-        guard path.contains(.search) else { return }
-        let destination = TorahInspectorRoute.fullSource(selection)
-        guard path.last != destination else { return }
-        path.append(destination)
+        guard path.last == .search else { return }
+        path.append(.fullSource(selection))
     }
 
     static func didLeaveSearch(

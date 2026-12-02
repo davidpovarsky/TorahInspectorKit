@@ -130,6 +130,7 @@ struct TorahInspectorHostActionsTests {
 
     @Test func embeddedSearchUsesOneStackAndRejectsDuplicateRoutes() {
         let sourceB = TorahInspectorSelection(providerID: "sefaria", canonicalRef: "Exodus 1")
+        let sourceC = TorahInspectorSelection(providerID: "sefaria", canonicalRef: "Exodus 2")
         var path: [TorahInspectorRoute] = []
 
         TorahInspectorSearchRouteCoordinator.showSearch(path: &path)
@@ -138,11 +139,15 @@ struct TorahInspectorHostActionsTests {
 
         TorahInspectorSearchRouteCoordinator.navigateToFullSource(sourceB, path: &path)
         TorahInspectorSearchRouteCoordinator.navigateToFullSource(sourceB, path: &path)
+        TorahInspectorSearchRouteCoordinator.navigateToFullSource(sourceC, path: &path)
         #expect(path == [.search, .fullSource(sourceB)])
 
         let sourcePath = path
         path.removeLast()
         #expect(path == [.search])
+        TorahInspectorSearchRouteCoordinator.navigateToFullSource(sourceC, path: &path)
+        #expect(path == [.search, .fullSource(sourceC)])
+        path.removeLast()
         #expect(!TorahInspectorSearchRouteCoordinator.didLeaveSearch(from: sourcePath, to: path))
 
         let searchPath = path

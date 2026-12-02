@@ -182,7 +182,7 @@ final class TorahInspectorSearchModel {
             let page = try await registry.search(.init(query: trimmed,
                 providerIDs: providerIDs, cursors: request.cursors, allowNetwork: allowNetwork))
             try check(request)
-            if request.append { hits.append(contentsOf: page.hits) }
+            if request.append { try appendUniqueHits(page.hits) }
             else { hits = page.hits }
             let attempted = Set(page.searchedProviderIDs + page.failures.map(\.providerID))
             failures.removeAll { attempted.contains($0.providerID) }
@@ -200,6 +200,20 @@ final class TorahInspectorSearchModel {
             do { try check(request) } catch { return }
             self.error = error
         }
+    }
+
+    private func appendUniqueHits(_ newHits: [TorahSearchHit]) throws {
+        guard !newHits.isEmpty else { return }
+        let incomingSources = Set(newHits.map(\.source))
+        // Use the registry's byte-exact Codable comparison across pages too.
+        // Swift String equality can conflate distinct original Unicode bytes.
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        let previous = try Set(hits.lazy
+            .filter { incomingSources.contains($0.source) }
+            .map { try encoder.encode($0) })
+        let additions = try newHits.filter { !previous.contains(try encoder.encode($0)) }
+        hits.append(contentsOf: additions)
     }
 
     static func providerIDs(for scope: TorahInspectorSearchScope,
