@@ -223,6 +223,144 @@ private final class CorpusLeaseCounter: TorahCorpusLeaseProviding, @unchecked Se
     }
 }
 
+@Suite("PRO02 grouped producer admission", .serialized)
+struct TorahCorpusGroupedPublicationTests {
+    @Test func publishingFencePrecedesPayloadOpenAndAlwaysReleasesLease() async throws {
+        let fixture = try await CorpusFixture.make()
+        defer { fixture.remove() }
+        _ = try fixture.writePublication(phase: "publishing")
+        try FileManager.default.removeItem(at: fixture.paths.databaseURL)
+        let leases = CorpusLeaseCounter()
+        let calls = CorpusAtomicCount()
+        let access = fixture.access(leases: leases, validator: { _ in calls.increment() })
+        await #expect(throws: TorahCorpusAccessError.staleGeneration) {
+            try await access.withSnapshot { _ in true }
+        }
+        #expect(calls.value == 0)
+        #expect(leases.active == 0 && leases.releases == 1)
+        let availability = try await access.availability()
+        #expect(availability.status == .updating)
+        let contended = TorahCorpusAccess(paths: fixture.paths, leaseProvider: MissingCorpusLease(),
+            attribution: [], indexValidator: { _ in calls.increment() })
+        let pending = try await contended.availability()
+        #expect(pending.status == .updating && pending.generation == nil)
+        #expect(pending.error == .leaseUnavailable)
+        await #expect(throws: TorahCorpusAccessError.leaseUnavailable) {
+            try await contended.withSnapshot { _ in true }
+        }
+        #expect(calls.value == 0)
+        try FileManager.default.removeItem(at: fixture.paths.corpusGenerationRecordURL)
+        let unavailable = try await contended.availability()
+        #expect(unavailable.status == .incompatible && unavailable.generation == nil)
+    }
+
+    @Test func committedGroupBindsSourceAssetArchiveAndCanonicalDigestsSeparately() async throws {
+        let fixture = try await CorpusFixture.make()
+        defer { fixture.remove() }
+        var record = try fixture.writePublication(phase: "committed")
+        let access = fixture.access()
+        let generation = try await access.withSnapshot { $0.generation }
+        #expect(generation.databaseSHA256 == fixture.databaseSHA)
+        record["archiveSHA256"] = String(repeating: "a", count: 64) // source-asset digest is not archive digest
+        try JSONSerialization.data(withJSONObject: record).write(to: fixture.paths.corpusGenerationRecordURL)
+        await #expect(throws: TorahCorpusAccessError.self) {
+            try await access.withSnapshot { _ in true }
+        }
+    }
+
+    @Test func retainedManifestAndCanonicalReplacementCannotInheritCommit() async throws {
+        for replacePayload in [false, true] {
+            let fixture = try await CorpusFixture.make()
+            defer { fixture.remove() }
+            let record = try fixture.writePublication(phase: "committed")
+            let access = fixture.access()
+            _ = try await access.withSnapshot { $0.generation }
+            if replacePayload {
+                let data = try Data(contentsOf: fixture.paths.databaseURL)
+                try data.write(to: fixture.paths.databaseURL, options: .atomic) // same bytes, different original object
+            } else {
+                let member = try #require(record["database"] as? [String: Any])
+                let name = try #require(member["stagedMetadataName"] as? String)
+                let retained = fixture.paths.databaseRootURL.appendingPathComponent(name)
+                try Data("changed identity".utf8).write(to: retained)
+            }
+            await #expect(throws: TorahCorpusAccessError.self) {
+                try await access.withSnapshot { _ in true }
+            }
+        }
+    }
+
+    @Test func unknownPhaseAndLatePublicationRejectResultWithoutRetainingRuntimeLease() async throws {
+        let fixture = try await CorpusFixture.make()
+        defer { fixture.remove() }
+        _ = try fixture.writePublication(phase: "unknown")
+        let leases = CorpusLeaseCounter()
+        let access = fixture.access(leases: leases)
+        await #expect(throws: TorahCorpusAccessError.self) {
+            try await access.withSnapshot { _ in true }
+        }
+        try FileManager.default.removeItem(at: fixture.paths.corpusGenerationRecordURL)
+        // A prepared owner caches only metadata; no lease is retained between operations.
+        _ = try await access.withSnapshot { $0.generation }
+        #expect(leases.active == 0)
+        await #expect(throws: TorahCorpusAccessError.staleGeneration) {
+            try await access.withSnapshot { _ in
+                _ = try fixture.writePublication(phase: "publishing")
+                return "stale payload"
+            }
+        }
+        #expect(leases.active == 0)
+    }
+}
+
+private extension CorpusFixture {
+    /// Mirrors the original producer's wire record with actual local inode
+    /// witnesses. This does not run a producer or prove process/device recovery.
+    func writePublication(phase: String) throws -> [String: Any] {
+        let transaction = UUID().uuidString
+        var databaseManifest = try #require(
+            JSONSerialization.jsonObject(with: Data(contentsOf: paths.databaseManifestURL)) as? [String: Any]
+        )
+        databaseManifest["multipart"] = ["digest": "sha256:" + String(repeating: "b", count: 64)]
+        try JSONSerialization.data(withJSONObject: databaseManifest, options: [.sortedKeys])
+            .write(to: paths.databaseManifestURL)
+        func identity(_ url: URL) throws -> [String: Any] {
+            let attributes = try FileManager.default.attributesOfItem(atPath: url.path)
+            let type = try #require(attributes[.type] as? FileAttributeType)
+            return [
+                "device": try #require(attributes[.systemNumber] as? NSNumber),
+                "inode": try #require(attributes[.systemFileNumber] as? NSNumber),
+                "size": try #require(attributes[.size] as? NSNumber),
+                "type": type.rawValue
+            ]
+        }
+        func member(_ payload: URL, _ manifest: URL, kind: String) throws -> [String: Any] {
+            let suffix = "\(ProcessInfo.processInfo.processIdentifier)-\(UUID().uuidString)"
+            let retained = manifest.appendingPathExtension("migrating.\(suffix)")
+            try Data(contentsOf: manifest).write(to: retained)
+            return [
+                "version": 1, "kind": kind, "profileID": paths.profileID, "transactionID": transaction,
+                "destinationPayloadName": payload.lastPathComponent,
+                "destinationMetadataName": manifest.lastPathComponent,
+                "stagedPayloadName": payload.lastPathComponent + ".migrating." + suffix,
+                "stagedMetadataName": retained.lastPathComponent,
+                "incomingPayload": try identity(payload), "incomingMetadata": try identity(retained)
+            ]
+        }
+        let record: [String: Any] = [
+            "schemaVersion": 1, "transactionID": transaction, "profileID": paths.profileID,
+            "profileVersion": paths.profileVersion, "phase": phase,
+            "sourceAssetSHA256": String(repeating: "a", count: 64),
+            "archiveSHA256": String(repeating: "b", count: 64), "databaseSHA256": databaseSHA,
+            "database": try member(paths.databaseURL, paths.databaseManifestURL, kind: "database"),
+            "zayit": try member(paths.zayitIndexURL, paths.zayitManifestURL, kind: "zayitInstallation")
+        ]
+        try JSONSerialization.data(withJSONObject: record, options: [.sortedKeys])
+            .write(to: paths.corpusGenerationRecordURL, options: .atomic)
+        return record
+    }
+}
+
 private struct MissingCorpusLease: TorahCorpusLeaseProviding {
     func acquireReadLease(paths: TorahCorpusPaths) async throws -> TorahCorpusReadLease {
         throw TorahCorpusAccessError.leaseUnavailable

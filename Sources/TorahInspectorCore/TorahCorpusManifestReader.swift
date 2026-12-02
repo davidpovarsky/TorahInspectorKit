@@ -77,8 +77,13 @@ public actor TorahCorpusAccess {
             let status: TorahCorpusStatus
             switch error {
             case .missing: status = hasStaging ? .installing : .missing
-            case .appGroupUnavailable, .invalidPath, .incompatible, .leaseUnavailable, .checksumUnavailable:
+            case .appGroupUnavailable, .invalidPath, .incompatible, .checksumUnavailable:
                 status = .incompatible
+            case .leaseUnavailable:
+                // Advisory only: a visible original publication may own EX.
+                // No generation or content is admitted without the SH lease.
+                status = FileManager.default.fileExists(atPath: paths.corpusGenerationRecordURL.path)
+                    ? .updating : .incompatible
             case .staleGeneration: status = .updating
             case .corrupt: status = .corrupt
             }
@@ -130,6 +135,8 @@ public actor TorahCorpusAccess {
         let releaseTag: String
         let databaseFileSize: Int64
         let digest: String?
+        let multipart: Multipart?
+        struct Multipart: Decodable { let digest: String }
     }
 
     private struct IndexManifest: Decodable {
@@ -168,6 +175,10 @@ public actor TorahCorpusAccess {
     }
 
     private func observe() throws -> Observation {
+        // Read the producer fence BEFORE opening any payload. A crash during
+        // either canonical rename is an update awaiting recovery, not permission
+        // to combine whichever database/index happens to exist at this moment.
+        let publication = try readPublication()
         let databaseStamp = try stamp(paths.databaseURL, directory: false)
         let lexicalStamp = try stamp(paths.lexicalDatabaseURL, directory: false)
         let indexStamp = try stamp(paths.zayitIndexURL, directory: true)
@@ -207,6 +218,12 @@ public actor TorahCorpusAccess {
               canonical == normalizedDigest(metadata.databaseSHA256) else {
             throw TorahCorpusAccessError.incompatible("The Zayit index was built for a different database.")
         }
+        if let publication {
+            try validatePublication(publication.record, database: databaseStamp, index: indexStamp,
+                databaseData: data[0], indexData: data[1],
+                sourceDigest: compressed, archiveDigest: database.multipart?.digest ?? database.digest,
+                canonicalDigest: canonical)
+        }
         guard index.sharedLexicalDatabase.bytes > 100,
               lexicalStamp.bytes == UInt64(index.sharedLexicalDatabase.bytes),
               let lexicalDigest = normalizedDigest(index.sharedLexicalDatabase.sha256),
@@ -229,8 +246,109 @@ public actor TorahCorpusAccess {
             indexArtifactIdentity: index.artifactIdentity, indexSchemaVersion: index.engine.indexSchemaVersion,
             indexDocuments: metadata.indexDocuments, lexicalSHA256: lexicalDigest,
             lexicalBytes: index.sharedLexicalDatabase.bytes)
-        return Observation(generation: generation, metadata: data, database: databaseStamp,
+        return Observation(generation: generation, metadata: data + (publication.map { [$0.data] } ?? []),
+                           database: databaseStamp,
                            lexical: lexicalStamp, index: indexStamp)
+    }
+
+    private struct Publication: Decodable {
+        let schemaVersion: Int
+        let transactionID: String
+        let profileID: String
+        let profileVersion: Int
+        let phase: String
+        let sourceAssetSHA256: String
+        let archiveSHA256: String
+        let databaseSHA256: String
+        let database: Member
+        let zayit: Member
+
+        struct Identity: Decodable {
+            let device: UInt64
+            let inode: UInt64
+            let type: String
+            let size: UInt64
+        }
+        struct Member: Decodable {
+            let version: Int
+            let kind: String
+            let profileID: String
+            let transactionID: String
+            let destinationPayloadName: String
+            let destinationMetadataName: String?
+            let stagedPayloadName: String
+            let stagedMetadataName: String?
+            let incomingPayload: Identity
+            let incomingMetadata: Identity?
+        }
+    }
+
+    private func readPublication() throws -> (record: Publication, data: Data)? {
+        do { _ = try stamp(paths.corpusGenerationRecordURL, directory: false) }
+        catch TorahCorpusAccessError.missing(_) { return nil }
+        let data = try readMetadata(paths.corpusGenerationRecordURL)
+        guard data.count <= 65_536, let value = try? JSONDecoder().decode(Publication.self, from: data),
+              value.schemaVersion == 1,
+              UUID(uuidString: value.transactionID)?.uuidString == value.transactionID,
+              [value.sourceAssetSHA256, value.archiveSHA256, value.databaseSHA256].allSatisfy({
+                  normalizedDigest($0) == $0 && $0.utf8.count == 64
+              }) else {
+            throw TorahCorpusAccessError.corrupt("The original grouped-publication record is malformed.")
+        }
+        guard torahExact(value.profileID, paths.profileID), value.profileVersion == paths.profileVersion else {
+            throw TorahCorpusAccessError.incompatible("The pending corpus publication belongs to another profile.")
+        }
+        if value.phase == "publishing" { throw TorahCorpusAccessError.staleGeneration }
+        guard value.phase == "committed" else {
+            throw TorahCorpusAccessError.corrupt("The original grouped-publication phase is unknown.")
+        }
+        return (value, data)
+    }
+
+    private func validatePublication(
+        _ value: Publication, database: FileStamp, index: FileStamp,
+        databaseData: Data, indexData: Data, sourceDigest: String,
+        archiveDigest: String?, canonicalDigest: String
+    ) throws {
+        guard value.sourceAssetSHA256 == sourceDigest,
+              value.archiveSHA256 == archiveDigest.flatMap(normalizedDigest),
+              value.databaseSHA256 == canonicalDigest else {
+            throw TorahCorpusAccessError.incompatible("The group commit does not identify these original artifacts.")
+        }
+        for (member, payload, manifest, current, bytes, kind, directory) in [
+            (value.database, paths.databaseURL, paths.databaseManifestURL, database, databaseData, "database", false),
+            (value.zayit, paths.zayitIndexURL, paths.zayitManifestURL, index, indexData, "zayitInstallation", true)
+        ] {
+            let prefix = payload.lastPathComponent + ".migrating."
+            guard member.version == 1, member.kind == kind,
+                  torahExact(member.profileID, value.profileID), member.transactionID == value.transactionID,
+                  member.destinationPayloadName == payload.lastPathComponent,
+                  member.destinationMetadataName == manifest.lastPathComponent,
+                  member.stagedPayloadName.hasPrefix(prefix),
+                  let stagedName = member.stagedMetadataName,
+                  let metadataIdentity = member.incomingMetadata else {
+                throw TorahCorpusAccessError.corrupt("A grouped corpus member has an unknown identity.")
+            }
+            let suffix = String(member.stagedPayloadName.dropFirst(prefix.count))
+            let parts = suffix.split(separator: "-", maxSplits: 1).map(String.init)
+            guard parts.count == 2, UInt64(parts[0]).map({ $0 > 0 }) == true,
+                  UUID(uuidString: parts[1])?.uuidString == parts[1],
+                  stagedName == manifest.lastPathComponent + ".migrating." + suffix,
+                  member.incomingPayload.type == (directory ? FileAttributeType.typeDirectory.rawValue
+                                                            : FileAttributeType.typeRegular.rawValue),
+                  member.incomingPayload.device == current.device,
+                  member.incomingPayload.inode == current.inode,
+                  member.incomingPayload.size == current.bytes,
+                  metadataIdentity.type == FileAttributeType.typeRegular.rawValue else {
+                throw TorahCorpusAccessError.staleGeneration
+            }
+            let retained = manifest.deletingLastPathComponent().appendingPathComponent(stagedName)
+            let retainedStamp = try stamp(retained, directory: false)
+            guard metadataIdentity.device == retainedStamp.device, metadataIdentity.inode == retainedStamp.inode,
+                  metadataIdentity.size == retainedStamp.bytes, try readMetadata(retained) == bytes else {
+                throw TorahCorpusAccessError.corrupt("The committed group lost its exact original manifest bytes.")
+            }
+        }
     }
 
     private func stamp(_ url: URL, directory: Bool) throws -> FileStamp {
@@ -287,7 +405,8 @@ public actor TorahCorpusAccess {
 
     private var hasStaging: Bool {
         [paths.databaseRootURL.appendingPathComponent("seforim.db.installing"),
-         paths.zayitRootURL.appendingPathComponent("zayit-search-index.installing")]
+         paths.zayitRootURL.appendingPathComponent("zayit-search-index.installing"),
+         paths.corpusGenerationRecordURL]
             .contains { FileManager.default.fileExists(atPath: $0.path) }
     }
 }

@@ -61,6 +61,11 @@ public struct TorahCorpusPaths: Hashable, Sendable {
 
     public var otzariaRootURL: URL { rootURL.appendingPathComponent("Otzaria", isDirectory: true) }
     public var locksURL: URL { otzariaRootURL.appendingPathComponent(".locks", isDirectory: true) }
+    /// Original producer's single grouped-publication fence. It lives above the
+    /// profile roots because the original lexical resource is shared.
+    public var corpusGenerationRecordURL: URL {
+        otzariaRootURL.appendingPathComponent("corpus-generation-pending.json")
+    }
     public var databaseRootURL: URL {
         profileID == "production" ? otzariaRootURL : profileRootURL.appendingPathComponent("database", isDirectory: true)
     }
