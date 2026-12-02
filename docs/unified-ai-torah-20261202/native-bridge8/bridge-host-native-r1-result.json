@@ -1,0 +1,50 @@
+{
+  "source_sha": "db6780fa6badfe27ce488da198ddd602f1a33e5c",
+  "source_tree": "24789fd8d31ef7ee9ddb54499260d19bdd3f6efa",
+  "package_trees": {
+    "Packages/HanlinAgentSDK": "edc841df0824a315596532302c3b7f62e632d8b6",
+    "Packages/HanlinPlatform": "646605449ced5f9261769d809477c7d339dffd47",
+    "Packages/HanlinExternalBridge": "49ec921fb4621661518907719687ad2fb91588ca"
+  },
+  "started": "2026-12-02T05:10:14.803737+00:00",
+  "phases": [],
+  "scope": "Eight NEW HanlinBridgeHostSceneTests only; exact nested original package composition; no full root SDK, App, Simulator, model, account, device or deployment acceptance.",
+  "expected_test_methods": [
+    "absentInstallationHasNoConnectionOrGrantActions",
+    "observationAndVisibilityNeverInvokeSetupOrOAuth",
+    "retirementDrainsLateFactoryAndCannotActivateItsSession",
+    "failedLateFactoryDrainBlocksEveryRetirementAwait",
+    "reentrantNativeValidatorCannotPublishInstallation",
+    "oneInstallationCannotBeClaimedByAnotherWindow",
+    "inactivePermissionEnableCannotCallNativeAuthority",
+    "hostNoticesHaveEnglishAndHebrewText"
+  ],
+  "source_inputs": 713,
+  "plan": {
+    "workspace": "/Users/m1/builds/pro02-torah-20261202/Hanlin/Packages/HanlinExternalBridge",
+    "workspace_lock_key": "7a4dc95fcc4a467de3a3b068.workspace.lock",
+    "project": "HanlinBridgeHostScene",
+    "profile": "swiftpm-pro02",
+    "job_key": "eaa732ce95d722deb3364254",
+    "package_key": "ab2df561e3152bede79c59a6",
+    "derived": "/Users/m1/caches/managed/derived/eaa732ce95d722deb3364254",
+    "sources": "/Users/m1/caches/managed/sources/eaa732ce95d722deb3364254",
+    "packages": "/Users/m1/caches/managed/packages/ab2df561e3152bede79c59a6"
+  },
+  "free_bytes": 21393039360,
+  "incremental_estimate_bytes": 536870912,
+  "margin_bytes": 2147483648,
+  "scratch_bytes_before": 855351296,
+  "other_native_processes": [
+    "52035 52027       02:39 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+  ],
+  "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 344645 \nPages purgeable: 2550 \nPages purged: 107076740 \n\nSwap I/O:\nSwapins: 23851939 \nSwapouts: 27661807 \n\nPage Q counts:\nPages active: 187792 \nPages inactive: 246575 \nPages speculative: 11117 \nPages throttled: 0 \nPages wired down: 151571 \n\nCompressor Stats:\nPages used by compressor: 73348 \nPages decompressed: 1726679811 \nPages compressed: 2578542167 \n\nFile I/O:\nPageins: 1750040898 \nPageouts: 7877159 \n\nSystem-wide memory free percentage: 77%\n",
+  "runner_error": "AssertionError('another native compiler appeared before admission')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/builds/pro02-torah-20261202/run-bridge-host-native-r1.py\", line 49, in <module>\n    assert not record['other_native_processes'],'another native compiler appeared before admission'\nAssertionError: another native compiler appeared before admission\n",
+  "source_inputs_unchanged": true,
+  "changed_inputs": [],
+  "completed": "2026-12-02T05:10:19.413880+00:00",
+  "exit": 1,
+  "free_bytes_after": 21392347136,
+  "own_marker_removed": true
+}
