@@ -1,0 +1,9 @@
+{
+  "state": "FAILED_RETAINED",
+  "job_id": "job_b6cfe49fb733",
+  "cause": "Drive archive quota RATE_LIMIT_EXCEEDED",
+  "packet_sha256": "e3966ad5815fb5386d922693030358c6b144f2ccc554a3e9c30fb6beb650e488",
+  "packet_bytes": 88363,
+  "source_retained": true,
+  "remote_verified": false
+}
