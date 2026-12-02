@@ -1,0 +1,191 @@
+{
+  "qualified_at": "2026-12-02T09:48:25.706143+00:00",
+  "status": "PASS",
+  "public_source": "02c9fc7474bb720f95502daf85d458288dc16090",
+  "tree": "46642e5a37967797a89ed35e9e0ff5a6eef99720",
+  "distinct_methods": 18,
+  "actual_invocations": 30,
+  "xml_representation": "18 method-level testcases; parameter invocation totals are actual raw native method summaries, not30 XML rows.",
+  "actual_methods": [
+    {
+      "method": "failedSefariaPagePreservesOtherProviderHitsAndTheNetworkGate",
+      "invocations": 1
+    },
+    {
+      "method": "searchReadAndCitationPreserveTheExistingEditionBytes",
+      "invocations": 1
+    },
+    {
+      "method": "sourceContextNavigationUsesTheSameOriginalEditionWithoutFallback",
+      "invocations": 1
+    },
+    {
+      "method": "exactAndLegacyNotesUseTheirOriginalBacklinksWithoutUpgradingLegacy",
+      "invocations": 1
+    },
+    {
+      "method": "malformedOrFutureExactMetadataCannotFallBackToLegacy",
+      "invocations": 4
+    },
+    {
+      "method": "admittedUnlinkCannotBroadenOrEraseChangedRecordsOnRetry",
+      "invocations": 1
+    },
+    {
+      "method": "originalCreationRetryRefusesCoarseEditionCollisionsAndPreservesMetadata",
+      "invocations": 1
+    },
+    {
+      "method": "generationChangesDoNotHideAnEditionButOtherSourcesRemainDistinct",
+      "invocations": 1
+    },
+    {
+      "method": "selectedRelationshipRequiresARealResolvedAddressAndMatchingContext",
+      "invocations": 1
+    },
+    {
+      "method": "searchPostReusesOriginalRetryPath",
+      "invocations": 1
+    },
+    {
+      "method": "inconsistentServiceIdentityIsRefused",
+      "invocations": 3
+    },
+    {
+      "method": "missingOrAmbiguousLanguageNeverSelectsFallback",
+      "invocations": 2
+    },
+    {
+      "method": "exactEditionReadRejectsFallbackWarningsAndLanguageChange",
+      "invocations": 4
+    },
+    {
+      "method": "exactEditionReadRejectsInconsistentReferenceMetadata",
+      "invocations": 4
+    },
+    {
+      "method": "cancelledMetadataStopsTheOriginalSearchRequest",
+      "invocations": 1
+    },
+    {
+      "method": "exactEditionReadUsesOriginalFormatterAndMetadata",
+      "invocations": 1
+    },
+    {
+      "method": "cursorsBindExactQueryLimitAndProvider",
+      "invocations": 1
+    },
+    {
+      "method": "metadataOnlySearchDeduplicatesAndPagesOriginalOffsets",
+      "invocations": 1
+    }
+  ],
+  "xml_methods": [
+    {
+      "method": "failedSefariaPagePreservesOtherProviderHitsAndTheNetworkGate",
+      "class": "PinkhaSharedTorahTests.SefariaSharedSearchRegistrationTests"
+    },
+    {
+      "method": "sourceContextNavigationUsesTheSameOriginalEditionWithoutFallback",
+      "class": "PinkhaSharedTorahTests.SefariaSharedSearchRegistrationTests"
+    },
+    {
+      "method": "searchReadAndCitationPreserveTheExistingEditionBytes",
+      "class": "PinkhaSharedTorahTests.SefariaSharedSearchRegistrationTests"
+    },
+    {
+      "method": "admittedUnlinkCannotBroadenOrEraseChangedRecordsOnRetry",
+      "class": "PinkhaKitTests.TorahNoteSourceIdentityTests"
+    },
+    {
+      "method": "originalCreationRetryRefusesCoarseEditionCollisionsAndPreservesMetadata",
+      "class": "PinkhaKitTests.TorahNoteSourceIdentityTests"
+    },
+    {
+      "method": "exactAndLegacyNotesUseTheirOriginalBacklinksWithoutUpgradingLegacy",
+      "class": "PinkhaKitTests.TorahNoteSourceIdentityTests"
+    },
+    {
+      "method": "generationChangesDoNotHideAnEditionButOtherSourcesRemainDistinct",
+      "class": "PinkhaKitTests.TorahNoteSourceIdentityTests"
+    },
+    {
+      "method": "malformedOrFutureExactMetadataCannotFallBackToLegacy",
+      "class": "PinkhaKitTests.TorahNoteSourceIdentityTests"
+    },
+    {
+      "method": "selectedRelationshipRequiresARealResolvedAddressAndMatchingContext",
+      "class": "PinkhaKitTests.TorahNoteSourceIdentityTests"
+    },
+    {
+      "method": "exactEditionReadRejectsFallbackWarningsAndLanguageChange",
+      "class": "PinkhaKitTests.SefariaSearchProviderTests"
+    },
+    {
+      "method": "inconsistentServiceIdentityIsRefused",
+      "class": "PinkhaKitTests.SefariaSearchProviderTests"
+    },
+    {
+      "method": "missingOrAmbiguousLanguageNeverSelectsFallback",
+      "class": "PinkhaKitTests.SefariaSearchProviderTests"
+    },
+    {
+      "method": "searchPostReusesOriginalRetryPath",
+      "class": "PinkhaKitTests.SefariaSearchProviderTests"
+    },
+    {
+      "method": "exactEditionReadRejectsInconsistentReferenceMetadata",
+      "class": "PinkhaKitTests.SefariaSearchProviderTests"
+    },
+    {
+      "method": "cancelledMetadataStopsTheOriginalSearchRequest",
+      "class": "PinkhaKitTests.SefariaSearchProviderTests"
+    },
+    {
+      "method": "cursorsBindExactQueryLimitAndProvider",
+      "class": "PinkhaKitTests.SefariaSearchProviderTests"
+    },
+    {
+      "method": "metadataOnlySearchDeduplicatesAndPagesOriginalOffsets",
+      "class": "PinkhaKitTests.SefariaSearchProviderTests"
+    },
+    {
+      "method": "exactEditionReadUsesOriginalFormatterAndMetadata",
+      "class": "PinkhaKitTests.SefariaSearchProviderTests"
+    }
+  ],
+  "raw_sha256": "d661cf62d76c16fa14291498081490796be5ea317124a3d0014bb0a31e4c481e",
+  "xml_sha256": "d23d503d3cfefaafb921f3a7ef1b88f81e5a9b9d97975dc50ac21bd3b7a7af22",
+  "duration_seconds": 20.926588332999998,
+  "source_ledger_sha256": "d4434dbea88403c6f0540851878bdf93d5f9e99fb9bfe92b6918cec03a362fce",
+  "physical_input_count": 414,
+  "every_physical_input_matches_public_git_blob": true,
+  "original_test_binary_count": 2,
+  "test_binaries": [
+    {
+      "path": "/Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/Products/Debug/PinkhaKitTests.xctest/Contents/MacOS/PinkhaKitTests",
+      "bytes": 14276000,
+      "sha256": "d122df2bcb9459d207dfea91b371f0d4cf407f9634279fc381446f90b073fb32"
+    },
+    {
+      "path": "/Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/Products/Debug/PinkhaSharedTorahTests.xctest/Contents/MacOS/PinkhaSharedTorahTests",
+      "bytes": 9619552,
+      "sha256": "2fb3845b40877e0e54d8443818194e88b33eac383f898752c1a59a6233ca61ab"
+    }
+  ],
+  "actual_original_zstd_pin": {
+    "identity": "zstd",
+    "kind": "remoteSourceControl",
+    "location": "https://github.com/facebook/zstd.git",
+    "state": {
+      "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+      "version": "1.5.7"
+    }
+  },
+  "retained_failures": [
+    "R1 native compiler failed on3 missing inner try tokens before any tests; corrected fixture only.",
+    "R2 preparation mkdir refused existing owned scratch before Swift; original receipt retained."
+  ],
+  "scope": "18 NEW original PinkhaKit/SharedTorah methods, expected30 parameter invocations. Constructed original Sefaria HTTP client fixtures, same registry, pure original durable-note identity/admission helpers. No live Sefaria, UIKit/app service compilation, actual native note writer, whole App, SDK/auth, corpus/device qualification or prior cohort rerun.",
+  "reuse": "Prior105 methods+10 standalone producer controls remain reused as previously scoped; this adds18 methods, for123+10. No previous cohort executed."
+}
