@@ -1,0 +1,66 @@
+{
+  "name": "Notebook",
+  "source_sha": "ce690426a983665c0231729b9ccc79cf311164f0",
+  "source_tree": "e9f98422d22167522b14d21d1301df37bdec18c0",
+  "plan": {
+    "workspace": "/Users/m1/builds/pro02-torah-20261202/Notebook",
+    "workspace_lock_key": "459e4a2b5208ab559d7c5a33.workspace.lock",
+    "project": "NotebookTorahIntegration",
+    "profile": "swiftpm-pro02",
+    "job_key": "12334f81df494fd95c1f46fc",
+    "package_key": "a35e2bf423808d5dd76cb60f",
+    "derived": "/Users/m1/caches/managed/derived/12334f81df494fd95c1f46fc",
+    "sources": "/Users/m1/caches/managed/sources/12334f81df494fd95c1f46fc",
+    "packages": "/Users/m1/caches/managed/packages/a35e2bf423808d5dd76cb60f"
+  },
+  "free_bytes": 31025672192,
+  "incremental_estimate_bytes": 3221225472,
+  "margin_bytes": 2147483648,
+  "started": "2026-12-02T02:39:20.233459+00:00",
+  "phases": [
+    {
+      "phase": "integration",
+      "command": [
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/pro02-torah-20261202/Notebook/Packages/NotebookTorahIntegration",
+        "--scratch-path",
+        "/Users/m1/builds/pro02-torah-20261202/.build-notebook",
+        "--jobs",
+        "1",
+        "--filter",
+        "NotebookTorahSessionTests"
+      ],
+      "exit": 0,
+      "seconds": 10.548210625000001,
+      "log": "/Users/m1/builds/pro02-torah-20261202/notebook-native-r2-integration.log",
+      "log_sha256": "91c3f0d2a4b9c192aadf13bba1f5837c2a86e0196c96b5d4e93916ed3c03eff7"
+    },
+    {
+      "phase": "workspace",
+      "command": [
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/pro02-torah-20261202/Notebook/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/m1/builds/pro02-torah-20261202/.build-notebook",
+        "--jobs",
+        "1",
+        "--filter",
+        "WorkspaceExtensionTests"
+      ],
+      "exit": 0,
+      "seconds": 39.567536041000004,
+      "log": "/Users/m1/builds/pro02-torah-20261202/notebook-native-r2-workspace.log",
+      "log_sha256": "8ce07cf2417ae9e4bf137fcfc414f6d37394327a1fb48d77d7d4b8a4111ac8f9"
+    }
+  ],
+  "source_inputs": 607,
+  "completed": "2026-12-02T02:40:10.573734+00:00",
+  "tracked_inputs_unchanged": true,
+  "changed_inputs": [],
+  "exit": 0,
+  "status_after": "?? .storage-active\n?? Packages/NotebookTorahIntegration/Package.resolved\n"
+}

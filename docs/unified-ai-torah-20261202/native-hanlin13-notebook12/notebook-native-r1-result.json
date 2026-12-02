@@ -1,0 +1,47 @@
+{
+  "name": "Notebook",
+  "source_sha": "2d1dbad09118925f9788d96ccf0ceb2c5a50b2ec",
+  "source_tree": "cfca3bb6d5adb52af5c77a5ba65fcef6b1c8387d",
+  "plan": {
+    "workspace": "/Users/m1/builds/pro02-torah-20261202/Notebook",
+    "workspace_lock_key": "459e4a2b5208ab559d7c5a33.workspace.lock",
+    "project": "NotebookTorahIntegration",
+    "profile": "swiftpm-pro02",
+    "job_key": "12334f81df494fd95c1f46fc",
+    "package_key": "2b4ecc77c00c72c97d95e481",
+    "derived": "/Users/m1/caches/managed/derived/12334f81df494fd95c1f46fc",
+    "sources": "/Users/m1/caches/managed/sources/12334f81df494fd95c1f46fc",
+    "packages": "/Users/m1/caches/managed/packages/2b4ecc77c00c72c97d95e481"
+  },
+  "free_bytes": 36191981568,
+  "incremental_estimate_bytes": 3221225472,
+  "margin_bytes": 2147483648,
+  "started": "2026-12-02T02:29:47.102980+00:00",
+  "phases": [
+    {
+      "phase": "integration",
+      "command": [
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/pro02-torah-20261202/Notebook/Packages/NotebookTorahIntegration",
+        "--scratch-path",
+        "/Users/m1/builds/pro02-torah-20261202/.build-notebook",
+        "--jobs",
+        "1",
+        "--filter",
+        "NotebookTorahSessionTests"
+      ],
+      "exit": 1,
+      "seconds": 289.292690791,
+      "log": "/Users/m1/builds/pro02-torah-20261202/notebook-native-r1-integration.log",
+      "log_sha256": "607cffb8d88afd88411a05f86fe33a461c0649197d82bd65cbe7456f24aad98c"
+    }
+  ],
+  "source_inputs": 607,
+  "completed": "2026-12-02T02:34:36.685362+00:00",
+  "tracked_inputs_unchanged": true,
+  "changed_inputs": [],
+  "exit": 1,
+  "status_after": "?? .storage-active\n?? Packages/NotebookTorahIntegration/Package.resolved\n"
+}
