@@ -1,0 +1,56 @@
+{
+  "schema": "pro02.native-original-kit9-root-qualification/1",
+  "qualified_at": "2026-12-02T08:41:27.407921+00:00",
+  "status": "PASS",
+  "source_sha": "3fb9b701af7a31f6d04dc914b127ac92ac15ecfb",
+  "source_tree": "c4706f138f145c32aecdfc43f6bf37b24bcee52d",
+  "job_id": "job_1e04d4d0b0cb",
+  "started": "2026-12-02T08:33:28.638614+00:00",
+  "completed": "2026-12-02T08:34:19.219608+00:00",
+  "native_exit": 0,
+  "literal_wrapper_exit": 97,
+  "wrapper_failure": "AssertionError('Actual suite count is not the nine selected methods')",
+  "reason": "Original raw output reports 5 UI plus 4 Core methods in separate Swift Testing runs. Their sum, all nine distinct named method receipts and actual XML cases agree. Original wrapper incorrectly required [9] instead of [5,4]. No source, original result, XML or test changed; no native rerun.",
+  "raw_log_sha256": "3579d058917120752d06cd23ee5ab36c4226ea1931ea972ffae67a6953a03212",
+  "xml_sha256": "f95247c1a05b76b5e0967fbdae355e3841ae2f103023ffaa4b308983a631d9e7",
+  "passed_methods": [
+    "searchSelectionAndActualTransferKeepEditionBytesAndLegacyDecode",
+    "strictRepositoryRefusesUnversionedCacheAndMissingBridge",
+    "adjacentOriginalReferenceKeepsResolvedEditionAndGeneration",
+    "missingNotesCapabilityIsNotAnEmptyOriginalNotesResult",
+    "allAndCorpusScopesUseRegistryAndPreserveOfflinePartialFailure",
+    "continuedPageUsesOnlyOriginalNonexhaustedCursor",
+    "cancelledHeldSearchCannotReplaceCurrentResultsOrOpenAfterRetirement",
+    "originalValidatorWithdrawalBlocksPublicationAndLibraryAction",
+    "statusAndReaderRestorationRequireRealGenerationWitnesses"
+  ],
+  "method_count": 9,
+  "failures": 0,
+  "skips": 0,
+  "native_seconds": 49.701292667,
+  "source_input_count": 48,
+  "all_physical_inputs_match_published_git": true,
+  "source_inputs_unchanged": true,
+  "binaries": [
+    {
+      "path": "/Users/m1/builds/pro02-torah-20261202/.build-kit-unified-search/out/Products/Debug/TorahInspectorUITests.xctest/Contents/MacOS/TorahInspectorUITests",
+      "bytes": 10999280,
+      "sha256": "c51a869c64a1c956aed63078ea2795882faf07ae3f5a80f930fdb9006b97fb02"
+    },
+    {
+      "path": "/Users/m1/builds/pro02-torah-20261202/.build-kit-unified-search/out/Products/Debug/TorahInspectorCoreTests.xctest/Contents/MacOS/TorahInspectorCoreTests",
+      "bytes": 4921168,
+      "sha256": "253b0a49f17e9537792a493be96d8e746f83b9dcd58a78347b83322ca31795c9"
+    }
+  ],
+  "scope": "Nine NEW original Core/UI component methods for exact source identity, strict reads/cache/adjacent context, missing notes, original registry search, cursor/partial failure, lifetime and truthful corpus status. Production registry/repository/presentation state with constructed callbacks; no live API, native corpus engine, App UI/device or prior closed cohort execution.",
+  "aggregate": "105 distinct P2 XCTest/Swift Testing methods + 10 separate standalone controls; inherited96+10 not rerun",
+  "not_covered": [
+    "live Sefaria/API",
+    "actual full corpus/native Zayit engine",
+    "full App assembly/UI",
+    "physical device/App Group provisioning",
+    "genuine managed document/authenticated session",
+    "atomic writer/AI live model execution"
+  ]
+}
