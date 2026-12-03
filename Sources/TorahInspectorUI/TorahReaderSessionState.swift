@@ -22,11 +22,41 @@ public final class TorahReaderSessionState {
         return snapshot
     }
 
+    func viewportForPagination(for selection: TorahInspectorSelection,
+                               mountedSections: [TorahTextDocument]) -> TorahReaderViewport? {
+        // These rows have already been validated by the mounted reader. Opening
+        // a reader still obtains a fresh witness from the original provider.
+        if let viewport = snapshot(for: selection, validatedSource: mountedSections.first?.resolvedSource)?.viewport,
+           viewport.isLoaded(in: mountedSections) {
+            return viewport
+        }
+        guard let preferred = selection.preferredSegmentRef,
+              let section = mountedSections.first(where: { $0.segments.contains { $0.id == preferred } }) else {
+            return nil
+        }
+        return TorahReaderViewport(
+            providerID: selection.providerID,
+            sectionReference: section.sectionRef,
+            segmentReference: preferred,
+            relativePosition: 0.18,
+            loadedSectionReferences: mountedSections.map(\.sectionRef)
+        )
+    }
+
     func save(
         selection: TorahInspectorSelection,
         sections: [TorahTextDocument],
         viewport: TorahReaderViewport
     ) {
         snapshots[selection.id] = Snapshot(sections: sections, viewport: viewport)
+    }
+}
+
+extension TorahReaderViewport {
+    func isLoaded(in sections: [TorahTextDocument]) -> Bool {
+        sections.contains { section in
+            section.sectionRef == sectionReference
+                && section.segments.contains { $0.id == segmentReference }
+        }
     }
 }

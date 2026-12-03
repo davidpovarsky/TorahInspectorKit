@@ -152,6 +152,39 @@ struct TorahInspectorUnifiedSearchTests {
         #expect(TorahStrings.corpusStatus(.missing, locale: Locale(identifier: "he")) == "הספרייה המקומית אינה מותקנת.")
         model.retire()
     }
+
+    @Test func exactReaderPaginationUsesMountedViewportAndRefusesStaleAnchor() {
+        let openingSource = searchSource("Book 1")
+        let visibleSource = searchSource("Book 2")
+        let selection = TorahInspectorSelection(source: openingSource)
+        let session = TorahReaderSessionState()
+        func document(_ source: TorahSourceReference) -> TorahTextDocument {
+            .init(providerID: source.providerID, requestedRef: source.canonicalRef,
+                canonicalRef: source.canonicalRef, sectionRef: source.canonicalRef,
+                segments: [.init(canonicalRef: source.canonicalRef, text: "Actual text", ordinal: 0)],
+                version: .init(language: "he", versionTitle: "Original edition"), resolvedSource: source)
+        }
+        let opening = document(openingSource)
+        let visible = document(visibleSource)
+        let viewport = TorahReaderViewport(providerID: openingSource.providerID,
+            sectionReference: visible.sectionRef, segmentReference: visible.segments[0].id,
+            relativePosition: 0.42, loadedSectionReferences: [opening.sectionRef, visible.sectionRef])
+        session.save(selection: selection, sections: [opening, visible], viewport: viewport)
+
+        #expect(session.snapshot(for: selection) == nil)
+        #expect(session.viewportForPagination(for: selection, mountedSections: [visible]) == viewport)
+        let fallback = session.viewportForPagination(for: selection, mountedSections: [opening])
+        #expect(fallback?.segmentReference == opening.segments[0].id)
+        #expect(!viewport.isLoaded(in: [opening]))
+        #expect(session.viewportForPagination(for: selection, mountedSections: []) == nil)
+
+        let changedGeneration = TorahSourceReference(providerID: visibleSource.providerID,
+            stableBookID: visibleSource.stableBookID, editionID: visibleSource.editionID,
+            profileID: visibleSource.profileID, generationID: "changed", canonicalRef: visibleSource.canonicalRef)
+        let replaced = document(changedGeneration)
+        #expect(viewport.isLoaded(in: [replaced]))
+        #expect(session.viewportForPagination(for: selection, mountedSections: [replaced]) == nil)
+    }
 }
 
 private func searchSource(_ reference: String, provider: String = "otzaria") -> TorahSourceReference {

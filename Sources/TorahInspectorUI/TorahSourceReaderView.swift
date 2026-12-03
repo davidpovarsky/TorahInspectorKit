@@ -441,7 +441,7 @@ public struct TorahSourceReaderView: View {
               !loadingPrevious, let reference = sections.first?.previousSectionRef else { return }
         loadingPrevious = true
         defer { if documentLoads.isCurrent(request) { loadingPrevious = false } }
-        let anchorViewport = currentViewportSnapshot()
+        let anchorViewport = session.viewportForPagination(for: selection, mountedSections: sections)
         let continuation = sections.first?.resolvedSource.map { TorahInspectorSelection(source: $0) } ?? selection
         do {
             let document = try await documentLoads.load(for: request) {
@@ -473,7 +473,7 @@ public struct TorahSourceReaderView: View {
               !loadingNext, let reference = sections.last?.nextSectionRef else { return }
         loadingNext = true
         defer { if documentLoads.isCurrent(request) { loadingNext = false } }
-        let anchorViewport = currentViewportSnapshot()
+        let anchorViewport = session.viewportForPagination(for: selection, mountedSections: sections)
         let continuation = sections.last?.resolvedSource.map { TorahInspectorSelection(source: $0) } ?? selection
         do {
             let document = try await documentLoads.load(for: request) {
@@ -533,35 +533,22 @@ public struct TorahSourceReaderView: View {
         session.save(selection: selection, sections: sections, viewport: viewport)
     }
 
-    private func currentViewportSnapshot() -> TorahReaderViewport? {
-        session.snapshot(for: selection)?.viewport
-            ?? selection.preferredSegmentRef.map {
-                TorahReaderViewport(
-                    providerID: selection.providerID,
-                    sectionReference: sections.first?.sectionRef ?? selection.canonicalRef,
-                    segmentReference: $0,
-                    relativePosition: 0.18,
-                    loadedSectionReferences: sections.map(\.sectionRef)
-                )
-            }
-    }
-
     private func restorePendingViewport(proxy: ScrollViewProxy, request: TorahDocumentLoadLifetime.Request) async {
         guard documentLoads.isCurrent(request), !Task.isCancelled,
-              let viewport = pendingViewport,
-              sections.contains(where: { section in
-                  section.segments.contains(where: { $0.id == viewport.segmentReference })
-              }) else { return }
+              let viewport = pendingViewport else { return }
         await Task.yield()
         guard documentLoads.isCurrent(request), !Task.isCancelled,
-              pendingViewport == viewport,
-              sections.contains(where: { $0.segments.contains(where: { $0.id == viewport.segmentReference }) }) else { return }
+              pendingViewport == viewport else { return }
+        defer {
+            pendingViewport = nil
+            // A page may have evicted the anchor. Scrolling must still rearm.
+            stateMachine.onAnchorRestorationCompleted()
+        }
+        guard viewport.isLoaded(in: sections) else { return }
         proxy.scrollTo(
             viewport.segmentReference,
             anchor: UnitPoint(x: 0.5, y: viewport.relativePosition)
         )
-        pendingViewport = nil
-        stateMachine.onAnchorRestorationCompleted()
         let restoredViewport = TorahReaderViewport(
             providerID: viewport.providerID,
             sectionReference: viewport.sectionReference,
