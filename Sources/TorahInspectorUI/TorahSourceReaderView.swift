@@ -68,9 +68,34 @@ private struct ScrollOffsetInfo: Equatable {
     let containerHeight: CGFloat
 }
 
+/// Bound provider addresses retain their exact bytes inside SwiftUI's row,
+/// scroll-target and geometry identities. Unbound references retain String equality.
+private struct ReaderSegmentIdentity: Hashable, Sendable {
+    let reference: String
+    private let exactUTF8: [UInt8]?
+
+    init(reference: String, in section: TorahTextDocument) {
+        self.reference = reference
+        self.exactUTF8 = section.resolvedSource == nil ? nil : Array(reference.utf8)
+    }
+}
+
+private struct ReaderSegmentItem: Identifiable {
+    let segment: TorahTextSegment
+    let id: ReaderSegmentIdentity
+
+    init(_ segment: TorahTextSegment, in section: TorahTextDocument) {
+        self.segment = segment
+        self.id = ReaderSegmentIdentity(reference: segment.id, in: section)
+    }
+}
+
 private struct SegmentFramePreferenceKey: PreferenceKey {
-    static let defaultValue: [String: CGRect] = [:]
-    static func reduce(value: inout [String: CGRect], nextValue: () -> [String: CGRect]) {
+    static let defaultValue: [ReaderSegmentIdentity: CGRect] = [:]
+    static func reduce(
+        value: inout [ReaderSegmentIdentity: CGRect],
+        nextValue: () -> [ReaderSegmentIdentity: CGRect]
+    ) {
         value.merge(nextValue(), uniquingKeysWith: { _, new in new })
     }
 }
@@ -246,8 +271,8 @@ public struct TorahSourceReaderView: View {
                 if loadingPrevious { ProgressView().frame(maxWidth: .infinity) }
                 ForEach(sections) { section in
                     Section {
-                        ForEach(section.segments) { segment in
-                            segmentRow(segment, in: section).id(segment.id)
+                        ForEach(section.segments.map { ReaderSegmentItem($0, in: section) }) { item in
+                            segmentRow(item.segment, in: section).id(item.id)
                         }
                     } header: {
                         theme.text(TorahInspectorPresentation.reference(
@@ -310,7 +335,8 @@ public struct TorahSourceReaderView: View {
             GeometryReader { geometry in
                 Color.clear.preference(
                     key: SegmentFramePreferenceKey.self,
-                    value: [segment.id: geometry.frame(in: .named("torah-reader-viewport"))]
+                    value: [ReaderSegmentIdentity(reference: segment.id, in: section):
+                        geometry.frame(in: .named("torah-reader-viewport"))]
                 )
             }
         }
@@ -512,7 +538,7 @@ public struct TorahSourceReaderView: View {
         }
     }
 
-    private func recordViewport(from frames: [String: CGRect]) {
+    private func recordViewport(from frames: [ReaderSegmentIdentity: CGRect]) {
         // Initial geometry must not replace a viewport awaiting restoration.
         guard pendingViewport == nil,
               documentLoads.request(for: selection.id) != nil,
@@ -521,13 +547,15 @@ public struct TorahSourceReaderView: View {
                 .filter({ $0.value.maxY > 0 && $0.value.minY < viewportHeight })
                 .min(by: { abs($0.value.minY) < abs($1.value.minY) }),
               let section = sections.first(where: { section in
-                  section.segments.contains(where: { $0.id == visible.key })
+                  section.segments.contains(where: {
+                      ReaderSegmentIdentity(reference: $0.id, in: section) == visible.key
+                  })
               }) else { return }
         let relative = Double(min(max(visible.value.minY / max(viewportHeight, 1), 0), 1))
         let viewport = TorahReaderViewport(
             providerID: selection.providerID,
             sectionReference: section.sectionRef,
-            segmentReference: visible.key,
+            segmentReference: visible.key.reference,
             relativePosition: relative,
             loadedSectionReferences: sections.map(\.sectionRef)
         )
@@ -546,9 +574,9 @@ public struct TorahSourceReaderView: View {
             // A page may have evicted the anchor. Scrolling must still rearm.
             stateMachine.onAnchorRestorationCompleted()
         }
-        guard viewport.isLoaded(in: sections) else { return }
+        guard let section = sections.first(where: { viewport.isLoaded(in: [$0]) }) else { return }
         proxy.scrollTo(
-            viewport.segmentReference,
+            ReaderSegmentIdentity(reference: viewport.segmentReference, in: section),
             anchor: UnitPoint(x: 0.5, y: viewport.relativePosition)
         )
         let restoredViewport = TorahReaderViewport(

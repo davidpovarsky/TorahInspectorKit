@@ -33,16 +33,22 @@ private struct OriginalReaderIdentityFixture {
     let session: TorahReaderSessionState
     let counter: ReaderIdentityReadCounter
 
-    static func make(_ kind: ReaderIdentityFixtureKind) async throws -> Self {
+    static func make(
+        _ kind: ReaderIdentityFixtureKind,
+        unboundNormalizedReference: Bool = false
+    ) async throws -> Self {
         let source = TorahSourceReference(
             providerID: "native-reader-fixture", stableBookID: "fixture/reader",
             editionID: "original-edition", profileID: "native-component-fixture",
             generationID: "generation-1", canonicalRef: "Native Reader 1"
         )
-        let references = kind.references
+        let references = unboundNormalizedReference
+            ? (earlier: "Native Reader 1:5", requested: "Cafe\u{0301} 1:1")
+            : kind.references
+        let lateReference = unboundNormalizedReference ? "Caf\u{00E9} 1:1" : references.requested
         let segments = (0..<100).map { index -> TorahTextSegment in
             let reference = index == 4 ? references.earlier
-                : index == 80 ? references.requested : "Native Reader 1:\(index + 1)"
+                : index == 80 ? lateReference : "Native Reader 1:\(index + 1)"
             return TorahTextSegment(
                 canonicalRef: reference,
                 text: "Original row \(index + 1) — מקור עברי לבדיקה",
@@ -71,12 +77,17 @@ private struct OriginalReaderIdentityFixture {
         ))
         let selection = TorahInspectorSelection(
             providerID: source.providerID, canonicalRef: source.canonicalRef,
-            preferredSegmentRef: references.requested, expectedSource: source
+            preferredSegmentRef: references.requested,
+            expectedSource: unboundNormalizedReference ? nil : source
         )
         return Self(
             source: source, selection: selection,
             repository: TorahInspectorRepository(
-                textFetcher: { _, _ in throw TorahError.noText },
+                textFetcher: { _, _ in
+                    guard unboundNormalizedReference else { throw TorahError.noText }
+                    await counter.didRead()
+                    return document
+                },
                 sourceRegistry: registry
             ),
             session: TorahReaderSessionState(), counter: counter
@@ -209,6 +220,34 @@ struct BoundReaderIdentityHostTests {
         #expect(geometry.offset > geometry.contentHeight * 0.55,
                 "The requested row 81 must be visible in the late part of the actual native scroll document")
     }
+    @Test
+    func unboundOriginalReaderPreservesNormalizedReferenceMatching() async throws {
+        let fixture = try await OriginalReaderIdentityFixture.make(
+            .ordinary, unboundNormalizedReference: true)
+        let host = NativeReaderIdentityHost(fixture: fixture)
+        defer { host.close() }
+        let geometry = try await host.observedScrollGeometry()
+        let snapshot = try #require(fixture.session.snapshot(
+            for: fixture.selection, validatedSource: nil))
+        let document = try #require(snapshot.sections.first)
+        let requested = try #require(fixture.selection.preferredSegmentRef)
+        let target = try #require(document.segments.first {
+            $0.canonicalRef == requested
+        })
+        let reads = await fixture.counter.count
+        print("READER_NATIVE_UNBOUND_NORMALIZATION", "offset", geometry.offset,
+              "content", geometry.contentHeight, "viewport", geometry.viewportHeight,
+              "reads", reads, "source_bound", document.resolvedSource != nil)
+        #expect(!fixture.selection.requiresExactSource)
+        #expect(document.resolvedSource == nil)
+        #expect(requested == target.canonicalRef)
+        #expect(!requested.utf8.elementsEqual(target.canonicalRef.utf8))
+        #expect(reads == 1)
+        #expect(geometry.contentHeight > geometry.viewportHeight * 2)
+        #expect(geometry.offset > geometry.contentHeight * 0.55,
+                "An unbound legacy reference must retain its original normalized matching")
+    }
+
     @Test
     func nativeScrollAndOriginalSessionRestoreAreObservable() async throws {
         let fixture = try await OriginalReaderIdentityFixture.make(.ordinary)
