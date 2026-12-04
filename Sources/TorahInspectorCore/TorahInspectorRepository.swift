@@ -34,7 +34,8 @@ public final class TorahInspectorRepository {
     private var topicsLRU: [String] = []
     private var inFlightTopics: [String: Task<[TorahLinkedTopic], Error>] = [:]
     private var notesCache: [String: [TorahInspectorNote]] = [:]
-    private var inFlightNotes: [String: Task<[TorahInspectorNote], Error>] = [:]
+    private var notesGeneration: [String: UUID] = [:]
+    private var inFlightNotes: [String: (id: UUID, task: Task<[TorahInspectorNote], Error>)] = [:]
     private var snippetsCache: [TorahLinkedSource.ID: String] = [:]
     private var snippetsLRU: [TorahLinkedSource.ID] = []
     private var relatedDocumentsCache: [String: TorahRelatedDocumentsSnapshot] = [:]
@@ -274,26 +275,44 @@ public final class TorahInspectorRepository {
     }
 
     public func notes(for selection: TorahInspectorSelection) async throws -> [TorahInspectorNote] {
+        try Task.checkCancellation()
         let key = selection.id
         if let cached = notesCache[key] { return cached }
-        if let inFlight = inFlightNotes[key] { return try await inFlight.value }
-        let fetcher = notesFetcher
-        let task = Task<[TorahInspectorNote], Error> { try await fetcher(selection) }
-        inFlightNotes[key] = task
+        let flight: (id: UUID, task: Task<[TorahInspectorNote], Error>)
+        if let existing = inFlightNotes[key] {
+            flight = existing
+        } else {
+            let fetcher = notesFetcher
+            flight = (UUID(), Task { try await fetcher(selection) })
+            inFlightNotes[key] = flight
+            notesGeneration[key] = flight.id
+        }
         do {
-            let values = try await task.value
-            inFlightNotes.removeValue(forKey: key)
-            notesCache[key] = values
+            let values = try await flight.task.value
+            // Host cancellation is cooperative. All waiters must validate the
+            // same flight before a retired read can return or repopulate cache.
+            guard notesGeneration[key] == flight.id else { throw CancellationError() }
+            if inFlightNotes[key]?.id == flight.id {
+                inFlightNotes.removeValue(forKey: key)
+                notesCache[key] = values
+            }
+            // A cancelled caller does not cancel another waiter's shared read.
+            try Task.checkCancellation()
             return values
         } catch {
-            inFlightNotes.removeValue(forKey: key)
+            guard notesGeneration[key] == flight.id else { throw CancellationError() }
+            if inFlightNotes[key]?.id == flight.id {
+                inFlightNotes.removeValue(forKey: key)
+            }
+            try Task.checkCancellation()
             throw error
         }
     }
 
     public func invalidateNotes(for selection: TorahInspectorSelection? = nil) {
         notesCache.removeAll()
-        for task in inFlightNotes.values { task.cancel() }
+        notesGeneration.removeAll()
+        for flight in inFlightNotes.values { flight.task.cancel() }
         inFlightNotes.removeAll()
         NotificationCenter.default.post(
             name: .torahInspectorNotesDidChange,

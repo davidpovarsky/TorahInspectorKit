@@ -14,6 +14,8 @@ Potential improvements, features, optimizations, or architectural ideas.
 
 ## Discoveries & Tips
 
+- Cancelling a Notes fetch does not by itself retire an uncooperative host completion. The original repository now validates a flight generation for every waiter before return/cache/cleanup and preserves newer in-flight refreshes. Deterministic original-package regression changed from five methods / twelve cases with 23 issues to the same tests passing; prior permission checks were not replayed. See `docs/validation/20261204-notes-refresh` for literal red/green evidence and the single coherent producer intake.
+
 - Notes destructive actions require a per-row host capability as well as the global callback. `TorahInspectorNote.canDelete` is checked by the original menu and its callable dispatch; the host still validates current write authority. Legacy initializer behavior stays compatible, so consumers must propagate their original row permission to gain read-only behavior. Five native test methods / seven cases passed in the actual original Core/UI build; the post-test wrapper bookkeeping failure is recorded separately. See `docs/validation/20261204-note-permissions` for source, consumer and coherent producer adoption requirements.
 
 - Search hits must retain exact source/edition identity through the original Sheet reader. The shared-registry search capability and selection-aware repository reads avoid legacy reference-only cache aliases; adjacent references use an explicit original source context. Missing notes capability is distinct from a genuine empty result. See `docs/INSPECTOR_UNIFIED_SEARCH.md`. App adoption and physical accessibility/corpus acceptance remain separate from the nine new source controls.
