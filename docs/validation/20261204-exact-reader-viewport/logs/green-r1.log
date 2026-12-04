@@ -1,0 +1,33 @@
+Exact original full Package.swift graph; native BoundReaderViewportAdmissionTests only.
+Building for debugging...
+[Using on-disk description]
+[2 / 6] TorahInspectorUI
+[3 / 7] TorahInspectorUI
+[7 / 9] TorahInspectorUI
+[12 / 13] TorahInspectorUITests-product
+[15 / 15] TorahInspectorUI-product
+Build complete! (2,55 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original bound reader viewport admission" started.
+◇ Test boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) started.
+◇ Test legacyViewportAndFallbackKeepExistingEquivalentMatching(references:) started.
+◇ Test boundFallbackDoesNotInventAnEquivalentSegment(references:) started.
+◇ Test exactBoundAnchorRetainsPositionAndOriginalEditionAdmission(references:) started.
+◇ Test case passing 1 argument references → .composedLatin to legacyViewportAndFallbackKeepExistingEquivalentMatching(references:) started.
+◇ Test case passing 1 argument references → .reorderedHebrewMarks to legacyViewportAndFallbackKeepExistingEquivalentMatching(references:) started.
+◇ Test case passing 1 argument references → .composedLatin to boundFallbackDoesNotInventAnEquivalentSegment(references:) started.
+◇ Test case passing 1 argument references → .composedLatin to exactBoundAnchorRetainsPositionAndOriginalEditionAdmission(references:) started.
+◇ Test case passing 1 argument references → .reorderedHebrewMarks to exactBoundAnchorRetainsPositionAndOriginalEditionAdmission(references:) started.
+◇ Test case passing 2 arguments references → .reorderedHebrewMarks, mismatch → .section to boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) started.
+◇ Test case passing 2 arguments references → .composedLatin, mismatch → .segment to boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) started.
+◇ Test case passing 2 arguments references → .reorderedHebrewMarks, mismatch → .segment to boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) started.
+◇ Test case passing 2 arguments references → .composedLatin, mismatch → .section to boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) started.
+◇ Test case passing 1 argument references → .reorderedHebrewMarks to boundFallbackDoesNotInventAnEquivalentSegment(references:) started.
+✔ Test legacyViewportAndFallbackKeepExistingEquivalentMatching(references:) with 2 test cases passed after 0.001 seconds.
+✔ Test boundFallbackDoesNotInventAnEquivalentSegment(references:) with 2 test cases passed after 0.002 seconds.
+✔ Test exactBoundAnchorRetainsPositionAndOriginalEditionAdmission(references:) with 2 test cases passed after 0.002 seconds.
+✔ Test boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) with 4 test cases passed after 0.003 seconds.
+✔ Suite "Original bound reader viewport admission" passed after 0.003 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.003 seconds.

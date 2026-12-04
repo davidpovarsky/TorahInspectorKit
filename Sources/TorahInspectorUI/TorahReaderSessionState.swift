@@ -31,7 +31,13 @@ public final class TorahReaderSessionState {
             return viewport
         }
         guard let preferred = selection.preferredSegmentRef,
-              let section = mountedSections.first(where: { $0.segments.contains { $0.id == preferred } }) else {
+              let section = mountedSections.first(where: { section in
+                  section.segments.contains {
+                      selection.requiresExactSource
+                          ? $0.id.utf8.elementsEqual(preferred.utf8)
+                          : $0.id == preferred
+                  }
+              }) else {
             return nil
         }
         return TorahReaderViewport(
@@ -55,7 +61,11 @@ public final class TorahReaderSessionState {
 extension TorahReaderViewport {
     func isLoaded(in sections: [TorahTextDocument]) -> Bool {
         sections.contains { section in
-            section.sectionRef == sectionReference
+            if section.resolvedSource != nil {
+                return section.sectionRef.utf8.elementsEqual(sectionReference.utf8)
+                    && section.segments.contains { $0.id.utf8.elementsEqual(segmentReference.utf8) }
+            }
+            return section.sectionRef == sectionReference
                 && section.segments.contains { $0.id == segmentReference }
         }
     }
