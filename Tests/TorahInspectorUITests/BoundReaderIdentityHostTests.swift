@@ -485,4 +485,253 @@ struct BoundReaderIdentityHostTests {
     }
 
 }
+
+enum ReaderPageFailureDirection: String, CaseIterable, Sendable {
+    case previous, next
+}
+
+private extension ReaderIdentityReadCounter {
+    func recordPageAttempt(_ reference: String) -> Int {
+        didRead(reference: reference)
+        return references.filter { $0.utf8.elementsEqual(reference.utf8) }.count
+    }
+}
+
+@MainActor
+private extension OriginalReaderIdentityFixture {
+    static func makeFailingPage(
+        _ direction: ReaderPageFailureDirection, cancellation: Bool = false
+    ) async throws -> Self {
+        let references = ["Recovery Page 1", "Recovery Page 2"]
+        let sources = references.map { reference in
+            TorahSourceReference(
+                providerID: "native-reader-recovery", stableBookID: "fixture/recovery",
+                editionID: "original-edition", profileID: "native-component-fixture",
+                generationID: "generation-1", canonicalRef: reference
+            )
+        }
+        let documents = sources.enumerated().map { page, source in
+            TorahTextDocument(
+                providerID: source.providerID, requestedRef: source.canonicalRef,
+                canonicalRef: source.canonicalRef, sectionRef: source.canonicalRef,
+                segments: (0..<(direction == .next && page == 0 ? 1 : 100)).map { row in
+                    TorahTextSegment(
+                        canonicalRef: "\(source.canonicalRef):\(row + 1)",
+                        text: "Original retained page \(page + 1), row \(row + 1) — מקור עברי",
+                        ordinal: row
+                    )
+                },
+                previousSectionRef: direction == .previous && page == 1 ? references[0] : nil,
+                nextSectionRef: direction == .next && page == 0 ? references[1] : nil,
+                version: .init(language: "he", versionTitle: "Original recovery edition",
+                               license: "fixture-license", direction: "rtl")
+            )
+        }
+        let initialIndex = direction == .previous ? 1 : 0
+        let adjacentIndex = 1 - initialIndex
+        let counter = ReaderIdentityReadCounter()
+        let registry = TorahProviderRegistry()
+        try await registry.register(.init(
+            descriptor: .init(
+                id: sources[0].providerID, displayName: "Original reader recovery fixture",
+                connectivity: .local, capabilities: [.text], attribution: .init(title: "Fixture")
+            ),
+            read: { request in
+                let attempt = await counter.recordPageAttempt(request.reference)
+                guard let index = sources.firstIndex(where: {
+                    $0.canonicalRef.utf8.elementsEqual(request.reference.utf8)
+                }) else { throw TorahError.noText }
+                if index == adjacentIndex && attempt == 1 {
+                    if cancellation { throw CancellationError() }
+                    throw TorahError.network("Original adjacent-page fixture failure")
+                }
+                return .init(source: sources[index], document: documents[index])
+            }
+        ))
+        let source = sources[initialIndex]
+        return Self(
+            source: source,
+            selection: TorahInspectorSelection(
+                providerID: source.providerID, canonicalRef: source.canonicalRef,
+                expectedSource: source
+            ),
+            repository: TorahInspectorRepository(
+                textFetcher: { _, _ in throw TorahError.noText },
+                sourceRegistry: registry
+            ), session: TorahReaderSessionState(), counter: counter
+        )
+    }
+}
+
+@MainActor
+private extension NativeReaderIdentityHost {
+    func originalRetryButtons() -> [NSButton] {
+        let buttons: [NSButton] = nativeViews(view).compactMap { $0 as? NSButton }
+        return buttons.filter { button in
+            let identifier = button.accessibilityIdentifier()
+            return button.title == "Retry" || identifier.hasPrefix("torah-reader-retry-")
+        }
+    }
+
+    func describeOriginalControls() -> [[String]] {
+        nativeViews(view).compactMap { $0 as? NSButton }.map {
+            [String(reflecting: type(of: $0)), $0.title,
+             $0.accessibilityIdentifier(), String(describing: $0.frame)]
+        }
+    }
+
+
+
+    // This fixed English native host renders its compact Retry action as a
+    // SwiftUI NSView rather than NSButton. Retained host PNGs and native frames
+    // bind these bounds to the visible action; no private SwiftUI class or
+    // implementation callback is used. Provider output proves the click route.
+    func originalRenderedPageRetryTargets() -> [NSView] {
+        nativeViews(view).filter { child in
+            guard !child.isHiddenOrHasHiddenAncestor else { return false }
+            let rect = child.convert(child.bounds, to: view)
+            return rect.width > 32 && rect.width < 100
+                && rect.height >= 20 && rect.height < 32
+                && rect.minX >= 0 && rect.maxX < 120
+                && rect.intersects(view.bounds)
+        }
+    }
+
+    func pressOriginalPageRetry(_ target: NSView) throws {
+        let point = target.convert(
+            NSPoint(x: target.bounds.midX, y: target.bounds.midY), to: view)
+        let hit = try #require(view.hitTest(view.convert(point, to: view.superview)))
+        try #require(hit.window === window)
+        let location = view.convert(point, to: nil)
+        let timestamp = ProcessInfo.processInfo.systemUptime
+        let down = try #require(NSEvent.mouseEvent(
+            with: .leftMouseDown, location: location, modifierFlags: [],
+            timestamp: timestamp, windowNumber: window.windowNumber,
+            context: nil, eventNumber: 1, clickCount: 1, pressure: 1
+        ))
+        let up = try #require(NSEvent.mouseEvent(
+            with: .leftMouseUp, location: location, modifierFlags: [],
+            timestamp: timestamp + 0.01, windowNumber: window.windowNumber,
+            context: nil, eventNumber: 2, clickCount: 1, pressure: 0
+        ))
+        print("READER_NATIVE_PAGE_ACTION_EVENT",
+              "target", String(reflecting: type(of: target)),
+              "target_rect", target.convert(target.bounds, to: view),
+              "host_point", point, "window_point", location,
+              "hit", String(reflecting: type(of: hit)))
+        window.sendEvent(down)
+        window.sendEvent(up)
+    }
+
+    func capturePageFailurePresentation(_ direction: ReaderPageFailureDirection, stage: String = "before") throws {
+        guard let evidencePath = ProcessInfo.processInfo.environment["PINKHA_READER_EVIDENCE_ROOT"] else { return }
+        let root = URL(fileURLWithPath: evidencePath, isDirectory: true)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        view.layoutSubtreeIfNeeded()
+        view.displayIfNeeded()
+        let bitmap = try #require(view.bitmapImageRepForCachingDisplay(in: view.bounds))
+        view.cacheDisplay(in: view.bounds, to: bitmap)
+        let png = try #require(bitmap.representation(using: .png, properties: [:]))
+        try png.write(to: root.appendingPathComponent("page-failure-\(direction.rawValue)-\(stage).png"))
+        let hierarchy = nativeViews(view).map { child in
+            [String(reflecting: type(of: child)),
+             String(describing: child.frame),
+             String(describing: child.convert(child.bounds, to: view)),
+             "flipped=\(child.isFlipped)",
+             "hidden=\(child.isHidden)"].joined(separator: " | ")
+        }.joined(separator: "\n")
+        try hierarchy.write(to: root.appendingPathComponent("page-failure-\(direction.rawValue)-\(stage)-views.txt"), atomically: true, encoding: .utf8)
+        print("READER_NATIVE_PAGE_PRESENTATION", direction.rawValue,
+              "bitmap", bitmap.pixelsWide, bitmap.pixelsHigh,
+              "host_bounds", view.bounds, "host_flipped", view.isFlipped)
+    }
+
+    func reachFailedPage(_ direction: ReaderPageFailureDirection) async throws {
+        if direction == .previous {
+            _ = try await manuallyScrollToLateRows()
+            try await manuallyScrollToStart()
+        }
+        try await waitForReadCount(2)
+        _ = try await observedScrollGeometry(minimumContentHeight: 1)
+    }
+}
+
+extension BoundReaderIdentityHostTests {
+    @Test(arguments: ReaderPageFailureDirection.allCases)
+    func originalMountedReaderExposesAndRetriesFailedAdjacentPage(
+        direction: ReaderPageFailureDirection
+    ) async throws {
+        let fixture = try await OriginalReaderIdentityFixture.makeFailingPage(direction)
+        let host = NativeReaderIdentityHost(fixture: fixture)
+        defer { host.close() }
+        try await host.reachFailedPage(direction)
+
+        let before = try #require(fixture.session.snapshot(
+            for: fixture.selection, validatedSource: fixture.source))
+        let readsBefore = await fixture.counter.references
+        try host.capturePageFailurePresentation(direction)
+        let retryTargets = host.originalRenderedPageRetryTargets()
+        print("READER_NATIVE_PAGE_FAILURE", direction.rawValue,
+              "reads", readsBefore, "retained", before.sections.map(\.sectionRef),
+              "rows", before.sections.map { $0.segments.count },
+              "controls", host.describeOriginalControls())
+        #expect(readsBefore.count == 2)
+        #expect(before.sections.count == 1, "The already read source must survive the failed adjacent read")
+        #expect(before.sections[0].sectionRef.utf8.elementsEqual(fixture.source.canonicalRef.utf8))
+        #expect(retryTargets.count == 1,
+                "A real adjacent-page failure must expose an original native Retry action")
+        guard let retry = retryTargets.first else { return }
+
+        try host.pressOriginalPageRetry(retry)
+        try await host.waitForReadCount(3)
+        let afterGeometry = try await host.observedScrollGeometry()
+        let after = try #require(fixture.session.snapshot(
+            for: fixture.selection, validatedSource: fixture.source))
+        let readsAfter = await fixture.counter.references
+        try host.capturePageFailurePresentation(direction, stage: "after")
+        print("READER_NATIVE_PAGE_RETRY", direction.rawValue,
+              "reads", readsAfter, "retained", after.sections.map(\.sectionRef),
+              "rows", after.sections.map { $0.segments.count },
+              "content", afterGeometry.contentHeight, "offset", afterGeometry.offset,
+              "visible", after.viewport.sectionReference,
+              "remaining_controls", host.describeOriginalControls())
+        #expect(readsAfter.count == 3)
+        #expect(readsAfter[1].utf8.elementsEqual(readsAfter[2].utf8),
+                "Retry must re-enter the same original adjacent source")
+        #expect(after.sections.map(\.sectionRef) == ["Recovery Page 1", "Recovery Page 2"])
+        #expect(after.sections.allSatisfy { $0.resolvedSource?.editionID == fixture.source.editionID })
+        #expect(afterGeometry.contentHeight > afterGeometry.viewportHeight * 2)
+        #expect(host.originalRenderedPageRetryTargets().isEmpty, "A successful retry clears its failed-page action")
+        if direction == .previous {
+            #expect(after.viewport.sectionReference.utf8.elementsEqual(fixture.source.canonicalRef.utf8),
+                    "Prepending after Retry preserves the current source viewport")
+            #expect(after.viewport.segmentReference.utf8.elementsEqual(before.viewport.segmentReference.utf8),
+                    "Retry must retain the same original source row after removing its failure status")
+        }
+    }
+
+    @Test(arguments: ReaderPageFailureDirection.allCases)
+    func originalMountedReaderKeepsCancelledAdjacentReadSilent(
+        direction: ReaderPageFailureDirection
+    ) async throws {
+        let fixture = try await OriginalReaderIdentityFixture.makeFailingPage(direction, cancellation: true)
+        let host = NativeReaderIdentityHost(fixture: fixture)
+        defer { host.close() }
+        try await host.reachFailedPage(direction)
+        let retained = try #require(fixture.session.snapshot(
+            for: fixture.selection, validatedSource: fixture.source))
+        let reads = await fixture.counter.references
+        try host.capturePageFailurePresentation(direction, stage: "cancelled")
+        print("READER_NATIVE_PAGE_CANCELLATION", direction.rawValue,
+              "reads", reads, "retained", retained.sections.map(\.sectionRef),
+              "controls", host.describeOriginalControls(),
+              "rendered_retry_targets", host.originalRenderedPageRetryTargets().count)
+        #expect(reads.count == 2)
+        #expect(retained.sections.count == 1)
+        #expect(retained.sections[0].sectionRef.utf8.elementsEqual(fixture.source.canonicalRef.utf8))
+        #expect(host.originalRenderedPageRetryTargets().isEmpty,
+                "Provider-thrown cancellation must not expose the rendered page-failure action")
+    }
+}
+
 #endif

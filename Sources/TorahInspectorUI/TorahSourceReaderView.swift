@@ -126,6 +126,14 @@ private struct ReaderFallbackContentPreferenceKey: PreferenceKey {
     }
 }
 
+private struct ReaderPreviousFailureHeightPreferenceKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = max(value, nextValue())
+    }
+}
+
 private struct ReaderFallbackViewportPreferenceKey: PreferenceKey {
     static let defaultValue: CGFloat = 0
 
@@ -146,6 +154,10 @@ public struct TorahSourceReaderView: View {
     @State private var loadingPrevious = false
     @State private var loadingNext = false
     @State private var errorMessage: String?
+    @State private var previousPageError: String?
+    @State private var previousPageErrorID: UUID?
+    @State private var previousPageErrorHeight: CGFloat?
+    @State private var nextPageError: String?
     @State private var stateMachine = TorahReaderScrollStateMachine()
     @Environment(\.locale) private var locale
     @State private var viewportHeight: CGFloat = 1
@@ -154,6 +166,7 @@ public struct TorahSourceReaderView: View {
     @State private var documentLoads = TorahDocumentLoadLifetime()
 
     private static let maximumSectionWindow = 7
+    private static let readerSpacing: CGFloat = 18
 
     public init(
         selection: TorahInspectorSelection,
@@ -237,7 +250,7 @@ public struct TorahSourceReaderView: View {
     private var readerContent: some View {
         ScrollViewReader { proxy in
             if #available(iOS 18.0, macOS 15.0, *) {
-                readerScrollView
+                readerScrollView(proxy: proxy)
                     .onScrollGeometryChange(for: ScrollOffsetInfo.self) { geometry in
                         ScrollOffsetInfo(
                             offsetY: geometry.contentOffset.y,
@@ -256,7 +269,7 @@ public struct TorahSourceReaderView: View {
                         await restorePendingViewport(proxy: proxy, request: request)
                     }
             } else {
-                readerScrollView
+                readerScrollView(proxy: proxy)
                     .onPreferenceChange(SegmentFramePreferenceKey.self) { frames in
                         recordViewport(from: frames)
                     }
@@ -276,9 +289,28 @@ public struct TorahSourceReaderView: View {
         }
     }
 
-    private var readerScrollView: some View {
+    private func readerScrollView(proxy: ScrollViewProxy) -> some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 18) {
+            LazyVStack(alignment: .leading, spacing: Self.readerSpacing) {
+                if let previousPageError {
+                    let failureID = previousPageErrorID
+                    paginationFailure(previousPageError, retryID: "torah-reader-retry-previous") {
+                        retryPreviousPage(proxy: proxy)
+                    }
+                    .background {
+                        GeometryReader { geometry in
+                            Color.clear.preference(
+                                key: ReaderPreviousFailureHeightPreferenceKey.self,
+                                value: geometry.size.height
+                            )
+                        }
+                    }
+                    .onPreferenceChange(ReaderPreviousFailureHeightPreferenceKey.self) { height in
+                        guard let failureID, previousPageErrorID == failureID else { return }
+                        previousPageErrorHeight = height > 0 ? height : nil
+                    }
+                    .id(failureID)
+                }
                 if loadingPrevious { ProgressView().frame(maxWidth: .infinity) }
                 ForEach(sections, id: \.readerSectionIdentity) { section in
                     Section {
@@ -295,6 +327,11 @@ public struct TorahSourceReaderView: View {
                     }
                 }
                 if loadingNext { ProgressView().frame(maxWidth: .infinity) }
+                if let nextPageError {
+                    paginationFailure(nextPageError, retryID: "torah-reader-retry-next") {
+                        retryNextPage(proxy: proxy)
+                    }
+                }
             }
             .padding()
             .background {
@@ -382,6 +419,51 @@ public struct TorahSourceReaderView: View {
         .onDrag { transfer.itemProvider }
     }
 
+    private func paginationFailure(
+        _ message: String, retryID: String, retry: @escaping () -> Void
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label(message, systemImage: "exclamationmark.triangle")
+                .font(.callout)
+                .foregroundStyle(theme.secondaryText)
+            Button(TorahStrings.text("Retry", locale: locale), action: retry)
+                .accessibilityIdentifier(retryID)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func retryPreviousPage(proxy: ScrollViewProxy) {
+        guard let request = documentLoads.request(for: selection.id) else { return }
+        let retryViewport = session.viewportForPagination(for: selection, mountedSections: sections).map { viewport in
+            let relativePosition: Double
+            if previousPageErrorID != nil, let previousPageErrorHeight {
+                // The transient failure row disappears at retry. Its measured
+                // height must not become part of the retained source-row anchor.
+                let removedFraction = Double(
+                    (previousPageErrorHeight + Self.readerSpacing) / max(viewportHeight, 1)
+                )
+                relativePosition = max(0, viewport.relativePosition - removedFraction)
+            } else {
+                // Without a current measurement, retain the validated source
+                // row at the top instead of restoring an inflated status offset.
+                relativePosition = 0
+            }
+            return TorahReaderViewport(
+                providerID: viewport.providerID,
+                sectionReference: viewport.sectionReference,
+                segmentReference: viewport.segmentReference,
+                relativePosition: relativePosition,
+                loadedSectionReferences: viewport.loadedSectionReferences
+            )
+        }
+        Task { await loadPrevious(proxy: proxy, request: request, retryViewport: retryViewport) }
+    }
+
+    private func retryNextPage(proxy: ScrollViewProxy) {
+        guard let request = documentLoads.request(for: selection.id) else { return }
+        Task { await loadNext(proxy: proxy, request: request) }
+    }
+
     private func handleScrollChange(_ info: ScrollOffsetInfo, proxy: ScrollViewProxy) {
         guard let request = documentLoads.request(for: selection.id) else { return }
         let decision = stateMachine.onScrollOffsetChanged(
@@ -421,6 +503,10 @@ public struct TorahSourceReaderView: View {
         stateMachine = TorahReaderScrollStateMachine()
         isLoading = true
         errorMessage = nil
+        previousPageError = nil
+        previousPageErrorID = nil
+        previousPageErrorHeight = nil
+        nextPageError = nil
         defer { if documentLoads.isCurrent(request) { isLoading = false } }
         do {
             // A bound source re-enters its original provider before restoring
@@ -473,12 +559,18 @@ public struct TorahSourceReaderView: View {
         }
     }
 
-    private func loadPrevious(proxy: ScrollViewProxy, request: TorahDocumentLoadLifetime.Request) async {
+    private func loadPrevious(
+        proxy: ScrollViewProxy, request: TorahDocumentLoadLifetime.Request,
+        retryViewport: TorahReaderViewport? = nil
+    ) async {
         guard documentLoads.isCurrent(request), !Task.isCancelled,
               !loadingPrevious, let reference = sections.first?.previousSectionRef else { return }
+        previousPageError = nil
+        previousPageErrorID = nil
+        previousPageErrorHeight = nil
         loadingPrevious = true
         defer { if documentLoads.isCurrent(request) { loadingPrevious = false } }
-        let anchorViewport = session.viewportForPagination(for: selection, mountedSections: sections)
+        let anchorViewport = retryViewport ?? session.viewportForPagination(for: selection, mountedSections: sections)
         let continuation = sections.first?.resolvedSource.map { TorahInspectorSelection(source: $0) } ?? selection
         do {
             let document = try await documentLoads.load(for: request) {
@@ -506,12 +598,18 @@ public struct TorahSourceReaderView: View {
         } catch {
             guard documentLoads.isCurrent(request), !Task.isCancelled else { return }
             stateMachine.onPreviousLoadFailed()
+            if !(error is CancellationError) {
+                previousPageErrorID = UUID()
+                previousPageErrorHeight = nil
+                previousPageError = TorahStrings.message(for: error, locale: locale)
+            }
         }
     }
 
     private func loadNext(proxy: ScrollViewProxy? = nil, request: TorahDocumentLoadLifetime.Request) async {
         guard documentLoads.isCurrent(request), !Task.isCancelled,
               !loadingNext, let reference = sections.last?.nextSectionRef else { return }
+        nextPageError = nil
         loadingNext = true
         defer { if documentLoads.isCurrent(request) { loadingNext = false } }
         let anchorViewport = session.viewportForPagination(for: selection, mountedSections: sections)
@@ -542,6 +640,9 @@ public struct TorahSourceReaderView: View {
         } catch {
             guard documentLoads.isCurrent(request), !Task.isCancelled else { return }
             stateMachine.onNextLoadFailed()
+            if !(error is CancellationError) {
+                nextPageError = TorahStrings.message(for: error, locale: locale)
+            }
         }
     }
 
