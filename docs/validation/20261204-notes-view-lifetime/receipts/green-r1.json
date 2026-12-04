@@ -1,0 +1,37 @@
+{
+  "base": "6316c2ddd89c98a363508df3c1723c93f9bea25f",
+  "changed_sources": [],
+  "child_pid": 82355,
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/source",
+    "--scratch-path",
+    "/Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/.build",
+    "--jobs",
+    "2",
+    "--filter",
+    "NotesPanelHostTests"
+  ],
+  "ended_at": 1796358870.21749,
+  "expected_case_invocations": 4,
+  "expected_methods": 3,
+  "free_bytes": 66871705600,
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "log_sha256": "ec275ce8d5730c4a4c52c851977288996d6c65051b8777efd6d1b47723846c5b",
+  "phase": "green-r1",
+  "production_sha256": "761a7a7e356df4b9c00cde9db5ced8bf208bb694e7400123250a339bc68989dd",
+  "required_summary_present": true,
+  "source_files": 429,
+  "source_unchanged": true,
+  "started_at": 1796358855.669843,
+  "swift_returncode": 0,
+  "test_sha256": "b36ccb700e4fd46755b6621301649996e46dd22ea19898c48504d8a4bb6f7266",
+  "toolchain": {
+    "macos": "27.0",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "xcode": "Xcode 27.0\nBuild version 27A266a"
+  },
+  "validation_returncode": 0
+}

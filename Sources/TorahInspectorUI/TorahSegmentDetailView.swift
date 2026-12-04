@@ -222,7 +222,13 @@ public struct TorahSegmentDetailView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: .torahInspectorNotesDidChange)) { _ in
             if selectedTool == .notes {
-                Task { @MainActor in await loadNotes(force: true) }
+                // Capture admission before the task queues. A callback from a
+                // retired detail must not reactivate that detail's Notes load.
+                guard let lifetime = expandedSourceLoads.request(for: focus.id) else { return }
+                Task { @MainActor in
+                    guard expandedSourceLoads.isCurrent(lifetime) else { return }
+                    await loadNotes(force: true, admittedLifetime: lifetime)
+                }
             } else {
                 navigationLifetime.contentWillChange()
                 notesState.reset()
@@ -964,7 +970,7 @@ public struct TorahSegmentDetailView: View {
         if loadingNotes {
             loadingRow
         } else if let notesError {
-            retryCard(notesError, allowsRetry: notesAllowsRetry) { Task { await refreshNotes() } }
+            retryCard(notesError, allowsRetry: notesAllowsRetry) { notesDidChange() }
         } else if notes.isEmpty {
             emptyRow(TorahStrings.text("No notes", locale: locale))
         } else {
@@ -1311,21 +1317,34 @@ public struct TorahSegmentDetailView: View {
     }
 
     @MainActor
-    private func loadNotes(force: Bool = false) async {
+    private func loadNotes(
+        force: Bool = false,
+        admittedLifetime: TorahDocumentLoadLifetime.Request? = nil
+    ) async {
+        guard !Task.isCancelled,
+              let lifetime = admittedLifetime ?? expandedSourceLoads.request(for: focus.id),
+              expandedSourceLoads.isCurrent(lifetime) else { return }
         if !force, case .loaded = notesState { return }
         navigationLifetime.contentWillChange()
         let request = notesState.begin(focusID: focus.id)
         notesAllowsRetry = true
         do {
-            let fetched = try await repository.notes(for: selection)
+            let fetched = try await expandedSourceLoads.load(for: lifetime) {
+                try await repository.notes(for: selection)
+            }
             try Task.checkCancellation()
+            guard expandedSourceLoads.isCurrent(lifetime),
+                  loadedFocusID == request.focusID else { return }
             originalContentWillPublish(notesState, request: request)
             notesState.publish(fetched, for: request)
         } catch is CancellationError {
+            guard expandedSourceLoads.isCurrent(lifetime),
+                  loadedFocusID == request.focusID else { return }
             originalContentWillPublish(notesState, request: request)
             notesState.cancel(request)
         } catch {
-            guard !Task.isCancelled, loadedFocusID == request.focusID,
+            guard !Task.isCancelled, expandedSourceLoads.isCurrent(lifetime),
+                  loadedFocusID == request.focusID,
                   case .loading(let current, _) = notesState,
                   current == request else { return }
             originalContentWillPublish(notesState, request: request)
@@ -1338,16 +1357,12 @@ public struct TorahSegmentDetailView: View {
         }
     }
 
-    @MainActor
-    private func refreshNotes() async {
-        repository.invalidateNotes(for: selection)
-        await loadNotes(force: true)
-    }
-
     private func notesDidChange() {
         Task { @MainActor in
+            // The mutation still invalidates the original repository even if
+            // its initiating detail has retired. Its existing notification
+            // refreshes the currently mounted focus, rather than this old view.
             repository.invalidateNotes(for: selection)
-            await loadNotes(force: true)
         }
     }
 

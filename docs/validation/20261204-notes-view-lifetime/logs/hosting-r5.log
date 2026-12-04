@@ -1,0 +1,21 @@
+Exact original full Package.swift graph; native NotesPanelHostTests only.
+Building for debugging...
+[2 / 4] TorahInspectorUITests-product
+[4 / 6] TorahInspectorUITests-product
+[10 / 11] TorahInspectorUITests-product
+Build complete! (1,80 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original native Notes panel refresh ownership" started.
+◇ Test currentNativeNoteActionRefreshesTheOriginalPanel() started.
+NOTES_HOST_TIMEOUT original native note button Genesis 1:1 reads ["Genesis 1:1": 1] visible true frame (0.0, 0.0, 680.0, 760.0)
+NOTES_HOST_CHILDREN []
+NOTES_NATIVE_VIEWS [["SwiftUI.NSHostingView<TorahInspectorUITests.(unknown context at $1060e87ac).OriginalNotesPanelFixtureView>", "(0.0, 0.0, 680.0, 760.0)", "", "nil"], ["SwiftUI.AppKitPlatformViewHost<SwiftUI.(unknown context at $1bcca5818).PlatformViewRepresentableAdaptor<SwiftUI.(unknown context at $1bccc8b48).SystemSegmentedControl>>", "(212.0, 129.0, 336.0, 24.0)", "", "nil"], ["SwiftUI.SwiftUISegmentedControl", "(0.0, 0.0, 336.0, 24.0)", "", "nil"], ["AppKit._NSCoreHostingView<AppKit.AppKitSegmentedControl>", "(0.0, 0.0, 336.0, 24.0)", "", "nil"], ["SwiftUI.HostingScrollView.PlatformContainer", "(0.0, 168.0, 680.0, 592.0)", "", "nil"], ["SwiftUI.HostingScrollView", "(0.0, 0.0, 680.0, 592.0)", "", "nil"], ["SwiftUI.HostingClipView", "(0.0, 0.0, 680.0, 592.0)", "", "nil"], ["SwiftUI.(unknown context at $1bccce6b8).DocumentView", "(0.0, 0.0, 680.0, 106.0)", "", "nil"], ["SwiftUI.HostingScrollView.PlatformGroupContainer", "(0.0, 0.0, 680.0, 106.0)", "", "nil"], ["SwiftUI._NSGraphicsView", "(14.0, 14.0, 652.0, 78.0)", "", "nil"], ["SwiftUI.(unknown context at $1bcc96584)._FocusRingView", "(0.0, 0.0, 652.0, 78.0)", "", "nil"], ["SwiftUI.AppKitPlatformViewHost<SwiftUI.(unknown context at $1bcca5818).PlatformViewRepresentableAdaptor<SwiftUI.AppKitProgressView>>", "(324.0, 38.0, 32.0, 32.0)", "", "nil"], ["NSProgressIndicator", "(0.0, 0.0, 32.0, 32.0)", "", "nil"], ["NSScroller", "(0.0, 0.0, 0.0, 100.0)", "", "nil"]]
+NOTES_HOST_ELEMENTS [["Optional(__C.NSAccessibilityRole(_rawValue: AXGroup))", "nil"]]
+✘ Test currentNativeNoteActionRefreshesTheOriginalPanel() recorded an issue at NotesPanelHostTests.swift:159:6: Caught error: .timedOut("original native note button Genesis 1:1")
+✘ Test currentNativeNoteActionRefreshesTheOriginalPanel() failed after 6.275 seconds with 1 issue.
+✘ Suite "Original native Notes panel refresh ownership" failed after 6.275 seconds with 1 issue.
+✘ Test run with 1 test in 1 suite failed after 6.275 seconds with 1 issue.
+Note: Some test targets reported failures:
+  - TorahInspectorUITests (Swift Testing)
