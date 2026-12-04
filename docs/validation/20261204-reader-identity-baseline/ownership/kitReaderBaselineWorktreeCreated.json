@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_2df8352ff50d4f9fa145432422551523/script.py"
+  ],
+  "output": "{\"at\": \"2026-12-04T06:13:16.618349+00:00\", \"root\": \"/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-reader-identity-baseline-20261204\", \"branch\": \"pinkha/completion-reader-identity-baseline-20261204\", \"head\": \"10cd5ed06d316b7e45935cbfd7bf2044947c24d5\", \"status\": \"\"}",
+  "duration": 0.57,
+  "returncode": 0
+}

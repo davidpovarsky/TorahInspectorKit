@@ -74,3 +74,11 @@ Example:
 ## Archive
 
 Older completed/superseded items that still have historical value.
+
+
+## 2026-12-04 — Original mounted reader restoration baseline (test only)
+
+- PINKHA-COMPLETION-PRO / torah_integration, Asana1221156949056505; isolated branch pinkha/completion-reader-identity-baseline-20261204, base10cd5ed0.
+- Actual original native reader100rows: R1 ordinary and equivalent-Latin initial late-row restoration both FAIL; R2 native scroll recordsrow72, reopen revalidates source then returnsrow1. Two new methods/three invocations executed, zero PASS claims; all506 inputs stable.
+- No production source change, public identity change, producer/adoption pin move or old-suite replay. Originalfc4 missing-checkout custody is unresolved; no release inferred.
+- Literal failures, exact manifests, native route, failed-guard history and an un-applied review candidate: [baseline evidence](docs/validation/20261204-reader-identity-baseline/README.md). Full App/device gates stay open.
