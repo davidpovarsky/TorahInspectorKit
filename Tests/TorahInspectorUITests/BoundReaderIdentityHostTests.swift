@@ -20,9 +20,31 @@ enum ReaderIdentityFixtureKind: String, CaseIterable, Sendable {
     }
 }
 
+enum ReaderSectionIdentityFixtureKind: String, CaseIterable, Sendable {
+    case ordinaryBound
+    case equivalentBound
+    case equivalentUnbound
+
+    var isBound: Bool { self != .equivalentUnbound }
+
+    var references: (initial: String, next: String) {
+        switch self {
+        case .ordinaryBound:
+            return ("Native Page 1", "Native Page 2")
+        case .equivalentBound, .equivalentUnbound:
+            return ("Caf\u{00E9} Page", "Cafe\u{0301} Page")
+        }
+    }
+}
+
 private actor ReaderIdentityReadCounter {
     private(set) var count = 0
-    func didRead() { count += 1 }
+    private(set) var references: [String] = []
+
+    func didRead(reference: String? = nil) {
+        count += 1
+        if let reference { references.append(reference) }
+    }
 }
 
 @MainActor
@@ -93,6 +115,72 @@ private struct OriginalReaderIdentityFixture {
             session: TorahReaderSessionState(), counter: counter
         )
     }
+
+    static func makePaginated(_ kind: ReaderSectionIdentityFixtureKind, loadingPrevious: Bool = false) async throws -> Self {
+        let pair = kind.references
+        let sources = [pair.initial, pair.next].map { reference in
+            TorahSourceReference(
+                providerID: "native-reader-pages", stableBookID: "fixture/pages",
+                editionID: "original-edition", profileID: "native-component-fixture",
+                generationID: "generation-1", canonicalRef: reference
+            )
+        }
+        let documents = sources.enumerated().map { page, source in
+            TorahTextDocument(
+                providerID: source.providerID, requestedRef: source.canonicalRef,
+                canonicalRef: source.canonicalRef, sectionRef: source.canonicalRef,
+                segments: (0..<(page == 0 && !loadingPrevious ? 1 : 100)).map { row in
+                    TorahTextSegment(
+                        canonicalRef: "\(source.canonicalRef):\(row + 1)",
+                        text: "Original page \(page + 1), row \(row + 1) — מקור עברי",
+                        ordinal: row
+                    )
+                },
+                previousSectionRef: loadingPrevious && page == 1 ? pair.initial : nil,
+                nextSectionRef: !loadingPrevious && page == 0 ? pair.next : nil,
+                version: .init(language: "he", versionTitle: "Native fixture edition",
+                               license: "fixture-license", direction: "rtl")
+            )
+        }
+        let counter = ReaderIdentityReadCounter()
+        let registry = TorahProviderRegistry()
+        try await registry.register(.init(
+            descriptor: .init(
+                id: sources[0].providerID, displayName: "Original adjacent-page fixture",
+                connectivity: .local, capabilities: [.text],
+                attribution: .init(title: "Fixture")
+            ),
+            read: { request in
+                await counter.didRead(reference: request.reference)
+                // A String-keyed dictionary would collapse the very addresses
+                // whose original consumer behavior this fixture observes.
+                guard let index = sources.firstIndex(where: {
+                    $0.canonicalRef.utf8.elementsEqual(request.reference.utf8)
+                }) else { throw TorahError.noText }
+                return .init(source: sources[index], document: documents[index])
+            }
+        ))
+        let currentSource = sources[loadingPrevious ? 1 : 0]
+        let selection = TorahInspectorSelection(
+            providerID: currentSource.providerID, canonicalRef: currentSource.canonicalRef,
+            expectedSource: kind.isBound ? currentSource : nil
+        )
+        return Self(
+            source: currentSource, selection: selection,
+            repository: TorahInspectorRepository(
+                textFetcher: { reference, _ in
+                    guard !kind.isBound else { throw TorahError.noText }
+                    await counter.didRead(reference: reference)
+                    guard let document = documents.first(where: {
+                        $0.canonicalRef.utf8.elementsEqual(reference.utf8)
+                    }) else { throw TorahError.noText }
+                    return document
+                },
+                sourceRegistry: registry
+            ),
+            session: TorahReaderSessionState(), counter: counter
+        )
+    }
 }
 
 /// The wrapper only provides the normal navigation container. Rows, geometry,
@@ -152,6 +240,19 @@ private final class NativeReaderIdentityHost {
     }
 
 
+    func manuallyScrollToStart() async throws {
+        let scroll = try #require(scrollView)
+        let document = try #require(scroll.documentView)
+        let clip = scroll.contentView
+        let y = document.isFlipped ? document.bounds.minY : document.bounds.maxY - clip.bounds.height
+        clip.scroll(to: NSPoint(x: clip.bounds.minX, y: y))
+        scroll.reflectScrolledClipView(clip)
+        for _ in 0..<12 {
+            serviceNativeEvents()
+            await Task.yield()
+        }
+    }
+
     func manuallyScrollToLateRows() async throws -> (offset: CGFloat, contentHeight: CGFloat, viewportHeight: CGFloat) {
         _ = try await observedScrollGeometry()
         let scroll = try #require(scrollView)
@@ -166,9 +267,20 @@ private final class NativeReaderIdentityHost {
         return try await observedScrollGeometry()
     }
 
-    func observedScrollGeometry() async throws -> (offset: CGFloat, contentHeight: CGFloat, viewportHeight: CGFloat) {
+    func waitForReadCount(_ minimumReads: Int) async throws {
         let deadline = ContinuousClock.now.advanced(by: .seconds(6))
-        while scrollView?.documentView?.bounds.height ?? 0 < 1500 {
+        while await fixture.counter.count < minimumReads {
+            guard ContinuousClock.now < deadline else {
+                throw ReaderIdentityHostFailure.providerReadUnavailable
+            }
+            serviceNativeEvents()
+            try await Task.sleep(for: .milliseconds(10))
+        }
+    }
+
+    func observedScrollGeometry(minimumContentHeight: CGFloat = 1500) async throws -> (offset: CGFloat, contentHeight: CGFloat, viewportHeight: CGFloat) {
+        let deadline = ContinuousClock.now.advanced(by: .seconds(6))
+        while scrollView?.documentView?.bounds.height ?? 0 < minimumContentHeight {
             guard ContinuousClock.now < deadline else {
                 print("READER_NATIVE_TIMEOUT", nativeViews(view).prefix(30).map {
                     [String(reflecting: type(of: $0)), String(describing: $0.frame)]
@@ -192,11 +304,105 @@ private final class NativeReaderIdentityHost {
     }
 }
 
-private enum ReaderIdentityHostFailure: Error { case mountedScrollUnavailable }
+private enum ReaderIdentityHostFailure: Error { case mountedScrollUnavailable, providerReadUnavailable }
 
 @Suite("Original native reader identity baseline", .serialized, .timeLimit(.minutes(1)))
 @MainActor
 struct BoundReaderIdentityHostTests {
+    @Test(arguments: ReaderSectionIdentityFixtureKind.allCases)
+    func originalMountedReaderRetainsDistinctBoundAdjacentSections(
+        kind: ReaderSectionIdentityFixtureKind
+    ) async throws {
+        let fixture = try await OriginalReaderIdentityFixture.makePaginated(kind)
+        let pair = kind.references
+        if kind != .ordinaryBound {
+            try #require(pair.initial == pair.next)
+            try #require(!pair.initial.utf8.elementsEqual(pair.next.utf8))
+        }
+        let host = NativeReaderIdentityHost(fixture: fixture)
+        defer { host.close() }
+        try await host.waitForReadCount(kind.isBound ? 2 : 1)
+        let geometry = try await host.observedScrollGeometry(minimumContentHeight: 1)
+        let snapshot = try #require(fixture.session.snapshot(
+            for: fixture.selection, validatedSource: kind.isBound ? fixture.source : nil))
+        let references = await fixture.counter.references
+        print("READER_NATIVE_ADJACENT_SECTION", kind.rawValue,
+              "request_utf8", references.map { Array($0.utf8) },
+              "section_utf8", snapshot.sections.map { Array($0.sectionRef.utf8) },
+              "rows", snapshot.sections.map { $0.segments.count },
+              "content", geometry.contentHeight, "viewport", geometry.viewportHeight)
+        if kind.isBound {
+            #expect(references.count == 2)
+            #expect(references.first?.utf8.elementsEqual(pair.initial.utf8) == true)
+            #expect(references.last?.utf8.elementsEqual(pair.next.utf8) == true)
+            #expect(snapshot.sections.count == 2,
+                    "An actually read distinct bound adjacent section must remain in the original reader")
+            #expect(snapshot.sections.last?.sectionRef.utf8.elementsEqual(pair.next.utf8) == true)
+            #expect(snapshot.sections.last?.resolvedSource?.canonicalRef.utf8.elementsEqual(pair.next.utf8) == true)
+            #expect(geometry.contentHeight > geometry.viewportHeight * 2,
+                    "The original native scroll document must render the appended hundred-row section")
+            if snapshot.sections.count == 2 && geometry.contentHeight > geometry.viewportHeight * 2 {
+                let scrolled = try await host.manuallyScrollToLateRows()
+                let late = try #require(fixture.session.snapshot(
+                    for: fixture.selection, validatedSource: fixture.source))
+                print("READER_NATIVE_ADJACENT_VISIBLE", kind.rawValue,
+                      "offset", scrolled.offset,
+                      "visible_section_utf8", Array(late.viewport.sectionReference.utf8))
+                #expect(late.viewport.sectionReference.utf8.elementsEqual(pair.next.utf8),
+                        "Actual native scrolling must publish the distinct next section's original identity")
+            }
+        } else {
+            #expect(!fixture.selection.requiresExactSource)
+            #expect(snapshot.sections.count == 1,
+                    "Legacy unbound normalized aliases retain their original duplicate behavior")
+            #expect(snapshot.sections.first?.resolvedSource == nil)
+            #expect(references.count == 1,
+                    "The existing legacy normalized document cache remains in use")
+        }
+    }
+
+    @Test(arguments: ReaderSectionIdentityFixtureKind.allCases)
+    func originalMountedReaderPrependsDistinctBoundAdjacentSections(
+        kind: ReaderSectionIdentityFixtureKind
+    ) async throws {
+        let fixture = try await OriginalReaderIdentityFixture.makePaginated(kind, loadingPrevious: true)
+        let pair = kind.references
+        let host = NativeReaderIdentityHost(fixture: fixture)
+        defer { host.close() }
+        let initialGeometry = try await host.observedScrollGeometry()
+        _ = try await host.manuallyScrollToLateRows()
+        try await host.manuallyScrollToStart()
+        try await host.waitForReadCount(kind.isBound ? 2 : 1)
+        let geometry = try await host.observedScrollGeometry(minimumContentHeight: 1)
+        let snapshot = try #require(fixture.session.snapshot(
+            for: fixture.selection, validatedSource: kind.isBound ? fixture.source : nil))
+        let references = await fixture.counter.references
+        print("READER_NATIVE_PREVIOUS_SECTION", kind.rawValue,
+              "request_utf8", references.map { Array($0.utf8) },
+              "section_utf8", snapshot.sections.map { Array($0.sectionRef.utf8) },
+              "rows", snapshot.sections.map { $0.segments.count },
+              "before_content", initialGeometry.contentHeight, "content", geometry.contentHeight,
+              "offset", geometry.offset, "visible_section_utf8", Array(snapshot.viewport.sectionReference.utf8))
+        if kind.isBound {
+            #expect(references.count == 2)
+            #expect(references.first?.utf8.elementsEqual(pair.next.utf8) == true)
+            #expect(references.last?.utf8.elementsEqual(pair.initial.utf8) == true)
+            #expect(snapshot.sections.count == 2,
+                    "A distinct bound previous section must survive its actual native scroll-triggered read")
+            #expect(snapshot.sections.first?.sectionRef.utf8.elementsEqual(pair.initial.utf8) == true)
+            #expect(snapshot.sections.first?.resolvedSource?.canonicalRef.utf8.elementsEqual(pair.initial.utf8) == true)
+            #expect(geometry.contentHeight > initialGeometry.contentHeight * 1.6,
+                    "The original native document must include both hundred-row sections")
+            #expect(snapshot.viewport.sectionReference.utf8.elementsEqual(pair.next.utf8),
+                    "Prepending preserves the original currently read section's viewport")
+        } else {
+            #expect(snapshot.sections.count == 1)
+            #expect(snapshot.sections.first?.resolvedSource == nil)
+            #expect(references.count == 1,
+                    "The existing legacy normalized document cache remains in use")
+        }
+    }
+
     @Test(arguments: ReaderIdentityFixtureKind.allCases)
     func actualOriginalReaderRestoresTheRequestedLateRow(kind: ReaderIdentityFixtureKind) async throws {
         let fixture = try await OriginalReaderIdentityFixture.make(kind)

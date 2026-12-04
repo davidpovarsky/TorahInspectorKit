@@ -1,0 +1,14 @@
+{
+  "content": [
+    {
+      "text": "Process started with PID 42268 (shell: powershell)\nInitial output:\n{\"at\": \"2026-12-04T07:27:29.267789+00:00\", \"original_thread\": \"01a238fb-f960-7a33-91ef-86bedb32fbbf\", \"turns\": [{\"thread_id\": \"01a238fb-f960-7a33-91ef-86bedb32fbbf\", \"turn_id\": \"01a23b96-6cb8-7591-8c0b-2cca56baab3f\", \"status\": \"completed\", \"started_at\": 1796296044, \"completed_at\": 1796296817, \"rollout_ordinal\": 868}, {\"thread_id\": \"01a238fb-f960-7a33-91ef-86bedb32fbbf\", \"turn_id\": \"01a23b90-3ca4-7c23-a4e8-80b29576c13d\", \"status\": \"completed\", \"started_at\": 1796295638, \"completed_at\": 1796296028, \"rollout_ordinal\": 671}]}\r\n\n✅ Process 42268 has finished execution",
+      "type": "text"
+    },
+    {
+      "text": "\n[executed on device: david_and_goldy (716fa3ba-b863-4996-9856-fd5b54653fe5)]",
+      "type": "text"
+    }
+  ],
+  "isError": false,
+  "structuredContent": null
+}

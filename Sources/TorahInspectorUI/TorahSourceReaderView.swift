@@ -90,6 +90,17 @@ private struct ReaderSegmentItem: Identifiable {
     }
 }
 
+private enum ReaderSectionIdentity: Hashable, Sendable {
+    case bound([UInt8])
+    case legacy(String)
+}
+
+private extension TorahTextDocument {
+    var readerSectionIdentity: ReaderSectionIdentity {
+        resolvedSource == nil ? .legacy(id) : .bound(Array(id.utf8))
+    }
+}
+
 private struct SegmentFramePreferenceKey: PreferenceKey {
     static let defaultValue: [ReaderSegmentIdentity: CGRect] = [:]
     static func reduce(
@@ -269,7 +280,7 @@ public struct TorahSourceReaderView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 18) {
                 if loadingPrevious { ProgressView().frame(maxWidth: .infinity) }
-                ForEach(sections) { section in
+                ForEach(sections, id: \.readerSectionIdentity) { section in
                     Section {
                         ForEach(section.segments.map { ReaderSegmentItem($0, in: section) }) { item in
                             segmentRow(item.segment, in: section).id(item.id)
@@ -474,7 +485,11 @@ public struct TorahSourceReaderView: View {
                 try await repository.document(for: reference, continuing: continuation)
             }
             guard documentLoads.isCurrent(request), !Task.isCancelled else { return }
-            guard !sections.contains(where: { $0.sectionRef == document.sectionRef }) else {
+            guard !sections.contains(where: {
+                document.resolvedSource != nil
+                    ? $0.sectionRef.utf8.elementsEqual(document.sectionRef.utf8)
+                    : $0.sectionRef == document.sectionRef
+            }) else {
                 stateMachine.onPreviousLoadCompleted()
                 stateMachine.onAnchorRestorationCompleted()
                 return
@@ -506,7 +521,11 @@ public struct TorahSourceReaderView: View {
                 try await repository.document(for: reference, continuing: continuation)
             }
             guard documentLoads.isCurrent(request), !Task.isCancelled else { return }
-            guard !sections.contains(where: { $0.sectionRef == document.sectionRef }) else {
+            guard !sections.contains(where: {
+                document.resolvedSource != nil
+                    ? $0.sectionRef.utf8.elementsEqual(document.sectionRef.utf8)
+                    : $0.sectionRef == document.sectionRef
+            }) else {
                 stateMachine.onNextLoadCompleted()
                 return
             }

@@ -1,0 +1,98 @@
+Exact original full Package.swift graph; native two newly affected adjacent-section methods only; no accepted method replay.
+Building for debugging...
+[Using on-disk description]
+[2 / 6] TorahInspectorUI
+[3 / 7] TorahInspectorUI
+[8 / 13] TorahInspectorUI
+[11 / 17] TorahInspectorUI
+[12 / 17] TorahInspectorUI
+[14 / 18] TorahInspectorUI
+[15 / 18] TorahInspectorUITests-product
+[18 / 29] TorahInspectorUITests-product
+[19 / 29] TorahInspectorUITests-product
+[20 / 29] TorahInspectorUITests-product
+[22 / 29] TorahInspectorUITests-product
+[23 / 29] TorahInspectorUITests-product
+/Users/m1/builds/TorahInspectorKit-completion-reader-section-identity-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:94:21: [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m92 |[0;0m             #expect(true)
+ [0;36m93 |[0;0m         case .relationships, .segmentRelationships:
+ [0;36m94 |[0;0m             #expect([4;39mfalse[0;0m)
+    [0;36m|[0;0m                     `- [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m95 |[0;0m         }
+ [0;36m96 |[0;0m         switch modeRelationships {
+ [0;36m97 |[0;0m         case .relationships:
+ [0;36m98 |[0;0m             #expect([4;39mtrue[0;0m)
+    [0;36m|[0;0m                     `- [1;39mnote: [1;39m'#expect(_:_:)' will always pass here; use 'Bool(true)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m99 |[0;0m         case .sourceReader, .segmentRelationships:
+[0;36m100 |[0;0m             #expect(false)
+
+/Users/m1/builds/TorahInspectorKit-completion-reader-section-identity-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:100:21: [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m98 |[0;0m             #expect(true)
+ [0;36m99 |[0;0m         case .sourceReader, .segmentRelationships:
+[0;36m100 |[0;0m             #expect([4;39mfalse[0;0m)
+    [0;36m|[0;0m                     `- [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+[0;36m101 |[0;0m         }
+[0;36m102 |[0;0m     }
+
+/Users/m1/builds/TorahInspectorKit-completion-reader-section-identity-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:90:16: [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m88 |[0;0m         let modeDefault = TorahInspectorEntryMode.sourceReader
+ [0;36m89 |[0;0m         let modeRelationships = TorahInspectorEntryMode.relationships
+ [0;36m90 |[0;0m         switch modeDefault {
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m91 |[0;0m         case .sourceReader:
+ [0;36m92 |[0;0m             #expect(true)
+ [0;36m93 |[0;0m         case .relationships, .segmentRelationships:
+ [0;36m94 |[0;0m             [4;39m#expect(false)[0;0m
+    [0;36m|[0;0m             `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkValue(false,expression: .__fromSyntaxNode("false"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                      `- [1;39mnote: [1;39mwill never be executed[0;0m
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+ [0;36m95 |[0;0m         }
+ [0;36m96 |[0;0m         switch modeRelationships {
+
+/Users/m1/builds/TorahInspectorKit-completion-reader-section-identity-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:96:16: [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m94 |[0;0m             #expect(false)
+ [0;36m95 |[0;0m         }
+ [0;36m96 |[0;0m         switch modeRelationships {
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m97 |[0;0m         case .relationships:
+ [0;36m98 |[0;0m             #expect(true)
+ [0;36m99 |[0;0m         case .sourceReader, .segmentRelationships:
+[0;36m100 |[0;0m             [4;39m#expect(false)[0;0m
+    [0;36m|[0;0m             `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkValue(false,expression: .__fromSyntaxNode("false"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                      `- [1;39mnote: [1;39mwill never be executed[0;0m
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+[0;36m101 |[0;0m         }
+[0;36m102 |[0;0m     }
+[25 / 29] TorahInspectorUITests-product
+[26 / 29] TorahInspectorUITests-product
+[28 / 29] TorahInspectorUITests-product
+[33 / 33] TorahInspectorUI-product
+Build complete! (16,37 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original native reader identity baseline" started.
+◇ Test originalMountedReaderRetainsDistinctBoundAdjacentSections(kind:) started.
+◇ Test case passing 1 argument kind → .ordinaryBound to originalMountedReaderRetainsDistinctBoundAdjacentSections(kind:) started.
+READER_NATIVE_ADJACENT_SECTION ordinaryBound request_utf8 [[78, 97, 116, 105, 118, 101, 32, 80, 97, 103, 101, 32, 49], [78, 97, 116, 105, 118, 101, 32, 80, 97, 103, 101, 32, 50]] section_utf8 [[78, 97, 116, 105, 118, 101, 32, 80, 97, 103, 101, 32, 49], [78, 97, 116, 105, 118, 101, 32, 80, 97, 103, 101, 32, 50]] rows [1, 100] content 5144.0 viewport 760.0
+READER_NATIVE_ADJACENT_VISIBLE ordinaryBound offset 3703.68 visible_section_utf8 [78, 97, 116, 105, 118, 101, 32, 80, 97, 103, 101, 32, 50]
+◇ Test case passing 1 argument kind → .equivalentBound to originalMountedReaderRetainsDistinctBoundAdjacentSections(kind:) started.
+READER_NATIVE_ADJACENT_SECTION equivalentBound request_utf8 [[67, 97, 102, 195, 169, 32, 80, 97, 103, 101], [67, 97, 102, 101, 204, 129, 32, 80, 97, 103, 101]] section_utf8 [[67, 97, 102, 195, 169, 32, 80, 97, 103, 101], [67, 97, 102, 101, 204, 129, 32, 80, 97, 103, 101]] rows [1, 100] content 5144.0 viewport 760.0
+READER_NATIVE_ADJACENT_VISIBLE equivalentBound offset 3703.68 visible_section_utf8 [67, 97, 102, 101, 204, 129, 32, 80, 97, 103, 101]
+◇ Test case passing 1 argument kind → .equivalentUnbound to originalMountedReaderRetainsDistinctBoundAdjacentSections(kind:) started.
+READER_NATIVE_ADJACENT_SECTION equivalentUnbound request_utf8 [[67, 97, 102, 195, 169, 32, 80, 97, 103, 101]] section_utf8 [[67, 97, 102, 195, 169, 32, 80, 97, 103, 101]] rows [1] content 101.0 viewport 760.0
+✔ Test originalMountedReaderRetainsDistinctBoundAdjacentSections(kind:) with 3 test cases passed after 5.080 seconds.
+◇ Test originalMountedReaderPrependsDistinctBoundAdjacentSections(kind:) started.
+◇ Test case passing 1 argument kind → .ordinaryBound to originalMountedReaderPrependsDistinctBoundAdjacentSections(kind:) started.
+READER_NATIVE_PREVIOUS_SECTION ordinaryBound request_utf8 [[78, 97, 116, 105, 118, 101, 32, 80, 97, 103, 101, 32, 50], [78, 97, 116, 105, 118, 101, 32, 80, 97, 103, 101, 32, 49]] section_utf8 [[78, 97, 116, 105, 118, 101, 32, 80, 97, 103, 101, 32, 49], [78, 97, 116, 105, 118, 101, 32, 80, 97, 103, 101, 32, 50]] rows [100, 100] before_content 5348.0 content 10464.0 offset 5316.0 visible_section_utf8 [78, 97, 116, 105, 118, 101, 32, 80, 97, 103, 101, 32, 50]
+◇ Test case passing 1 argument kind → .equivalentBound to originalMountedReaderPrependsDistinctBoundAdjacentSections(kind:) started.
+READER_NATIVE_PREVIOUS_SECTION equivalentBound request_utf8 [[67, 97, 102, 101, 204, 129, 32, 80, 97, 103, 101], [67, 97, 102, 195, 169, 32, 80, 97, 103, 101]] section_utf8 [[67, 97, 102, 195, 169, 32, 80, 97, 103, 101], [67, 97, 102, 101, 204, 129, 32, 80, 97, 103, 101]] rows [100, 100] before_content 5348.0 content 10464.0 offset 5316.0 visible_section_utf8 [67, 97, 102, 101, 204, 129, 32, 80, 97, 103, 101]
+◇ Test case passing 1 argument kind → .equivalentUnbound to originalMountedReaderPrependsDistinctBoundAdjacentSections(kind:) started.
+READER_NATIVE_PREVIOUS_SECTION equivalentUnbound request_utf8 [[67, 97, 102, 101, 204, 129, 32, 80, 97, 103, 101]] section_utf8 [[67, 97, 102, 101, 204, 129, 32, 80, 97, 103, 101]] rows [100] before_content 5348.0 content 5268.0 offset 0.0 visible_section_utf8 [67, 97, 102, 101, 204, 129, 32, 80, 97, 103, 101]
+✔ Test originalMountedReaderPrependsDistinctBoundAdjacentSections(kind:) with 3 test cases passed after 9.421 seconds.
+✔ Suite "Original native reader identity baseline" passed after 14.502 seconds.
+✔ Test run with 2 tests in 1 suite passed after 14.502 seconds.
