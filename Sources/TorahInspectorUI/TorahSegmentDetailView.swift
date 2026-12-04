@@ -1027,7 +1027,7 @@ public struct TorahSegmentDetailView: View {
             loadingRow
         } else {
             if let relatedDocumentsError {
-                retryCard(relatedDocumentsError) { Task { await loadRelatedDocuments(force: true) } }
+                retryCard(relatedDocumentsError) { relatedDocumentsDidChange() }
             }
             if let snapshot = relatedDocuments {
                 if relatedDocumentsError != nil {
@@ -1367,19 +1367,33 @@ public struct TorahSegmentDetailView: View {
     }
 
     @MainActor
-    private func loadRelatedDocuments(force: Bool = false) async {
+    private func loadRelatedDocuments(
+        force: Bool = false,
+        admittedLifetime: TorahDocumentLoadLifetime.Request? = nil
+    ) async {
+        guard !Task.isCancelled,
+              let lifetime = admittedLifetime ?? expandedSourceLoads.request(for: focus.id),
+              expandedSourceLoads.isCurrent(lifetime) else { return }
         if !force, case .loaded = relatedDocumentsState { return }
         navigationLifetime.contentWillChange()
         let request = relatedDocumentsState.begin(focusID: focus.id)
         do {
-            let fetched = try await repository.relatedDocuments(for: selection, forceRefresh: force)
+            let fetched = try await expandedSourceLoads.load(for: lifetime) {
+                try await repository.relatedDocuments(for: selection, forceRefresh: force)
+            }
             try Task.checkCancellation()
+            guard expandedSourceLoads.isCurrent(lifetime),
+                  loadedFocusID == request.focusID else { return }
             originalContentWillPublish(relatedDocumentsState, request: request)
             relatedDocumentsState.publish(fetched, for: request)
         } catch is CancellationError {
+            guard expandedSourceLoads.isCurrent(lifetime),
+                  loadedFocusID == request.focusID else { return }
             originalContentWillPublish(relatedDocumentsState, request: request)
             relatedDocumentsState.cancel(request)
         } catch {
+            guard !Task.isCancelled, expandedSourceLoads.isCurrent(lifetime),
+                  loadedFocusID == request.focusID else { return }
             originalContentWillPublish(relatedDocumentsState, request: request)
             relatedDocumentsState.fail(
                 TorahStrings.text("Could not load related documents", locale: locale),
@@ -1390,9 +1404,13 @@ public struct TorahSegmentDetailView: View {
     }
 
     private func relatedDocumentsDidChange() {
+        // Capture admission before queuing. The mutation still invalidates its
+        // original selection even when the initiating detail has retired.
+        let lifetime = expandedSourceLoads.request(for: focus.id)
         Task { @MainActor in
             repository.invalidateRelatedDocuments(for: selection)
-            await loadRelatedDocuments(force: true)
+            guard let lifetime, expandedSourceLoads.isCurrent(lifetime) else { return }
+            await loadRelatedDocuments(force: true, admittedLifetime: lifetime)
         }
     }
 
