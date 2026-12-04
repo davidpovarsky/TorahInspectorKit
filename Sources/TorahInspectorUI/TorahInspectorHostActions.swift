@@ -56,6 +56,23 @@ public struct TorahInspectorHostActions {
     public var showsCloseButton: Bool
     var onRequestSearch: (() -> Void)?
 
+    /// Row capability and a host implementation are both required. This is a
+    /// presentation/dispatch guard; the host owns current authorization.
+    func canDeleteNote(_ note: TorahInspectorNote) -> Bool {
+        note.canDelete && onDeleteNote != nil
+    }
+
+    @discardableResult
+    func performNoteDeletion(
+        _ note: TorahInspectorNote,
+        selection: TorahInspectorSelection,
+        didChange: @escaping NotesDidChange
+    ) -> Bool {
+        guard note.canDelete, let onDeleteNote else { return false }
+        onDeleteNote(note, selection, didChange)
+        return true
+    }
+
     public init(
         onClose: (() -> Void)? = nil,
         onInsertSegment: ((TorahSourceTransfer) -> Void)? = nil,

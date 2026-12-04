@@ -424,12 +424,22 @@ public struct TorahInspectorNote: Identifiable, Hashable, Sendable {
     public let selectedText: String
     public let note: String
     public let tag: String?
+    /// Whether the host permits its destructive action for this specific row.
+    /// For source-unlinking hosts this removes the association, not the Note.
+    /// The host must still revalidate its current write authority when invoked.
+    public let canDelete: Bool
 
+    /// Retains the existing initializer and behavior for legacy hosts.
     public init(id: String, selectedText: String, note: String, tag: String? = nil) {
+        self.init(id: id, selectedText: selectedText, note: note, tag: tag, canDelete: true)
+    }
+
+    public init(id: String, selectedText: String, note: String, tag: String? = nil, canDelete: Bool) {
         self.id = id
         self.selectedText = selectedText
         self.note = note
         self.tag = tag
+        self.canDelete = canDelete
     }
 }
 

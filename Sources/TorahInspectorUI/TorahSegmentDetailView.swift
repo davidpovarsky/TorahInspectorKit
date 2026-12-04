@@ -982,10 +982,11 @@ public struct TorahSegmentDetailView: View {
                     .background { originalNavigationWitness(.note(id: note.id)) }
                     .accessibilityLabel(note.note)
                     .contextMenu {
-                        if let onDeleteNote = actions.onDeleteNote {
+                        if actions.canDeleteNote(note) {
                             Button(role: .destructive) {
+                                guard actions.canDeleteNote(note) else { return }
                                 navigationLifetime.identityWillChange()
-                                onDeleteNote(note, selection, notesDidChange)
+                                actions.performNoteDeletion(note, selection: selection, didChange: notesDidChange)
                             } label: {
                                 Label(
                                     TorahStrings.text(actions.noteActionUnlinksSource ? "Unlink source" : "Delete", locale: locale),

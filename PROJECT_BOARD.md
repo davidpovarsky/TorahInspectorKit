@@ -14,6 +14,8 @@ Potential improvements, features, optimizations, or architectural ideas.
 
 ## Discoveries & Tips
 
+- Notes destructive actions require a per-row host capability as well as the global callback. `TorahInspectorNote.canDelete` is checked by the original menu and its callable dispatch; the host still validates current write authority. Legacy initializer behavior stays compatible, so consumers must propagate their original row permission to gain read-only behavior. Five native test methods / seven cases passed in the actual original Core/UI build; the post-test wrapper bookkeeping failure is recorded separately. See `docs/validation/20261204-note-permissions` for source, consumer and coherent producer adoption requirements.
+
 - Search hits must retain exact source/edition identity through the original Sheet reader. The shared-registry search capability and selection-aware repository reads avoid legacy reference-only cache aliases; adjacent references use an explicit original source context. Missing notes capability is distinct from a genuine empty result. See `docs/INSPECTOR_UNIFIED_SEARCH.md`. App adoption and physical accessibility/corpus acceptance remain separate from the nine new source controls.
 
 - Optional AI is composed through the original Inspector host actions, with a source-lifetime context and no Hanlin dependency. Use extensible TorahStudyToolID bindings; legacy enum bindings cannot represent the new tool. See docs/INSPECTOR_AI_HOSTING.md. Live model, native interaction and physical-device acceptance remain separate from the focused lifecycle tests.
