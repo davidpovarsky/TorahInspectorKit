@@ -513,7 +513,9 @@ public struct TorahSourceReaderView: View {
     }
 
     private func recordViewport(from frames: [String: CGRect]) {
-        guard documentLoads.request(for: selection.id) != nil,
+        // Initial geometry must not replace a viewport awaiting restoration.
+        guard pendingViewport == nil,
+              documentLoads.request(for: selection.id) != nil,
               !stateMachine.isRestoringAnchor,
               let visible = frames
                 .filter({ $0.value.maxY > 0 && $0.value.minY < viewportHeight })

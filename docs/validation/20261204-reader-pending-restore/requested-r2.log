@@ -1,0 +1,23 @@
+Exact original full Package.swift graph; native BoundReaderIdentityHostTests only.
+Building for debugging...
+[3 / 4] TorahInspectorUITests-product
+Build complete! (0,61 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original native reader identity baseline" started.
+◇ Test actualOriginalReaderRestoresTheRequestedLateRow(kind:) started.
+◇ Test case passing 1 argument kind → .ordinary to actualOriginalReaderRestoresTheRequestedLateRow(kind:) started.
+READER_NATIVE_GEOMETRY ordinary offset 4100.0 content 5243.0 viewport 760.0 reads 1 saved Native Reader 1:79
+◇ Test case passing 1 argument kind → .equivalentLatin to actualOriginalReaderRestoresTheRequestedLateRow(kind:) started.
+READER_NATIVE_GEOMETRY equivalentLatin offset 131.0 content 5243.0 viewport 760.0 reads 1 saved Native Reader 1:3
+✘ Test actualOriginalReaderRestoresTheRequestedLateRow(kind:) recorded an issue with 1 argument kind → .equivalentLatin at BoundReaderIdentityHostTests.swift:209:9: Expectation failed: geometry.offset > geometry.contentHeight * 0.55
+↳ The requested row 81 must be visible in the late part of the actual native scroll document
+↳ geometry.offset > geometry.contentHeight * 0.55 → false
+↳   geometry.offset → 131.0
+↳   geometry.contentHeight * 0.55 → 2883.65
+✘ Test actualOriginalReaderRestoresTheRequestedLateRow(kind:) with 2 test cases failed after 1.013 seconds with 1 issue.
+✘ Suite "Original native reader identity baseline" failed after 1.013 seconds with 1 issue.
+✘ Test run with 1 test in 1 suite failed after 1.013 seconds with 1 issue.
+Note: Some test targets reported failures:
+  - TorahInspectorUITests (Swift Testing)

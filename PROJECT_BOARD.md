@@ -82,3 +82,8 @@ Older completed/superseded items that still have historical value.
 - Actual original native reader100rows: R1 ordinary and equivalent-Latin initial late-row restoration both FAIL; R2 native scroll recordsrow72, reopen revalidates source then returnsrow1. Two new methods/three invocations executed, zero PASS claims; all506 inputs stable.
 - No production source change, public identity change, producer/adoption pin move or old-suite replay. Originalfc4 missing-checkout custody is unresolved; no release inferred.
 - Literal failures, exact manifests, native route, failed-guard history and an un-applied review candidate: [baseline evidence](docs/validation/20261204-reader-identity-baseline/README.md). Full App/device gates stay open.
+
+
+## 2026-12-04 - Original reader pending viewport restoration
+
+Task1221157481757458: the original recordViewport now leaves a pending restoration intact. Actual original NSHostingView/native scroll save/reopen passes1method1case (row72 retained; provider revalidated), with all532inputs stable. The directly affected requested-row method has ordinary casePASS and canonical-equivalent caseFAIL; the latter is now an observed separate bound row-identity defect. No complete reader/App/iPad acceptance or producer pin transition is claimed. Original private/public row IDs are unchanged. Direct original CODEX02 terminal handoff and retained Mac1 source resolved custody before this isolated edit. Literal baseline, current green/failure receipts and preparation diagnostics: docs/validation/20261204-reader-pending-restore/README.md. Existing producer adoption remains10cd5ed0+a6d0a26a pending separate source review.

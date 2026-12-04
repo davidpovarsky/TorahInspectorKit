@@ -1,0 +1,11 @@
+{
+  "result": {
+    "ok": true,
+    "output": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nAssertionError: frozen native input differs from actual new source",
+    "duration": 0.36,
+    "returncode": 1
+  },
+  "diagnosis": "No compiler or native workspace launched at the failed source preflight. Reusing prior506 manifest incorrectly retained the pre-publication PROJECT_BOARD bytes. Current6aa has board publication plus26new evidence files. No compiler input except the proposed reserved ReaderView guard changed; new532-file full tracked source archive was created and all55compiler inputs covered.",
+  "old_manifest_sha256": "ff07e09aeafac435928242fe153df80e05f1e4c1c9918e9e7f30de90c9a68399",
+  "new_manifest_sha256": "4950ab2841b0abdd355cd602ba9dc7047d80a570cc1ddf3d16f16334462d28f9"
+}
