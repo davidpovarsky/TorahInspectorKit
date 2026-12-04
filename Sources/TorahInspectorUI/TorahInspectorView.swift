@@ -818,6 +818,11 @@ enum TorahInspectorSegmentResolver {
         in document: TorahTextDocument,
         preferredReference: String
     ) -> TorahTextSegment? {
-        document.segments.first { $0.canonicalRef == preferredReference }
+        document.segments.first {
+            if document.resolvedSource != nil {
+                return $0.canonicalRef.utf8.elementsEqual(preferredReference.utf8)
+            }
+            return $0.canonicalRef == preferredReference
+        }
     }
 }

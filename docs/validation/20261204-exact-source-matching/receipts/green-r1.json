@@ -1,0 +1,41 @@
+{
+  "base": "172990b9eaea3760cbbe9fd0fa4e77efa85ebb4d",
+  "changed_sources": [],
+  "child_pid": 5770,
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/TorahInspectorKit-completion-exact-source-matching-20261204/source",
+    "--scratch-path",
+    "/Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/.build",
+    "--jobs",
+    "2",
+    "--filter",
+    "ExactSourceSegmentMatchingTests"
+  ],
+  "ended_at": 1796362131.579086,
+  "expected_case_invocations": 9,
+  "expected_methods": 4,
+  "free_bytes": 61023731712,
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "log_sha256": "2430898eef39c11c43919280f013db4c20fc2deb35686d11f816dabdd7563e3f",
+  "phase": "green-r1",
+  "production_sha256": {
+    "Sources/TorahInspectorCore/Models.swift": "540830fcf873b5d5bf283587225c686cd17bd2d9d2fc01d4622d0aab1465a856",
+    "Sources/TorahInspectorUI/TorahInspectorView.swift": "a03e8ab2a89ff210378fe64b47aa7d118524e777ea9dc8f16558a3b52d7bcaca",
+    "Sources/TorahInspectorUI/TorahSegmentDetailView.swift": "3c832fbfc89ede4bd4b3fa345bb9a0d39b122a086d7414cbb52881e441e1c8a6"
+  },
+  "required_summary_present": true,
+  "source_files": 480,
+  "source_unchanged": true,
+  "started_at": 1796362126.4289842,
+  "swift_returncode": 0,
+  "test_sha256": "1cde1e6de70a0dcb006c33eb55586238596d5ceb63f204d998a2b9d87c425519",
+  "toolchain": {
+    "macos": "27.0",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "xcode": "Xcode 27.0\nBuild version 27A266a"
+  },
+  "validation_returncode": 0
+}

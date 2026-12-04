@@ -358,7 +358,11 @@ public struct TorahInspectorSelection: Identifiable, Hashable, Sendable {
     }
 
     public func prefers(_ segment: TorahTextSegment) -> Bool {
-        preferredSegmentRef == segment.canonicalRef
+        if requiresExactSource {
+            guard let preferredSegmentRef else { return false }
+            return torahExact(preferredSegmentRef, segment.canonicalRef)
+        }
+        return preferredSegmentRef == segment.canonicalRef
     }
 
     public static func == (lhs: Self, rhs: Self) -> Bool {
