@@ -167,6 +167,7 @@ struct TorahInspectorAISurface: View {
         .onAppear(perform: activate)
         .onDisappear(perform: retire)
         .onChange(of: focus) { _, _ in activate() }
+        .onChange(of: ObjectIdentifier(repository)) { _, _ in activate() }
         .onChange(of: capability.id) { _, _ in activate() }
         .onChange(of: isVisible) { _, _ in activate() }
         .onChange(of: scenePhase) { _, _ in activate() }
