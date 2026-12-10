@@ -1,0 +1,25 @@
+{
+  "phase": "baseline",
+  "commit": "efd1da78d3e387a81497a11b15af4dac90aabaef",
+  "command": [
+    "/usr/bin/xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/otz-inspector-ai-repository-b1d56428/source",
+    "--scratch-path",
+    "/Users/m1/builds/otz-inspector-ai-repository-b1d56428/scratch",
+    "--jobs",
+    "1",
+    "--filter",
+    "AIContextHostTests"
+  ],
+  "uid": 501,
+  "returncode": 1,
+  "elapsed_seconds": 58.368953704833984,
+  "inputs": 56,
+  "input_hashes_unchanged": true,
+  "log_sha256": "a1bc24558434a2784da5e2e48dc84d873f25c820f3e1f020c84c9a7c7ba456d7",
+  "free_before": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 424935332  11878124    98% 9098901 118781240    7%   /System/Volumes/Data\n",
+  "free_after": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 426199760  10613704    98% 9114496 106137040    8%   /System/Volumes/Data\n"
+}
