@@ -1051,47 +1051,13 @@ public struct TorahSegmentDetailView: View {
                     emptyRow(TorahStrings.text(partial ? "No matches in available results" : "No related documents", locale: locale))
                 } else {
                     ForEach(snapshot.documents) { document in
-                        Button { actions.onOpenRelatedDocument?(document) } label: {
-                            HStack(alignment: .top, spacing: 10) {
-                                if let emoji = document.iconEmoji, !emoji.isEmpty {
-                                    Text(emoji).accessibilityHidden(true)
-                                } else {
-                                    Image(systemName: document.iconName ?? (document.kind == .note ? "note.text" : "doc.text"))
-                                        .accessibilityHidden(true)
-                                }
-                                VStack(alignment: .leading, spacing: 4) {
-                                    configuration.theme.text(document.title, role: .body)
-                                        .lineLimit(2)
-                                        .accessibilityLabel(Text(verbatim: document.title))
-                                    if let snippet = document.snippet, !snippet.isEmpty {
-                                        configuration.theme.text(snippet, role: .caption)
-                                            .foregroundStyle(configuration.theme.secondaryText).lineLimit(2)
-                                    }
-                                    if let date = document.updatedAt {
-                                        Text(date, style: .date).font(.caption)
-                                            .foregroundStyle(configuration.theme.secondaryText)
-                                    }
-                                }
-                                Spacer(minLength: 0)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(13)
-                            .background(configuration.theme.elevatedSurface)
-                            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("torah-inspector-related-row-\(document.id)")
-                        .disabled(actions.onOpenRelatedDocument == nil)
-                        .contextMenu {
-                            if document.canUnlink, let onUnlink = actions.onUnlinkRelatedDocument {
-                                Button(role: .destructive) {
-                                    onUnlink(document, selection, relatedDocumentsDidChange)
-                                } label: {
-                                    Label(TorahStrings.text("Unlink source", locale: locale), systemImage: "link.badge.minus")
-                                }
-                                .accessibilityIdentifier("torah-inspector-related-unlink-\(document.id)")
-                            }
-                        }
+                        TorahRelatedDocumentRow(
+                            document: document,
+                            selection: selection,
+                            theme: configuration.theme,
+                            actions: actions,
+                            didChange: relatedDocumentsDidChange
+                        )
                     }
                 }
             }
@@ -1418,104 +1384,5 @@ public struct TorahSegmentDetailView: View {
         guard !configuration.availableTools(actions: actions).contains(selectedTool),
               let first = configuration.availableTools(actions: actions).first else { return }
         selectedTool = first
-    }
-}
-
-private struct TorahSelectorScrollInfo: Equatable {
-    let offset: CGFloat
-    let contentHeight: CGFloat
-    let viewportHeight: CGFloat
-}
-
-private let torahSelectorScrollCoordinateSpace = "torah-inspector-tool-scroll"
-
-private struct TorahSelectorFallbackContentInfo: Equatable, Sendable {
-    let offset: CGFloat
-    let contentHeight: CGFloat
-
-    static let zero = Self(offset: 0, contentHeight: 0)
-}
-
-private struct TorahSelectorFallbackContentPreferenceKey: PreferenceKey {
-    static let defaultValue = TorahSelectorFallbackContentInfo.zero
-
-    static func reduce(
-        value: inout TorahSelectorFallbackContentInfo,
-        nextValue: () -> TorahSelectorFallbackContentInfo
-    ) {
-        value = nextValue()
-    }
-}
-
-private struct TorahSelectorFallbackViewportPreferenceKey: PreferenceKey {
-    static let defaultValue: CGFloat = 0
-
-    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
-        value = max(value, nextValue())
-    }
-}
-
-private struct TorahSelectorScrollObserver: ViewModifier {
-    @Binding var state: TorahToolSelectorStateMachine
-    @State private var fallbackContent = TorahSelectorFallbackContentInfo.zero
-    @State private var fallbackViewportHeight: CGFloat = 0
-
-    @ViewBuilder
-    func body(content: Content) -> some View {
-        if #available(iOS 18.0, macOS 15.0, *) {
-            content.onScrollGeometryChange(for: TorahSelectorScrollInfo.self) { geometry in
-                TorahSelectorScrollInfo(
-                    offset: geometry.contentOffset.y,
-                    contentHeight: geometry.contentSize.height,
-                    viewportHeight: geometry.containerSize.height
-                )
-            } action: { _, info in
-                _ = state.update(
-                    offset: info.offset,
-                    contentHeight: info.contentHeight,
-                    viewportHeight: info.viewportHeight
-                )
-            }
-        } else {
-            content
-                .background {
-                    GeometryReader { geometry in
-                        Color.clear.preference(
-                            key: TorahSelectorFallbackViewportPreferenceKey.self,
-                            value: geometry.size.height
-                        )
-                    }
-                }
-                .onPreferenceChange(TorahSelectorFallbackContentPreferenceKey.self) { info in
-                    fallbackContent = info
-                    updateFallbackState()
-                }
-                .onPreferenceChange(TorahSelectorFallbackViewportPreferenceKey.self) { height in
-                    fallbackViewportHeight = height
-                    updateFallbackState()
-                }
-        }
-    }
-
-    private func updateFallbackState() {
-        guard fallbackContent.contentHeight > 0, fallbackViewportHeight > 0 else { return }
-        _ = state.update(
-            offset: fallbackContent.offset,
-            contentHeight: fallbackContent.contentHeight,
-            viewportHeight: fallbackViewportHeight
-        )
-    }
-}
-
-enum TorahInspectorSourceTextResolver {
-    static func text(in document: TorahTextDocument, exactReference: String) -> String? {
-        if let segment = document.segments.first(where: { $0.canonicalRef == exactReference }) {
-            return segment.text.isEmpty ? nil : segment.text
-        }
-        let documentMatches = [document.requestedRef, document.canonicalRef, document.sectionRef]
-            .contains(exactReference)
-        guard documentMatches else { return nil }
-        let text = document.segments.map(\.text).filter { !$0.isEmpty }.joined(separator: "\n")
-        return text.isEmpty ? nil : text
     }
 }
