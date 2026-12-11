@@ -1,0 +1,91 @@
+{
+  "at": "2026-12-04T07:27:16.766426+00:00",
+  "contract": {
+    "Sources/TorahInspectorCore/TorahProviderRegistry.swift": "alues.map(\\.registration.descriptor).sorted { $0.id < $1.id }\n    }\n\n    public func read(_ request: TorahReadRequest, providerID: String,\n                     allowNetwork: Bool = false) async throws -> TorahResolvedText {\n        try Task.checkCancellation()\n        guard !request.reference.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,\n              request.reference.utf8.count <= 4_096, !request.reference.contains(\"\\0\") else {\n            throw TorahProviderError.invalidRequest(\"Invalid source reference.\")\n        }\n        if let expected = request.expectedSource {\n            try expected.validate()\n            guard torahExact(expected.providerID, providerID),\n                  torahExact(expected.canonicalRef, request.reference) else {\n                throw TorahProviderError.invalidRequest(\"Source identity does not match the read request.\")\n            }\n        }\n        if let context = request.sourceContext {\n            try context.validate()\n            guard torahExact(context.providerID, providerID) else {\n                throw TorahProviderError.invalidRequest(\"Source context belongs to another provider.\")\n            }\n        }\n        let entry = try admitted(providerID, capability: .text, allowNetwork: allowNetwork)\n        guard let fetch = entry.registration.read else { throw TorahProviderError.capabilityUnavailable(providerID) }\n        let result = try await fetch(request)\n        try requireCurrent(entry)\n        try result.source.validate()\n        guard torahExact(result.source.providerID, providerID),\n              torahExact(result.document.providerID, providerID),\n              result.document.segments.count <= 10_000,\n              result.document.segments.reduce(0, { $0 + $1.text.utf8.count }) <= 8 * 1_024 * 1_024 else {\n            throw TorahProviderError.invalidResponse(\"Text provider returned an invalid identity or oversized document.\")\n        }\n        let references = result.document.segments.map { Data($0.canonicalRef.utf8) }\n        guard Set(references).count == references.count,\n              torahExact(result.source.canonicalRef, result.document.canonicalRef)\n                || result.document.segments.contains(where: { torahExact($0.canonicalRef, result.source.canonicalRef) }) else {\n            throw TorahProviderError.invalidResponse(\"The exact source is not present in the returned text.\")\n        }\n        if let expected = request.expectedSource {\n            // An unspecified generation can be resolved once; every specified\n            // edition/profile/address field remains exact.\n            let actual = result.source\n            let comparable = TorahSourceReference(providerID: actual.providerID,\n                stableBookID: actual.stableBookID, editionID: actual.editionID,\n                profileID: actual.profileID,\n                generationID: expected.generationID == nil ? nil : actual.generationID,\n                canonicalRef: actual.canonicalRef, sectionRef: actual.sectionRef,\n                startLine: actual.startLine, endLine: actual.endLine)\n            guard expected == comparable else { throw TorahProviderError.staleSource }\n        }\n        if let context = request.sourceContext {\n            let actual = result.source\n            let comparable = TorahSourceReference(providerID: actual.providerID,\n                stableBookID: actual.stableBookID, editionID: actual.editionID,\n                profileID: actual.profileID,\n                generationID: context.generationID == nil ? nil : actual.generationID,\n                canonicalRef: context.canonicalRef, sectionRef: context.sectionRef,\n                startLine: context.startLine, endLine: context.endLine)\n            guard context == comparable,\n                  torahExact(actual.canonicalRef, request.reference) else {\n                throw TorahProviderError.staleSource\n            }\n        }\n        return .init(source: result.source, document: result.document.resolvingSource(result.source))\n    }\n\n    public func links(for source: TorahSourceReference,\n                      allowNetwork: Bool = false) async throws -> [TorahLinkedSource] {\n        try source.validate()\n        let entry = try admitted(source.providerID, capability: .links, allowNetwork: allowNetwork)\n        guard let fetch = entry.registration.links else { throw TorahProviderError.capabilityUnavailable(source.providerID) }\n        let result = try await fetch(source)\n        try requireCurrent(entry)\n        guard result.count <= 5_000, result.allSatisfy({ !$0.sourceRef.isEmpty && $0.sourceRef.utf8.count <= 4_096 }) else {\n            throw TorahProviderError.invalidResponse(\"Relationship provider returned invalid source references.\")\n        }\n        return result\n    }\n\n    public func topics(for source: TorahSourceReference,\n                       allowNetwork: Bool = false) async throws -> [TorahLinkedTopic] {\n        try source.validate()\n        let entry = try admitted(source.providerID, capability: .topics, allowNetwork: allowNetwork)\n        guard let fetch = entry.registration.topics else { throw TorahProviderError.capabilityUnavailable(source.providerID) }\n        let result = try await fetch(source)\n        try requireCurrent(entry)\n        guard result.count <= "
+  },
+  "heartbeat_collected": 1796369200,
+  "processes": [],
+  "sessions": [],
+  "worktrees": [
+    {
+      "branch": "codex/pro02-inspector-search-continuation-20261203",
+      "exact_status": "",
+      "head": "a8c49750fcd2830d9d3bbc46ed28faf0cd238ecb",
+      "owner": "d_povarsky",
+      "path": "/mnt/development/projects/worktrees/torah-kit-codex02-20261203",
+      "source_sha": "b15622145e374023bfd04caf865c15c867481260a4b620618b68ccacb45dfbb2"
+    },
+    {
+      "branch": "pinkha/completion-exact-reader-viewport-20261204",
+      "exact_status": "",
+      "head": "10cd5ed06d316b7e45935cbfd7bf2044947c24d5",
+      "owner": "root",
+      "path": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-exact-reader-viewport-20261204",
+      "source_sha": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8"
+    },
+    {
+      "branch": "pinkha/completion-exact-source-matching-20261204",
+      "exact_status": "",
+      "head": "95734d261b2501fdf696e85cc20dbd440a47d301",
+      "owner": "root",
+      "path": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-exact-source-matching-20261204",
+      "source_sha": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8"
+    },
+    {
+      "branch": "pinkha/completion-note-permission-20261204",
+      "exact_status": "",
+      "head": "0ab744a41e9179550caab4b5d3e44d22d3931c79",
+      "owner": "root",
+      "path": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-note-permission-20261204",
+      "source_sha": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8"
+    },
+    {
+      "branch": "pinkha/completion-note-refresh-20261204",
+      "exact_status": "",
+      "head": "6316c2ddd89c98a363508df3c1723c93f9bea25f",
+      "owner": "root",
+      "path": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-note-refresh-20261204",
+      "source_sha": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8"
+    },
+    {
+      "branch": "pinkha/completion-note-view-lifetime-20261204",
+      "exact_status": "",
+      "head": "9c1a9e1d7e0a6166a4a109e07bff167c70dbb24a",
+      "owner": "root",
+      "path": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-note-view-lifetime-20261204",
+      "source_sha": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8"
+    },
+    {
+      "branch": "pinkha/completion-reader-byte-identity-20261204",
+      "exact_status": "",
+      "head": "ea2fd77e714ee6f2e27987c00d466a3fc58977b9",
+      "owner": "root",
+      "path": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-reader-byte-identity-20261204",
+      "source_sha": "eacebb21e7e8e45e7ead39ba1e0092afe515c984f962a3dd4c983fc9df5f1e60"
+    },
+    {
+      "branch": "pinkha/completion-reader-identity-baseline-20261204",
+      "exact_status": "",
+      "head": "6aa09438dd5f19620c669a5bc7a856a4506dadd0",
+      "owner": "root",
+      "path": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-reader-identity-baseline-20261204",
+      "source_sha": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8"
+    },
+    {
+      "branch": "pinkha/completion-reader-pending-restore-20261204",
+      "exact_status": "",
+      "head": "ec9a8b4c013079467f691304aedecf5d61f4f667",
+      "owner": "root",
+      "path": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-reader-pending-restore-20261204",
+      "source_sha": "bed342309655bd8fe8e5bf2edb565608fb4c99705c5958c85144870821cebd88"
+    },
+    {
+      "branch": "pinkha/completion-related-view-lifetime-20261204",
+      "exact_status": "",
+      "head": "172990b9eaea3760cbbe9fd0fa4e77efa85ebb4d",
+      "owner": "root",
+      "path": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-related-view-lifetime-20261204",
+      "source_sha": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8"
+    }
+  ]
+}

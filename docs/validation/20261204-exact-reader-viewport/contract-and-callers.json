@@ -1,0 +1,53 @@
+{
+  "base": "95734d261b2501fdf696e85cc20dbd440a47d301",
+  "original_fc4_reference": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+  "prior_test_policy": "Accepted exactReaderPaginationUsesMountedViewportAndRefusesStaleAnchor is reused, not replayed; only new BoundReaderViewportAdmissionTests runs.",
+  "sources": [
+    {
+      "file": "Sources/TorahInspectorUI/TorahReaderSessionState.swift",
+      "base_sha256": "f142c053c864f14ae43a90c81be03a96e923f603b775ecce6976c396f3f68f85",
+      "matches": [
+        {
+          "line": 15,
+          "excerpt": "11:     private var snapshots: [String: Snapshot] = [:]\n12: \n13:     public init() {}\n14: \n15:     func snapshot(for selection: TorahInspectorSelection, validatedSource: TorahSourceReference? = nil) -> Snapshot? {\n16:         guard let snapshot = snapshots[selection.id] else { return nil }\n17:         if selection.requiresExactSource {\n18:             guard let validatedSource, snapshot.sections.allSatisfy({\n19:                 $0.resolvedSource?.hasSameEdition(as: validatedSource) == true\n20:             }) else { return nil }\n21:         }\n22:         return snapshot\n23:     }\n24: \n25:     func viewportForPagination(for selection: TorahInspectorSelection,\n26:                                mountedSections: [TorahTextDocument]) -> TorahReaderViewport? {\n27:         // These rows have already been validated by the mounted reader. Opening\n28:         // a reader still obtains a fresh witness from the original provider.\n29:         if let viewport = snapshot(for: selection, validatedSource: mountedSections.first?.resolvedSource)?.viewport,\n30:            viewport.isLoaded(in: mountedSections) {\n31:             return viewport\n32:         }\n33:         guard let preferred = selection.preferredSegmentRef,\n34:               let section = mountedSections.first(where: { $0.segments.contains { $0.id == preferred } }) else {\n35:             return nil\n36:         }"
+        },
+        {
+          "line": 25,
+          "excerpt": "21:         }\n22:         return snapshot\n23:     }\n24: \n25:     func viewportForPagination(for selection: TorahInspectorSelection,\n26:                                mountedSections: [TorahTextDocument]) -> TorahReaderViewport? {\n27:         // These rows have already been validated by the mounted reader. Opening\n28:         // a reader still obtains a fresh witness from the original provider.\n29:         if let viewport = snapshot(for: selection, validatedSource: mountedSections.first?.resolvedSource)?.viewport,\n30:            viewport.isLoaded(in: mountedSections) {\n31:             return viewport\n32:         }\n33:         guard let preferred = selection.preferredSegmentRef,\n34:               let section = mountedSections.first(where: { $0.segments.contains { $0.id == preferred } }) else {\n35:             return nil\n36:         }\n37:         return TorahReaderViewport(\n38:             providerID: selection.providerID,\n39:             sectionReference: section.sectionRef,\n40:             segmentReference: preferred,\n41:             relativePosition: 0.18,\n42:             loadedSectionReferences: mountedSections.map(\\.sectionRef)\n43:         )\n44:     }\n45: \n46:     func save("
+        },
+        {
+          "line": 56,
+          "excerpt": "52:     }\n53: }\n54: \n55: extension TorahReaderViewport {\n56:     func isLoaded(in sections: [TorahTextDocument]) -> Bool {\n57:         sections.contains { section in\n58:             section.sectionRef == sectionReference\n59:                 && section.segments.contains { $0.id == segmentReference }\n60:         }\n61:     }\n62: }"
+        }
+      ]
+    },
+    {
+      "file": "Sources/TorahInspectorUI/TorahSourceReaderView.swift",
+      "base_sha256": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8",
+      "matches": [
+        {
+          "line": 444,
+          "excerpt": "440:         guard documentLoads.isCurrent(request), !Task.isCancelled,\n441:               !loadingPrevious, let reference = sections.first?.previousSectionRef else { return }\n442:         loadingPrevious = true\n443:         defer { if documentLoads.isCurrent(request) { loadingPrevious = false } }\n444:         let anchorViewport = session.viewportForPagination(for: selection, mountedSections: sections)\n445:         let continuation = sections.first?.resolvedSource.map { TorahInspectorSelection(source: $0) } ?? selection\n446:         do {\n447:             let document = try await documentLoads.load(for: request) {\n448:                 try await repository.document(for: reference, continuing: continuation)\n449:             }\n450:             guard documentLoads.isCurrent(request), !Task.isCancelled else { return }\n451:             guard !sections.contains(where: { $0.sectionRef == document.sectionRef }) else {\n452:                 stateMachine.onPreviousLoadCompleted()\n453:                 stateMachine.onAnchorRestorationCompleted()\n454:                 return\n455:             }\n456:             sections.insert(document, at: 0)\n457:             trimFromEnd()\n458:             stateMachine.onPreviousLoadCompleted()\n459:             if let anchorViewport {\n460:                 pendingViewport = anchorViewport\n461:                 await restorePendingViewport(proxy: proxy, request: request)\n462:             } else {\n463:                 stateMachine.onAnchorRestorationCompleted()\n464:             }\n465:         } catch {"
+        },
+        {
+          "line": 476,
+          "excerpt": "472:         guard documentLoads.isCurrent(request), !Task.isCancelled,\n473:               !loadingNext, let reference = sections.last?.nextSectionRef else { return }\n474:         loadingNext = true\n475:         defer { if documentLoads.isCurrent(request) { loadingNext = false } }\n476:         let anchorViewport = session.viewportForPagination(for: selection, mountedSections: sections)\n477:         let continuation = sections.last?.resolvedSource.map { TorahInspectorSelection(source: $0) } ?? selection\n478:         do {\n479:             let document = try await documentLoads.load(for: request) {\n480:                 try await repository.document(for: reference, continuing: continuation)\n481:             }\n482:             guard documentLoads.isCurrent(request), !Task.isCancelled else { return }\n483:             guard !sections.contains(where: { $0.sectionRef == document.sectionRef }) else {\n484:                 stateMachine.onNextLoadCompleted()\n485:                 return\n486:             }\n487:             let requiresAnchorRestoration = sections.count >= Self.maximumSectionWindow\n488:             sections.append(document)\n489:             trimFromStart()\n490:             stateMachine.onNextLoadCompleted(requiresAnchorRestoration: requiresAnchorRestoration)\n491:             if requiresAnchorRestoration, let anchorViewport, let proxy {\n492:                 pendingViewport = anchorViewport\n493:                 await restorePendingViewport(proxy: proxy, request: request)\n494:             } else if requiresAnchorRestoration {\n495:                 stateMachine.onAnchorRestorationCompleted()\n496:             }\n497:         } catch {"
+        },
+        {
+          "line": 547,
+          "excerpt": "543:             pendingViewport = nil\n544:             // A page may have evicted the anchor. Scrolling must still rearm.\n545:             stateMachine.onAnchorRestorationCompleted()\n546:         }\n547:         guard viewport.isLoaded(in: sections) else { return }\n548:         proxy.scrollTo(\n549:             viewport.segmentReference,\n550:             anchor: UnitPoint(x: 0.5, y: viewport.relativePosition)\n551:         )\n552:         let restoredViewport = TorahReaderViewport(\n553:             providerID: viewport.providerID,\n554:             sectionReference: viewport.sectionReference,\n555:             segmentReference: viewport.segmentReference,\n556:             relativePosition: viewport.relativePosition,\n557:             loadedSectionReferences: sections.map(\\.sectionRef)\n558:         )\n559:         session.save(selection: selection, sections: sections, viewport: restoredViewport)\n560:     }\n561: }"
+        }
+      ]
+    },
+    {
+      "file": "Tests/TorahInspectorUITests/TorahInspectorUnifiedSearchTests.swift",
+      "base_sha256": "52b3af9760ebca794c94876fdb7786dc31645bf610d00cc1dab7f58d6a709b5b",
+      "matches": [
+        {
+          "line": 156,
+          "excerpt": "152:         #expect(TorahStrings.corpusStatus(.missing, locale: Locale(identifier: \"he\")) == \"הספרייה המקומית אינה מותקנת.\")\n153:         model.retire()\n154:     }\n155: \n156:     @Test func exactReaderPaginationUsesMountedViewportAndRefusesStaleAnchor() {\n157:         let openingSource = searchSource(\"Book 1\")\n158:         let visibleSource = searchSource(\"Book 2\")\n159:         let selection = TorahInspectorSelection(source: openingSource)\n160:         let session = TorahReaderSessionState()\n161:         func document(_ source: TorahSourceReference) -> TorahTextDocument {\n162:             .init(providerID: source.providerID, requestedRef: source.canonicalRef,\n163:                 canonicalRef: source.canonicalRef, sectionRef: source.canonicalRef,\n164:                 segments: [.init(canonicalRef: source.canonicalRef, text: \"Actual text\", ordinal: 0)],\n165:                 version: .init(language: \"he\", versionTitle: \"Original edition\"), resolvedSource: source)\n166:         }\n167:         let opening = document(openingSource)\n168:         let visible = document(visibleSource)\n169:         let viewport = TorahReaderViewport(providerID: openingSource.providerID,\n170:             sectionReference: visible.sectionRef, segmentReference: visible.segments[0].id,\n171:             relativePosition: 0.42, loadedSectionReferences: [opening.sectionRef, visible.sectionRef])\n172:         session.save(selection: selection, sections: [opening, visible], viewport: viewport)\n173: \n174:         #expect(session.snapshot(for: selection) == nil)\n175:         #expect(session.viewportForPagination(for: selection, mountedSections: [visible]) == viewport)\n176:         let fallback = session.viewportForPagination(for: selection, mountedSections: [opening])\n177:         #expect(fallback?.segmentReference == opening.segments[0].id)"
+        }
+      ]
+    }
+  ]
+}

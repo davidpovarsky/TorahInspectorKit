@@ -1,0 +1,157 @@
+{
+  "conversation": "conv-f3d749a0fdc446039333e82411318dfe",
+  "full_private_ownership_snapshot_sha256": "78957b0c58d16caa915bd5b8828472e78effb505d54e7a7ebaab1f43fec2b364",
+  "latestGCP": {
+    "at": "2026-12-04T08:49:04.744057+00:00",
+    "coordination_scope_note": "Other agents session metadata stays in the original private coordination evidence. Protected scope reservations remain in force; stale Heartbeat is never a release inference.",
+    "heartbeat_collected": 1796374112,
+    "own_heartbeat": {
+      "agent_id": "agent-a9f9e343ac4f4100948c2923a746e53a",
+      "at": 1796373814,
+      "evidence": "K1221159724416035:6cb source peer CLEAR; R4 locator FAIL, cancellation2PASS retained. R5 actual PNG shows Retry. R6 identical native mouse fixture c6e9 vs original882d running; no recovery PASS/pin change. Own cache; foreign Hanlin build untouched.",
+      "run": "chat-94700f7a2bfc49c6925dd6128440ad92",
+      "stage": "Original page Retry: source frozen; real native mouse action gate",
+      "state": "working"
+    },
+    "processes": [],
+    "same_project_sessions_reviewed": 30,
+    "worktrees": [
+      {
+        "branch": "codex/pro02-inspector-search-continuation-20261203",
+        "exact_status": "",
+        "head": "a8c49750fcd2830d9d3bbc46ed28faf0cd238ecb",
+        "owner": "d_povarsky",
+        "path": "/mnt/development/projects/worktrees/torah-kit-codex02-20261203",
+        "source_sha": "b15622145e374023bfd04caf865c15c867481260a4b620618b68ccacb45dfbb2"
+      },
+      {
+        "branch": "pinkha/completion-exact-reader-viewport-20261204",
+        "exact_status": "",
+        "head": "10cd5ed06d316b7e45935cbfd7bf2044947c24d5",
+        "owner": "root",
+        "path": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-exact-reader-viewport-20261204",
+        "source_sha": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8"
+      },
+      {
+        "branch": "pinkha/completion-exact-source-matching-20261204",
+        "exact_status": "",
+        "head": "95734d261b2501fdf696e85cc20dbd440a47d301",
+        "owner": "root",
+        "path": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-exact-source-matching-20261204",
+        "source_sha": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8"
+      },
+      {
+        "branch": "pinkha/completion-note-permission-20261204",
+        "exact_status": "",
+        "head": "0ab744a41e9179550caab4b5d3e44d22d3931c79",
+        "owner": "root",
+        "path": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-note-permission-20261204",
+        "source_sha": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8"
+      },
+      {
+        "branch": "pinkha/completion-note-refresh-20261204",
+        "exact_status": "",
+        "head": "6316c2ddd89c98a363508df3c1723c93f9bea25f",
+        "owner": "root",
+        "path": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-note-refresh-20261204",
+        "source_sha": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8"
+      },
+      {
+        "branch": "pinkha/completion-note-view-lifetime-20261204",
+        "exact_status": "",
+        "head": "9c1a9e1d7e0a6166a4a109e07bff167c70dbb24a",
+        "owner": "root",
+        "path": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-note-view-lifetime-20261204",
+        "source_sha": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8"
+      },
+      {
+        "branch": "pinkha/completion-reader-byte-identity-20261204",
+        "exact_status": "",
+        "head": "ea2fd77e714ee6f2e27987c00d466a3fc58977b9",
+        "owner": "root",
+        "path": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-reader-byte-identity-20261204",
+        "source_sha": "eacebb21e7e8e45e7ead39ba1e0092afe515c984f962a3dd4c983fc9df5f1e60"
+      },
+      {
+        "branch": "pinkha/completion-reader-identity-baseline-20261204",
+        "exact_status": "",
+        "head": "6aa09438dd5f19620c669a5bc7a856a4506dadd0",
+        "owner": "root",
+        "path": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-reader-identity-baseline-20261204",
+        "source_sha": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8"
+      },
+      {
+        "branch": "pinkha/completion-reader-page-retry-20261204",
+        "exact_status": "M Sources/TorahInspectorUI/TorahSourceReaderView.swift\n M Tests/TorahInspectorUITests/BoundReaderIdentityHostTests.swift",
+        "head": "4414b6860c343cf9858a7b700de82dbabeb93f6f",
+        "owner": "root",
+        "path": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-reader-page-retry-20261204",
+        "source_sha": "6cb66fc2e581e75e7e120502f9e0b9cf870e018fe24df86bae61631eb6854dfd"
+      },
+      {
+        "branch": "pinkha/completion-reader-pending-restore-20261204",
+        "exact_status": "",
+        "head": "ec9a8b4c013079467f691304aedecf5d61f4f667",
+        "owner": "root",
+        "path": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-reader-pending-restore-20261204",
+        "source_sha": "bed342309655bd8fe8e5bf2edb565608fb4c99705c5958c85144870821cebd88"
+      },
+      {
+        "branch": "pinkha/completion-reader-section-identity-20261204",
+        "exact_status": "",
+        "head": "4414b6860c343cf9858a7b700de82dbabeb93f6f",
+        "owner": "root",
+        "path": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-reader-section-identity-20261204",
+        "source_sha": "882d6b4667ff118f524fc0841b07695aefd9f0b8e6f6386ae8fc3caaba07ef6a"
+      },
+      {
+        "branch": "pinkha/completion-related-view-lifetime-20261204",
+        "exact_status": "",
+        "head": "172990b9eaea3760cbbe9fd0fa4e77efa85ebb4d",
+        "owner": "root",
+        "path": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-related-view-lifetime-20261204",
+        "source_sha": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8"
+      }
+    ]
+  },
+  "noReleaseInferenceFromOldHeartbeatOrMissingDirectory": true,
+  "originalMac": {
+    "at": "2026-12-04T08:28:45.523973+00:00",
+    "matching_processes": [],
+    "source_open_handles": "",
+    "source_open_handles_exit": 1,
+    "source_sha256": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8"
+  },
+  "originalPublisher": {
+    "at": "2026-12-04T08:28:40.439570+00:00",
+    "original_thread": "01a238fb-f960-7a33-91ef-86bedb32fbbf",
+    "turns": [
+      {
+        "completed_at": 1796296817,
+        "rollout_ordinal": 868,
+        "started_at": 1796296044,
+        "status": "completed",
+        "thread_id": "01a238fb-f960-7a33-91ef-86bedb32fbbf",
+        "turn_id": "01a23b96-6cb8-7591-8c0b-2cca56baab3f"
+      },
+      {
+        "completed_at": 1796296028,
+        "rollout_ordinal": 671,
+        "started_at": 1796295638,
+        "status": "completed",
+        "thread_id": "01a238fb-f960-7a33-91ef-86bedb32fbbf",
+        "turn_id": "01a23b90-3ca4-7c23-a4e8-80b29576c13d"
+      }
+    ]
+  },
+  "protectedScopes": [
+    "root blocked operation/shared integration/PDF",
+    "original App/editor/Properties",
+    "T7/UI2",
+    "corpus/Notebook",
+    "original SDK/CSQLite/Journal producers and default pins"
+  ],
+  "run": "chat-94700f7a2bfc49c6925dd6128440ad92",
+  "scope": "ReaderView + existing focused native test/evidence only",
+  "task": "1221159724416035"
+}

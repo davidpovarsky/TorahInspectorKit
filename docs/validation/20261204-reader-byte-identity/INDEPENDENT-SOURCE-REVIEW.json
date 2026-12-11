@@ -1,0 +1,7 @@
+{
+  "reviewer": "/root/engine_documents",
+  "source_sha256": "eacebb21e7e8e45e7ead39ba1e0092afe515c984f962a3dd4c983fc9df5f1e60",
+  "result": "CLEAR",
+  "scope": "Source only; no tests run; green native receipt not yet independently read at review time",
+  "finding": "All five original row/scroll/geometry uses share ReaderSegmentIdentity. Synthesized Hashable retains original String semantics for nil exactUTF8 and distinguishes bound bytes. Existing TorahReaderViewport.isLoaded is a per-section contains predicate with exact UTF8 for resolvedSource and String equality otherwise, so first matching one-section invocation preserves acceptance. Public references/session payloads/source authority unchanged. No newly introduced defect found."
+}

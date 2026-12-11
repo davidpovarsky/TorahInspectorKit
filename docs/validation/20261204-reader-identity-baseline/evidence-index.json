@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "task": "1221156949056505",
+  "base_commit": "10cd5ed06d316b7e45935cbfd7bf2044947c24d5",
+  "classification": "FAILED_NATIVE_COMPONENT_BASELINE; test-only source",
+  "production_changed": false,
+  "adoption_changed": false,
+  "executed_new_methods": 2,
+  "executed_new_cases": 3,
+  "passed_new_methods": 0,
+  "old_methods_replayed": 0,
+  "native_jobs": [
+    {
+      "phase": "baseline-r1",
+      "job": "job_ffe2b56ce619",
+      "methods": 1,
+      "cases": 2,
+      "issues": 2,
+      "child_exit": 1,
+      "validator_exit": 1,
+      "raw_sha256": "d586610ed47e560f9fadffa8821a3e0cc10a5adf94f8d1b41628ea1173861885"
+    },
+    {
+      "phase": "route-r2",
+      "job": "job_6e0feefab556",
+      "methods": 1,
+      "cases": 1,
+      "issues": 1,
+      "child_exit": 1,
+      "validator_exit": 1,
+      "raw_sha256": "f2fd057cf062e3facaff619cffc31d8f46b79a05b40b4eaa9ca36e6c2dea55b9"
+    }
+  ],
+  "source_manifest_sha256": {
+    "baseline": "55a8b6267d9ca9e80aa3a2f714864a534b79619d1891299ddb209f52dfbff2c7",
+    "route": "ff07e09aeafac435928242fe153df80e05f1e4c1c9918e9e7f30de90c9a68399"
+  },
+  "limitations": [
+    "No Unicode-specific wrong-target claim",
+    "Original fc4 source custody unresolved",
+    "Review candidate not applied/tested",
+    "Not App/iPad/device/release acceptance"
+  ]
+}

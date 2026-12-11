@@ -1,0 +1,185 @@
+{
+  "source": "665def4ff943240b97a1b3b2197f5f812dbb5476",
+  "tree": "732e987d1a059e8aa40e7a1fe8576fa3a0567fb1",
+  "expected_methods": [
+    "exactSegmentUsesOnlyTheVerifiedNamedEdition",
+    "strictReadRejectsUnprovenReferenceOrEdition",
+    "sectionFollowsActualAddressesAndRetainsVersionHoles",
+    "incompleteSectionIsRefusedWithoutPartialPublication",
+    "searchUsesMetadataOnlyAndAdvancesByRawRows",
+    "exactPagePreservesOriginalBooleanContinuation",
+    "partialServiceResponseCannotBecomeExactHits",
+    "originalCancellationStopsHeldTransportAndPublishesNothing",
+    "originalTransientInvalidationRefusesLateMetadata",
+    "postReceiptCapsAndRequestCapsRefuseResults"
+  ],
+  "expected_invocations": 25,
+  "scope": "10 NEW constructed original Sefaria engine methods/25 invocations through13 actual production source symlinks. Original HTTPClient/RemoteStore/DTO/formatter/navigation/library models; no alternate engine. No live API, real corpus, UI/full App, auth, signing/device or performance qualification.",
+  "source_ledger_sha256": "5fa4a04a89c56f2c501d4d6224cf995fe6b8b540db466451c6dddf032e9df12a",
+  "phases": [
+    {
+      "started": "2026-12-02T10:04:06.135453+00:00",
+      "seconds": 10.189523000000001,
+      "native_exit": 0,
+      "log": "/Users/m1/builds/pro02-torah-20261202/maktabah-sefaria-native-r2.log",
+      "log_sha256": "8141ec4a4ac1351c81c43f5af00c1a7c1f31639097b3c3216aaade8ca8ed9107",
+      "xml_records": [
+        {
+          "path": "/Users/m1/builds/pro02-torah-20261202/maktabah-sefaria-native-r2-swift-testing.xml",
+          "bytes": 1734,
+          "sha256": "7c94bf5d22a0497bf684a9c68e41771b3ac4e9ad0507ae1ec293d04a3add7a39",
+          "cases": [
+            {
+              "name": "partialServiceResponseCannotBecomeExactHits(_:)",
+              "class": "OriginalSefariaEngineTests.SefariaExactSourceTests",
+              "time": "0.022546",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "incompleteSectionIsRefusedWithoutPartialPublication(_:)",
+              "class": "OriginalSefariaEngineTests.SefariaExactSourceTests",
+              "time": "0.023667958",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "originalTransientInvalidationRefusesLateMetadata()",
+              "class": "OriginalSefariaEngineTests.SefariaExactSourceTests",
+              "time": "0.02338225",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "sectionFollowsActualAddressesAndRetainsVersionHoles()",
+              "class": "OriginalSefariaEngineTests.SefariaExactSourceTests",
+              "time": "0.023499667",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "originalCancellationStopsHeldTransportAndPublishesNothing()",
+              "class": "OriginalSefariaEngineTests.SefariaExactSourceTests",
+              "time": "0.022843208",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "exactSegmentUsesOnlyTheVerifiedNamedEdition()",
+              "class": "OriginalSefariaEngineTests.SefariaExactSourceTests",
+              "time": "0.024447875",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "searchUsesMetadataOnlyAndAdvancesByRawRows()",
+              "class": "OriginalSefariaEngineTests.SefariaExactSourceTests",
+              "time": "0.023670833",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "strictReadRejectsUnprovenReferenceOrEdition(_:)",
+              "class": "OriginalSefariaEngineTests.SefariaExactSourceTests",
+              "time": "0.019219",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "exactPagePreservesOriginalBooleanContinuation()",
+              "class": "OriginalSefariaEngineTests.SefariaExactSourceTests",
+              "time": "0.024458833",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "postReceiptCapsAndRequestCapsRefuseResults()",
+              "class": "OriginalSefariaEngineTests.SefariaExactSourceTests",
+              "time": "0.022655625",
+              "failures": 0,
+              "skipped": 0
+            }
+          ]
+        }
+      ],
+      "passed_method_lines": [
+        "\u2714 Test strictReadRejectsUnprovenReferenceOrEdition(_:) with 10 test cases passed after 0.019 seconds.",
+        "\u2714 Test postReceiptCapsAndRequestCapsRefuseResults() passed after 0.022 seconds.",
+        "\u2714 Test partialServiceResponseCannotBecomeExactHits(_:) with 4 test cases passed after 0.022 seconds.",
+        "\u2714 Test originalCancellationStopsHeldTransportAndPublishesNothing() passed after 0.022 seconds.",
+        "\u2714 Test originalTransientInvalidationRefusesLateMetadata() passed after 0.023 seconds.",
+        "\u2714 Test incompleteSectionIsRefusedWithoutPartialPublication(_:) with 4 test cases passed after 0.023 seconds.",
+        "\u2714 Test sectionFollowsActualAddressesAndRetainsVersionHoles() passed after 0.023 seconds.",
+        "\u2714 Test searchUsesMetadataOnlyAndAdvancesByRawRows() passed after 0.023 seconds.",
+        "\u2714 Test exactSegmentUsesOnlyTheVerifiedNamedEdition() passed after 0.024 seconds.",
+        "\u2714 Test exactPagePreservesOriginalBooleanContinuation() passed after 0.024 seconds.",
+        "\u2714 Test run with 10 tests in 1 suite passed after 0.024 seconds."
+      ],
+      "suite_summaries": [
+        "\u2714 Test run with 10 tests in 1 suite passed after 0.024 seconds."
+      ]
+    }
+  ],
+  "started": "2026-12-02T10:04:05.254900+00:00",
+  "retained_previous": "R1 compile failure612fc63b before tests; original production unchanged; add2 omitted original source symlinks, preserve actual intermediates.",
+  "physical_inputs": 15,
+  "source_links": 13,
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "target_triple": "arm64-apple-macos26.0",
+  "language_mode": "Original Package.swift .v5",
+  "plan": {
+    "workspace": "/Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact",
+    "workspace_lock_key": "22b5bcb0ba4462b89892c530.workspace.lock",
+    "project": "MaktabahOriginalSefariaExact",
+    "profile": "swiftpm-pro02",
+    "job_key": "0200a047590ee2f03b5f2b41",
+    "package_key": "32abff3e7f5c338f78f7c30e",
+    "derived": "/Users/m1/caches/managed/derived/0200a047590ee2f03b5f2b41",
+    "sources": "/Users/m1/caches/managed/sources/0200a047590ee2f03b5f2b41",
+    "packages": "/Users/m1/caches/managed/packages/32abff3e7f5c338f78f7c30e"
+  },
+  "free_bytes_before": 14081724416,
+  "incremental_estimate_bytes": 1073741824,
+  "shared_os_margin_bytes": 8589934592,
+  "peer_allowance_bytes": 0,
+  "peer_phases": [],
+  "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 78%",
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact/Tests/HQ/sefaria-exact",
+    "--scratch-path",
+    "/Users/m1/builds/pro02-torah-20261202/.build-maktabah-sefaria-exact",
+    "--cache-path",
+    "/Users/m1/Library/Caches/org.swift.swiftpm",
+    "--jobs",
+    "1",
+    "--triple",
+    "arm64-apple-macos26.0",
+    "--filter",
+    "SefariaExactSourceTests",
+    "--xunit-output",
+    "/Users/m1/builds/pro02-torah-20261202/maktabah-sefaria-native-r2.xml"
+  ],
+  "own_pid": 50549,
+  "own_pgid": 50549,
+  "test_binaries": [
+    {
+      "path": "/Users/m1/builds/pro02-torah-20261202/.build-maktabah-sefaria-exact/out/Products/Debug/OriginalSefariaEngineTests.xctest/Contents/MacOS/OriginalSefariaEngineTests",
+      "bytes": 3838496,
+      "sha256": "7d4d2f199c09e01f154cbeb482f0d5d6c12ee4c4e8f5e8cd7dc0446fe8b972f6"
+    }
+  ],
+  "scratch_bytes_after": 91381760,
+  "inputs_unchanged": true,
+  "changed_inputs": [],
+  "head_after": "665def4ff943240b97a1b3b2197f5f812dbb5476",
+  "tree_after": "732e987d1a059e8aa40e7a1fe8576fa3a0567fb1",
+  "tracked_diff": "",
+  "completed": "2026-12-02T10:04:16.414623+00:00",
+  "runner_exit": 0,
+  "coverage_qualification": "PENDING actual raw/XML method/parameter verification",
+  "free_bytes_after": 14056853504,
+  "own_marker_removed": true
+}

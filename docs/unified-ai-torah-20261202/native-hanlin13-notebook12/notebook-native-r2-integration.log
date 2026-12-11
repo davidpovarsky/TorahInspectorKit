@@ -1,0 +1,53 @@
+Building for debugging...
+[Computing dependencies]
+[Using on-disk description]
+[1 / 124]
+[2 / 36] BeautifulMermaid
+[4 / 43] NotebookTorahIntegration
+[6 / 43] NotebookTorahIntegration
+[12 / 43] NotebookTorahIntegration
+[13 / 43] NotebookTorahIntegrationTests-product
+[14 / 43] NotebookTorahIntegrationTests-product
+[15 / 43] BeautifulMermaid-product
+[19 / 43]
+[20 / 43] NotebookKit-product
+[25 / 43]
+[27 / 44] NotebookTorahIntegrationTests-product
+[30 / 52]
+[32 / 52]
+[34 / 52] NotebookTorahIntegrationTests-product
+[36 / 52] NotebookTorahIntegrationTests-product
+[38 / 52] NotebookTorahIntegrationTests-product
+[40 / 52] NotebookTorahIntegrationTests-product
+[48 / 52] NotebookTorahIntegrationTests-product
+Build complete! (7,80 secs)
+Test Suite 'Selected tests' started at 2026-12-02 03:39:30.227.
+Test Suite 'NotebookTorahIntegrationTests.xctest' started at 2026-12-02 03:39:30.228.
+Test Suite 'NotebookTorahSessionTests' started at 2026-12-02 03:39:30.228.
+Test Case '-[NotebookTorahIntegrationTests.NotebookTorahSessionTests testCancellationWhileConsentAwaitsPreventsInsertion]' started.
+Test Case '-[NotebookTorahIntegrationTests.NotebookTorahSessionTests testCancellationWhileConsentAwaitsPreventsInsertion]' passed (0.419 seconds).
+Test Case '-[NotebookTorahIntegrationTests.NotebookTorahSessionTests testDeniedConsentLeavesOriginalTextAndStorageUntouched]' started.
+2026-12-02 03:39:30.652 xctest[55030:44351310] Spell server connection invalidated
+2026-12-02 03:39:30.652 xctest[55030:44351310] Spell server connection invalidated
+2026-12-02 03:39:30.652 xctest[55030:44351310] dataFromCheckingGrammarInString received error Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.naturallanguaged was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.naturallanguaged was invalidated: Connection init failed at lookup with error 3 - No such process.}
+Test Case '-[NotebookTorahIntegrationTests.NotebookTorahSessionTests testDeniedConsentLeavesOriginalTextAndStorageUntouched]' passed (0.008 seconds).
+Test Case '-[NotebookTorahIntegrationTests.NotebookTorahSessionTests testExactNativeInsertionRetainsIdentityUnknownStateAndCitation]' started.
+Test Case '-[NotebookTorahIntegrationTests.NotebookTorahSessionTests testExactNativeInsertionRetainsIdentityUnknownStateAndCitation]' passed (0.009 seconds).
+Test Case '-[NotebookTorahIntegrationTests.NotebookTorahSessionTests testOriginalRevisionChangedDuringConsentIsRejected]' started.
+Test Case '-[NotebookTorahIntegrationTests.NotebookTorahSessionTests testOriginalRevisionChangedDuringConsentIsRejected]' passed (0.007 seconds).
+Test Case '-[NotebookTorahIntegrationTests.NotebookTorahSessionTests testProviderTextMismatchCannotEnterNativeEditor]' started.
+Test Case '-[NotebookTorahIntegrationTests.NotebookTorahSessionTests testProviderTextMismatchCannotEnterNativeEditor]' passed (0.004 seconds).
+Test Case '-[NotebookTorahIntegrationTests.NotebookTorahSessionTests testRetiredHostCannotReopenOrReuseIdenticalEditor]' started.
+Test Case '-[NotebookTorahIntegrationTests.NotebookTorahSessionTests testRetiredHostCannotReopenOrReuseIdenticalEditor]' passed (0.005 seconds).
+Test Case '-[NotebookTorahIntegrationTests.NotebookTorahSessionTests testRevocationWhileOriginalProviderAwaitsPreventsInsertion]' started.
+Test Case '-[NotebookTorahIntegrationTests.NotebookTorahSessionTests testRevocationWhileOriginalProviderAwaitsPreventsInsertion]' passed (0.003 seconds).
+Test Case '-[NotebookTorahIntegrationTests.NotebookTorahSessionTests testSelectionMovedDuringConsentIsRejected]' started.
+Test Case '-[NotebookTorahIntegrationTests.NotebookTorahSessionTests testSelectionMovedDuringConsentIsRejected]' passed (0.004 seconds).
+Test Case '-[NotebookTorahIntegrationTests.NotebookTorahSessionTests testSourceRoundTripDuringConsentDoesNotReviveOldCapture]' started.
+Test Case '-[NotebookTorahIntegrationTests.NotebookTorahSessionTests testSourceRoundTripDuringConsentDoesNotReviveOldCapture]' passed (0.003 seconds).
+Test Suite 'NotebookTorahSessionTests' passed at 2026-12-02 03:39:30.690.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.462 (0.462) seconds
+Test Suite 'NotebookTorahIntegrationTests.xctest' passed at 2026-12-02 03:39:30.690.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.462 (0.462) seconds
+Test Suite 'Selected tests' passed at 2026-12-02 03:39:30.690.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.462 (0.463) seconds

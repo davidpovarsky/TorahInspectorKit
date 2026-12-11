@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-04T08:32:16.564450+00:00",
+  "freeBytes": 90760081408,
+  "manifestSHA256": "cf235e395f9800ae954ae2402c78c844b85663594efd1b7ab960fc33eab85538",
+  "nativeJobs": [],
+  "onlyChanged": [
+    "Sources/TorahInspectorUI/TorahSourceReaderView.swift"
+  ],
+  "productionSHA256": "6cb66fc2e581e75e7e120502f9e0b9cf870e018fe24df86bae61631eb6854dfd",
+  "source_files": 611,
+  "testSHA256": "c7da248feb48b0cfb5d927d4bf0f3dc6e9f405bfd72993ac9b640814bddcbe62"
+}

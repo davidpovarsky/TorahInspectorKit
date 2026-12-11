@@ -1,0 +1,32 @@
+{
+  "existingTestsToReuse": "All A-F accepted suites; no replay. New R1/R2 original hosted failures retain exact fixture/raw logs.",
+  "hypothesis": "recordViewport clears pendingViewport and overwrites the session while the actual restore task has yielded. Prevent recording while an admitted pending restoration is present.",
+  "observedNative": {
+    "capturedRow": 72,
+    "initialDistinctOffset": 0,
+    "initialEquivalentOffset": 0,
+    "manualOffset": 3774.96,
+    "providerReadsAfterReopen": 2,
+    "reopenedCapturedRow": 1,
+    "reopenedOffset": 0
+  },
+  "proposedChangedLines": {
+    "after": "        // Initial geometry must not replace a viewport awaiting restoration.\n        guard pendingViewport == nil,\n              documentLoads.request(for: selection.id) != nil,\n              !stateMachine.isRestoringAnchor,",
+    "before": "        guard documentLoads.request(for: selection.id) != nil,\n              !stateMachine.isRestoringAnchor,"
+  },
+  "requiredBeforeApplying": "Resolve original source custody/current owner and reserve narrow source leaf with parent.",
+  "sourceBase": "10cd5ed06d316b7e45935cbfd7bf2044947c24d5",
+  "sourcePath": "Sources/TorahInspectorUI/TorahSourceReaderView.swift",
+  "sourceSHA256": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8",
+  "state": "NOT_APPLIED; no source lease",
+  "task": "1221156949056505",
+  "unchanged": [
+    "public source/row/scroll/API identifiers",
+    "original provider revalidation",
+    "edition/generation fences",
+    "documentLoads admission/cancellation",
+    "existing state machine and restoration completion",
+    "legacy source matching",
+    "all other original production files"
+  ]
+}

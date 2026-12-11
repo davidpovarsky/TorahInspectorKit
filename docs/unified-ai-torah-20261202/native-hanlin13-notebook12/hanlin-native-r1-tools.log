@@ -1,0 +1,343 @@
+Fetching https://github.com/davidpovarsky/swift-ai-sdk.git from cache
+Fetched https://github.com/davidpovarsky/swift-ai-sdk.git from cache (0.64s)
+Fetching https://github.com/SwiftyJSON/SwiftyJSON.git from cache
+Fetching https://github.com/apple/swift-argument-parser from cache
+Fetching https://github.com/weichsel/ZIPFoundation.git from cache
+Fetching https://github.com/open-telemetry/opentelemetry-swift-core.git from cache
+Fetched https://github.com/weichsel/ZIPFoundation.git from cache (0.98s)
+Fetched https://github.com/open-telemetry/opentelemetry-swift-core.git from cache (0.98s)
+Fetched https://github.com/SwiftyJSON/SwiftyJSON.git from cache (0.98s)
+Fetched https://github.com/apple/swift-argument-parser from cache (1.02s)
+Computing version for https://github.com/open-telemetry/opentelemetry-swift-core.git
+warning: 'opentelemetry-swift-core': /Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+11 |     .iOS(.v12),
+12 |     .tvOS(.v12),
+13 |     .watchOS(.v4),
+   |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+14 |     .visionOS(.v1),
+15 |   ],
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+Computed https://github.com/open-telemetry/opentelemetry-swift-core.git at 2.6.0 (2.07s)
+Fetching https://github.com/apple/swift-atomics.git from cache
+Fetched https://github.com/apple/swift-atomics.git from cache (0.48s)
+Computing version for https://github.com/SwiftyJSON/SwiftyJSON.git
+Computed https://github.com/SwiftyJSON/SwiftyJSON.git at 5.0.1 (1.16s)
+Computing version for https://github.com/apple/swift-atomics.git
+Computed https://github.com/apple/swift-atomics.git at 1.3.1 (0.42s)
+Computing version for https://github.com/weichsel/ZIPFoundation.git
+Computed https://github.com/weichsel/ZIPFoundation.git at 0.9.21 (0.44s)
+Computing version for https://github.com/apple/swift-argument-parser
+Computed https://github.com/apple/swift-argument-parser at 1.8.2 (0.50s)
+Creating working copy for https://github.com/open-telemetry/opentelemetry-swift-core.git
+Working copy of https://github.com/open-telemetry/opentelemetry-swift-core.git resolved at 2.6.0
+Creating working copy for https://github.com/apple/swift-argument-parser
+Working copy of https://github.com/apple/swift-argument-parser resolved at 1.8.2
+Creating working copy for https://github.com/weichsel/ZIPFoundation.git
+Working copy of https://github.com/weichsel/ZIPFoundation.git resolved at 0.9.21
+Creating working copy for https://github.com/SwiftyJSON/SwiftyJSON.git
+Working copy of https://github.com/SwiftyJSON/SwiftyJSON.git resolved at 5.0.1
+Creating working copy for https://github.com/davidpovarsky/swift-ai-sdk.git
+Working copy of https://github.com/davidpovarsky/swift-ai-sdk.git resolved at abf0921c6e89e6521cc2b510ff11016b45a0ef08
+Creating working copy for https://github.com/apple/swift-atomics.git
+Working copy of https://github.com/apple/swift-atomics.git resolved at 1.3.1
+warning: 'opentelemetry-swift-core': /Users/m1/builds/pro02-torah-20261202/.build-hanlin/checkouts/opentelemetry-swift-core/Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+11 |     .iOS(.v12),
+12 |     .tvOS(.v12),
+13 |     .watchOS(.v4),
+   |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+14 |     .visionOS(.v1),
+15 |   ],
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 776]
+[Planning 530 / 776]
+[Planning deferred tasks]
+[Constructing 1426 / 1794]
+[7 / 375]
+[79 / 377] OpenTelemetryApi
+[79 / 427] OpenTelemetryApi
+[84 / 474]
+[86 / 474]
+[89 / 474]
+[92 / 474]
+[94 / 474]
+[96 / 474]
+[99 / 474]
+[101 / 474]
+[104 / 474]
+[105 / 474]
+[108 / 474]
+[111 / 474]
+[114 / 474]
+[116 / 474]
+[117 / 474]
+[120 / 474]
+[123 / 474]
+[125 / 474]
+[126 / 474]
+[129 / 474]
+[131 / 474]
+[132 / 474]
+[134 / 474]
+[137 / 474]
+[139 / 474]
+[141 / 474]
+[142 / 474]
+[144 / 474]
+[146 / 474]
+[147 / 474]
+[149 / 474]
+[150 / 474]
+[152 / 474]
+[153 / 474] OpenTelemetryApi
+[154 / 474]
+[163 / 474]
+[165 / 474] TorahInspectorCore
+[166 / 474] TorahInspectorCore
+[168 / 474] TorahInspectorCore
+[175 / 474] TorahInspectorCore
+[176 / 474] TorahInspectorCore-product
+[177 / 474] TorahInspectorCore-product
+[178 / 474] TorahInspectorCore-product
+[180 / 474] TorahInspectorCore
+[181 / 474] TorahInspectorCore
+[182 / 474] OpenTelemetryApi
+[185 / 474] OpenTelemetryApi
+[186 / 474] OpenTelemetrySdk
+[187 / 474] OpenTelemetryApi
+[188 / 474] OpenTelemetryApi
+[189 / 474] OpenTelemetryApi
+[191 / 474] OpenTelemetryApi
+[229 / 474] HanlinAgentCore
+[287 / 475] OpenTelemetryApi
+[288 / 487] OpenTelemetrySdk
+[290 / 487] JSON
+[293 / 498] OpenTelemetrySdk
+[299 / 498] OpenTelemetrySdk
+[301 / 498] OpenTelemetrySdk
+[307 / 498] OpenTelemetrySdk-product
+[308 / 498] OpenTelemetrySdk-product
+[310 / 498] OpenTelemetrySdk
+[311 / 498] OpenTelemetrySdk
+[312 / 498] OpenTelemetrySdk
+[312 / 498] OpenTelemetryApi
+[313 / 498] JSON
+[316 / 498] JSON
+[317 / 498] JSON
+[318 / 498] JSONRegexRuntime
+[319 / 498] JSONRegexRuntime
+[321 / 498] JSON
+[322 / 498] JSON
+[323 / 498] JSON
+[323 / 498]
+[326 / 499] JSONRegexRuntime
+[328 / 506] OpenTelemetrySdk
+[332 / 506] JSONRegexRuntime
+[339 / 506] JSONRegexRuntime
+[340 / 506] JSONRegexRuntime
+[342 / 507] HanlinPlatformContracts
+[344 / 518] HanlinPlatformContracts
+[347 / 518] HanlinPlatformContracts
+[353 / 518] HanlinPlatformContracts
+[355 / 518] HanlinPlatformContracts
+[356 / 518] HanlinPlatformContracts
+[357 / 518] HanlinPlatformContracts-product
+[358 / 518] HanlinPlatformContracts-product
+[359 / 518] HanlinPlatformContracts-product
+[361 / 518] HanlinPlatformContracts
+[361 / 518] HanlinHostContracts
+[369 / 518]
+[371 / 521] EventSourceParser
+[372 / 532] HanlinHostContracts
+[373 / 536] EventSourceParser
+[387 / 536] HanlinHostContracts
+[387 / 548] HanlinHostContracts
+[389 / 548] HanlinHostContracts
+[390 / 548] AISDKProvider
+[391 / 548] HanlinHostContracts
+[393 / 548] HanlinHostContracts
+[399 / 548] HanlinHostContracts-product
+[400 / 548] HanlinHostContracts-product
+[401 / 548] HanlinHostContracts-product
+[402 / 548] HanlinHostContracts
+[404 / 548] HanlinHostContracts
+[405 / 548] EventSourceParser
+[408 / 548] EventSourceParser
+[409 / 548] AISDKProvider
+[412 / 548] AISDKProvider
+[413 / 548] AISDKProvider
+[414 / 548] AISDKProvider
+[416 / 548] AISDKProvider
+[417 / 548] AISDKZodAdapter
+[418 / 548] AISDKZodAdapter
+[419 / 548] AISDKProvider-product
+[423 / 549] HanlinPlatformContracts
+[424 / 560] HanlinPlatformContracts-product
+[425 / 560] HanlinExactJSONSchema
+[427 / 560] HanlinExactJSONSchema
+[434 / 560] HanlinHostContracts
+[436 / 560] HanlinExactJSONSchema
+[437 / 560] HanlinExactJSONSchema
+[438 / 560] HanlinExactJSONSchema
+[439 / 560] HanlinExactJSONSchema
+[440 / 560] HanlinExactJSONSchema
+[441 / 560] HanlinExactJSONSchema
+[444 / 561] HanlinAgentSDK_HanlinExactJSONSchema
+[446 / 572] AISDKZodAdapter
+[455 / 572] AISDKZodAdapter
+[458 / 572] AISDKZodAdapter
+[459 / 572] AISDKZodAdapter
+[460 / 572] AISDKZodAdapter
+[461 / 572] AISDKZodAdapter
+[461 / 572] AISDKProviderUtils
+[466 / 573]
+[468 / 584] AISDKProviderUtils
+[471 / 584] AISDKProviderUtils
+[476 / 584] AISDKProviderUtils
+[477 / 584] OpenAIProvider
+[478 / 584] OpenAIProvider
+[479 / 584] AISDKProviderUtils-product
+[481 / 584] AISDKProviderUtils
+[482 / 584] AISDKProviderUtils
+[483 / 584] AISDKProviderUtils
+[483 / 584] AISDKJSONSchema
+[486 / 585]
+[488 / 597] OpenAICompatibleProvider
+[489 / 597] OpenAIProvider
+[490 / 608] OpenAIProvider
+[497 / 608] OpenAIProvider
+[499 / 608] OpenAIProvider
+[505 / 608] OpenAIProvider
+[506 / 608] OpenAIProvider-product
+[507 / 608] OpenAIProvider-product
+[508 / 608] OpenAIProvider-product
+[510 / 608] OpenAIProvider
+[512 / 608] OpenAICompatibleProvider
+[515 / 608] OpenAICompatibleProvider
+[516 / 608] OpenAICompatibleProvider
+[517 / 608] OpenAICompatibleProvider
+[518 / 608] OpenAICompatibleProvider
+[519 / 608] OpenAICompatibleProvider
+[520 / 608] OpenAICompatibleProvider-product
+[521 / 608] OpenAICompatibleProvider
+[522 / 608] OpenAICompatibleProvider-product
+[525 / 611] GatewayProvider
+[525 / 622] GatewayProvider
+[527 / 633] GatewayProvider
+[541 / 633] GoogleProvider
+[541 / 644] GoogleProvider
+[542 / 644] AnthropicProvider
+[543 / 644] GoogleProvider
+[545 / 644] GoogleProvider
+[552 / 644] GoogleProvider
+[553 / 644] GoogleProvider-product
+[554 / 644] GoogleProvider-product
+[556 / 644] GoogleProvider
+[557 / 644] GoogleProvider
+[558 / 644] GatewayProvider
+[561 / 644] GatewayProvider
+[562 / 644] GatewayProvider
+[564 / 644] GatewayProvider
+[565 / 644] GatewayProvider
+[566 / 644] GatewayProvider
+[567 / 644] GatewayProvider
+[568 / 644] GatewayProvider
+[569 / 644] AnthropicProvider
+[572 / 644] AnthropicProvider
+[573 / 644] AnthropicProvider
+[574 / 644] AnthropicProvider-product
+[575 / 644] AnthropicProvider-product
+[576 / 644] AnthropicProvider-product
+[578 / 644] AnthropicProvider
+[579 / 644] AnthropicProvider
+[581 / 645]
+[583 / 649] AISDKJSONSchema
+[585 / 649] AISDKJSONSchema
+[591 / 649] AISDKJSONSchema
+[594 / 650] SwiftAISDK
+[596 / 661] SwiftAISDK
+[598 / 661] SwiftAISDK
+[605 / 661] SwiftAISDK
+[606 / 661] SwiftAISDK
+[607 / 661] SwiftAISDK
+[608 / 661] SwiftAISDK
+[609 / 661] SwiftAISDK-product
+[610 / 661] SwiftAISDK
+[611 / 661] SwiftAISDK
+[613 / 662]
+[616 / 674] HanlinChatCore
+[618 / 674] HanlinChatCore
+[624 / 674] HanlinChatCore
+[625 / 674] HanlinChatCore-product
+[626 / 674] HanlinChatCore
+[627 / 674] HanlinChatCore-product
+[628 / 674] HanlinChatCore
+[629 / 674] HanlinChatCore
+[630 / 674] HanlinChatCore
+[631 / 674] HanlinAgentCore
+[635 / 674] GoogleProvider
+[639 / 675] HanlinAgentCore
+[639 / 675]
+[641 / 692]
+[643 / 692]
+[645 / 692]
+[646 / 692] OpenAIProvider
+[647 / 692] HanlinAgentCore
+[649 / 692] HanlinAgentCore
+[656 / 692] HanlinAgentCore
+[657 / 692] HanlinAgentCore
+[658 / 692] HanlinAgentCore-product
+[659 / 692] HanlinAgentCore-product
+[660 / 692] HanlinAgentCore
+[661 / 692] HanlinTorahTools
+[662 / 692] HanlinAgentCore
+[664 / 693]
+[666 / 697] HanlinTorahTools
+[668 / 697] HanlinTorahTools
+[674 / 697] HanlinTorahTools
+[678 / 697] SwiftAISDK
+[680 / 697] HanlinAgentCore
+[683 / 697]
+[686 / 698] HanlinTorahToolsTests-product
+[687 / 704]
+[691 / 704] HanlinTorahToolsTests-product
+[693 / 704] HanlinTorahToolsTests-product
+[698 / 704] HanlinTorahToolsTests-product
+[700 / 704] AllIncludingTests
+[702 / 704] HanlinTorahTools-product
+Build complete! (235,52 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Shared Torah tools through original Hanlin host authority" started.
+◇ Test successWithoutAnOriginalReceiptIsNotReportedAsCommitted() started.
+◇ Test exactSchemaRejectsModelSuppliedQuoteTextAndLossyProjectionBeforeRead() started.
+◇ Test offlineSearchRetainsPartialFailuresAndDoesNotCallOnlineEngine() started.
+◇ Test originalHostConsentDenialPreventsBothSourceReadAndMutation() started.
+◇ Test dispatcherReadUsesOriginalRegistryAndExcludesRawProviderPayload() started.
+◇ Test uncertainNativeEffectUsesOriginalDispatcherReplayProtection() started.
+◇ Test dispatcherRetainsOriginalCommittedReceiptBeforeSuppressingStaleDelivery() started.
+◇ Test alreadyCancelledInvocationNeverReadsOrMutates() started.
+◇ Test originalAliasesAreUniqueAndWriteIsOmittedWithoutNativeAuthority() started.
+◇ Test exactFreshCitationReachesOriginalAtomicCallbackWithItsReceipt() started.
+◇ Test staleSourceEditionCannotEnterOriginalEditor() started.
+◇ Test revokingOriginalHostWhileReadSuspendsRejectsPublication() started.
+◇ Test missingWriterOrExpectedRevisionNeverFetchesOrMutates() started.
+✔ Test dispatcherReadUsesOriginalRegistryAndExcludesRawProviderPayload() passed after 5.605 seconds.
+✔ Test uncertainNativeEffectUsesOriginalDispatcherReplayProtection() passed after 5.605 seconds.
+✔ Test successWithoutAnOriginalReceiptIsNotReportedAsCommitted() passed after 5.605 seconds.
+✔ Test offlineSearchRetainsPartialFailuresAndDoesNotCallOnlineEngine() passed after 5.606 seconds.
+✔ Test originalAliasesAreUniqueAndWriteIsOmittedWithoutNativeAuthority() passed after 5.629 seconds.
+✔ Test dispatcherRetainsOriginalCommittedReceiptBeforeSuppressingStaleDelivery() passed after 5.652 seconds.
+✔ Test exactFreshCitationReachesOriginalAtomicCallbackWithItsReceipt() passed after 5.678 seconds.
+✔ Test originalHostConsentDenialPreventsBothSourceReadAndMutation() passed after 6.440 seconds.
+✔ Test alreadyCancelledInvocationNeverReadsOrMutates() passed after 6.508 seconds.
+✔ Test exactSchemaRejectsModelSuppliedQuoteTextAndLossyProjectionBeforeRead() passed after 7.047 seconds.
+✔ Test staleSourceEditionCannotEnterOriginalEditor() passed after 7.915 seconds.
+✔ Test revokingOriginalHostWhileReadSuspendsRejectsPublication() passed after 8.372 seconds.
+✔ Test missingWriterOrExpectedRevisionNeverFetchesOrMutates() passed after 10.595 seconds.
+✔ Suite "Shared Torah tools through original Hanlin host authority" passed after 10.596 seconds.
+✔ Test run with 13 tests in 1 suite passed after 10.597 seconds.

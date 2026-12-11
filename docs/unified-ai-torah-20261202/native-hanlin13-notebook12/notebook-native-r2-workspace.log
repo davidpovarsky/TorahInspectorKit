@@ -1,0 +1,92 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 390]
+[Planning deferred tasks]
+[1 / 64] NotebookTestSupport
+[22 / 41]
+[26 / 72]
+[32 / 72]
+[37 / 72]
+[41 / 72]
+[47 / 72]
+[49 / 72]
+[51 / 72]
+[53 / 72]
+[54 / 72]
+[59 / 73] NotebookKitTests-product
+[63 / 90]
+[64 / 90]
+[67 / 90]
+[68 / 90]
+[70 / 90] NotebookKitTests-product
+[72 / 90] NotebookKitTests-product
+[78 / 90] NotebookKitTests-product
+/Users/m1/builds/pro02-torah-20261202/Notebook/Packages/NotebookKit/Tests/NotebookKitTests/TodoListTests.swift:532:22: [1;33mwarning: [1;39mexpression implicitly coerced from 'Date??' to 'Any?'[0;0m
+[0;36m530 |[0;0m         XCTAssertEqual(names(.later), ["later"])
+[0;36m531 |[0;0m         XCTAssertEqual(names(.someday), ["someday", "pharmacy"])
+[0;36m532 |[0;0m         XCTAssertNil([4;39mTodoSection.day(for: .overdue, now: now, calendar: calendar)[0;0m, "nothing can be dragged into Overdue")
+    [0;36m|[0;0m                      |           |- [1;39mnote: [1;39mprovide a default value to avoid this warning[0;0m
+    [0;36m|[0;0m                      |           |- [1;39mnote: [1;39mforce-unwrap the value to avoid this warning[0;0m
+    [0;36m|[0;0m                      |           `- [1;39mnote: [1;39mexplicitly cast to 'Any?' with 'as Any?' to silence this warning[0;0m
+    [0;36m|[0;0m                      `- [1;33mwarning: [1;39mexpression implicitly coerced from 'Date??' to 'Any?'[0;0m
+[0;36m533 |[0;0m         XCTAssertEqual(TodoSection.day(for: .tomorrow, now: now, calendar: calendar), calendar.date(from: DateComponents(year: 2026, month: 10, day: 24)))
+[0;36m534 |[0;0m         XCTAssertEqual(TodoSection.day(for: .someday, now: now, calendar: calendar), .some(nil))
+[79 / 90] NotebookKitTests-product
+/Users/m1/builds/pro02-torah-20261202/Notebook/Packages/NotebookKit/Tests/NotebookKitTests/QuickLookTests.swift:261:14: [1;33mwarning: [1;39mimmutable value 'image' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m259 |[0;0m 
+[0;36m260 |[0;0m         let started = Date()
+[0;36m261 |[0;0m         let (image, editor) = try await NoteThumbnail.page(of: url, size: NoteThumbnail.size(fitting: CGSize(width: 256, height: 256)), scale: 2)
+    [0;36m|[0;0m              `- [1;33mwarning: [1;39mimmutable value 'image' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m262 |[0;0m         XCTAssertLessThan(Date().timeIntervalSince(started), 5, "the folder isn't read")
+[0;36m263 |[0;0m         XCTAssertNil(editor.folder)
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[81 / 90] NotebookKitTests-product
+[82 / 90] NotebookKitTests-product
+/Users/m1/builds/pro02-torah-20261202/Notebook/Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesImportTests.swift:63:44: [1;33mwarning: [1;39minstance method 'makeIterator' is unavailable from asynchronous contexts; this is an error in the Swift 6 language mode[0;0m
+ [0;36m61 |[0;0m         // Folders and files a test made unreadable or unwritable, back as they were, to be deleted.
+ [0;36m62 |[0;0m         if let enumerator = FileManager.default.enumerator(atPath: base.path) {
+ [0;36m63 |[0;0m             for case let path as String in enumerator { chmod(base.appendingPathComponent(path).path, 0o755) }
+    [0;36m|[0;0m                                            `- [1;33mwarning: [1;39minstance method 'makeIterator' is unavailable from asynchronous contexts; this is an error in the Swift 6 language mode[0;0m
+ [0;36m64 |[0;0m         }
+ [0;36m65 |[0;0m         try? FileManager.default.removeItem(at: base)
+
+/Users/m1/builds/pro02-torah-20261202/Notebook/Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesSyncServiceTests.swift:18:73: [1;33mwarning: [1;39mbackward matching of the unlabeled trailing closure is deprecated; label the argument with 'readExport' to suppress this warning[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/trailing-closure-matching\TrailingClosureMatching]8;;\]
+ [0;36m16 |[0;0m         let proceed = DispatchSemaphore(value: 0)
+ [0;36m17 |[0;0m         let service = AppleNotesSyncService(defaults: defaults, stateRoot: root.appendingPathComponent("State"),
+ [0;36m18 |[0;0m             bookmarkCreationOptions: [], bookmarkResolutionOptions: []) { _ in
+    [0;36m|[0;0m                                                                         `- [1;33mwarning: [1;39mbackward matching of the unlabeled trailing closure is deprecated; label the argument with 'readExport' to suppress this warning[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/trailing-closure-matching\TrailingClosureMatching]8;;\]
+ [0;36m19 |[0;0m             entered.fulfill()
+ [0;36m20 |[0;0m             guard proceed.wait(timeout: .now() + 10) == .success else { throw CocoaError(.userCancelled) }
+
+NotebookKit.AppleNotesSyncService.init:2:21: [1;39mnote: [1;39m'init(defaults:stateRoot:bookmarkCreationOptions:bookmarkResolutionOptions:readMarkdown:readExport:)' declared here[0;0m
+[0;36m1 |[0;0m class AppleNotesSyncService {
+[0;36m2 |[0;0m @MainActor internal init(defaults: UserDefaults = .standard, stateRoot: URL? = nil, bookmarkCreationOptions: URL.BookmarkCreationOptions? = nil, bookmarkResolutionOptions: URL.BookmarkResolutionOptions? = nil, readMarkdown: @escaping @Sendable (URL) throws -> String = { try String(contentsOf: $0, encoding: .utf8) }, readExport: @escaping @Sendable (URL) throws -> NotebookKit.AppleNotesSyncEngine.Snapshot = { try AppleNotesSyncExports.read($0) })}
+  [0;36m|[0;0m                     `- [1;39mnote: [1;39m'init(defaults:stateRoot:bookmarkCreationOptions:bookmarkResolutionOptions:readMarkdown:readExport:)' declared here[0;0m
+[0;36m3 |[0;0m 
+
+[#TrailingClosureMatching]: <https://docs.swift.org/compiler/documentation/diagnostics/trailing-closure-matching>
+[83 / 90] NotebookKitTests-product
+[84 / 90] NotebookKitTests-product
+[84 / 90] AllIncludingTests
+[86 / 90] NotebookKitTests-product
+[88 / 90] NotebookKitTests-product
+Build complete! (34,86 secs)
+Test Suite 'Selected tests' started at 2026-12-02 03:40:09.950.
+Test Suite 'NotebookKitTests.xctest' started at 2026-12-02 03:40:09.951.
+Test Suite 'WorkspaceExtensionTests' started at 2026-12-02 03:40:09.951.
+Test Case '-[NotebookKitTests.WorkspaceExtensionTests testSelectionRoundTripDoesNotReviveCapturedGeneration]' started.
+Test Case '-[NotebookKitTests.WorkspaceExtensionTests testSelectionRoundTripDoesNotReviveCapturedGeneration]' passed (0.102 seconds).
+Test Case '-[NotebookKitTests.WorkspaceExtensionTests testSourceRoundTripDoesNotReviveCapturedGeneration]' started.
+2026-12-02 03:40:10.056 xctest[55731:44355021] Spell server connection invalidated
+2026-12-02 03:40:10.056 xctest[55731:44355021] Spell server connection invalidated
+2026-12-02 03:40:10.056 xctest[55731:44355021] dataFromCheckingGrammarInString received error Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.naturallanguaged was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.naturallanguaged was invalidated: Connection init failed at lookup with error 3 - No such process.}
+Test Case '-[NotebookKitTests.WorkspaceExtensionTests testSourceRoundTripDoesNotReviveCapturedGeneration]' passed (0.006 seconds).
+Test Case '-[NotebookKitTests.WorkspaceExtensionTests testUnchangedSelectionNotificationDoesNotRetireScope]' started.
+Test Case '-[NotebookKitTests.WorkspaceExtensionTests testUnchangedSelectionNotificationDoesNotRetireScope]' passed (0.003 seconds).
+Test Suite 'WorkspaceExtensionTests' passed at 2026-12-02 03:40:10.063.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.111 (0.111) seconds
+Test Suite 'NotebookKitTests.xctest' passed at 2026-12-02 03:40:10.063.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.111 (0.111) seconds
+Test Suite 'Selected tests' passed at 2026-12-02 03:40:10.063.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.111 (0.112) seconds

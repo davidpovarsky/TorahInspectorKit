@@ -1,0 +1,110 @@
+{
+  "qualified_at": "2026-12-02T10:06:24.735037+00:00",
+  "status": "PASS",
+  "public_source": "665def4ff943240b97a1b3b2197f5f812dbb5476",
+  "tree": "732e987d1a059e8aa40e7a1fe8576fa3a0567fb1",
+  "distinct_methods": 10,
+  "actual_invocations": 25,
+  "xml_representation": "10 method-level XML cases; expanded invocation counts verified against actual native method summaries.",
+  "actual_methods": [
+    {
+      "method": "strictReadRejectsUnprovenReferenceOrEdition",
+      "invocations": 10
+    },
+    {
+      "method": "postReceiptCapsAndRequestCapsRefuseResults",
+      "invocations": 1
+    },
+    {
+      "method": "partialServiceResponseCannotBecomeExactHits",
+      "invocations": 4
+    },
+    {
+      "method": "originalCancellationStopsHeldTransportAndPublishesNothing",
+      "invocations": 1
+    },
+    {
+      "method": "originalTransientInvalidationRefusesLateMetadata",
+      "invocations": 1
+    },
+    {
+      "method": "incompleteSectionIsRefusedWithoutPartialPublication",
+      "invocations": 4
+    },
+    {
+      "method": "sectionFollowsActualAddressesAndRetainsVersionHoles",
+      "invocations": 1
+    },
+    {
+      "method": "searchUsesMetadataOnlyAndAdvancesByRawRows",
+      "invocations": 1
+    },
+    {
+      "method": "exactSegmentUsesOnlyTheVerifiedNamedEdition",
+      "invocations": 1
+    },
+    {
+      "method": "exactPagePreservesOriginalBooleanContinuation",
+      "invocations": 1
+    }
+  ],
+  "xml_methods": [
+    {
+      "method": "partialServiceResponseCannotBecomeExactHits",
+      "class": "OriginalSefariaEngineTests.SefariaExactSourceTests"
+    },
+    {
+      "method": "incompleteSectionIsRefusedWithoutPartialPublication",
+      "class": "OriginalSefariaEngineTests.SefariaExactSourceTests"
+    },
+    {
+      "method": "originalTransientInvalidationRefusesLateMetadata",
+      "class": "OriginalSefariaEngineTests.SefariaExactSourceTests"
+    },
+    {
+      "method": "sectionFollowsActualAddressesAndRetainsVersionHoles",
+      "class": "OriginalSefariaEngineTests.SefariaExactSourceTests"
+    },
+    {
+      "method": "originalCancellationStopsHeldTransportAndPublishesNothing",
+      "class": "OriginalSefariaEngineTests.SefariaExactSourceTests"
+    },
+    {
+      "method": "exactSegmentUsesOnlyTheVerifiedNamedEdition",
+      "class": "OriginalSefariaEngineTests.SefariaExactSourceTests"
+    },
+    {
+      "method": "searchUsesMetadataOnlyAndAdvancesByRawRows",
+      "class": "OriginalSefariaEngineTests.SefariaExactSourceTests"
+    },
+    {
+      "method": "strictReadRejectsUnprovenReferenceOrEdition",
+      "class": "OriginalSefariaEngineTests.SefariaExactSourceTests"
+    },
+    {
+      "method": "exactPagePreservesOriginalBooleanContinuation",
+      "class": "OriginalSefariaEngineTests.SefariaExactSourceTests"
+    },
+    {
+      "method": "postReceiptCapsAndRequestCapsRefuseResults",
+      "class": "OriginalSefariaEngineTests.SefariaExactSourceTests"
+    }
+  ],
+  "raw_sha256": "8141ec4a4ac1351c81c43f5af00c1a7c1f31639097b3c3216aaade8ca8ed9107",
+  "xml_sha256": "7c94bf5d22a0497bf684a9c68e41771b3ac4e9ad0507ae1ec293d04a3add7a39",
+  "duration_seconds": 10.189523000000001,
+  "source_ledger_sha256": "5fa4a04a89c56f2c501d4d6224cf995fe6b8b540db466451c6dddf032e9df12a",
+  "physical_inputs": 15,
+  "original_source_links": 13,
+  "every_input_matches_public_git_blob": true,
+  "test_binaries": [
+    {
+      "path": "/Users/m1/builds/pro02-torah-20261202/.build-maktabah-sefaria-exact/out/Products/Debug/OriginalSefariaEngineTests.xctest/Contents/MacOS/OriginalSefariaEngineTests",
+      "bytes": 3838496,
+      "sha256": "7d4d2f199c09e01f154cbeb482f0d5d6c12ee4c4e8f5e8cd7dc0446fe8b972f6"
+    }
+  ],
+  "retained_failure": "R1 compiler failure612fc63b before tests: two missing original localization helper source links. R2 adds exact original links only; production/tests/language unchanged.",
+  "scope": "10 NEW constructed original Sefaria engine methods/25 invocations through13 actual production source symlinks. Original HTTPClient/RemoteStore/DTO/formatter/navigation/library models; no alternate engine. No live API, real corpus, UI/full App, auth, signing/device or performance qualification.",
+  "reuse": "Prior123 distinct P2 methods +10 standalone controls remain their original scoped evidence; this adds10 methods for133+10. No old cohort executed."
+}

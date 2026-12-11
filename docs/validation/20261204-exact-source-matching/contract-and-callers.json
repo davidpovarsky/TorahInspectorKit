@@ -1,0 +1,90 @@
+[
+  {
+    "file": "Sources/TorahInspectorCore/Models.swift",
+    "sha256": "df346b6d59016abf5d41f90e39f4709a7a67380df803d8e64036b03b9da3c3ea",
+    "matches": [
+      {
+        "line": 314,
+        "excerpt": "308:                                    expectedSource?.identityKey, sourceContext?.identityKey]\n309:         return \"torah-source:\" + ((try? JSONEncoder().encode(identity)) ?? Data()).base64EncodedString()\n310:     }\n311:     public let providerID: String\n312:     /// The document/section reference used to establish reading context.\n313:     public let canonicalRef: String\n314:     /// An exact segment reference. It is never synthesized for section scope.\n315:     public let preferredSegmentRef: String?\n316:     public let scope: TorahInspectorSelectionScope\n317:     public let displayMetadata: TorahReferenceDisplayMetadata?\n318:     /// Opening a search result must reproduce this exact source, including its\n319:     /// edition/profile and any specified installation generation.\n320:     public let expectedSource: TorahSourceReference?\n321:     /// A real adjacent/segment reference may resolve within this original\n322:     /// book/edition. The registry validates the returned address and provenance.\n323:     public let sourceContext: TorahSourceReference?\n324: \n325:     public init(\n326:         providerID: String,\n327:         canonicalRef: String,\n328:         preferredSegmentRef: String? = nil,\n329:         scope: TorahInspectorSelectionScope? = nil,"
+      },
+      {
+        "line": 360,
+        "excerpt": "354:             return canonicalRef\n355:         case .segment:\n356:             return preferredSegmentRef ?? canonicalRef\n357:         }\n358:     }\n359: \n360:     public func prefers(_ segment: TorahTextSegment) -> Bool {\n361:         preferredSegmentRef == segment.canonicalRef\n362:     }\n363: \n364:     public static func == (lhs: Self, rhs: Self) -> Bool {\n365:         if lhs.requiresExactSource || rhs.requiresExactSource { return lhs.id == rhs.id }\n366:         return lhs.providerID == rhs.providerID\n367:             && lhs.canonicalRef == rhs.canonicalRef\n368:             && lhs.preferredSegmentRef == rhs.preferredSegmentRef\n369:             && lhs.scope == rhs.scope\n370:             && lhs.expectedSource == rhs.expectedSource\n371:             && lhs.sourceContext == rhs.sourceContext\n372:     }\n373: \n374:     public func hash(into hasher: inout Hasher) {\n375:         if requiresExactSource { hasher.combine(id); return }"
+      }
+    ]
+  },
+  {
+    "file": "Sources/TorahInspectorUI/TorahInspectorView.swift",
+    "sha256": "bc91fefc3717476a007de9792e0a197d78fb70f4d3f6135df860f7945d01efe1",
+    "matches": [
+      {
+        "line": 395,
+        "excerpt": "389:         errorMessage = nil\n390:         do {\n391:             let document = try await documentLoads.load(for: request) {\n392:                 try await repository.document(for: selection)\n393:             }\n394:             guard documentLoads.isCurrent(request), !Task.isCancelled else { return }\n395:             guard let resolved = TorahInspectorSegmentResolver.segment(\n396:                 in: document,\n397:                 preferredReference: selection.preferredSegmentRef ?? selection.canonicalRef\n398:             ) else {\n399:                 throw TorahError.noText\n400:             }\n401:             segment = resolved\n402:             resolvedSource = document.resolvedSource\n403:         } catch is CancellationError {\n404:         } catch {\n405:             guard documentLoads.isCurrent(request), !Task.isCancelled else { return }\n406:             errorMessage = TorahStrings.message(for: error, locale: locale)\n407:         }\n408:     }\n409: }\n410: "
+      },
+      {
+        "line": 751,
+        "excerpt": "745:                 try await repository.document(for: selection)\n746:             }\n747:             guard documentLoads.isCurrent(request), !Task.isCancelled else { return }\n748:             switch selection.scope {\n749:             case .segment:\n750:                 guard let preferred = selection.preferredSegmentRef,\n751:                       let resolved = TorahInspectorSegmentResolver.segment(\n752:                         in: document,\n753:                         preferredReference: preferred\n754:                       ) else {\n755:                     throw TorahError.noText\n756:                 }\n757:                 focus = TorahInspectorFocus(\n758:                     segment: resolved,\n759:                     providerID: selection.providerID,\n760:                     sectionRef: selection.canonicalRef,\n761:                     sourceContext: document.resolvedSource ?? selection.expectedSource ?? selection.sourceContext\n762:                 )\n763:             case .section:\n764:                 let actualSelection = document.resolvedSource.map {\n765:                     TorahInspectorSelection(providerID: $0.providerID, canonicalRef: $0.canonicalRef,\n766:                         preferredSegmentRef: selection.preferredSegmentRef, scope: .section,"
+      },
+      {
+        "line": 816,
+        "excerpt": "810:         allowsInlineFullSourceNavigation: Bool\n811:     ) -> Bool {\n812:         pathIsEmpty && hasFocus && allowsInlineFullSourceNavigation\n813:     }\n814: }\n815: \n816: enum TorahInspectorSegmentResolver {\n817:     static func segment(\n818:         in document: TorahTextDocument,\n819:         preferredReference: String\n820:     ) -> TorahTextSegment? {\n821:         document.segments.first { $0.canonicalRef == preferredReference }\n822:     }\n823: }"
+      }
+    ]
+  },
+  {
+    "file": "Sources/TorahInspectorUI/TorahSegmentDetailView.swift",
+    "sha256": "3c832fbfc89ede4bd4b3fa345bb9a0d39b122a086d7414cbb52881e441e1c8a6",
+    "matches": [
+      {
+        "line": 911,
+        "excerpt": "905:                 try await repository.document(\n906:                     for: source.sourceRef,\n907:                     providerID: providerID\n908:                 )\n909:             }\n910:             guard expandedSourceLoads.isCurrent(request), !Task.isCancelled else { return }\n911:             guard let text = TorahInspectorSourceTextResolver.text(\n912:                 in: document,\n913:                 exactReference: source.sourceRef\n914:             ) else {\n915:                 throw TorahError.noText\n916:             }\n917:             expandedSourceText[source.id] = text\n918:         } catch is CancellationError {\n919:         } catch {\n920:             guard expandedSourceLoads.isCurrent(request), !Task.isCancelled else { return }\n921:             expandedSourceErrors[source.id] = TorahStrings.message(for: error, locale: locale)\n922:         }\n923:     }\n924: \n925:     @ViewBuilder\n926:     private var topicsContent: some View {"
+      },
+      {
+        "line": 1510,
+        "excerpt": "1504:             contentHeight: fallbackContent.contentHeight,\n1505:             viewportHeight: fallbackViewportHeight\n1506:         )\n1507:     }\n1508: }\n1509: \n1510: enum TorahInspectorSourceTextResolver {\n1511:     static func text(in document: TorahTextDocument, exactReference: String) -> String? {\n1512:         if let segment = document.segments.first(where: { $0.canonicalRef == exactReference }) {\n1513:             return segment.text.isEmpty ? nil : segment.text\n1514:         }\n1515:         let documentMatches = [document.requestedRef, document.canonicalRef, document.sectionRef]\n1516:             .contains(exactReference)\n1517:         guard documentMatches else { return nil }\n1518:         let text = document.segments.map(\\.text).filter { !$0.isEmpty }.joined(separator: \"\\n\")\n1519:         return text.isEmpty ? nil : text\n1520:     }\n1521: }"
+      }
+    ]
+  },
+  {
+    "file": "Sources/TorahInspectorUI/TorahSourceReaderView.swift",
+    "sha256": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8",
+    "matches": [
+      {
+        "line": 302,
+        "excerpt": "296:             theme.text(segment.text, role: .sourceBody)\n297:                 .multilineTextAlignment(.leading)\n298:                 .frame(maxWidth: .infinity, alignment: .leading)\n299:                 .padding(.vertical, 7)\n300:                 .padding(.horizontal, 5)\n301:                 .background(\n302:                     selection.prefers(segment) ? theme.accent.opacity(0.10) : Color.clear,\n303:                     in: RoundedRectangle(cornerRadius: 6)\n304:                 )\n305:                 .contentShape(Rectangle())\n306:         }\n307:         .buttonStyle(.plain)\n308:         .accessibilityIdentifier(\"torah-reader-segment-\\(segment.id)\")\n309:         .background {\n310:             GeometryReader { geometry in\n311:                 Color.clear.preference(\n312:                     key: SegmentFramePreferenceKey.self,\n313:                     value: [segment.id: geometry.frame(in: .named(\"torah-reader-viewport\"))]\n314:                 )\n315:             }\n316:         }\n317:         .environment(\\.layoutDirection, section.version.direction == \"rtl\" ? .rightToLeft : .leftToRight)"
+      }
+    ]
+  },
+  {
+    "file": "Sources/TorahInspectorCore/TorahSourceReference.swift",
+    "sha256": "2eb31a395b85910005e3d3c208201a679b9f6596addf3e126e9a8d20d1803497",
+    "matches": [
+      {
+        "line": 208,
+        "excerpt": "202:         }\n203:     }\n204: }\n205: \n206: /// Explicit byte equality for provider/source identifiers. Text display and\n207: /// linguistic search normalization remain the original engines' responsibility.\n208: func torahExact(_ lhs: String, _ rhs: String) -> Bool {\n209:     lhs.utf8.elementsEqual(rhs.utf8)\n210: }"
+      }
+    ]
+  },
+  {
+    "file": "Sources/TorahInspectorCore/TorahProviderRegistry.swift",
+    "sha256": "4590436597ab1a6bfa9d76d665eaef087251236ce9d145b7378217e79d13faf8",
+    "matches": [
+      {
+        "line": 71,
+        "excerpt": "65:               torahExact(result.document.providerID, providerID),\n66:               result.document.segments.count <= 10_000,\n67:               result.document.segments.reduce(0, { $0 + $1.text.utf8.count }) <= 8 * 1_024 * 1_024 else {\n68:             throw TorahProviderError.invalidResponse(\"Text provider returned an invalid identity or oversized document.\")\n69:         }\n70:         let references = result.document.segments.map { Data($0.canonicalRef.utf8) }\n71:         guard Set(references).count == references.count,\n72:               torahExact(result.source.canonicalRef, result.document.canonicalRef)\n73:                 || result.document.segments.contains(where: { torahExact($0.canonicalRef, result.source.canonicalRef) }) else {\n74:             throw TorahProviderError.invalidResponse(\"The exact source is not present in the returned text.\")\n75:         }\n76:         if let expected = request.expectedSource {\n77:             // An unspecified generation can be resolved once; every specified\n78:             // edition/profile/address field remains exact.\n79:             let actual = result.source\n80:             let comparable = TorahSourceReference(providerID: actual.providerID,\n81:                 stableBookID: actual.stableBookID, editionID: actual.editionID,\n82:                 profileID: actual.profileID,\n83:                 generationID: expected.generationID == nil ? nil : actual.generationID,\n84:                 canonicalRef: actual.canonicalRef, sectionRef: actual.sectionRef,\n85:                 startLine: actual.startLine, endLine: actual.endLine)\n86:             guard expected == comparable else { throw TorahProviderError.staleSource }"
+      },
+      {
+        "line": 101,
+        "excerpt": "95:                 startLine: context.startLine, endLine: context.endLine)\n96:             guard context == comparable,\n97:                   torahExact(actual.canonicalRef, request.reference) else {\n98:                 throw TorahProviderError.staleSource\n99:             }\n100:         }\n101:         return .init(source: result.source, document: result.document.resolvingSource(result.source))\n102:     }\n103: \n104:     public func links(for source: TorahSourceReference,\n105:                       allowNetwork: Bool = false) async throws -> [TorahLinkedSource] {\n106:         try source.validate()\n107:         let entry = try admitted(source.providerID, capability: .links, allowNetwork: allowNetwork)\n108:         guard let fetch = entry.registration.links else { throw TorahProviderError.capabilityUnavailable(source.providerID) }\n109:         let result = try await fetch(source)\n110:         try requireCurrent(entry)\n111:         guard result.count <= 5_000, result.allSatisfy({ !$0.sourceRef.isEmpty && $0.sourceRef.utf8.count <= 4_096 }) else {\n112:             throw TorahProviderError.invalidResponse(\"Relationship provider returned invalid source references.\")\n113:         }\n114:         return result\n115:     }\n116: "
+      },
+      {
+        "line": 134,
+        "excerpt": "128:     public func citation(for source: TorahSourceReference, segmentReferences: [String] = [],\n129:                          allowNetwork: Bool = false) async throws -> TorahCitation {\n130:         let entry = try admitted(source.providerID, capability: .text, allowNetwork: allowNetwork)\n131:         let result = try await read(.init(source: source), providerID: source.providerID, allowNetwork: allowNetwork)\n132:         try requireCurrent(entry)\n133:         let selection: [TorahTextSegment]\n134:         let exactSegment = result.document.segments.first(where: { torahExact($0.canonicalRef, source.canonicalRef) })\n135:         if segmentReferences.isEmpty {\n136:             if let exactSegment {\n137:                 selection = [exactSegment]\n138:             } else {\n139:                 selection = result.document.segments\n140:             }\n141:         } else {\n142:             let requested = Set(segmentReferences.map { Data($0.utf8) })\n143:             guard requested.count == segmentReferences.count else {\n144:                 throw TorahProviderError.invalidRequest(\"Duplicate citation segments.\")\n145:             }\n146:             if exactSegment != nil, requested != Set([Data(source.canonicalRef.utf8)]) {\n147:                 throw TorahProviderError.invalidRequest(\"A segment citation cannot select sibling source references.\")\n148:             }\n149:             selection = result.document.segments.filter { requested.contains(Data($0.canonicalRef.utf8)) }"
+      },
+      {
+        "line": 136,
+        "excerpt": "130:         let entry = try admitted(source.providerID, capability: .text, allowNetwork: allowNetwork)\n131:         let result = try await read(.init(source: source), providerID: source.providerID, allowNetwork: allowNetwork)\n132:         try requireCurrent(entry)\n133:         let selection: [TorahTextSegment]\n134:         let exactSegment = result.document.segments.first(where: { torahExact($0.canonicalRef, source.canonicalRef) })\n135:         if segmentReferences.isEmpty {\n136:             if let exactSegment {\n137:                 selection = [exactSegment]\n138:             } else {\n139:                 selection = result.document.segments\n140:             }\n141:         } else {\n142:             let requested = Set(segmentReferences.map { Data($0.utf8) })\n143:             guard requested.count == segmentReferences.count else {\n144:                 throw TorahProviderError.invalidRequest(\"Duplicate citation segments.\")\n145:             }\n146:             if exactSegment != nil, requested != Set([Data(source.canonicalRef.utf8)]) {\n147:                 throw TorahProviderError.invalidRequest(\"A segment citation cannot select sibling source references.\")\n148:             }\n149:             selection = result.document.segments.filter { requested.contains(Data($0.canonicalRef.utf8)) }\n150:             guard selection.count == requested.count else {\n151:                 throw TorahProviderError.invalidRequest(\"A requested citation segment was not returned by the provider.\")"
+      }
+    ]
+  }
+]

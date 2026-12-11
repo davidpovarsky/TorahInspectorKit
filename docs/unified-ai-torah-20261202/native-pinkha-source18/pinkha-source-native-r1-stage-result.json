@@ -1,0 +1,39 @@
+{
+  "started": "2026-12-02T09:24:09.567464+00:00",
+  "source": "773305353b9c523c1d30afd32aa39823c0a3d772",
+  "tree": "51009b6a8ec1693679fc7a4ee81f691059a6fbc1",
+  "scope": "Stage exact original package sources only; no Swift resolver/compiler/test or App activation.",
+  "checkouts": {
+    "AnytypeSefariaSearch": {
+      "path": "/Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch",
+      "head": "773305353b9c523c1d30afd32aa39823c0a3d772",
+      "tree": "51009b6a8ec1693679fc7a4ee81f691059a6fbc1"
+    },
+    "TorahCorpusKit": {
+      "path": "/Users/m1/builds/pro02-torah-20261202/TorahCorpusKit",
+      "head": "2421b58f0aec4a82a12cd3deacfa6827060ee66e",
+      "tree": "832b82ef9c8577e3ac79799574bb94619aad100b"
+    },
+    "Maktabah": {
+      "path": "/Users/m1/builds/pro02-torah-20261202/Maktabah",
+      "head": "ea148d6551f5068b51070f07a0281affd05fdb92",
+      "tree": "c38efeea4a02fe4e4777d3f5e9b6e869b872a0ec"
+    }
+  },
+  "input_count": 414,
+  "counts": {
+    "AnytypeSefariaSearch": 130,
+    "TorahCorpusKit": 48,
+    "Maktabah": 236
+  },
+  "ledger": "/Users/m1/builds/pro02-torah-20261202/pinkha-source-native-r1-source.json",
+  "ledger_sha256": "cac09bbc59dd8b072260582566ac99e920dd7f8cc5c22f6c3574380d2a216d2d",
+  "status": {
+    "AnytypeSefariaSearch": "",
+    "TorahCorpusKit": "",
+    "Maktabah": ""
+  },
+  "free_bytes": 14467387392,
+  "exit": 0,
+  "completed": "2026-12-02T09:24:16.150334+00:00"
+}

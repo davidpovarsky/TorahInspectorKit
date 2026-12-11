@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-04T07:27:25.349206+00:00",
+  "matching_processes": [],
+  "native_result_sha256": "63606313aee74e1eb1e2d8e0659b935525900500af3cd9ff58b05433691f58ea",
+  "source_exists": true,
+  "source_open_handles": "",
+  "source_open_handles_exit": 1,
+  "source_sha256": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8"
+}

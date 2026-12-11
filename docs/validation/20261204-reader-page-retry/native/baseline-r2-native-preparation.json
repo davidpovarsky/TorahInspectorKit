@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-04T08:24:59.543497+00:00",
+  "freeBytes": 91242332160,
+  "manifestSHA256": "f4ace2e87122e318656d07437c76c747d9197984ff55af870ee8a78f4202367f",
+  "nativeJobs": [],
+  "onlyChanged": [
+    "Tests/TorahInspectorUITests/BoundReaderIdentityHostTests.swift"
+  ],
+  "source_files": 611,
+  "testSHA256": "9c2c723cf7e4a4c570e3d2a958c05f86e93c6b75f525e5a1ac57dc9750aa420b"
+}

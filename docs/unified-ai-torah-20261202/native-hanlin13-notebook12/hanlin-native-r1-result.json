@@ -1,0 +1,47 @@
+{
+  "name": "Hanlin",
+  "source_sha": "4a1211b77f4fb13fc99aa6985dd9eb6eab5458d9",
+  "source_tree": "33ccd46e1eda3a14fe9190334cf4f2d1a7e0ec50",
+  "plan": {
+    "workspace": "/Users/m1/builds/pro02-torah-20261202/Hanlin",
+    "workspace_lock_key": "a411c00b3e98076acc4a380b.workspace.lock",
+    "project": "HanlinTorahTools",
+    "profile": "swiftpm-pro02",
+    "job_key": "763f6ce4b8416adfa7f29772",
+    "package_key": "193b94f667dfc97395d34cb4",
+    "derived": "/Users/m1/caches/managed/derived/763f6ce4b8416adfa7f29772",
+    "sources": "/Users/m1/caches/managed/sources/763f6ce4b8416adfa7f29772",
+    "packages": "/Users/m1/caches/managed/packages/193b94f667dfc97395d34cb4"
+  },
+  "free_bytes": 36178948096,
+  "incremental_estimate_bytes": 3221225472,
+  "margin_bytes": 2147483648,
+  "started": "2026-12-02T02:29:50.950012+00:00",
+  "phases": [
+    {
+      "phase": "tools",
+      "command": [
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/pro02-torah-20261202/Hanlin/Packages/HanlinTorahTools",
+        "--scratch-path",
+        "/Users/m1/builds/pro02-torah-20261202/.build-hanlin",
+        "--jobs",
+        "1",
+        "--filter",
+        "HanlinTorahToolsTests"
+      ],
+      "exit": 0,
+      "seconds": 267.86472175,
+      "log": "/Users/m1/builds/pro02-torah-20261202/hanlin-native-r1-tools.log",
+      "log_sha256": "8d5134adfa485827485238b96e953a38b1a280efdaa076be8fac310808ae70c8"
+    }
+  ],
+  "source_inputs": 758,
+  "completed": "2026-12-02T02:34:19.100184+00:00",
+  "tracked_inputs_unchanged": true,
+  "changed_inputs": [],
+  "exit": 0,
+  "status_after": "?? .storage-active\n?? Packages/HanlinTorahTools/Package.resolved\n"
+}

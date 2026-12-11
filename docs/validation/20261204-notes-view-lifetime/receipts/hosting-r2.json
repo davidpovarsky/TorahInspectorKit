@@ -1,0 +1,28 @@
+{
+  "base": "6316c2ddd89c98a363508df3c1723c93f9bea25f",
+  "changed_sources": [],
+  "child_pid": 73895,
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/source",
+    "--scratch-path",
+    "/Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/.build",
+    "--jobs",
+    "2",
+    "--filter",
+    "NotesPanelHostTests"
+  ],
+  "ended_at": 1796357487.076342,
+  "free_bytes": 69921120256,
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "log_sha256": "907025c40d8ba79b6e7f0cc2300cf46222f00abff2eed357d3f61308a75c8c92",
+  "phase": "hosting-r2",
+  "production_sha256": "eb10a84fa2fdb4f29527e86b69427cb8af2045623d0fe140833ec03415cd7d3b",
+  "source_files": 429,
+  "source_unchanged": true,
+  "started_at": 1796357449.611721,
+  "swift_returncode": 1,
+  "test_sha256": "2fedfd3c9ddc3c024078624e1422dff3fe258ae8ffb771e0de629534cfe36862"
+}

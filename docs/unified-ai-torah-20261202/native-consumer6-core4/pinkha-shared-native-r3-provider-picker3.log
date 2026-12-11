@@ -1,0 +1,25 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 54] TorahInspectorKit_TorahInspectorUI
+[3 / 17] PinkhaTorahPresentationTests-product
+[6 / 25] PinkhaTorahPresentationTests-product
+[8 / 25] PinkhaTorahPresentationTests-product
+[13 / 25] PinkhaTorahPresentationTests-product
+[15 / 25] PinkhaTorahPresentationTests-product
+[17 / 25] PinkhaTorahPresentationTests-product
+[19 / 25] PinkhaTorahPresentationTests-product
+[19 / 25] AllIncludingTests
+[21 / 25] PinkhaTorahPresentation-product
+Build complete! (4,42 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original provider routing and picker lifetime" started.
+◇ Test explicitLocalProviderPreservesItsOpaqueAddressAndPayload() started.
+◇ Test providerSwitchRetiresAnAlreadySuspendedSearch() started.
+◇ Test oldProviderResultCannotResolveOrApplyAfterProviderSwitch() started.
+✔ Test oldProviderResultCannotResolveOrApplyAfterProviderSwitch() passed after 0.001 seconds.
+✔ Test explicitLocalProviderPreservesItsOpaqueAddressAndPayload() passed after 0.001 seconds.
+✔ Test providerSwitchRetiresAnAlreadySuspendedSearch() passed after 0.001 seconds.
+✔ Suite "Original provider routing and picker lifetime" passed after 0.001 seconds.
+✔ Test run with 3 tests in 1 suite passed after 0.001 seconds.

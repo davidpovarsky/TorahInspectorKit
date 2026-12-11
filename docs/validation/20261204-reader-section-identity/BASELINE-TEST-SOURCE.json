@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-04T07:33:07.107902+00:00",
+  "base": "ea2fd77e714ee6f2e27987c00d466a3fc58977b9",
+  "branch": "pinkha/completion-reader-section-identity-20261204",
+  "diff_stat": " .../BoundReaderIdentityHostTests.swift             | 157 ++++++++++++++++++++-\n 1 file changed, 153 insertions(+), 4 deletions(-)\n",
+  "root": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-reader-section-identity-20261204",
+  "source_sha256": "eacebb21e7e8e45e7ead39ba1e0092afe515c984f962a3dd4c983fc9df5f1e60",
+  "status": " M Tests/TorahInspectorUITests/BoundReaderIdentityHostTests.swift\n",
+  "test_sha256": "4f0d99f71997fd72db85ab1bade0542624db41a946887af0c9d32b6ca90cb1d6"
+}

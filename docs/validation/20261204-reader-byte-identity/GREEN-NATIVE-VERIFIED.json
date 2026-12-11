@@ -1,0 +1,4 @@
+{
+  "output": "{\"at\": \"2026-12-04T07:12:11.380834+00:00\", \"inputs\": 548, \"changed\": [\"Sources/TorahInspectorUI/TorahSourceReaderView.swift\"], \"reader_sha256\": \"eacebb21e7e8e45e7ead39ba1e0092afe515c984f962a3dd4c983fc9df5f1e60\", \"test_sha256\": \"97b89121d7a482bac2c8d54d9d4ab2d4d948efdb0a0224ec22456ce39c683f66\", \"manifest_sha256\": \"de77c0596268e0e640e41f311660b1a6843cc785c4cd0bc326b0ebe7a58ab5b1\", \"runner_sha256\": \"3c8ba98f07f13df7e110c6e655d855114595ee2c21e0d1581b5f0f46eb471d7b\"}",
+  "returncode": 0
+}

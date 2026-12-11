@@ -1,0 +1,32 @@
+Exact original full Package.swift graph; native NotesPanelHostTests only.
+Building for debugging...
+[2 / 5] TorahInspectorUI
+[3 / 6] TorahInspectorUI
+[8 / 11] TorahInspectorUI
+[9 / 12] TorahInspectorUI
+[12 / 14] TorahInspectorUITests-product
+[14 / 16] TorahInspectorUITests-product
+[18 / 19] TorahInspectorUITests-product
+Build complete! (10,91 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original native Notes panel refresh ownership" started.
+◇ Test currentNativeNoteActionRefreshesTheOriginalPanel() started.
+NOTES_NATIVE_PRESS Genesis 1:1 SwiftUI.HostingScrollView.PlatformGroupContainer document (0.0, 0.0, 680.0, 106.0) windowPoint (340.0, 539.0) openActions 1 openedSource Genesis 1:1
+2026-12-04 05:34:28.149 swiftpm-testing-helper[82472:3053508] +[NSXPCSharedListener endpointForReply:withListenerName:replyErrorCode:]: an error occurred while attempting to obtain endpoint for listener 'ClientCallsAuxiliary': Connection interrupted
+NOTES_NATIVE_ASSERTIONS_COMPLETE current ["Genesis 1:1": 2] 1
+✔ Test currentNativeNoteActionRefreshesTheOriginalPanel() passed after 0.627 seconds.
+◇ Test retiredNativeNoteCallbackRefreshesCurrentFocusWithoutReadingOldFocus() started.
+NOTES_NATIVE_PRESS Genesis 1:1 SwiftUI.HostingScrollView.PlatformGroupContainer document (0.0, 0.0, 680.0, 106.0) windowPoint (340.0, 539.0) openActions 1 openedSource Genesis 1:1
+✔ Test retiredNativeNoteCallbackRefreshesCurrentFocusWithoutReadingOldFocus() passed after 0.473 seconds.
+◇ Test retiredCallbackKeepsTheCurrentProviderRefreshOwnedUntilItCompletes(providerFails:) started.
+◇ Test case passing 1 argument providerFails → false to retiredCallbackKeepsTheCurrentProviderRefreshOwnedUntilItCompletes(providerFails:) started.
+NOTES_NATIVE_PRESS Genesis 1:1 SwiftUI.HostingScrollView.PlatformGroupContainer document (0.0, 0.0, 680.0, 106.0) windowPoint (340.0, 539.0) openActions 1 openedSource Genesis 1:1
+NOTES_NATIVE_HELD_COMPLETE false ["Genesis 1:1": 1, "Exodus 1:1": 2]
+◇ Test case passing 1 argument providerFails → true to retiredCallbackKeepsTheCurrentProviderRefreshOwnedUntilItCompletes(providerFails:) started.
+NOTES_NATIVE_PRESS Genesis 1:1 SwiftUI.HostingScrollView.PlatformGroupContainer document (0.0, 0.0, 680.0, 106.0) windowPoint (340.0, 539.0) openActions 1 openedSource Genesis 1:1
+NOTES_NATIVE_HELD_COMPLETE true ["Genesis 1:1": 1, "Exodus 1:1": 2]
+✔ Test retiredCallbackKeepsTheCurrentProviderRefreshOwnedUntilItCompletes(providerFails:) with 2 test cases passed after 0.933 seconds.
+✔ Suite "Original native Notes panel refresh ownership" passed after 2.034 seconds.
+✔ Test run with 3 tests in 1 suite passed after 2.035 seconds.

@@ -1,0 +1,31 @@
+Exact original full Package.swift graph; native ExactSourceSegmentMatchingTests only.
+Building for debugging...
+[2 / 4] TorahInspectorCore
+[4 / 6] TorahInspectorCore
+[10 / 12] TorahInspectorUI
+[12 / 14] TorahInspectorUI
+[18 / 19] TorahInspectorUITests-product
+[23 / 24] TorahInspectorCoreTests-product
+Build complete! (3,73 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original exact source segment matching" started.
+◇ Test legacyUnboundReadKeepsExistingEquivalentReferenceMatching(references:) started.
+◇ Test boundRegistryReadSelectsTheExactSegment(references:binding:) started.
+◇ Test boundSectionDoesNotSubstituteAnEquivalentReference(references:) started.
+◇ Test ordinaryBoundReferenceRemainsAvailable() started.
+◇ Test case passing 1 argument references → .reorderedHebrewMarks to boundSectionDoesNotSubstituteAnEquivalentReference(references:) started.
+◇ Test case passing 1 argument references → .reorderedHebrewMarks to legacyUnboundReadKeepsExistingEquivalentReferenceMatching(references:) started.
+◇ Test case passing 1 argument references → .composedLatin to legacyUnboundReadKeepsExistingEquivalentReferenceMatching(references:) started.
+◇ Test case passing 1 argument references → .composedLatin to boundSectionDoesNotSubstituteAnEquivalentReference(references:) started.
+◇ Test case passing 2 arguments references → .reorderedHebrewMarks, binding → .expectedSource to boundRegistryReadSelectsTheExactSegment(references:binding:) started.
+◇ Test case passing 2 arguments references → .composedLatin, binding → .sourceContext to boundRegistryReadSelectsTheExactSegment(references:binding:) started.
+◇ Test case passing 2 arguments references → .reorderedHebrewMarks, binding → .sourceContext to boundRegistryReadSelectsTheExactSegment(references:binding:) started.
+◇ Test case passing 2 arguments references → .composedLatin, binding → .expectedSource to boundRegistryReadSelectsTheExactSegment(references:binding:) started.
+✔ Test legacyUnboundReadKeepsExistingEquivalentReferenceMatching(references:) with 2 test cases passed after 0.001 seconds.
+✔ Test boundSectionDoesNotSubstituteAnEquivalentReference(references:) with 2 test cases passed after 0.001 seconds.
+✔ Test ordinaryBoundReferenceRemainsAvailable() passed after 0.001 seconds.
+✔ Test boundRegistryReadSelectsTheExactSegment(references:binding:) with 4 test cases passed after 0.001 seconds.
+✔ Suite "Original exact source segment matching" passed after 0.001 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.001 seconds.

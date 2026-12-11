@@ -1,0 +1,227 @@
+Exact original full Package.swift graph; native BoundReaderViewportAdmissionTests only.
+Building for debugging...
+[Pre-planning 1 / 211]
+[Planning deferred tasks]
+[11 / 31]
+[12 / 32] TorahInspectorCore
+[15 / 43] TorahInspectorCore
+[16 / 43] TorahInspectorCore
+[18 / 43] TorahInspectorCore
+[20 / 45] TorahInspectorCore
+[25 / 48] TorahInspectorUI
+[27 / 59] TorahInspectorUI
+[28 / 59] TorahInspectorUI
+[29 / 59] TorahInspectorUI
+[31 / 59] TorahInspectorUI
+[33 / 61] TorahInspectorUI
+[36 / 61] TorahInspectorUI
+[37 / 61] TorahInspectorUITests-product
+[39 / 59] TorahInspectorUI
+[40 / 59] TorahInspectorUI
+[41 / 59] TorahInspectorUI
+[42 / 59] TorahInspectorCore
+[43 / 59] TorahInspectorCore
+[46 / 60] TorahInspectorUI
+[51 / 60] TorahInspectorUITests-product
+[54 / 71] TorahInspectorUITests-product
+[55 / 71] TorahInspectorUITests-product
+[57 / 70] TorahInspectorUITests-product
+[62 / 70] TorahInspectorUITests-product
+[63 / 70] TorahInspectorUITests-product
+[64 / 70] TorahInspectorUITests-product
+[65 / 70] TorahInspectorUITests-product
+/Users/m1/builds/TorahInspectorKit-completion-exact-reader-viewport-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:94:21: [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m92 |[0;0m             #expect(true)
+ [0;36m93 |[0;0m         case .relationships, .segmentRelationships:
+ [0;36m94 |[0;0m             #expect([4;39mfalse[0;0m)
+    [0;36m|[0;0m                     `- [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m95 |[0;0m         }
+ [0;36m96 |[0;0m         switch modeRelationships {
+ [0;36m97 |[0;0m         case .relationships:
+ [0;36m98 |[0;0m             #expect([4;39mtrue[0;0m)
+    [0;36m|[0;0m                     `- [1;39mnote: [1;39m'#expect(_:_:)' will always pass here; use 'Bool(true)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m99 |[0;0m         case .sourceReader, .segmentRelationships:
+[0;36m100 |[0;0m             #expect(false)
+
+/Users/m1/builds/TorahInspectorKit-completion-exact-reader-viewport-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:100:21: [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m98 |[0;0m             #expect(true)
+ [0;36m99 |[0;0m         case .sourceReader, .segmentRelationships:
+[0;36m100 |[0;0m             #expect([4;39mfalse[0;0m)
+    [0;36m|[0;0m                     `- [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+[0;36m101 |[0;0m         }
+[0;36m102 |[0;0m     }
+
+/Users/m1/builds/TorahInspectorKit-completion-exact-reader-viewport-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:90:16: [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m88 |[0;0m         let modeDefault = TorahInspectorEntryMode.sourceReader
+ [0;36m89 |[0;0m         let modeRelationships = TorahInspectorEntryMode.relationships
+ [0;36m90 |[0;0m         switch modeDefault {
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m91 |[0;0m         case .sourceReader:
+ [0;36m92 |[0;0m             #expect(true)
+ [0;36m93 |[0;0m         case .relationships, .segmentRelationships:
+ [0;36m94 |[0;0m             [4;39m#expect(false)[0;0m
+    [0;36m|[0;0m             `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkValue(false,expression: .__fromSyntaxNode("false"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                      `- [1;39mnote: [1;39mwill never be executed[0;0m
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+ [0;36m95 |[0;0m         }
+ [0;36m96 |[0;0m         switch modeRelationships {
+
+/Users/m1/builds/TorahInspectorKit-completion-exact-reader-viewport-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:96:16: [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m94 |[0;0m             #expect(false)
+ [0;36m95 |[0;0m         }
+ [0;36m96 |[0;0m         switch modeRelationships {
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m97 |[0;0m         case .relationships:
+ [0;36m98 |[0;0m             #expect(true)
+ [0;36m99 |[0;0m         case .sourceReader, .segmentRelationships:
+[0;36m100 |[0;0m             [4;39m#expect(false)[0;0m
+    [0;36m|[0;0m             `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkValue(false,expression: .__fromSyntaxNode("false"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                      `- [1;39mnote: [1;39mwill never be executed[0;0m
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+[0;36m101 |[0;0m         }
+[0;36m102 |[0;0m     }
+[66 / 70] TorahInspectorUITests-product
+[68 / 70] TorahInspectorUITests-product
+[75 / 82] TorahInspectorCoreTests-product
+[76 / 82] TorahInspectorCoreTests-product
+[79 / 93] TorahInspectorCoreTests-product
+[84 / 95] TorahInspectorCoreTests-product
+[86 / 95] TorahInspectorCoreTests-product
+[88 / 95] TorahInspectorCoreTests-product
+[89 / 95] TorahInspectorCoreTests-product
+[90 / 95] TorahInspectorCoreTests-product
+[91 / 95] TorahInspectorCoreTests-product
+[93 / 95] TorahInspectorCoreTests-product
+Build complete! (25,80 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original bound reader viewport admission" started.
+◇ Test boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) started.
+◇ Test legacyViewportAndFallbackKeepExistingEquivalentMatching(references:) started.
+◇ Test exactBoundAnchorRetainsPositionAndOriginalEditionAdmission(references:) started.
+◇ Test boundFallbackDoesNotInventAnEquivalentSegment(references:) started.
+◇ Test case passing 1 argument references → .composedLatin to legacyViewportAndFallbackKeepExistingEquivalentMatching(references:) started.
+◇ Test case passing 1 argument references → .composedLatin to boundFallbackDoesNotInventAnEquivalentSegment(references:) started.
+◇ Test case passing 1 argument references → .composedLatin to exactBoundAnchorRetainsPositionAndOriginalEditionAdmission(references:) started.
+◇ Test case passing 1 argument references → .reorderedHebrewMarks to exactBoundAnchorRetainsPositionAndOriginalEditionAdmission(references:) started.
+◇ Test case passing 1 argument references → .reorderedHebrewMarks to boundFallbackDoesNotInventAnEquivalentSegment(references:) started.
+◇ Test case passing 1 argument references → .reorderedHebrewMarks to legacyViewportAndFallbackKeepExistingEquivalentMatching(references:) started.
+◇ Test case passing 2 arguments references → .composedLatin, mismatch → .section to boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) started.
+◇ Test case passing 2 arguments references → .composedLatin, mismatch → .segment to boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) started.
+◇ Test case passing 2 arguments references → .reorderedHebrewMarks, mismatch → .segment to boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) started.
+◇ Test case passing 2 arguments references → .reorderedHebrewMarks, mismatch → .section to boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) started.
+✔ Test legacyViewportAndFallbackKeepExistingEquivalentMatching(references:) with 2 test cases passed after 0.001 seconds.
+✘ Test boundFallbackDoesNotInventAnEquivalentSegment(references:) recorded an issue with 1 argument references → .composedLatin at BoundReaderViewportAdmissionTests.swift:71:9: Expectation failed: session.viewportForPagination(for: selection, mountedSections: [mounted]) == nil
+↳ session.viewportForPagination(for: selection, mountedSections: [mounted]) == nil → false
+↳   session.viewportForPagination(for: selection, mountedSections: [mounted]) → TorahReaderViewport(providerID: "viewport-fixture", sectionReference: "Current section", segmentReference: "Café 1:1", relativePosition: 0.18, loadedSectionReferences: ["Current section"])
+↳     some → TorahReaderViewport(providerID: "viewport-fixture", sectionReference: "Current section", segmentReference: "Café 1:1", relativePosition: 0.18, loadedSectionReferences: ["Current section"])
+↳       providerID → "viewport-fixture"
+↳       sectionReference → "Current section"
+↳       segmentReference → "Café 1:1"
+↳       relativePosition → 0.18
+↳       loadedSectionReferences → ["Current section"]
+✘ Test boundFallbackDoesNotInventAnEquivalentSegment(references:) recorded an issue with 1 argument references → .reorderedHebrewMarks at BoundReaderViewportAdmissionTests.swift:71:9: Expectation failed: session.viewportForPagination(for: selection, mountedSections: [mounted]) == nil
+↳ session.viewportForPagination(for: selection, mountedSections: [mounted]) == nil → false
+↳   session.viewportForPagination(for: selection, mountedSections: [mounted]) → TorahReaderViewport(providerID: "viewport-fixture", sectionReference: "Current section", segmentReference: "שָׁ 1:1", relativePosition: 0.18, loadedSectionReferences: ["Current section"])
+↳     some → TorahReaderViewport(providerID: "viewport-fixture", sectionReference: "Current section", segmentReference: "שָׁ 1:1", relativePosition: 0.18, loadedSectionReferences: ["Current section"])
+↳       providerID → "viewport-fixture"
+↳       sectionReference → "Current section"
+↳       segmentReference → "שָׁ 1:1"
+↳       relativePosition → 0.18
+↳       loadedSectionReferences → ["Current section"]
+✘ Test boundFallbackDoesNotInventAnEquivalentSegment(references:) with 2 test cases failed after 0.003 seconds with 2 issues.
+✔ Test exactBoundAnchorRetainsPositionAndOriginalEditionAdmission(references:) with 2 test cases passed after 0.004 seconds.
+✘ Test boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) recorded an issue with 2 arguments references → .reorderedHebrewMarks, mismatch → .segment at BoundReaderViewportAdmissionTests.swift:45:9: Expectation failed: !saved.isLoaded(in: [mounted])
+↳ // These are the actual admission methods called before the original
+↳ // reader preserves/restores its pagination anchor.
+↳ !saved.isLoaded(in: [mounted]) → true
+↳   saved.isLoaded(in: [mounted]) → false
+↳     saved → TorahReaderViewport(providerID: "viewport-fixture", sectionReference: "Shared section", segmentReference: "שָׁ 1:1", relativePosition: 0.42, loadedSectionReferences: ["Shared section"])
+↳       providerID → "viewport-fixture"
+↳       sectionReference → "Shared section"
+↳       segmentReference → "שָׁ 1:1"
+↳       relativePosition → 0.42
+↳       loadedSectionReferences → ["Shared section"]
+↳     [mounted] → [TorahInspectorCore.TorahTextDocument(providerID: "viewport-fixture", requestedRef: "Current read", canonicalRef: "Current read", hebrewRef: nil, sectionRef: "Shared section", hebrewSectionRef: nil, segments: [TorahInspectorCore.TorahTextSegment(id: "שָׁ 1:1", canonicalRef: "שָׁ 1:1", hebrewRef: nil, text: "מקור 0", ordinal: 0), TorahInspectorCore.TorahTextSegment(id: "Current preferred", canonicalRef: "Current preferred", hebrewRef: nil, text: "מקור 1", ordinal: 1)], previousSectionRef: nil, nextSectionRef: nil, version: TorahInspectorCore.TorahTextVersionMetadata(language: "he", actualLanguage: nil, languageFamilyName: nil, versionTitle: "Original fixture edition", versionTitleInHebrew: nil, license: nil, direction: Optional("rtl")), rawProviderPayload: "{}", resolvedSource: Optional(TorahInspectorCore.TorahSourceReference(providerID: "viewport-fixture", stableBookID: "original-book", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "Current read", sectionRef: nil, startLine: nil, endLine: nil)))]
+✘ Test boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) recorded an issue with 2 arguments references → .reorderedHebrewMarks, mismatch → .segment at BoundReaderViewportAdmissionTests.swift:48:9: Expectation failed: fallback.segmentReference.utf8.elementsEqual(preferred.utf8)
+↳ fallback.segmentReference.utf8.elementsEqual(preferred.utf8) → false
+↳   fallback.segmentReference.utf8 → שָׁ 1:1
+↳   preferred.utf8 → Current preferred
+✘ Test boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) recorded an issue with 2 arguments references → .reorderedHebrewMarks, mismatch → .segment at BoundReaderViewportAdmissionTests.swift:50:9: Expectation failed: fallback.relativePosition == 0.18
+↳ fallback.relativePosition == 0.18 → false
+↳   fallback.relativePosition → 0.42
+✘ Test boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) recorded an issue with 2 arguments references → .composedLatin, mismatch → .section at BoundReaderViewportAdmissionTests.swift:45:9: Expectation failed: !saved.isLoaded(in: [mounted])
+↳ // These are the actual admission methods called before the original
+↳ // reader preserves/restores its pagination anchor.
+↳ !saved.isLoaded(in: [mounted]) → true
+↳   saved.isLoaded(in: [mounted]) → false
+↳     saved → TorahReaderViewport(providerID: "viewport-fixture", sectionReference: "Café 1:1", segmentReference: "Anchor segment", relativePosition: 0.42, loadedSectionReferences: ["Café 1:1"])
+↳       providerID → "viewport-fixture"
+↳       sectionReference → "Café 1:1"
+↳       segmentReference → "Anchor segment"
+↳       relativePosition → 0.42
+↳       loadedSectionReferences → ["Café 1:1"]
+↳     [mounted] → [TorahInspectorCore.TorahTextDocument(providerID: "viewport-fixture", requestedRef: "Current read", canonicalRef: "Current read", hebrewRef: nil, sectionRef: "Café 1:1", hebrewSectionRef: nil, segments: [TorahInspectorCore.TorahTextSegment(id: "Anchor segment", canonicalRef: "Anchor segment", hebrewRef: nil, text: "מקור 0", ordinal: 0), TorahInspectorCore.TorahTextSegment(id: "Current preferred", canonicalRef: "Current preferred", hebrewRef: nil, text: "מקור 1", ordinal: 1)], previousSectionRef: nil, nextSectionRef: nil, version: TorahInspectorCore.TorahTextVersionMetadata(language: "he", actualLanguage: nil, languageFamilyName: nil, versionTitle: "Original fixture edition", versionTitleInHebrew: nil, license: nil, direction: Optional("rtl")), rawProviderPayload: "{}", resolvedSource: Optional(TorahInspectorCore.TorahSourceReference(providerID: "viewport-fixture", stableBookID: "original-book", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "Current read", sectionRef: nil, startLine: nil, endLine: nil)))]
+✘ Test boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) recorded an issue with 2 arguments references → .composedLatin, mismatch → .section at BoundReaderViewportAdmissionTests.swift:48:9: Expectation failed: fallback.segmentReference.utf8.elementsEqual(preferred.utf8)
+↳ fallback.segmentReference.utf8.elementsEqual(preferred.utf8) → false
+↳   fallback.segmentReference.utf8 → Anchor segment
+↳   preferred.utf8 → Current preferred
+✘ Test boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) recorded an issue with 2 arguments references → .composedLatin, mismatch → .section at BoundReaderViewportAdmissionTests.swift:49:9: Expectation failed: fallback.sectionReference.utf8.elementsEqual(newSection.utf8)
+↳ fallback.sectionReference.utf8.elementsEqual(newSection.utf8) → false
+↳   fallback.sectionReference.utf8 → Café 1:1
+↳   newSection.utf8 → Café 1:1
+✘ Test boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) recorded an issue with 2 arguments references → .composedLatin, mismatch → .section at BoundReaderViewportAdmissionTests.swift:50:9: Expectation failed: fallback.relativePosition == 0.18
+↳ fallback.relativePosition == 0.18 → false
+↳   fallback.relativePosition → 0.42
+✘ Test boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) recorded an issue with 2 arguments references → .reorderedHebrewMarks, mismatch → .section at BoundReaderViewportAdmissionTests.swift:45:9: Expectation failed: !saved.isLoaded(in: [mounted])
+↳ // These are the actual admission methods called before the original
+↳ // reader preserves/restores its pagination anchor.
+↳ !saved.isLoaded(in: [mounted]) → true
+↳   saved.isLoaded(in: [mounted]) → false
+↳     saved → TorahReaderViewport(providerID: "viewport-fixture", sectionReference: "שָׁ 1:1", segmentReference: "Anchor segment", relativePosition: 0.42, loadedSectionReferences: ["שָׁ 1:1"])
+↳       providerID → "viewport-fixture"
+↳       sectionReference → "שָׁ 1:1"
+↳       segmentReference → "Anchor segment"
+↳       relativePosition → 0.42
+↳       loadedSectionReferences → ["שָׁ 1:1"]
+↳     [mounted] → [TorahInspectorCore.TorahTextDocument(providerID: "viewport-fixture", requestedRef: "Current read", canonicalRef: "Current read", hebrewRef: nil, sectionRef: "שָׁ 1:1", hebrewSectionRef: nil, segments: [TorahInspectorCore.TorahTextSegment(id: "Anchor segment", canonicalRef: "Anchor segment", hebrewRef: nil, text: "מקור 0", ordinal: 0), TorahInspectorCore.TorahTextSegment(id: "Current preferred", canonicalRef: "Current preferred", hebrewRef: nil, text: "מקור 1", ordinal: 1)], previousSectionRef: nil, nextSectionRef: nil, version: TorahInspectorCore.TorahTextVersionMetadata(language: "he", actualLanguage: nil, languageFamilyName: nil, versionTitle: "Original fixture edition", versionTitleInHebrew: nil, license: nil, direction: Optional("rtl")), rawProviderPayload: "{}", resolvedSource: Optional(TorahInspectorCore.TorahSourceReference(providerID: "viewport-fixture", stableBookID: "original-book", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "Current read", sectionRef: nil, startLine: nil, endLine: nil)))]
+✘ Test boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) recorded an issue with 2 arguments references → .reorderedHebrewMarks, mismatch → .section at BoundReaderViewportAdmissionTests.swift:48:9: Expectation failed: fallback.segmentReference.utf8.elementsEqual(preferred.utf8)
+↳ fallback.segmentReference.utf8.elementsEqual(preferred.utf8) → false
+↳   fallback.segmentReference.utf8 → Anchor segment
+↳   preferred.utf8 → Current preferred
+✘ Test boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) recorded an issue with 2 arguments references → .reorderedHebrewMarks, mismatch → .section at BoundReaderViewportAdmissionTests.swift:49:9: Expectation failed: fallback.sectionReference.utf8.elementsEqual(newSection.utf8)
+↳ fallback.sectionReference.utf8.elementsEqual(newSection.utf8) → false
+↳   fallback.sectionReference.utf8 → שָׁ 1:1
+↳   newSection.utf8 → שָׁ 1:1
+✘ Test boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) recorded an issue with 2 arguments references → .reorderedHebrewMarks, mismatch → .section at BoundReaderViewportAdmissionTests.swift:50:9: Expectation failed: fallback.relativePosition == 0.18
+↳ fallback.relativePosition == 0.18 → false
+↳   fallback.relativePosition → 0.42
+✘ Test boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) recorded an issue with 2 arguments references → .composedLatin, mismatch → .segment at BoundReaderViewportAdmissionTests.swift:45:9: Expectation failed: !saved.isLoaded(in: [mounted])
+↳ // These are the actual admission methods called before the original
+↳ // reader preserves/restores its pagination anchor.
+↳ !saved.isLoaded(in: [mounted]) → true
+↳   saved.isLoaded(in: [mounted]) → false
+↳     saved → TorahReaderViewport(providerID: "viewport-fixture", sectionReference: "Shared section", segmentReference: "Café 1:1", relativePosition: 0.42, loadedSectionReferences: ["Shared section"])
+↳       providerID → "viewport-fixture"
+↳       sectionReference → "Shared section"
+↳       segmentReference → "Café 1:1"
+↳       relativePosition → 0.42
+↳       loadedSectionReferences → ["Shared section"]
+↳     [mounted] → [TorahInspectorCore.TorahTextDocument(providerID: "viewport-fixture", requestedRef: "Current read", canonicalRef: "Current read", hebrewRef: nil, sectionRef: "Shared section", hebrewSectionRef: nil, segments: [TorahInspectorCore.TorahTextSegment(id: "Café 1:1", canonicalRef: "Café 1:1", hebrewRef: nil, text: "מקור 0", ordinal: 0), TorahInspectorCore.TorahTextSegment(id: "Current preferred", canonicalRef: "Current preferred", hebrewRef: nil, text: "מקור 1", ordinal: 1)], previousSectionRef: nil, nextSectionRef: nil, version: TorahInspectorCore.TorahTextVersionMetadata(language: "he", actualLanguage: nil, languageFamilyName: nil, versionTitle: "Original fixture edition", versionTitleInHebrew: nil, license: nil, direction: Optional("rtl")), rawProviderPayload: "{}", resolvedSource: Optional(TorahInspectorCore.TorahSourceReference(providerID: "viewport-fixture", stableBookID: "original-book", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "Current read", sectionRef: nil, startLine: nil, endLine: nil)))]
+✘ Test boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) recorded an issue with 2 arguments references → .composedLatin, mismatch → .segment at BoundReaderViewportAdmissionTests.swift:48:9: Expectation failed: fallback.segmentReference.utf8.elementsEqual(preferred.utf8)
+↳ fallback.segmentReference.utf8.elementsEqual(preferred.utf8) → false
+↳   fallback.segmentReference.utf8 → Café 1:1
+↳   preferred.utf8 → Current preferred
+✘ Test boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) recorded an issue with 2 arguments references → .composedLatin, mismatch → .segment at BoundReaderViewportAdmissionTests.swift:50:9: Expectation failed: fallback.relativePosition == 0.18
+↳ fallback.relativePosition == 0.18 → false
+↳   fallback.relativePosition → 0.42
+✘ Test boundPaginationDropsAnAnchorWhoseExactAddressIsAbsent(references:mismatch:) with 4 test cases failed after 0.009 seconds with 14 issues.
+✘ Suite "Original bound reader viewport admission" failed after 0.009 seconds with 16 issues.
+✘ Test run with 4 tests in 1 suite failed after 0.009 seconds with 16 issues.
+Note: Some test targets reported failures:
+  - TorahInspectorUITests (Swift Testing)

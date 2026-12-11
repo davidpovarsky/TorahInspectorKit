@@ -1,0 +1,39 @@
+{
+  "base": "ec9a8b4c013079467f691304aedecf5d61f4f667",
+  "changed_sources": [],
+  "child_pid": 49958,
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/TorahInspectorKit-completion-reader-byte-identity-20261204/source",
+    "--scratch-path",
+    "/Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/.build",
+    "--jobs",
+    "2",
+    "--filter",
+    "unboundOriginalReaderPreservesNormalizedReferenceMatching"
+  ],
+  "ended_at": 1796368191.465397,
+  "expected_case_invocations": 1,
+  "expected_methods": 1,
+  "free_bytes": 101133869056,
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "log_sha256": "5cb6465bdff3b1022269a913750393cc4691a2f66c00023ea7d9d6aa566b2ed5",
+  "phase": "legacy-baseline-r1",
+  "production_sha256": {
+    "Sources/TorahInspectorUI/TorahSourceReaderView.swift": "bed342309655bd8fe8e5bf2edb565608fb4c99705c5958c85144870821cebd88"
+  },
+  "required_summary_present": true,
+  "source_files": 548,
+  "source_unchanged": true,
+  "started_at": 1796368163.348259,
+  "swift_returncode": 0,
+  "test_sha256": "97b89121d7a482bac2c8d54d9d4ab2d4d948efdb0a0224ec22456ce39c683f66",
+  "toolchain": {
+    "macos": "27.0",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "xcode": "Xcode 27.0\nBuild version 27A266a"
+  },
+  "validation_returncode": 0
+}

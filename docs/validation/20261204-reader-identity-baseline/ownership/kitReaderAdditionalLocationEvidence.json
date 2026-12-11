@@ -1,0 +1,6 @@
+{
+  "ok": true,
+  "output": "{\"at\": \"2026-12-04T06:10:11.881041+00:00\", \"possible_existing_evidence\": []}\n{\"containing_directory_mtime\": 1796364591.8228621, \"fc4_related_names\": []}",
+  "duration": 0.1,
+  "returncode": 0
+}

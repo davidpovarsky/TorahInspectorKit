@@ -1,0 +1,122 @@
+Exact original full Package.swift graph; native BoundReaderIdentityHostTests only.
+Building for debugging...
+[Pre-planning 1 / 211]
+[Planning deferred tasks]
+[11 / 31]
+[12 / 32] TorahInspectorCore
+[15 / 43] TorahInspectorCore
+[18 / 43] TorahInspectorCore
+[19 / 45] TorahInspectorCore
+[22 / 45] TorahInspectorCore
+[24 / 48] TorahInspectorUI
+[25 / 48] TorahInspectorCore
+[27 / 59] TorahInspectorUI
+[28 / 59] TorahInspectorUI
+[29 / 59] TorahInspectorUI
+[31 / 59] TorahInspectorUI
+[34 / 61] TorahInspectorUI
+[36 / 61] TorahInspectorUI
+[37 / 61] TorahInspectorUITests-product
+[39 / 59] TorahInspectorUI
+[40 / 59] TorahInspectorUI
+[41 / 59] TorahInspectorCore
+[42 / 59] TorahInspectorCore
+[43 / 59] TorahInspectorCore
+[46 / 60] TorahInspectorUI
+[51 / 60] TorahInspectorUITests-product
+[54 / 71] TorahInspectorUITests-product
+[56 / 70] TorahInspectorUITests-product
+/Users/m1/builds/TorahInspectorKit-completion-reader-identity-baseline-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:94:21: [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m92 |[0;0m             #expect(true)
+ [0;36m93 |[0;0m         case .relationships, .segmentRelationships:
+ [0;36m94 |[0;0m             #expect([4;39mfalse[0;0m)
+    [0;36m|[0;0m                     `- [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m95 |[0;0m         }
+ [0;36m96 |[0;0m         switch modeRelationships {
+ [0;36m97 |[0;0m         case .relationships:
+ [0;36m98 |[0;0m             #expect([4;39mtrue[0;0m)
+    [0;36m|[0;0m                     `- [1;39mnote: [1;39m'#expect(_:_:)' will always pass here; use 'Bool(true)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m99 |[0;0m         case .sourceReader, .segmentRelationships:
+[0;36m100 |[0;0m             #expect(false)
+
+/Users/m1/builds/TorahInspectorKit-completion-reader-identity-baseline-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:100:21: [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m98 |[0;0m             #expect(true)
+ [0;36m99 |[0;0m         case .sourceReader, .segmentRelationships:
+[0;36m100 |[0;0m             #expect([4;39mfalse[0;0m)
+    [0;36m|[0;0m                     `- [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+[0;36m101 |[0;0m         }
+[0;36m102 |[0;0m     }
+
+/Users/m1/builds/TorahInspectorKit-completion-reader-identity-baseline-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:90:16: [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m88 |[0;0m         let modeDefault = TorahInspectorEntryMode.sourceReader
+ [0;36m89 |[0;0m         let modeRelationships = TorahInspectorEntryMode.relationships
+ [0;36m90 |[0;0m         switch modeDefault {
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m91 |[0;0m         case .sourceReader:
+ [0;36m92 |[0;0m             #expect(true)
+ [0;36m93 |[0;0m         case .relationships, .segmentRelationships:
+ [0;36m94 |[0;0m             [4;39m#expect(false)[0;0m
+    [0;36m|[0;0m             `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkValue(false,expression: .__fromSyntaxNode("false"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                      `- [1;39mnote: [1;39mwill never be executed[0;0m
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+ [0;36m95 |[0;0m         }
+ [0;36m96 |[0;0m         switch modeRelationships {
+
+/Users/m1/builds/TorahInspectorKit-completion-reader-identity-baseline-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:96:16: [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m94 |[0;0m             #expect(false)
+ [0;36m95 |[0;0m         }
+ [0;36m96 |[0;0m         switch modeRelationships {
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m97 |[0;0m         case .relationships:
+ [0;36m98 |[0;0m             #expect(true)
+ [0;36m99 |[0;0m         case .sourceReader, .segmentRelationships:
+[0;36m100 |[0;0m             [4;39m#expect(false)[0;0m
+    [0;36m|[0;0m             `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkValue(false,expression: .__fromSyntaxNode("false"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                      `- [1;39mnote: [1;39mwill never be executed[0;0m
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+[0;36m101 |[0;0m         }
+[0;36m102 |[0;0m     }
+[61 / 70] TorahInspectorUITests-product
+[63 / 70] TorahInspectorUITests-product
+[65 / 70] TorahInspectorUITests-product
+[66 / 70] TorahInspectorUITests-product
+[68 / 70] TorahInspectorUITests-product
+[76 / 82] TorahInspectorCoreTests-product
+[79 / 93] TorahInspectorCoreTests-product
+[80 / 93] TorahInspectorCoreTests-product
+[82 / 93] TorahInspectorCoreTests-product
+[85 / 95] TorahInspectorCoreTests-product
+[87 / 95] TorahInspectorCoreTests-product
+[89 / 95] TorahInspectorCoreTests-product
+[90 / 95] TorahInspectorCoreTests-product
+[91 / 95] TorahInspectorCoreTests-product
+[93 / 95] TorahInspectorCoreTests-product
+Build complete! (22,32 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original native reader identity baseline" started.
+◇ Test actualOriginalReaderRestoresTheRequestedLateRow(kind:) started.
+◇ Test case passing 1 argument kind → .ordinary to actualOriginalReaderRestoresTheRequestedLateRow(kind:) started.
+READER_NATIVE_GEOMETRY ordinary offset 0.0 content 5243.0 viewport 760.0 reads 1 saved Native Reader 1:1
+✘ Test actualOriginalReaderRestoresTheRequestedLateRow(kind:) recorded an issue with 1 argument kind → .ordinary at BoundReaderIdentityHostTests.swift:194:9: Expectation failed: geometry.offset > geometry.contentHeight * 0.55
+↳ The requested row 81 must be visible in the late part of the actual native scroll document
+↳ geometry.offset > geometry.contentHeight * 0.55 → false
+↳   geometry.offset → 0.0
+↳   geometry.contentHeight * 0.55 → 2883.65
+◇ Test case passing 1 argument kind → .equivalentLatin to actualOriginalReaderRestoresTheRequestedLateRow(kind:) started.
+READER_NATIVE_GEOMETRY equivalentLatin offset 0.0 content 5243.0 viewport 760.0 reads 1 saved Native Reader 1:1
+✘ Test actualOriginalReaderRestoresTheRequestedLateRow(kind:) recorded an issue with 1 argument kind → .equivalentLatin at BoundReaderIdentityHostTests.swift:194:9: Expectation failed: geometry.offset > geometry.contentHeight * 0.55
+↳ The requested row 81 must be visible in the late part of the actual native scroll document
+↳ geometry.offset > geometry.contentHeight * 0.55 → false
+↳   geometry.offset → 0.0
+↳   geometry.contentHeight * 0.55 → 2883.65
+✘ Test actualOriginalReaderRestoresTheRequestedLateRow(kind:) with 2 test cases failed after 2.359 seconds with 2 issues.
+✘ Suite "Original native reader identity baseline" failed after 2.359 seconds with 2 issues.
+✘ Test run with 1 test in 1 suite failed after 2.359 seconds with 2 issues.
+Note: Some test targets reported failures:
+  - TorahInspectorUITests (Swift Testing)

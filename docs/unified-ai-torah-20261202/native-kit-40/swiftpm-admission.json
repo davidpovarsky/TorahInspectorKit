@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-02T02:07:44.831657+00:00",
+  "free_bytes": 42889310208,
+  "incremental_estimate_bytes": 1073741824,
+  "margin_bytes": 2147483648,
+  "workspace_lock": "3b18718ac056b233c1477a3a.workspace.lock",
+  "runner": "SwiftPM direct: installed mac-storage build accepts Xcode arguments only; existing plan and same workspace lock retained"
+}
