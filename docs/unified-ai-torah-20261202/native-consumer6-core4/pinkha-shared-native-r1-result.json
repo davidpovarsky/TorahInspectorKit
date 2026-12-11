@@ -1,0 +1,103 @@
+{
+  "source_sha": "670942961c365c78770e8e66647d85ba8139cafe",
+  "source_tree": "6947be0ff2018ddb3a52f9c994f59c8c0d362b3d",
+  "started": "2026-12-02T05:57:07.358007+00:00",
+  "phases": [
+    {
+      "phase": "shared-provider3",
+      "command": [
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit",
+        "--scratch-path",
+        "/Users/m1/builds/pro02-torah-20261202/.build-notebook",
+        "--cache-path",
+        "/Users/m1/Library/Caches/org.swift.swiftpm",
+        "--jobs",
+        "1",
+        "--filter",
+        "SharedSourceCompositionTests"
+      ],
+      "started": "2026-12-02T05:57:08.634713+00:00",
+      "seconds": 23.29412275,
+      "exit": 1,
+      "log": "/Users/m1/builds/pro02-torah-20261202/pinkha-shared-native-r1-shared-provider3.log",
+      "log_sha256": "edec1edbb9b98e17e88b4cd8cf748c0f9139a121b80acf276de60693073d2e74",
+      "actual_passed": [],
+      "expected_methods": [
+        "unavailableLocalRuntimeAdvertisesNoLocalCapabilitiesAndPerformsNoNetworkIO",
+        "sourceTransferUsesOriginalProviderWithExactEditionSelector",
+        "unchangedWordsFromAnotherEditionCannotSatisfyOldTransfer"
+      ],
+      "resolved_sha256": "32afeb63c45a786441ce2be464ca9203cf8880e768c81f5aeaeb13f8f588b0db",
+      "pins": [
+        {
+          "identity": "zstd",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/facebook/zstd.git",
+          "state": {
+            "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+            "version": "1.5.7"
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "Six NEW original consumer provider/picker methods only. Original Kit968 and Maktabah ea148; constructed transports/lifetimes, not real network, installed corpus, native editor mutation or whole App acceptance.",
+  "source_inputs": 469,
+  "expected_methods": [
+    "unavailableLocalRuntimeAdvertisesNoLocalCapabilitiesAndPerformsNoNetworkIO",
+    "sourceTransferUsesOriginalProviderWithExactEditionSelector",
+    "unchangedWordsFromAnotherEditionCannotSatisfyOldTransfer",
+    "explicitLocalProviderPreservesItsOpaqueAddressAndPayload",
+    "providerSwitchRetiresAnAlreadySuspendedSearch",
+    "oldProviderResultCannotResolveOrApplyAfterProviderSwitch"
+  ],
+  "plan": {
+    "workspace": "/Users/m1/builds/pro02-torah-20261202/Anytype",
+    "workspace_lock_key": "d007e8a67e0749648cbc1afa.workspace.lock",
+    "project": "PinkhaSharedTorah",
+    "profile": "swiftpm-pro02",
+    "job_key": "7b3714663248cedb5a3b9d10",
+    "package_key": "1e59082d099b65a4e6df62af",
+    "derived": "/Users/m1/caches/managed/derived/7b3714663248cedb5a3b9d10",
+    "sources": "/Users/m1/caches/managed/sources/7b3714663248cedb5a3b9d10",
+    "packages": "/Users/m1/caches/managed/packages/1e59082d099b65a4e6df62af"
+  },
+  "free_bytes": 17494728704,
+  "incremental_estimate_bytes": 1610612736,
+  "margin_bytes": 2147483648,
+  "scratch_bytes_before": 1058947072,
+  "other_native_processes": [],
+  "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 431969 \nPages purgeable: 971 \nPages purged: 107132483 \n\nSwap I/O:\nSwapins: 23852300 \nSwapouts: 27661807 \n\nPage Q counts:\nPages active: 158485 \nPages inactive: 176556 \nPages speculative: 32216 \nPages throttled: 0 \nPages wired down: 149060 \n\nCompressor Stats:\nPages used by compressor: 66762 \nPages decompressed: 1726794560 \nPages compressed: 2578841572 \n\nFile I/O:\nPageins: 1751756046 \nPageouts: 7877176 \n\nSystem-wide memory free percentage: 78%\n",
+  "environment": {
+    "TORAH_INSPECTOR_KIT_ROOT": "/Users/m1/builds/pro02-torah-20261202/TorahInspectorKit",
+    "OTZARIA_SHARED_CORPUS_ROOT": "/Users/m1/builds/pro02-torah-20261202/Maktabah"
+  },
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "declared_presentation_lock_sha256": "fb7e2381a6b7dedf2e41b532c6da402583fe03412bbbfaa62e9f3b4d5e217c7b",
+  "dependency_resolution_note": "Use documented exact local original-source overrides. Original manifest pins Zstd exactly1.5.7. Preserve stale declared presentation lock separately; retain actually resolved local-source lock per phase and restore declared tracked bytes afterward. No new dependency version is admitted.",
+  "next_command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit",
+    "--scratch-path",
+    "/Users/m1/builds/pro02-torah-20261202/.build-notebook",
+    "--cache-path",
+    "/Users/m1/Library/Caches/org.swift.swiftpm",
+    "--jobs",
+    "1",
+    "--filter",
+    "SharedSourceCompositionTests"
+  ],
+  "scratch_bytes_after": 1140178944,
+  "tracked_declared_lock_restored": true,
+  "source_inputs_unchanged": true,
+  "changed_inputs": [],
+  "completed": "2026-12-02T05:57:32.163562+00:00",
+  "exit": 1,
+  "free_bytes_after": 17463029760,
+  "own_marker_removed": true
+}

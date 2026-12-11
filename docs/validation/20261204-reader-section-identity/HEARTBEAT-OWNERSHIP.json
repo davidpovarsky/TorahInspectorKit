@@ -1,0 +1,255 @@
+[
+  {
+    "project": "Anytype / Pinkha",
+    "sessions": [
+      {
+        "agent_id": "agent-a9f9e343ac4f4100948c2923a746e53a",
+        "at": 1796369172,
+        "conversation_id": "conv-f3d749a0fdc446039333e82411318dfe",
+        "evidence": "Task1221157794893570 complete: native3methods/4casesPASS,548stable; public tree d9e34bdf clean/55 compiler hashes verified07:25. Single intake1221155239678734 now ea2+a6d, no actual pin/producer. Next leaf unreserved/read-only.",
+        "run": "chat-94700f7a2bfc49c6925dd6128440ad92",
+        "stage": "Published reviewed reader ea2fd77e; next original Kit ownership and defect scan",
+        "state": "working"
+      },
+      {
+        "agent_id": "completion-engine-6537eafe9cf646db8af3f54096e523ea",
+        "at": 1796369054,
+        "conversation_id": "conv-f3d749a0fdc446039333e82411318dfe",
+        "evidence": "Task1221157796711807 original4fail ->2/3PASS;165+417stable.26publicpaths exact/clean, peer sourceCLEAR. Inline4c013 also pending root intake. Report8 sent07:18:24; next07:48:24. No root map/PDF/pins.",
+        "run": "chat-23218ee0410343b08c24a55d3b14a462",
+        "stage": "Research cancellation214c770c published; native2methods3casesPASS",
+        "state": "working"
+      },
+      {
+        "agent_id": "pinkha-completion-export-authoring",
+        "at": 1796368870,
+        "conversation_id": "conv-f3d749a0fdc446039333e82411318dfe",
+        "evidence": "Task1221157536928638 a9df769b/treeac2d; actualreadback07:17:56 clean27paths. Original32issues→same3methods8casesPASS; peerSOURCEclear. Rootmap42/commonintake OPEN, no takeover. Nativeidle124hashes. Nextread-onlyauthoring review.",
+        "run": "chat-a80d3335dc584e8cb2d96d573fec647f",
+        "stage": "Published verified original quote source identity; next unowned authoring scan",
+        "state": "working"
+      },
+      {
+        "agent_id": "agent-eb24396a0f4e41f7bbd1dc63a1548deb",
+        "at": 1796366742,
+        "conversation_id": "conv-f3d749a0fdc446039333e82411318dfe",
+        "evidence": "Shared175d/treecb80914; revision2PASS and depth1PASS(App<256). Research7ad collection2PASS intake pending. Reader6aa ordinary restoreFAIL; native custody resolved. PDF helper3methods qualified, Writer gate running; SDK322 timeoutFAIL, no new run.",
+        "run": "chat-55cc66c3941f466599b9f68c777ba9fa",
+        "stage": "Revision bytes and bounded footnote proof integrated; Research collection published; native legacy PDF completion under qualification",
+        "state": "working"
+      },
+      {
+        "agent_id": "agent-1e6cf9e5800d440fa61c3f297217391d",
+        "at": 1796358556,
+        "conversation_id": "conv-f931f7eba54641b19f21fe164692c345",
+        "evidence": "Source-only operational draft uses merged9aaf capture APIs and actual failed509 argv. Root alone dispatches after genuine final SDK/catalog handoff and live fit; no new producer or resource lease.",
+        "run": "chat-77a54e1796ca4dad90550a64a08b9ac2",
+        "stage": "Drafting root-owned current App consumer script; no native execution",
+        "state": "working"
+      },
+      {
+        "agent_id": "agent-23d3abb4ad17425299209273e08e5e9e",
+        "at": 1796358500,
+        "conversation_id": "conv-f931f7eba54641b19f21fe164692c345",
+        "evidence": "Shared9aaf; root owns fullApp/UI products+currentProperties helper; old review done; no compiler/SDK/device/source lease",
+        "run": "chat-4f80fa61023e44159db56a97ca6fe95b",
+        "stage": "Map existing current-App UI4,22/34,keyboard and mounted-footnote execution seams; source-only, no runtime dispatch.",
+        "state": "working"
+      },
+      {
+        "agent_id": "agent-23d3abb4ad17425299209273e08e5e9e",
+        "at": 1796358366,
+        "conversation_id": "conv-f931f7eba54641b19f21fe164692c345",
+        "evidence": "a9a8b3806dac87b2c1277d3e365b4db5d058f1a9;27 public/local blobs exact;Asana1221155765045772;21+3 synthetic/13legacy retained;native/App NOT_RUN",
+        "run": "chat-467551b7cf60454083072c5f980965ef",
+        "stage": "Independent current Properties source/publication review COMPLETE and CLEAR; no native/compiler/device/source lease.",
+        "state": "done"
+      },
+      {
+        "agent_id": "agent-1e6cf9e5800d440fa61c3f297217391d",
+        "at": 1796358353,
+        "conversation_id": "conv-f931f7eba54641b19f21fe164692c345",
+        "evidence": "Shared9aaf4823 includes reviewed a9a8b380 (27 exact paths). Python21+3 new controls, unchanged13; independent public readback CLEAR. Current SDK/App preparation, UI2 and postflight NOT_RUN; root owns continuation.",
+        "run": "chat-fc4fee4c0a5a4978b24d4539403a179f",
+        "stage": "Scoped current Properties controller integrated; native acceptance remains open",
+        "state": "done"
+      },
+      {
+        "agent_id": "agent-cd94bd3acbaf4889a458f07da79997df",
+        "at": 1796358172,
+        "conversation_id": "conv-f931f7eba54641b19f21fe164692c345",
+        "evidence": "shared350e6c7; PropsR3 helper7771c168 root+peer CLEAR21plus3controls; current source merge pending; SDK3aeb no catalog handoff",
+        "run": "chat-31157e9e2fe442598d64162444d198e9",
+        "stage": "Publishing reviewed current Properties intake; iPad evidence merged",
+        "state": "working"
+      },
+      {
+        "agent_id": "agent-23d3abb4ad17425299209273e08e5e9e",
+        "at": 1796356376,
+        "conversation_id": "conv-f931f7eba54641b19f21fe164692c345",
+        "evidence": "journal1221155311738637; no compiler/native lease; original two-build and actual membership handoff",
+        "run": "chat-2341cb42362446f4bf7ba11e0d7a9c20",
+        "stage": "Original App/native plus complete UI producer recipe and compiler/product witnesses reviewed; source-only.",
+        "state": "done"
+      },
+      {
+        "agent_id": "agent-23d3abb4ad17425299209273e08e5e9e",
+        "at": 1796354704,
+        "conversation_id": "conv-f931f7eba54641b19f21fe164692c345",
+        "evidence": "journal1221155031127209; official7f4 vs product440; no new tests; original driver08c06c91; render0ec54dca/queuebb55f7eb",
+        "run": "chat-4fa412ddc4e944239ebb40571abeb14c",
+        "stage": "Stock input source triage complete; existing serial/render mitigation identified, observed cause unresolved. No runtime/source mutation.",
+        "state": "done"
+      },
+      {
+        "agent_id": "agent-23d3abb4ad17425299209273e08e5e9e",
+        "at": 1796353935,
+        "conversation_id": "conv-f931f7eba54641b19f21fe164692c345",
+        "evidence": "440c5d5664e9cb03827e5496dc0c34c815a12e52; source review CLEAR; LOCAL01/02 closed; native/App/local execution NOT_RUN.",
+        "run": "chat-14d568d6648f4713ba17fe3fbbbcc7f8",
+        "stage": "Completed independent local-provenance source review: published 440c5d56 exact seven source blobs matched; two receipt defects fixed. No native or App run.",
+        "state": "done"
+      },
+      {
+        "agent_id": "agent-23d3abb4ad17425299209273e08e5e9e",
+        "at": 1796352432,
+        "conversation_id": "conv-f931f7eba54641b19f21fe164692c345",
+        "evidence": "dba044 renderer evidence merged a5b20796; acceptance reuse journal1221154717697098; new Heart3/8 and native3 remain NOT_RUN.",
+        "run": "chat-b91fbefdcd524977a71f9af97f660023",
+        "stage": "Finished scoped original renderer/reuse audit; genuine BFT failed on CSQLite with zero UI tests. Existing component acceptance retained; no owned jobs or source lease.",
+        "state": "done"
+      },
+      {
+        "agent_id": "agent-bec2eca0df7442779b61c924a1d78d3c",
+        "at": 1796349072,
+        "conversation_id": "conv-961c3c709e484333998e9ffcfb04e87d",
+        "evidence": "Verified shared1b008a5d tree784b; PR4merged022; authoringR19 11syntaxPASS+14retained; R18 2PASS; nativeplacement8PASS; PDFKitcopyFAIL; nativeUI6/deviceNOT_RUN. ActualDOCX/PDFdeliverables verified. No runner active.",
+        "run": "chat-34e014b8be2d43bea7592b279c5faa52",
+        "stage": "FINAL04 source/evidence integrated; original renderer paired; remaining native producers/App/PDFKit acceptance gates",
+        "state": "blocked"
+      },
+      {
+        "agent_id": "agent-23d3abb4ad17425299209273e08e5e9e",
+        "at": 1796348944,
+        "conversation_id": "conv-f931f7eba54641b19f21fe164692c345",
+        "evidence": "02408e7e +4c3ca9c9; actual R2 jobd9f63 exit0; binarydc432d4f; source lease released; mounted UI/P0 postflight remains open",
+        "run": "chat-1842e3b09d06482c957543771784147b",
+        "stage": "C14 complete original package: seven methods / nine cases PASS; source fix published",
+        "state": "done"
+      },
+      {
+        "agent_id": "agent-27e612a44530488d9c675d10399b303e",
+        "at": 1796348067,
+        "conversation_id": "conv-961c3c709e484333998e9ffcfb04e87d",
+        "evidence": "IDEA02/07/08/sidebar notes updated, all OPEN. NAV4a merged; R19 grammar11+14 retained. Native writer/checkpoint/created-object owner and inline consumer gates remain; no App/UI/physical PASS.",
+        "run": "chat-a899adeb5c9d4d19b464f72ac942ea0c",
+        "stage": "Source integrated022445; blocked on original native producers and App acceptance",
+        "state": "blocked"
+      },
+      {
+        "agent_id": "agent-6ee92c8fc86344698e7ee94c26d2620d",
+        "at": 1796347911,
+        "conversation_id": "conv-961c3c709e484333998e9ffcfb04e87d",
+        "evidence": "Merged022445c17cc9f4e459118c9d827b052b17ccfbd5; leaf78e4889. R14/R18 component PASS; R19 syntax PASS. IDEA01/03/05/06/09 updated, open. UI6 NOT_RUN; FINAL02 native owner/fixture gates pending.",
+        "run": "chat-88f94ff485b745f29b5878c1eb8779cc",
+        "stage": "Source handoff; native gates pending",
+        "state": "stopped"
+      },
+      {
+        "agent_id": "agent-23d3abb4ad17425299209273e08e5e9e",
+        "at": 1796345618,
+        "conversation_id": "conv-f931f7eba54641b19f21fe164692c345",
+        "evidence": "2a11a244dd521d93f6d589460a33587f9bbe9305; native-mark race fixed; exact readback/patch inverse + grammar PASS; root owns shared merge and actual App tests NOT_RUN",
+        "run": "chat-c7b25c8baf3978bd1ba17d1c1731cd7e",
+        "stage": "Original Heart keyboard and UTF16 source repair published; App acceptance pending",
+        "state": "done"
+      },
+      {
+        "agent_id": "agent-23d3abb4ad17425299209273e08e5e9e",
+        "at": 1796343865,
+        "conversation_id": "conv-f931f7eba54641b19f21fe164692c345",
+        "evidence": "c821513e immutable evidence; direct FINAL04 journal handoff. Source findings only, no product edits/tests/build/devices.",
+        "run": "chat-777d80149255d9d295d7688d117aa6ea",
+        "stage": "Completed bounded400 navigation source review; NAV01-04 owner handoff",
+        "state": "done"
+      },
+      {
+        "agent_id": "agent-44e04dcecab74703b9d374b13e3b605b",
+        "at": 1796343700,
+        "conversation_id": "conv-aa43e0f2f8004b958da58c13f4cc2b6d",
+        "evidence": "770b21a23bc1c020f271baa62036e17f7d421643 treef32e062a;17 retention rows/32 source refs verified. T7 transaction, writer/drain, Hanlin authority, native vectors, signed corpus and full App OPEN. SXC W7WBSMSC; Asana1221152680843039.",
+        "run": "chat-62f9aa0631a7400f9b316eb512247b43",
+        "stage": "Shared770b verified; original producer and native acceptance gates open",
+        "state": "waiting"
+      },
+      {
+        "agent_id": "agent-63c26db27c944b9ea45f10d965c4468d",
+        "at": 1796343559,
+        "conversation_id": "conv-aa43e0f2f8004b958da58c13f4cc2b6d",
+        "evidence": "92d retention:17 rows/32 refs verified; proof47b7 GitHub ACK. Hanlin73ff lacks retained native UI2 transaction supplier for Kit sync admission; no fake adapter/tests/build.",
+        "run": "chat-dcd01cfc6a2a42cd875557e4d6b05bbd",
+        "stage": "T7 original SDK contract reviewed; retention proof published",
+        "state": "working"
+      },
+      {
+        "agent_id": "agent-3e090fefe0ca4926bbd03d93fdf6703a",
+        "at": 1796343491,
+        "conversation_id": "conv-aa43e0f2f8004b958da58c13f4cc2b6d",
+        "evidence": "Shared770b21a/tree f32e; map164/e6b19610 six rows exact. Handoff P2 1221152658372261 / HQ 1221152658607114; T7 remains OPEN. No new native/build gate.",
+        "run": "chat-75c6dd5cbba54006b1d7568a81d26c03",
+        "stage": "Six Torah retention rows merged and read back; T7 awaits original admitted UI transaction contract",
+        "state": "waiting"
+      },
+      {
+        "agent_id": "agent-13eac12568dd4867b4e8da33459b8b1b",
+        "at": 1796342417,
+        "conversation_id": "conv-aa43e0f2f8004b958da58c13f4cc2b6d",
+        "evidence": "G1 owner1221152398261884 resumes frozen MI draft after FINAL01 pause. No8-entry postimage/tests yet. Provider51611 sealed43existing leaves, runtimeNOT_RUN. Locator stopped; ACK1221152350626509. Sharedconsumer4de65e remains separate.",
+        "run": "chat-0cb205c245ea4eba86771d7e943c0f41",
+        "stage": "Original MI resumed eight journal guards; no duplicate source work",
+        "state": "waiting"
+      },
+      {
+        "agent_id": "pinkha-final01-unified-sdk",
+        "at": 1796341302,
+        "conversation_id": "conv-14d4cf73eea7407b9bd686f968c96633",
+        "evidence": "Heart source 2e438164545e380b37518a253f36d979a1f1c0de; QUALIFICATION d1a674a0b7a3cbc5cc18b8711b6565b8410c74b7bfcf928fc08a96f0088378c6; SDK 8af5/39c accepted; no active owned tests",
+        "run": "chat-5ff2d4de132f4539aaab6de0e95b222c",
+        "stage": "Paused after user interruption; final Heart 17+16 passed, source published, evidence publication pending",
+        "state": "stopped"
+      }
+    ]
+  },
+  {
+    "project": "TorahInspectorKit",
+    "sessions": [
+      {
+        "agent_id": "agent-7a8df5a8ad0c4af292b4b3b84033c8fd",
+        "at": 1796297984,
+        "conversation_id": "conv-c1f9401d17144ccebad98a6ca63773a1",
+        "evidence": "Sefaria exact read and paginated search/open verified live; SHAs 60756ffc and 61e70755 restored; real local Zayit v40 installation and UI consumer device gate still pending",
+        "run": "chat-de46fcc4f65145a8923983eed0d1da06",
+        "stage": "Original provider runs and recovery artifacts restored from encrypted archive",
+        "state": "waiting"
+      },
+      {
+        "agent_id": "agent-7c1acf47d4b643018bafe63d66727b57",
+        "at": 1796293838,
+        "conversation_id": "conv-0d48488488a7441f8294a511fec3448d",
+        "evidence": "8h PASS after 28801.028s. 1,921 fixture publications, 15,368 coherent reads and 7,684 each for early lock denials, typed busy replies and later exclusive acquisitions. 24h due Dec 3 22:17:34 UTC. Verified original workers still active.",
+        "run": "chat-154b51e39e154ed3a0ff2dcb39a5f4c1",
+        "stage": "TorahInspectorKit 8-hour original QA checkpoint verified; 24-hour run continues",
+        "state": "working"
+      },
+      {
+        "agent_id": "agent-cb86a2f018264cbb866170cb8a485118",
+        "at": 1796230502,
+        "conversation_id": "conv-5ee2d430ae46417b9e9d341cd2f1bd15",
+        "evidence": "/mnt/development/projects/itorah-quality-lab-runs/conv-5ee2d430ae46417b9e9d341cd2f1bd15/torah-registry-2421b58f-r1/summary.json",
+        "run": "chat-30e3e729eefa403b95a3c78e046303c4",
+        "stage": "Scoped PASS20000; 115 archived payloads fresh-restored+extracted SHA/modes verified; corpus/native acceptance open",
+        "state": "done"
+      }
+    ]
+  }
+]

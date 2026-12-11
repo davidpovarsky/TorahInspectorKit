@@ -1,0 +1,127 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 62] PinkhaKit
+[3 / 35] PinkhaKitTests-product
+[4 / 46] PinkhaKitTests-product
+[5 / 46] PinkhaKitTests-product
+[7 / 44] PinkhaKitTests-product
+[10 / 44] PinkhaKitTests-product
+[12 / 44] PinkhaKitTests-product
+[14 / 44] PinkhaKitTests-product
+[16 / 44] PinkhaKitTests-product
+[17 / 44] PinkhaKitTests-product
+/Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5NoteCreationFlowTests.swift:124:19: [1;33mwarning: [1;39m'permitted' mutated after capture by sendable closure[0;0m
+ [0;36m84 |[0;0m         let flow = T5NoteCreationFlow()
+ [0;36m85 |[0;0m         let barrier = T5NoteWriteBarrier()
+ [0;36m86 |[0;0m         var permitted = true
+    [0;36m|[0;0m             `- [1;39mnote: [1;39mvariable defined here[0;0m
+ [0;36m87 |[0;0m         var creates = 0
+ [0;36m88 |[0;0m         var sourceWrites = 0
+ [0;36m89 |[0;0m         var textWrites = 0
+ [0;36m90 |[0;0m         var originWrites = 0
+ [0;36m91 |[0;0m         let authorize: T5NoteCreationFlow.Authorize = {
+    [0;36m|[0;0m                                                       `- [1;39mnote: [1;39mvariable captured by sendable closure[0;0m
+ [0;36m92 |[0;0m             guard permitted else { throw TorahAssociationRepositoryError.permissionDenied }
+    [0;36m|[0;0m                   `- [1;39mnote: [1;39mcapturing use[0;0m
+ [0;36m93 |[0;0m         }
+ [0;36m94 |[0;0m         let request = Task { @MainActor in
+    [0;36m:[0;0m
+[0;36m122 |[0;0m         #expect(originWrites == 0)
+[0;36m123 |[0;0m 
+[0;36m124 |[0;0m         permitted = true
+    [0;36m|[0;0m                   `- [1;33mwarning: [1;39m'permitted' mutated after capture by sendable closure[0;0m
+[0;36m125 |[0;0m         let resumed = try await flow.create(
+[0;36m126 |[0;0m             source: source, authorize: authorize,
+[19 / 44] PinkhaKitTests-product
+/Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahAssociationConcurrencyProbeTests.swift:26:34: [1;33mwarning: [1;39m'setDocumentAssociations(objectId:items:spaceId:)' is deprecated: Use addAssociation/upsertAssociation/updateAssociation per item[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m24 |[0;0m         let repository = ProbeRepository()
+[0;36m25 |[0;0m         do {
+[0;36m26 |[0;0m             try await repository.setDocumentAssociations(objectId: "document", items: [], spaceId: "space")
+   [0;36m|[0;0m                                  `- [1;33mwarning: [1;39m'setDocumentAssociations(objectId:items:spaceId:)' is deprecated: Use addAssociation/upsertAssociation/updateAssociation per item[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m27 |[0;0m             Issue.record("Document snapshot replacement unexpectedly succeeded")
+[0;36m28 |[0;0m         } catch let error as TorahAssociationRepositoryError {
+
+/Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahAssociationConcurrencyProbeTests.swift:35:34: [1;33mwarning: [1;39m'setBlockAssociations(objectId:blockId:items:spaceId:)' is deprecated: Use addAssociation/upsertAssociation/updateAssociation per item[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m33 |[0;0m 
+[0;36m34 |[0;0m         do {
+[0;36m35 |[0;0m             try await repository.setBlockAssociations(
+   [0;36m|[0;0m                                  `- [1;33mwarning: [1;39m'setBlockAssociations(objectId:blockId:items:spaceId:)' is deprecated: Use addAssociation/upsertAssociation/updateAssociation per item[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m36 |[0;0m                 objectId: "document",
+[0;36m37 |[0;0m                 blockId: "block",
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[19 / 44]
+[23 / 44] PinkhaSharedTorahTests-product
+[26 / 44]
+[34 / 45] PinkhaSharedTorahTests-product
+[36 / 49] PinkhaSharedTorahTests-product
+[38 / 49] PinkhaSharedTorahTests-product
+[45 / 49] PinkhaSharedTorah-product
+Build complete! (18,92 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original Sefaria shared search registration" started.
+◇ Test failedSefariaPagePreservesOtherProviderHitsAndTheNetworkGate() started.
+◇ Test searchReadAndCitationPreserveTheExistingEditionBytes() started.
+◇ Test sourceContextNavigationUsesTheSameOriginalEditionWithoutFallback() started.
+✔ Test failedSefariaPagePreservesOtherProviderHitsAndTheNetworkGate() passed after 0.006 seconds.
+✔ Test searchReadAndCitationPreserveTheExistingEditionBytes() passed after 0.012 seconds.
+✔ Test sourceContextNavigationUsesTheSameOriginalEditionWithoutFallback() passed after 0.012 seconds.
+✔ Suite "Original Sefaria shared search registration" passed after 0.012 seconds.
+✔ Test run with 3 tests in 1 suite passed after 0.012 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original Sefaria full-text search" started.
+◇ Suite "Durable original note source admission" started.
+◇ Test searchPostReusesOriginalRetryPath() started.
+◇ Test malformedOrFutureExactMetadataCannotFallBackToLegacy(payload:) started.
+◇ Test originalCreationRetryRefusesCoarseEditionCollisionsAndPreservesMetadata() started.
+◇ Test admittedUnlinkCannotBroadenOrEraseChangedRecordsOnRetry() started.
+◇ Test exactAndLegacyNotesUseTheirOriginalBacklinksWithoutUpgradingLegacy() started.
+◇ Test selectedRelationshipRequiresARealResolvedAddressAndMatchingContext() started.
+◇ Test inconsistentServiceIdentityIsRefused(mode:) started.
+◇ Test metadataOnlySearchDeduplicatesAndPagesOriginalOffsets() started.
+◇ Test cursorsBindExactQueryLimitAndProvider() started.
+◇ Test generationChangesDoNotHideAnEditionButOtherSourcesRemainDistinct() started.
+◇ Test exactEditionReadUsesOriginalFormatterAndMetadata() started.
+◇ Test cancelledMetadataStopsTheOriginalSearchRequest() started.
+◇ Test exactEditionReadRejectsInconsistentReferenceMetadata(mode:) started.
+◇ Test missingOrAmbiguousLanguageNeverSelectsFallback(mode:) started.
+◇ Test case passing 1 argument payload → "not-json" to malformedOrFutureExactMetadataCannotFallBackToLegacy(payload:) started.
+◇ Test case passing 1 argument payload → "{"version":1,"kind":"exact"}" to malformedOrFutureExactMetadataCannotFallBackToLegacy(payload:) started.
+◇ Test case passing 1 argument payload → "{"version":2,"kind":"exact"}" to malformedOrFutureExactMetadataCannotFallBackToLegacy(payload:) started.
+◇ Test case passing 1 argument payload → "" to malformedOrFutureExactMetadataCannotFallBackToLegacy(payload:) started.
+◇ Test exactEditionReadRejectsFallbackWarningsAndLanguageChange(mode:) started.
+◇ Test case passing 1 argument mode → .changedReference to inconsistentServiceIdentityIsRefused(mode:) started.
+◇ Test case passing 1 argument mode → .sectionInsteadOfSegment to inconsistentServiceIdentityIsRefused(mode:) started.
+◇ Test case passing 1 argument mode → .timedOut to inconsistentServiceIdentityIsRefused(mode:) started.
+◇ Test case passing 1 argument mode → .ambiguousEdition to missingOrAmbiguousLanguageNeverSelectsFallback(mode:) started.
+◇ Test case passing 1 argument mode → .missingFamily to missingOrAmbiguousLanguageNeverSelectsFallback(mode:) started.
+◇ Test case passing 1 argument mode → .metadataAdjacentReference to exactEditionReadRejectsInconsistentReferenceMetadata(mode:) started.
+◇ Test case passing 1 argument mode → .textAdjacentReference to exactEditionReadRejectsInconsistentReferenceMetadata(mode:) started.
+◇ Test case passing 1 argument mode → .textIndexMismatch to exactEditionReadRejectsInconsistentReferenceMetadata(mode:) started.
+◇ Test case passing 1 argument mode → .metadataIndexMismatch to exactEditionReadRejectsInconsistentReferenceMetadata(mode:) started.
+◇ Test case passing 1 argument mode → .emptyEdition to exactEditionReadRejectsFallbackWarningsAndLanguageChange(mode:) started.
+◇ Test case passing 1 argument mode → .wrongEdition to exactEditionReadRejectsFallbackWarningsAndLanguageChange(mode:) started.
+◇ Test case passing 1 argument mode → .wrongActualLanguage to exactEditionReadRejectsFallbackWarningsAndLanguageChange(mode:) started.
+◇ Test case passing 1 argument mode → .versionWarning to exactEditionReadRejectsFallbackWarningsAndLanguageChange(mode:) started.
+✔ Test exactAndLegacyNotesUseTheirOriginalBacklinksWithoutUpgradingLegacy() passed after 0.001 seconds.
+✔ Test malformedOrFutureExactMetadataCannotFallBackToLegacy(payload:) with 4 test cases passed after 0.002 seconds.
+✔ Test admittedUnlinkCannotBroadenOrEraseChangedRecordsOnRetry() passed after 0.002 seconds.
+✔ Test originalCreationRetryRefusesCoarseEditionCollisionsAndPreservesMetadata() passed after 0.003 seconds.
+✔ Test generationChangesDoNotHideAnEditionButOtherSourcesRemainDistinct() passed after 0.004 seconds.
+✔ Test selectedRelationshipRequiresARealResolvedAddressAndMatchingContext() passed after 0.004 seconds.
+✔ Suite "Durable original note source admission" passed after 0.005 seconds.
+✔ Test searchPostReusesOriginalRetryPath() passed after 0.005 seconds.
+✔ Test inconsistentServiceIdentityIsRefused(mode:) with 3 test cases passed after 0.005 seconds.
+✔ Test missingOrAmbiguousLanguageNeverSelectsFallback(mode:) with 2 test cases passed after 0.005 seconds.
+✔ Test exactEditionReadRejectsFallbackWarningsAndLanguageChange(mode:) with 4 test cases passed after 0.005 seconds.
+✔ Test exactEditionReadRejectsInconsistentReferenceMetadata(mode:) with 4 test cases passed after 0.005 seconds.
+✔ Test cancelledMetadataStopsTheOriginalSearchRequest() passed after 0.005 seconds.
+✔ Test exactEditionReadUsesOriginalFormatterAndMetadata() passed after 0.006 seconds.
+✔ Test cursorsBindExactQueryLimitAndProvider() passed after 0.008 seconds.
+✔ Test metadataOnlySearchDeduplicatesAndPagesOriginalOffsets() passed after 0.008 seconds.
+✔ Suite "Original Sefaria full-text search" passed after 0.009 seconds.
+✔ Test run with 15 tests in 2 suites passed after 0.009 seconds.

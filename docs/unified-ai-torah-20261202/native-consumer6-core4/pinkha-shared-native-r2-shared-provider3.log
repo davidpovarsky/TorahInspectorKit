@@ -1,0 +1,88 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 97] PinkhaKit_PinkhaKitTests
+[4 / 56] OtzariaSharedCorpus
+[8 / 67] PinkhaKitTests-product
+[9 / 78] OtzariaSharedCorpus
+[11 / 78] PinkhaKitTests-product
+[17 / 78] PinkhaKitTests-product
+/Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahAssociationConcurrencyProbeTests.swift:26:34: [1;33mwarning: [1;39m'setDocumentAssociations(objectId:items:spaceId:)' is deprecated: Use addAssociation/upsertAssociation/updateAssociation per item[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m24 |[0;0m         let repository = ProbeRepository()
+[0;36m25 |[0;0m         do {
+[0;36m26 |[0;0m             try await repository.setDocumentAssociations(objectId: "document", items: [], spaceId: "space")
+   [0;36m|[0;0m                                  `- [1;33mwarning: [1;39m'setDocumentAssociations(objectId:items:spaceId:)' is deprecated: Use addAssociation/upsertAssociation/updateAssociation per item[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m27 |[0;0m             Issue.record("Document snapshot replacement unexpectedly succeeded")
+[0;36m28 |[0;0m         } catch let error as TorahAssociationRepositoryError {
+
+/Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahAssociationConcurrencyProbeTests.swift:35:34: [1;33mwarning: [1;39m'setBlockAssociations(objectId:blockId:items:spaceId:)' is deprecated: Use addAssociation/upsertAssociation/updateAssociation per item[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m33 |[0;0m 
+[0;36m34 |[0;0m         do {
+[0;36m35 |[0;0m             try await repository.setBlockAssociations(
+   [0;36m|[0;0m                                  `- [1;33mwarning: [1;39m'setBlockAssociations(objectId:blockId:items:spaceId:)' is deprecated: Use addAssociation/upsertAssociation/updateAssociation per item[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m36 |[0;0m                 objectId: "document",
+[0;36m37 |[0;0m                 blockId: "block",
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[20 / 78] PinkhaKitTests-product
+[23 / 78] PinkhaKitTests-product
+[24 / 78] PinkhaKitTests-product
+[25 / 78] PinkhaKitTests-product
+[26 / 78] PinkhaKitTests-product
+/Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5NoteCreationFlowTests.swift:124:19: [1;33mwarning: [1;39m'permitted' mutated after capture by sendable closure[0;0m
+ [0;36m84 |[0;0m         let flow = T5NoteCreationFlow()
+ [0;36m85 |[0;0m         let barrier = T5NoteWriteBarrier()
+ [0;36m86 |[0;0m         var permitted = true
+    [0;36m|[0;0m             `- [1;39mnote: [1;39mvariable defined here[0;0m
+ [0;36m87 |[0;0m         var creates = 0
+ [0;36m88 |[0;0m         var sourceWrites = 0
+ [0;36m89 |[0;0m         var textWrites = 0
+ [0;36m90 |[0;0m         var originWrites = 0
+ [0;36m91 |[0;0m         let authorize: T5NoteCreationFlow.Authorize = {
+    [0;36m|[0;0m                                                       `- [1;39mnote: [1;39mvariable captured by sendable closure[0;0m
+ [0;36m92 |[0;0m             guard permitted else { throw TorahAssociationRepositoryError.permissionDenied }
+    [0;36m|[0;0m                   `- [1;39mnote: [1;39mcapturing use[0;0m
+ [0;36m93 |[0;0m         }
+ [0;36m94 |[0;0m         let request = Task { @MainActor in
+    [0;36m:[0;0m
+[0;36m122 |[0;0m         #expect(originWrites == 0)
+[0;36m123 |[0;0m 
+[0;36m124 |[0;0m         permitted = true
+    [0;36m|[0;0m                   `- [1;33mwarning: [1;39m'permitted' mutated after capture by sendable closure[0;0m
+[0;36m125 |[0;0m         let resumed = try await flow.create(
+[0;36m126 |[0;0m             source: source, authorize: authorize,
+[27 / 78] PinkhaKitTests-product
+[27 / 78] PinkhaKit-product
+[28 / 78] OtzariaSharedCorpus
+[30 / 78] OtzariaSharedCorpus
+[32 / 78] OtzariaSharedCorpus
+[33 / 78] OtzariaSharedZayit
+[34 / 78] OtzariaSharedZayit
+[36 / 78] OtzariaSharedCorpus
+[38 / 78] OtzariaSharedCorpus
+[39 / 78]
+[45 / 79] PinkhaKitTests-product
+[47 / 85] OtzariaSharedZayit
+[49 / 85] OtzariaSharedZayit
+[56 / 85] OtzariaSharedZayit-product
+[60 / 86]
+[62 / 91] PinkhaSharedTorah
+[64 / 91] PinkhaSharedTorah
+[70 / 91] PinkhaSharedTorah
+[71 / 91] PinkhaSharedTorahTests-product
+[80 / 92] PinkhaSharedTorahTests-product
+[83 / 95] PinkhaSharedTorahTests-product
+[85 / 95] PinkhaSharedTorahTests-product
+[91 / 95] AllIncludingTests
+Build complete! (23,60 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original shared source composition" started.
+◇ Test unchangedWordsFromAnotherEditionCannotSatisfyOldTransfer() started.
+◇ Test sourceTransferUsesOriginalProviderWithExactEditionSelector() started.
+◇ Test unavailableLocalRuntimeAdvertisesNoLocalCapabilitiesAndPerformsNoNetworkIO() started.
+✔ Test unavailableLocalRuntimeAdvertisesNoLocalCapabilitiesAndPerformsNoNetworkIO() passed after 0.001 seconds.
+✔ Test unchangedWordsFromAnotherEditionCannotSatisfyOldTransfer() passed after 0.008 seconds.
+✔ Test sourceTransferUsesOriginalProviderWithExactEditionSelector() passed after 0.008 seconds.
+✔ Suite "Original shared source composition" passed after 0.008 seconds.
+✔ Test run with 3 tests in 1 suite passed after 0.008 seconds.

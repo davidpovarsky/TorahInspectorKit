@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-02T03:45:11.237235+00:00",
+  "source": "f09c1c68a26b95e036b2bf380025c2c74d872db2",
+  "tree": "e05c47f4ac68401589cc62009dae249bcfd01ea3",
+  "status": "SOURCE_STAGED_NATIVE_QUEUED",
+  "path": "/Users/m1/builds/pro02-torah-20261202/Maktabah",
+  "scope": "first original-reader5 plus absent-artifact1; real iOS/index acceptance separate",
+  "free_bytes": 36209823744,
+  "active_compilers": [
+    "95505 91095   0.1  0.2       10:33 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+  ]
+}

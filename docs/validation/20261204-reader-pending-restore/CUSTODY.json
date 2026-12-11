@@ -1,0 +1,472 @@
+{
+  "schema": 1,
+  "observed_utc": "2026-12-04T06:44:59.812123+00:00",
+  "source_file": "Sources/TorahInspectorUI/TorahSourceReaderView.swift",
+  "original_commit": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+  "parent_thread": "01a238f8-5622-7d02-9720-96a0756b70e5",
+  "child_thread": "01a238fb-f960-7a33-91ef-86bedb32fbbf",
+  "native_terminal": [
+    {
+      "thread": {
+        "id": "01a238fb-f960-7a33-91ef-86bedb32fbbf",
+        "cwd": "\\\\?\\C:\\Users\\DAVID\\Documents\\Codex\\2026-12-03\\codex-02-torah-documents-full-execution",
+        "updated_at": 1796296818,
+        "archived": 0,
+        "rollout_path": "\\\\?\\C:\\Users\\DAVID\\.codex\\sessions\\2026\\12\\03\\rollout-2026-12-03T00-59-27-01a238fb-f960-7a33-91ef-86bedb32fbbf.jsonl",
+        "agent_path": "/root/torah"
+      }
+    },
+    {
+      "turns": [
+        {
+          "turn_id": "01a23b96-6cb8-7591-8c0b-2cca56baab3f",
+          "status": "completed",
+          "started_at": 1796296044,
+          "completed_at": 1796296817,
+          "root_turn_id": "01a23b6d-d07b-72f3-a473-025995197cf7",
+          "rollout_ordinal": 868
+        },
+        {
+          "turn_id": "01a23b90-3ca4-7c23-a4e8-80b29576c13d",
+          "status": "completed",
+          "started_at": 1796295638,
+          "completed_at": 1796296028,
+          "root_turn_id": "01a23b6d-d07b-72f3-a473-025995197cf7",
+          "rollout_ordinal": 671
+        },
+        {
+          "turn_id": "01a23b84-b448-7ee0-8a93-11c00be0236d",
+          "status": "completed",
+          "started_at": 1796294882,
+          "completed_at": 1796295611,
+          "root_turn_id": "01a23b6d-d07b-72f3-a473-025995197cf7",
+          "rollout_ordinal": 322
+        },
+        {
+          "turn_id": "01a238fc-0324-7eb2-9fba-1fdcf57c28d0",
+          "status": "completed",
+          "started_at": 1796252369,
+          "completed_at": 1796252968,
+          "root_turn_id": "01a238f8-5b38-7b80-a9b6-db01e646902a",
+          "rollout_ordinal": 11
+        }
+      ]
+    },
+    {
+      "rollout": "\\\\?\\C:\\Users\\DAVID\\.codex\\sessions\\2026\\12\\03\\rollout-2026-12-03T00-59-27-01a238fb-f960-7a33-91ef-86bedb32fbbf.jsonl",
+      "bytes": 4526274,
+      "sha256": "ed2e8e7cc01272cfb7b52da96272893eaecb1d367e707fc56921d1a3fab5b570",
+      "line_count": 1187
+    },
+    {
+      "terminal": [
+        {
+          "timestamp": "2026-12-03T11:20:17.918Z",
+          "type": "task_complete",
+          "turn_id": "01a23b96-6cb8-7591-8c0b-2cca56baab3f",
+          "completed_at": 1796296817
+        }
+      ]
+    }
+  ],
+  "original_publication_completion": [
+    {
+      "line": 670,
+      "timestamp": "2026-12-03T11:00:11.588Z",
+      "type": "task_complete",
+      "turn_id": "01a23b84-b448-7ee0-8a93-11c00be0236d",
+      "source_commit": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "delivered": "Original mounted-pagination source and native1/1 receipt published; live provider/corpus/iPad gates explicitly open."
+    }
+  ],
+  "writer_lock": "Zero-byte native Codex writer-lock dated2026-12-03T10:48:01.573920Z is retained; read denied and not retried, removed or unlocked. Spawn edge remains open. Latest completed turn and task_complete establish terminal execution, not file absence. No encrypted incoming payload was decoded.",
+  "mac1": {
+    "checked_at": "2026-12-04T06:41:46.331178+00:00",
+    "root": "/Users/m1/builds/torah-kit-reader-viewport-20261203",
+    "exists": true,
+    "reader": {
+      "path": "/Users/m1/builds/torah-kit-reader-viewport-20261203/source/Sources/TorahInspectorUI/TorahSourceReaderView.swift",
+      "sha256": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8",
+      "mtime_utc": "2026-12-03T10:55:01+00:00"
+    },
+    "matching_processes": [],
+    "source_lsof": "",
+    "original_receipt": {
+      "check": "CODEX-02 TorahInspector mounted exact-source reader viewport",
+      "host": "scaleway-mac",
+      "source_sha": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "source_tree": "b077537bdf3514e1c3a89165688e0b9006715d95",
+      "parent_sha": "a8c49750fcd2830d9d3bbc46ed28faf0cd238ecb",
+      "archive_sha256": "369fa63d412da55d7b2cf45f157ff3549e4ae36f6abe89e08d2c3b7690788783",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/torah-kit-reader-viewport-20261203/source",
+        "--scratch-path",
+        "/Users/m1/builds/torah-kit-reader-viewport-20261203/swift-scratch",
+        "--cache-path",
+        "/Users/m1/Library/Caches/org.swift.swiftpm",
+        "--jobs",
+        "1",
+        "--triple",
+        "arm64-apple-macos26.0",
+        "-Xswiftc",
+        "-strict-concurrency=complete",
+        "--filter",
+        "exactReaderPaginationUsesMountedViewportAndRefusesStaleAnchor",
+        "--xunit-output",
+        "/Users/m1/builds/torah-kit-reader-viewport-20261203/swift-tests.xml"
+      ],
+      "began_utc": "2026-12-03T10:56:35Z",
+      "closed_utc": "2026-12-03T10:57:24Z",
+      "duration_seconds": 49.398,
+      "exit_code": 0,
+      "input_count": 48,
+      "inputs_unchanged": true,
+      "test_methods_passed": [
+        "exactReaderPaginationUsesMountedViewportAndRefusesStaleAnchor"
+      ],
+      "artifacts": {
+        "native.log": "55e7079e3daccd781dfc6bc89bb013aecdc50cb2e7e8f4081136f7206a6ef6da",
+        "swift-tests-swift-testing.xml": "bbc4e08db987b57eee34384503652fd9eccc5928c1a52656df1549f5e5049164",
+        "inputs.json": "f363868f233f462676ce0e8ab581bde091ef75b9520b93a57ab54655fbbe2dc4",
+        "workspace-plan.json": "7d89a7f7eba3eef0acb229a7a495ab4f1e7259b3bf6482e5cd779bada43994f9"
+      },
+      "result": "PASS"
+    }
+  },
+  "windows_recovery": [
+    {
+      "recovery_exists": true,
+      "path": "C:\\Users\\DAVID\\Documents\\Codex\\2026-12-03\\codex-02-torah-documents-full-execution\\work\\torah-kit-viewport-recovery"
+    },
+    {
+      "git": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "a8c49750fcd2830d9d3bbc46ed28faf0cd238ecb\n",
+      "stderr": ""
+    },
+    {
+      "git": [
+        "branch",
+        "--show-current"
+      ],
+      "exit": 0,
+      "stdout": "codex/pro02-inspector-reader-viewport-20261203\n",
+      "stderr": ""
+    },
+    {
+      "git": [
+        "status",
+        "--porcelain=v1"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "git": [
+        "log",
+        "-3",
+        "--format=%H %aI %s"
+      ],
+      "exit": 0,
+      "stdout": "a8c49750fcd2830d9d3bbc46ed28faf0cd238ecb 2026-12-02T23:04:50Z Preserve unique Inspector search results across pages\n6ad94ca212d7829dd8a11eaba4c7a00a57724227 2026-12-02T12:13:26+02:00 PRO-02: publish original Maktabah strict Sefaria10 native evidence\nccb7e235be850a83f935771e63f0bbaf05e8e67c 2026-12-02T12:04:05+02:00 PRO-02: publish original Pinkha18 native receipts and literal earlier failures\n",
+      "stderr": ""
+    },
+    {
+      "git": [
+        "worktree",
+        "list",
+        "--porcelain"
+      ],
+      "exit": 0,
+      "stdout": "worktree C:/Users/DAVID/Documents/Codex/2026-12-03/codex-02-torah-documents-full-execution/work/torah-kit-publish.git\nbare\n\nworktree C:/Users/DAVID/Documents/Codex/2026-12-03/codex-02-torah-documents-full-execution/work/torah-kit-viewport-recovery\nHEAD a8c49750fcd2830d9d3bbc46ed28faf0cd238ecb\nbranch refs/heads/codex/pro02-inspector-reader-viewport-20261203\n\n",
+      "stderr": ""
+    },
+    {
+      "reader_file": "C:\\Users\\DAVID\\Documents\\Codex\\2026-12-03\\codex-02-torah-documents-full-execution\\work\\torah-kit-viewport-recovery\\Sources\\TorahInspectorUI\\TorahSourceReaderView.swift",
+      "sha256": "6137463618141f721abba695db6f111288a1a926d519e362ebc41aeee8f1219b",
+      "mtime_utc": "2026-12-03T10:53:40.326106+00:00"
+    }
+  ],
+  "current_google": [
+    {
+      "at": "2026-12-04T06:43:50.222578+00:00"
+    },
+    {
+      "heartbeat_error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "root": "/mnt/development/projects/worktrees/torah-kit-codex02-20261203",
+      "owner": "d_povarsky",
+      "head": {
+        "code": 0,
+        "stdout": "a8c49750fcd2830d9d3bbc46ed28faf0cd238ecb",
+        "stderr": ""
+      },
+      "branch": {
+        "code": 0,
+        "stdout": "codex/pro02-inspector-search-continuation-20261203",
+        "stderr": ""
+      },
+      "target_status": {
+        "code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "reader_sha": "b15622145e374023bfd04caf865c15c867481260a4b620618b68ccacb45dfbb2"
+    },
+    {
+      "root": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-note-view-lifetime-20261204",
+      "owner": "root",
+      "head": {
+        "code": 0,
+        "stdout": "9c1a9e1d7e0a6166a4a109e07bff167c70dbb24a",
+        "stderr": ""
+      },
+      "branch": {
+        "code": 0,
+        "stdout": "pinkha/completion-note-view-lifetime-20261204",
+        "stderr": ""
+      },
+      "target_status": {
+        "code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "reader_sha": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8"
+    },
+    {
+      "root": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-note-permission-20261204",
+      "owner": "root",
+      "head": {
+        "code": 0,
+        "stdout": "0ab744a41e9179550caab4b5d3e44d22d3931c79",
+        "stderr": ""
+      },
+      "branch": {
+        "code": 0,
+        "stdout": "pinkha/completion-note-permission-20261204",
+        "stderr": ""
+      },
+      "target_status": {
+        "code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "reader_sha": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8"
+    },
+    {
+      "root": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-final04-fc4-source-20261204",
+      "owner": "sentinelx",
+      "head": {
+        "code": 0,
+        "stdout": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+        "stderr": ""
+      },
+      "branch": {
+        "code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "target_status": {
+        "code": 0,
+        "stdout": "",
+        "stderr": "warning: could not open directory 'Sources/TorahInspectorUI/': No such file or directory"
+      },
+      "reader_sha": null
+    },
+    {
+      "root": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-exact-source-matching-20261204",
+      "owner": "root",
+      "head": {
+        "code": 0,
+        "stdout": "95734d261b2501fdf696e85cc20dbd440a47d301",
+        "stderr": ""
+      },
+      "branch": {
+        "code": 0,
+        "stdout": "pinkha/completion-exact-source-matching-20261204",
+        "stderr": ""
+      },
+      "target_status": {
+        "code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "reader_sha": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8"
+    },
+    {
+      "root": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-exact-reader-viewport-20261204",
+      "owner": "root",
+      "head": {
+        "code": 0,
+        "stdout": "10cd5ed06d316b7e45935cbfd7bf2044947c24d5",
+        "stderr": ""
+      },
+      "branch": {
+        "code": 0,
+        "stdout": "pinkha/completion-exact-reader-viewport-20261204",
+        "stderr": ""
+      },
+      "target_status": {
+        "code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "reader_sha": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8"
+    },
+    {
+      "root": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-note-refresh-20261204",
+      "owner": "root",
+      "head": {
+        "code": 0,
+        "stdout": "6316c2ddd89c98a363508df3c1723c93f9bea25f",
+        "stderr": ""
+      },
+      "branch": {
+        "code": 0,
+        "stdout": "pinkha/completion-note-refresh-20261204",
+        "stderr": ""
+      },
+      "target_status": {
+        "code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "reader_sha": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8"
+    },
+    {
+      "root": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-related-view-lifetime-20261204",
+      "owner": "root",
+      "head": {
+        "code": 0,
+        "stdout": "172990b9eaea3760cbbe9fd0fa4e77efa85ebb4d",
+        "stderr": ""
+      },
+      "branch": {
+        "code": 0,
+        "stdout": "pinkha/completion-related-view-lifetime-20261204",
+        "stderr": ""
+      },
+      "target_status": {
+        "code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "reader_sha": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8"
+    },
+    {
+      "root": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-reader-identity-baseline-20261204",
+      "owner": "root",
+      "head": {
+        "code": 0,
+        "stdout": "6aa09438dd5f19620c669a5bc7a856a4506dadd0",
+        "stderr": ""
+      },
+      "branch": {
+        "code": 0,
+        "stdout": "pinkha/completion-reader-identity-baseline-20261204",
+        "stderr": ""
+      },
+      "target_status": {
+        "code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "reader_sha": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8"
+    },
+    {
+      "matching_processes": []
+    }
+  ],
+  "heartbeat": {
+    "collected_at": 1796366649,
+    "checked_at": "2026-12-04T06:44:59.812123+00:00",
+    "source_owner_sessions": [
+      {
+        "project": "Anytype / Pinkha",
+        "project_id": "7853a1da0910baa288f733d9bac9188b",
+        "run": "chat-94700f7a2bfc49c6925dd6128440ad92",
+        "state": "working",
+        "stage": "Published original native restoration failure6aa09438; identifying original fc4 owner/session",
+        "evidence": "Task1221156949056505 test-only28paths/tree3d3a9144 clean verified; Sources unchanged. R1twoFAIL/R2manualrow72→reopenrow1FAIL; no newPASS. Producerpair10cd+a6d unchanged. Native released. Direct original session/status/custody lookup; no restart/edit.",
+        "at": 1796365876,
+        "conversation_id": "conv-f3d749a0fdc446039333e82411318dfe",
+        "agent_id": "agent-a9f9e343ac4f4100948c2923a746e53a",
+        "agent_kind": "chatgpt",
+        "conversation_title": "PINKHA-COMPLETION-PRO - Torah consumer",
+        "first_at": 1796354227
+      },
+      {
+        "project": "TorahInspectorKit",
+        "project_id": "38bb1c458db9af6bf57c9f12d0a60ec7",
+        "run": "chat-de46fcc4f65145a8923983eed0d1da06",
+        "state": "waiting",
+        "stage": "Original provider runs and recovery artifacts restored from encrypted archive",
+        "evidence": "Sefaria exact read and paginated search/open verified live; SHAs 60756ffc and 61e70755 restored; real local Zayit v40 installation and UI consumer device gate still pending",
+        "at": 1796297984,
+        "conversation_id": "conv-c1f9401d17144ccebad98a6ca63773a1",
+        "agent_id": "agent-7a8df5a8ad0c4af292b4b3b84033c8fd",
+        "agent_kind": "codex",
+        "conversation_title": "CODEX-02 — Torah & Documents",
+        "first_at": 1796252915
+      },
+      {
+        "project": "TorahInspectorKit",
+        "project_id": "38bb1c458db9af6bf57c9f12d0a60ec7",
+        "run": "chat-154b51e39e154ed3a0ff2dcb39a5f4c1",
+        "state": "working",
+        "stage": "TorahInspectorKit 8-hour original QA checkpoint verified; 24-hour run continues",
+        "evidence": "8h PASS after 28801.028s. 1,921 fixture publications, 15,368 coherent reads and 7,684 each for early lock denials, typed busy replies and later exclusive acquisitions. 24h due Dec 3 22:17:34 UTC. Verified original workers still active.",
+        "at": 1796293838,
+        "conversation_id": "conv-0d48488488a7441f8294a511fec3448d",
+        "agent_id": "agent-7c1acf47d4b643018bafe63d66727b57",
+        "agent_kind": "codex",
+        "conversation_title": "iTorah Quality Lab — Codex continuation",
+        "first_at": 1796249877
+      },
+      {
+        "project": "TorahInspectorKit",
+        "project_id": "38bb1c458db9af6bf57c9f12d0a60ec7",
+        "run": "chat-30e3e729eefa403b95a3c78e046303c4",
+        "state": "done",
+        "stage": "Scoped PASS20000; 115 archived payloads fresh-restored+extracted SHA/modes verified; corpus/native acceptance open",
+        "evidence": "/mnt/development/projects/itorah-quality-lab-runs/conv-5ee2d430ae46417b9e9d341cd2f1bd15/torah-registry-2421b58f-r1/summary.json",
+        "at": 1796230502,
+        "conversation_id": "conv-5ee2d430ae46417b9e9d341cd2f1bd15",
+        "agent_id": "agent-cb86a2f018264cbb866170cb8a485118",
+        "agent_kind": "chatgpt",
+        "conversation_title": "iTorah Quality Lab — Full Performance, Stress & Stability",
+        "first_at": 1796229354
+      }
+    ]
+  },
+  "asana": {
+    "owner_task": "1221075583825090",
+    "modified_at": "2026-12-03T23:12:52.398Z",
+    "source_publication": [
+      {
+        "gid": "1221126783322848",
+        "created_at": "2026-12-03T11:00:54.835Z",
+        "created_by": {
+          "gid": "1219597879016933",
+          "name": "דוד פוברסקי",
+          "resource_type": "user"
+        },
+        "resource_type": "story",
+        "text": "עדכון CODEX-02 — פורסם תיקון ניווט ושמירת מיקום הקריאה ב־TorahInspectorKit ב־fc4b0aca347e6ad9f9172231b3f06d0fba184fea, יורש תואם של a8c49750. בעת טעינת מקטעים נשמר העוגן שנצפה בממשק לפי ספק, מהדורה ודור החיפוש. אם העוגן יצא מחלון התצוגה, הגלילה משתחררת וטעינה נוספת יכולה להמשיך. בדיקת SwiftPM ממוקדת ב־Xcode 27 עברה 1/1, וכל 48 קובצי המקור אומתו מול הענף שפורסם. ראיות: development-server:/mnt/development/projects/evidence/torah-kit-codex02-20261203/reader-viewport/torah-kit-reader-viewport-evidence, native-result.json SHA-256 63606313aee74e1eb1e2d8e0659b935525900500af3cd9ff58b05433691f58ea. גלילה פיזית ב־iPad, Sefaria חי ו־Zayit עם קורפוס ואינדקס מותקנים נשארים בקבלה נפרדת.",
+        "type": "comment",
+        "resource_subtype": "comment_added"
+      }
+    ]
+  },
+  "full_internal_custody_sha256": "94befad203296486c9fbf8d861019fd2c4fc442b2e3a9ceb784da88ebc27c240",
+  "assessment": "Original source correction was published and completed. Original later provider turns completed. Original actual Mac source equals frozen baseline and has no matching process or open handles; recovered Windows source is clean. Current observed HB/Asana/Git show no competing ReaderView leaf. Original production source remains unmodified; next narrow source allocation pending root review.",
+  "subsequent_root_allocation": "Parent allocated original recordViewport guard only after this custody sweep; task1221157481757458 registered before06:47:23 source mutation."
+}

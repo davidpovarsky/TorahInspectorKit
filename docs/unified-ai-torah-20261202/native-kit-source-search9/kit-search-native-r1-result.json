@@ -1,0 +1,177 @@
+{
+  "source_sha": "3fb9b701af7a31f6d04dc914b127ac92ac15ecfb",
+  "source_tree": "c4706f138f145c32aecdfc43f6bf37b24bcee52d",
+  "scope": "Nine NEW original Core/UI component methods for exact source identity, strict reads/cache/adjacent context, missing notes, original registry search, cursor/partial failure, lifetime and truthful corpus status. Production registry/repository/presentation state with constructed callbacks; no live API, native corpus engine, App UI/device or prior closed cohort execution.",
+  "expected_cases": [
+    "searchSelectionAndActualTransferKeepEditionBytesAndLegacyDecode",
+    "strictRepositoryRefusesUnversionedCacheAndMissingBridge",
+    "adjacentOriginalReferenceKeepsResolvedEditionAndGeneration",
+    "missingNotesCapabilityIsNotAnEmptyOriginalNotesResult",
+    "allAndCorpusScopesUseRegistryAndPreserveOfflinePartialFailure",
+    "continuedPageUsesOnlyOriginalNonexhaustedCursor",
+    "cancelledHeldSearchCannotReplaceCurrentResultsOrOpenAfterRetirement",
+    "originalValidatorWithdrawalBlocksPublicationAndLibraryAction",
+    "statusAndReaderRestorationRequireRealGenerationWitnesses"
+  ],
+  "phases": [
+    {
+      "phase": "nine-new-original-kit-search-source-methods",
+      "started": "2026-12-02T08:33:29.455930+00:00",
+      "seconds": 49.701292667,
+      "exit": 0,
+      "log": "/Users/m1/builds/pro02-torah-20261202/kit-search-native-r1.log",
+      "log_sha256": "3579d058917120752d06cd23ee5ab36c4226ea1931ea972ffae67a6953a03212",
+      "xml_records": [
+        {
+          "path": "/Users/m1/builds/pro02-torah-20261202/kit-search-native-r1-swift-testing.xml",
+          "bytes": 1858,
+          "sha256": "f95247c1a05b76b5e0967fbdae355e3841ae2f103023ffaa4b308983a631d9e7",
+          "cases": [
+            {
+              "name": "originalValidatorWithdrawalBlocksPublicationAndLibraryAction()",
+              "class": "TorahInspectorUITests.TorahInspectorUnifiedSearchTests",
+              "time": "0.3714355",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "cancelledHeldSearchCannotReplaceCurrentResultsOrOpenAfterRetirement()",
+              "class": "TorahInspectorUITests.TorahInspectorUnifiedSearchTests",
+              "time": "0.649058292",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "allAndCorpusScopesUseRegistryAndPreserveOfflinePartialFailure()",
+              "class": "TorahInspectorUITests.TorahInspectorUnifiedSearchTests",
+              "time": "0.372188333",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "statusAndReaderRestorationRequireRealGenerationWitnesses()",
+              "class": "TorahInspectorUITests.TorahInspectorUnifiedSearchTests",
+              "time": "0.007343708",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "continuedPageUsesOnlyOriginalNonexhaustedCursor()",
+              "class": "TorahInspectorUITests.TorahInspectorUnifiedSearchTests",
+              "time": "0.371925959",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "missingNotesCapabilityIsNotAnEmptyOriginalNotesResult()",
+              "class": "TorahInspectorCoreTests.TorahInspectorExactSourceTests",
+              "time": "0.002217375",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "strictRepositoryRefusesUnversionedCacheAndMissingBridge()",
+              "class": "TorahInspectorCoreTests.TorahInspectorExactSourceTests",
+              "time": "0.002531834",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "adjacentOriginalReferenceKeepsResolvedEditionAndGeneration()",
+              "class": "TorahInspectorCoreTests.TorahInspectorExactSourceTests",
+              "time": "0.00253775",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "searchSelectionAndActualTransferKeepEditionBytesAndLegacyDecode()",
+              "class": "TorahInspectorCoreTests.TorahInspectorExactSourceTests",
+              "time": "0.0018535",
+              "failures": 0,
+              "skipped": 0
+            }
+          ]
+        }
+      ],
+      "actual_passed": [
+        "searchSelectionAndActualTransferKeepEditionBytesAndLegacyDecode",
+        "strictRepositoryRefusesUnversionedCacheAndMissingBridge",
+        "adjacentOriginalReferenceKeepsResolvedEditionAndGeneration",
+        "missingNotesCapabilityIsNotAnEmptyOriginalNotesResult",
+        "allAndCorpusScopesUseRegistryAndPreserveOfflinePartialFailure",
+        "continuedPageUsesOnlyOriginalNonexhaustedCursor",
+        "cancelledHeldSearchCannotReplaceCurrentResultsOrOpenAfterRetirement",
+        "originalValidatorWithdrawalBlocksPublicationAndLibraryAction",
+        "statusAndReaderRestorationRequireRealGenerationWitnesses"
+      ],
+      "actual_suite_counts": [
+        5,
+        4
+      ]
+    }
+  ],
+  "started": "2026-12-02T08:33:28.638614+00:00",
+  "source_input_count": 48,
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "target_triple": "arm64-apple-macos26.0",
+  "plan": {
+    "workspace": "/Users/m1/builds/pro02-torah-20261202/TorahCorpusKit",
+    "workspace_lock_key": "6e72939478187f1652643baf.workspace.lock",
+    "project": "TorahInspectorKitUnifiedSearch",
+    "profile": "swiftpm-pro02",
+    "job_key": "e2c15176c98186c875237a49",
+    "package_key": "7be6be935dba7ec7bc14e7c8",
+    "derived": "/Users/m1/caches/managed/derived/e2c15176c98186c875237a49",
+    "sources": "/Users/m1/caches/managed/sources/e2c15176c98186c875237a49",
+    "packages": "/Users/m1/caches/managed/packages/7be6be935dba7ec7bc14e7c8"
+  },
+  "peer_phase_admission": [
+    {
+      "pid": 25142,
+      "observed_command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -xctestrun /Users/m1/builds/lorvex-rich-native-20261129/DerivedData/Build/Products/LorvexMobileUITests_iphonesimulator27.0-arm64.workspace-he-native-ui-c76522e8-ipad-he-triplet-first-events-v3.xctestrun -destination platform=iOS Simulator,id=43E2ADB7-6AC8-47AF-A028-0DDBE156428A -destination-timeout 90 -jobs 2 -parallel-testing-enabled NO -collect-test-diagnostics never -testLanguage he -testRegion IL -resultBundlePath /Users/m1/builds/lorvex-rich-native-20261129/native-ui-c76522e8-ipad-he-triplet-first-events-v3/ipad-he/result.xcresult -only-testing:LorvexMobileUITests/TaskWorkspaceIntegrationTests/testVisualTaskCompletionSurvivesRelaunch test-without-building",
+      "phase": "original Lorvex single UI test-without-building"
+    }
+  ],
+  "phase_admission_reason": "The original overlapping Lorvex single test-without-building, if still live, receives 2GiB runtime result growth allowance. Retain 10GiB shared margin and 1GiB own bound; unrelated unclassified native phases require separate admission.",
+  "free_bytes": 18082676736,
+  "incremental_estimate_bytes": 1073741824,
+  "shared_margin_bytes": 10737418240,
+  "current_peer_allowance_bytes": 2147483648,
+  "scratch_bytes_before": 0,
+  "other_native_processes": [
+    "25142 24435       01:52 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+  ],
+  "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 11575 \nPages purgeable: 5362 \nPages purged: 107283664 \n\nSwap I/O:\nSwapins: 23854041 \nSwapouts: 27661807 \n\nPage Q counts:\nPages active: 339925 \nPages inactive: 326912 \nPages speculative: 17525 \nPages throttled: 0 \nPages wired down: 230716 \n\nCompressor Stats:\nPages used by compressor: 88395 \nPages decompressed: 1727280009 \nPages compressed: 2579892267 \n\nFile I/O:\nPageins: 1757334402 \nPageouts: 7877425 \n\nSystem-wide memory free percentage: 68%\n",
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pro02-torah-20261202/TorahCorpusKit",
+    "--scratch-path",
+    "/Users/m1/builds/pro02-torah-20261202/.build-kit-unified-search",
+    "--cache-path",
+    "/Users/m1/Library/Caches/org.swift.swiftpm",
+    "--jobs",
+    "1",
+    "--triple",
+    "arm64-apple-macos26.0",
+    "-Xswiftc",
+    "-strict-concurrency=complete",
+    "--filter",
+    "TorahInspectorExactSourceTests|TorahInspectorUnifiedSearchTests",
+    "--xunit-output",
+    "/Users/m1/builds/pro02-torah-20261202/kit-search-native-r1.xml"
+  ],
+  "own_pid": 25686,
+  "own_pgid": 25686,
+  "runner_error": "AssertionError('Actual suite count is not the nine selected methods')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_a645a311a2e44cd48158dc62293453ed/kit-search-native-r1.py\", line 80, in <module>\n    assert phase[\"actual_suite_counts\"]==[9],\"Actual suite count is not the nine selected methods\"\nAssertionError: Actual suite count is not the nine selected methods\n",
+  "source_inputs_unchanged": true,
+  "changed_inputs": [],
+  "head_unchanged": true,
+  "tracked_status": "",
+  "completed": "2026-12-02T08:34:19.219608+00:00",
+  "exit": 97,
+  "free_bytes_after": 17813921792,
+  "own_marker_removed": true
+}

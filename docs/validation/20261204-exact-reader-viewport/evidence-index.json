@@ -1,0 +1,49 @@
+{
+  "actual_invocations": 10,
+  "actual_methods": 4,
+  "base": "95734d261b2501fdf696e85cc20dbd440a47d301",
+  "files": {
+    "README.md": {
+      "bytes": 6146,
+      "sha256": "9977dcff72072d5cd7b7774e77cec39e606488fccf53e40219f43e9cbef4229a"
+    },
+    "baseline-source-manifest.json": {
+      "bytes": 73716,
+      "sha256": "0f6e9d018db7824a1080dacaac5e3204c27d6a746de9f39b2d7884643b54c930"
+    },
+    "contract-and-callers.json": {
+      "bytes": 10445,
+      "sha256": "ede878e13f806b27e1bcd4f6faacd7725f80957911da84a76aba6af7f33f4763"
+    },
+    "logs/green-r1.log": {
+      "bytes": 3077,
+      "sha256": "90f083e3c4366ec6fdaf73762e22ca899bed20410c6674c0e5e6937665e07c0f"
+    },
+    "logs/red-r1.log": {
+      "bytes": 23980,
+      "sha256": "ac9b79f30244cadaddb18a8cf8fb3e5d410c7bb08aa4412285097b1b4d44a744"
+    },
+    "native-runner.py": {
+      "bytes": 3087,
+      "sha256": "6f2f61ce915415c7b492974b9073b45add36669a0098dc5a16badf12a265185a"
+    },
+    "receipts/green-r1.json": {
+      "bytes": 1445,
+      "sha256": "c4978213f29897a647a02d02e7f87b001b532f1bc2105cccf325a44c954ed92e"
+    },
+    "receipts/red-r1.json": {
+      "bytes": 1443,
+      "sha256": "75fe94dbecffb70ba1fb11092d43ec038eb9939b6e30f37ee1829bf0a2766b9d"
+    },
+    "source-manifest.json": {
+      "bytes": 73716,
+      "sha256": "987023a4a5927c536fff8e1ec8268403d302809d755e9bcea9fc6491423ce1f3"
+    }
+  },
+  "native_jobs": {
+    "green-r1": "job_d0eb3f98d2ac",
+    "red-r1": "job_c5294253f72e"
+  },
+  "scope": "Original session helper admission only; all reader/scroll identifiers unchanged",
+  "task": "1221156416430170"
+}

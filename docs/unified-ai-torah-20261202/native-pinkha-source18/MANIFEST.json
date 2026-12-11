@@ -1,0 +1,146 @@
+{
+  "created": "2026-12-02T09:52:49.973002+00:00",
+  "scope": "18 NEW original PinkhaKit/SharedTorah methods, expected30 parameter invocations. Constructed original Sefaria HTTP client fixtures, same registry, pure original durable-note identity/admission helpers. No live Sefaria, UIKit/app service compilation, actual native note writer, whole App, SDK/auth, corpus/device qualification or prior cohort rerun.",
+  "members": [
+    {
+      "path": "README.md",
+      "bytes": 3060,
+      "sha256": "74b9f6925fa9413a1913666068203795121cc90f9987ad2da2513c2926e1909b",
+      "mode": 420,
+      "mtime_ns": 1796205169972985640
+    },
+    {
+      "path": "pinkha-source-native-r1-actual-Modules_PinkhaKit_Package.resolved",
+      "bytes": 378,
+      "sha256": "32afeb63c45a786441ce2be464ca9203cf8880e768c81f5aeaeb13f8f588b0db",
+      "mode": 420,
+      "mtime_ns": 1796204136058117003
+    },
+    {
+      "path": "pinkha-source-native-r1-driver.py",
+      "bytes": 11265,
+      "sha256": "cdf2914fb6c58db42ea935b67a9a59253e90dd9f0664a13b73f0023e67e36996",
+      "mode": 420,
+      "mtime_ns": 1796204527199588733
+    },
+    {
+      "path": "pinkha-source-native-r1-launch.json",
+      "bytes": 5941,
+      "sha256": "2a624e7a2afcb310a39a111cb3ba39864cc46fdfca89e4701ee6a77ed0bd1d79",
+      "mode": 420,
+      "mtime_ns": 1796204076606746147
+    },
+    {
+      "path": "pinkha-source-native-r1-result.json",
+      "bytes": 8227,
+      "sha256": "d8624aee1e15f35ff6cfa2022553250d9ff9ee35fa32853241a69547e92c31bf",
+      "mode": 420,
+      "mtime_ns": 1796204136396237897
+    },
+    {
+      "path": "pinkha-source-native-r1-source.json",
+      "bytes": 125375,
+      "sha256": "cac09bbc59dd8b072260582566ac99e920dd7f8cc5c22f6c3574380d2a216d2d",
+      "mode": 420,
+      "mtime_ns": 1796203456112538041
+    },
+    {
+      "path": "pinkha-source-native-r1-stage-result.json",
+      "bytes": 1424,
+      "sha256": "d54f4d75370b4ac540f1cc9066f68c8f028c98b79c1d3318fc3639456432b449",
+      "mode": 420,
+      "mtime_ns": 1796203456150768522
+    },
+    {
+      "path": "pinkha-source-native-r1.log",
+      "bytes": 28593,
+      "sha256": "3f421ed9716eb2bcc22e70efdd7c9849985c65119623365c4ccc1630d03e0935",
+      "mode": 420,
+      "mtime_ns": 1796204135702685986
+    },
+    {
+      "path": "pinkha-source-native-r2-driver.py",
+      "bytes": 11584,
+      "sha256": "2e9d81f497a283cb23d47b28419e3e5c2e4316cd51221468c969c5547ba67269",
+      "mode": 420,
+      "mtime_ns": 1796204606990197691
+    },
+    {
+      "path": "pinkha-source-native-r2-result.json",
+      "bytes": 7519,
+      "sha256": "b4fa89cc967dfb3316583b5a88f6f818f85a4c9ba36523b0faf7d56e1424434e",
+      "mode": 420,
+      "mtime_ns": 1796204607847742312
+    },
+    {
+      "path": "pinkha-source-native-r2-source.json",
+      "bytes": 125375,
+      "sha256": "d4434dbea88403c6f0540851878bdf93d5f9e99fb9bfe92b6918cec03a362fce",
+      "mode": 420,
+      "mtime_ns": 1796204527068145107
+    },
+    {
+      "path": "pinkha-source-native-r2-stage-result.json",
+      "bytes": 492,
+      "sha256": "dfd24d51f884a6f6820f2dc62161f920e17e6fa0cf2bd0af355b62a7f1049253",
+      "mode": 420,
+      "mtime_ns": 1796204527248757983
+    },
+    {
+      "path": "pinkha-source-native-r3-actual-Modules_PinkhaKit_Package.resolved",
+      "bytes": 378,
+      "sha256": "32afeb63c45a786441ce2be464ca9203cf8880e768c81f5aeaeb13f8f588b0db",
+      "mode": 420,
+      "mtime_ns": 1796204748385984970
+    },
+    {
+      "path": "pinkha-source-native-r3-driver.py",
+      "bytes": 11760,
+      "sha256": "20b344bce53b3b186edae4f95491d7af8a9a0a3040f9b6465578b2af18030cdb",
+      "mode": 420,
+      "mtime_ns": 1796204726713090285
+    },
+    {
+      "path": "pinkha-source-native-r3-launch.json",
+      "bytes": 6156,
+      "sha256": "0af861d15122c94ceb2d6d7a41423e5719fe230f234ddd474aafb2d0adecf038",
+      "mode": 420,
+      "mtime_ns": 1796204727319987957
+    },
+    {
+      "path": "pinkha-source-native-r3-qualification.json",
+      "bytes": 7103,
+      "sha256": "173348877c24ea0554990342108d5e78eb942c0f6aa5741c640ac5d8e62e0190",
+      "mode": 420,
+      "mtime_ns": 1796204905706727817
+    },
+    {
+      "path": "pinkha-source-native-r3-qualifier.py",
+      "bytes": 4334,
+      "sha256": "c679c9775c70752ca6cbf00d9730a27753f0a1fec632ed0dfde22ff22d66fc6e",
+      "mode": 420,
+      "mtime_ns": 1796204905707026524
+    },
+    {
+      "path": "pinkha-source-native-r3-result.json",
+      "bytes": 16629,
+      "sha256": "fd0b0099a4174756bb63145a6342287b271a3ceea688d0d421c244fec947bc3b",
+      "mode": 420,
+      "mtime_ns": 1796204748493391907
+    },
+    {
+      "path": "pinkha-source-native-r3-swift-testing.xml",
+      "bytes": 3199,
+      "sha256": "d23d503d3cfefaafb921f3a7ef1b88f81e5a9b9d97975dc50ac21bd3b7a7af22",
+      "mode": 420,
+      "mtime_ns": 1796204748139449219
+    },
+    {
+      "path": "pinkha-source-native-r3.log",
+      "bytes": 10708,
+      "sha256": "d661cf62d76c16fa14291498081490796be5ea317124a3d0014bb0a31e4c481e",
+      "mode": 420,
+      "mtime_ns": 1796204748141146423
+    }
+  ]
+}

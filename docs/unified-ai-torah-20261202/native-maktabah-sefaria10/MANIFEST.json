@@ -1,0 +1,118 @@
+{
+  "created": "2026-12-02T10:06:24.738811+00:00",
+  "scope": "10 NEW constructed original Sefaria engine methods/25 invocations through13 actual production source symlinks. Original HTTPClient/RemoteStore/DTO/formatter/navigation/library models; no alternate engine. No live API, real corpus, UI/full App, auth, signing/device or performance qualification.",
+  "members": [
+    {
+      "path": "README.md",
+      "bytes": 2690,
+      "sha256": "4fe4bd5c520714f74d1228f5f3a01c4171cd810bf4b8fcfc1fe67625a7e70f4a",
+      "mode": 420,
+      "mtime_ns": 1796205984738799758
+    },
+    {
+      "path": "maktabah-sefaria-native-r1-driver.py",
+      "bytes": 8554,
+      "sha256": "cfe5a2c5dbd4344efe69d58310e029a235a65c713ae3f8ad53c75ede89a286ae",
+      "mode": 420,
+      "mtime_ns": 1796204856729274034
+    },
+    {
+      "path": "maktabah-sefaria-native-r1-launch.json",
+      "bytes": 3899,
+      "sha256": "c5d7b3b73848925a3f17a1425a4c9a7671cec76221d6a2dbe566210df9248a15",
+      "mode": 420,
+      "mtime_ns": 1796204857216887674
+    },
+    {
+      "path": "maktabah-sefaria-native-r1-result.json",
+      "bytes": 4752,
+      "sha256": "674d33758968deffcef3298c3b5956768ab82068aaed9aef9024d23404463bf8",
+      "mode": 420,
+      "mtime_ns": 1796204865963388494
+    },
+    {
+      "path": "maktabah-sefaria-native-r1-source.json",
+      "bytes": 8576,
+      "sha256": "918c9cfea540993e361728eec7c265a0035ad8f69715be59e9aa1e8f3cac3dd9",
+      "mode": 420,
+      "mtime_ns": 1796204703551046535
+    },
+    {
+      "path": "maktabah-sefaria-native-r1-stage-result.json",
+      "bytes": 506,
+      "sha256": "7ebde4743040bafdf1e07c658b814578f5af113c70a7bb1e24d7b1e39947b773",
+      "mode": 420,
+      "mtime_ns": 1796204703551528576
+    },
+    {
+      "path": "maktabah-sefaria-native-r1.log",
+      "bytes": 12512,
+      "sha256": "612fc63b6ccfb6f5a781b822f3aff1f7f50c4f01a5dbe58a793aa92c9d755adc",
+      "mode": 420,
+      "mtime_ns": 1796204865721907189
+    },
+    {
+      "path": "maktabah-sefaria-native-r2-driver.py",
+      "bytes": 8834,
+      "sha256": "2738188fd3f88d29ea5b44759221d6260f55f5bb755f41d75a8479bb3063ca5e",
+      "mode": 420,
+      "mtime_ns": 1796205845255574596
+    },
+    {
+      "path": "maktabah-sefaria-native-r2-launch.json",
+      "bytes": 3144,
+      "sha256": "9a195f7a79b3b5a134d75d5cbc8a7fdf3a43525dcff5d3b9b7b9c3db06685561",
+      "mode": 420,
+      "mtime_ns": 1796205846137134448
+    },
+    {
+      "path": "maktabah-sefaria-native-r2-qualification.json",
+      "bytes": 4324,
+      "sha256": "277d8772d77c9d0237cf1dfdce68b8ac286008c125d3c0312674f17b6c03290a",
+      "mode": 420,
+      "mtime_ns": 1796205984735440850
+    },
+    {
+      "path": "maktabah-sefaria-native-r2-qualifier-and-package.py",
+      "bytes": 8745,
+      "sha256": "cb8d00731f4e1130c594e2c080396f2f0d0901e86836591b1e9f703d064205d8",
+      "mode": 420,
+      "mtime_ns": 1796205984735634557
+    },
+    {
+      "path": "maktabah-sefaria-native-r2-result.json",
+      "bytes": 8554,
+      "sha256": "0a1334d9b3f1915369fd6a692b95050123fa4e6ace914361f908bdaca487fd87",
+      "mode": 420,
+      "mtime_ns": 1796205856414986517
+    },
+    {
+      "path": "maktabah-sefaria-native-r2-source.json",
+      "bytes": 10096,
+      "sha256": "5fa4a04a89c56f2c501d4d6224cf995fe6b8b540db466451c6dddf032e9df12a",
+      "mode": 420,
+      "mtime_ns": 1796205690282253433
+    },
+    {
+      "path": "maktabah-sefaria-native-r2-stage-result.json",
+      "bytes": 506,
+      "sha256": "00e40c6cead014d4a5abf1854e9d4a97e5aa92b0cb612c7c74dc14e8e3939607",
+      "mode": 420,
+      "mtime_ns": 1796205690282445599
+    },
+    {
+      "path": "maktabah-sefaria-native-r2-swift-testing.xml",
+      "bytes": 1734,
+      "sha256": "7c94bf5d22a0497bf684a9c68e41771b3ac4e9ad0507ae1ec293d04a3add7a39",
+      "mode": 420,
+      "mtime_ns": 1796205856308721661
+    },
+    {
+      "path": "maktabah-sefaria-native-r2.log",
+      "bytes": 4658,
+      "sha256": "8141ec4a4ac1351c81c43f5af00c1a7c1f31639097b3c3216aaade8ca8ed9107",
+      "mode": 420,
+      "mtime_ns": 1796205856314624271
+    }
+  ]
+}

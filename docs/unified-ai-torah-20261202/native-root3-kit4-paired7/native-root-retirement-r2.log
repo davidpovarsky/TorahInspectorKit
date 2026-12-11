@@ -1,0 +1,96 @@
+Building for debugging...
+[Pre-planning 1 / 213]
+[Planning deferred tasks]
+[12 / 114]
+[71 / 115] OtzariaActionCore_OtzariaActionCore
+[75 / 160]
+[77 / 160]
+[80 / 160]
+[84 / 160] OtzariaActionCore_OtzariaActionCore
+[88 / 160]
+[89 / 160]
+[91 / 160]
+[94 / 160]
+[97 / 160]
+[99 / 160] OtzariaActionCore
+[102 / 160]
+[103 / 160]
+[105 / 160]
+[106 / 160]
+[107 / 160]
+[109 / 160] OtzariaActionCore
+[112 / 160] OtzariaActionCore
+[118 / 160] OtzariaActionCore
+[119 / 160] OtzariaActionCore
+[120 / 160] OtzariaActionCore-product
+[121 / 160] OtzariaActionCore
+[122 / 160] OtzariaUIRouting
+[123 / 160] OtzariaActionCore
+[124 / 160] OtzariaActionCore
+[127 / 161] OtzariaUIRouting
+[129 / 172] OtzariaUIRouting
+[130 / 172] OtzariaUIRouting
+[132 / 172] OtzariaUIRouting
+[139 / 172] OtzariaUIRouting-product
+[140 / 172] OtzariaUIRouting
+[141 / 172] OtzariaUIRouting-product
+[143 / 172] OtzariaUIRouting
+[144 / 172] OtzariaUIRouting
+[144 / 172] ChavrusaUIRoutingHost
+[146 / 173]
+[147 / 184] OtzariaActionCore
+[148 / 184] ChavrusaUIRoutingHost
+[150 / 184] ChavrusaUIRoutingHost
+[156 / 184] OtzariaUIRouting
+[157 / 184] ChavrusaUIRoutingHost
+[159 / 184] OtzariaUIRouting
+[160 / 184] ChavrusaUIRoutingHost
+[161 / 184] ChavrusaUIRoutingHostTests-product
+[162 / 184] ChavrusaUIRoutingHostTests-product
+[164 / 184] ChavrusaUIRoutingHost
+[164 / 184]
+[172 / 185] ChavrusaUIRoutingHostTests-product
+[174 / 229]
+[177 / 229]
+[178 / 229]
+[180 / 229]
+[184 / 229]
+[186 / 229]
+[187 / 229]
+[189 / 229]
+[191 / 229]
+[193 / 229]
+[194 / 229]
+[195 / 229]
+[198 / 229]
+[199 / 229]
+[203 / 229]
+[205 / 229]
+[206 / 229]
+[207 / 229]
+[209 / 229] ChavrusaUIRoutingHostTests-product
+[211 / 229] ChavrusaUIRoutingHostTests-product
+[217 / 229] ChavrusaUIRoutingHostTests-product
+[218 / 229] ChavrusaUIRoutingHostTests-product
+[220 / 229] ChavrusaUIRoutingHostTests-product
+[221 / 229] ChavrusaUIRoutingHostTests-product
+[222 / 229] ChavrusaUIRoutingHostTests-product
+[223 / 229] ChavrusaUIRoutingHostTests-product
+[223 / 229] ChavrusaUIRoutingHost-product
+[225 / 229] AllIncludingTests
+Build complete! (41,01 secs)
+Test Suite 'Selected tests' started at 2026-12-02 08:46:29.429.
+Test Suite 'ChavrusaUIRoutingHostTests.xctest' started at 2026-12-02 08:46:29.430.
+Test Suite 'NativeRoutingRootRetirementTests' started at 2026-12-02 08:46:29.430.
+Test Case '-[ChavrusaUIRoutingHostTests.NativeRoutingRootRetirementTests testFailedOriginalDrainStaysBlockingAcrossRepeatedRootReplacement]' started.
+Test Case '-[ChavrusaUIRoutingHostTests.NativeRoutingRootRetirementTests testFailedOriginalDrainStaysBlockingAcrossRepeatedRootReplacement]' passed (0.008 seconds).
+Test Case '-[ChavrusaUIRoutingHostTests.NativeRoutingRootRetirementTests testHeldOriginalDrainBlocksReplacementButNotAnotherWindow]' started.
+Test Case '-[ChavrusaUIRoutingHostTests.NativeRoutingRootRetirementTests testHeldOriginalDrainBlocksReplacementButNotAnotherWindow]' passed (0.000 seconds).
+Test Case '-[ChavrusaUIRoutingHostTests.NativeRoutingRootRetirementTests testStaleCompletionAndDisappearanceCannotPublishOrRetireSuccessor]' started.
+Test Case '-[ChavrusaUIRoutingHostTests.NativeRoutingRootRetirementTests testStaleCompletionAndDisappearanceCannotPublishOrRetireSuccessor]' passed (0.000 seconds).
+Test Suite 'NativeRoutingRootRetirementTests' passed at 2026-12-02 08:46:29.439.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.009 (0.009) seconds
+Test Suite 'ChavrusaUIRoutingHostTests.xctest' passed at 2026-12-02 08:46:29.439.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.009 (0.009) seconds
+Test Suite 'Selected tests' passed at 2026-12-02 08:46:29.439.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.009 (0.010) seconds

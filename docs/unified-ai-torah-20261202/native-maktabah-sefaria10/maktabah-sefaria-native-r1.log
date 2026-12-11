@@ -1,0 +1,66 @@
+Building for debugging...
+[Planning deferred tasks]
+[12 / 50]
+[28 / 51]
+[30 / 99]
+[33 / 99]
+[36 / 99]
+[40 / 99]
+[42 / 99]
+[45 / 99]
+[46 / 99]
+[48 / 99]
+[50 / 99]
+[52 / 99]
+[55 / 99]
+[57 / 99]
+[59 / 99]
+[61 / 99]
+[63 / 99]
+[64 / 99]
+[67 / 99] OriginalSefariaEngine
+error: SwiftCompile normal arm64 /Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact/Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaNavigationParser.swift failed with a nonzero exit code. Command line:     cd /Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact/Tests/HQ
+    builtin-SwiftPerFileCompile SefariaNavigationParser.swift
+/Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact/Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaNavigationParser.swift:67:25: [1;31merror: [1;39mcannot find 'ChavrusaTextLocalizationResolver' in scope[0;0m
+ [0;36m65 |[0;0m                 // title/titles (e.g. Berakhot), not the structure's name.
+ [0;36m66 |[0;0m                 // The original dictionary key owns this picker label.
+ [0;36m67 |[0;0m                 title = [4;39mChavrusaTextLocalizationResolver[0;0m.resolveNavigationStructureTitle(for: key, prefersHebrew: prefersHebrew)
+    [0;36m|[0;0m                         `- [1;31merror: [1;39mcannot find 'ChavrusaTextLocalizationResolver' in scope[0;0m
+ [0;36m68 |[0;0m             } else if case .object(let obj) = structure,
+ [0;36m69 |[0;0m                let he = schemaTitle(obj, language: "he"), prefersHebrew {
+
+/Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact/Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaNavigationParser.swift:75:25: [1;31merror: [1;39mcannot find 'ChavrusaTextLocalizationResolver' in scope[0;0m
+ [0;36m73 |[0;0m                 title = en
+ [0;36m74 |[0;0m             } else {
+ [0;36m75 |[0;0m                 title = [4;39mChavrusaTextLocalizationResolver[0;0m.resolveNavigationStructureTitle(for: key, prefersHebrew: prefersHebrew)
+    [0;36m|[0;0m                         `- [1;31merror: [1;39mcannot find 'ChavrusaTextLocalizationResolver' in scope[0;0m
+ [0;36m76 |[0;0m             }
+ [0;36m77 |[0;0m             let altNodes = alternateNodes(structure, indexTitle: indexTitle, prefersHebrew: prefersHebrew)
+
+/Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact/Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaNavigationParser.swift:222:48: [1;31merror: [1;39mcannot find 'TalmudHebrewAddressFormatter' in scope[0;0m
+[0;36m220 |[0;0m             let title: String
+[0;36m221 |[0;0m             if !prefersHebrew { title = address }
+[0;36m222 |[0;0m             else if type == "Talmud" { title = [4;39mTalmudHebrewAddressFormatter[0;0m.format(address: address) }
+    [0;36m|[0;0m                                                `- [1;31merror: [1;39mcannot find 'TalmudHebrewAddressFormatter' in scope[0;0m
+[0;36m223 |[0;0m             else if type == "Folio" {
+[0;36m224 |[0;0m                 title = "\(hebrewNumeral(from: position / 4 + 1)),\(["א", "ב", "ג", "ד"][position % 4])"
+
+/Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact/Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaNavigationParser.swift:211:109: [1;31merror: [1;39m'nil' is not compatible with closure result type 'LibraryTOCNode'[0;0m
+[0;36m209 |[0;0m         return try values.enumerated().compactMap { index, count in
+[0;36m210 |[0;0m             try consumeMobileNode(depth: nestingDepth, remaining: &remaining)
+[0;36m211 |[0;0m             guard try mobileHasContent(count, depth: nestingDepth + 1, remaining: &remaining) else { return nil }
+    [0;36m|[0;0m                                                                                                             `- [1;31merror: [1;39m'nil' is not compatible with closure result type 'LibraryTOCNode'[0;0m
+[0;36m212 |[0;0m             let position = index + offset
+[0;36m213 |[0;0m             let address: String
+
+/Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact/Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaNavigationParser.swift:647:24: [1;31merror: [1;39mcannot find 'TalmudHebrewAddressFormatter' in scope[0;0m
+[0;36m645 |[0;0m         if type == "Talmud" {
+[0;36m646 |[0;0m             if prefersHebrew {
+[0;36m647 |[0;0m                 return [4;39mTalmudHebrewAddressFormatter[0;0m.format(offset: offset)
+    [0;36m|[0;0m                        `- [1;31merror: [1;39mcannot find 'TalmudHebrewAddressFormatter' in scope[0;0m
+[0;36m648 |[0;0m             } else {
+[0;36m649 |[0;0m                 return SefariaRef.talmudAddress(offset: offset)
+Failed frontend command:
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact/Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/LibraryBackendModels.swift /Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact/Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/LibraryBackendProtocols.swift /Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact/Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/LibraryPresentationPolicy+Display.swift /Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact/Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaDTOs.swift /Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact/Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaDiskCache.swift /Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact/Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaExportModels.swift /Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact/Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaHTTPClient.swift /Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact/Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaModels.swift -primary-file /Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact/Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaNavigationParser.swift /Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact/Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaNetworkConfiguration.swift /Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact/Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaRemoteStore.swift -emit-dependencies-path /Users/m1/builds/pro02-torah-20261202/.build-maktabah-sefaria-exact/out/Intermediates.noindex/OriginalSefariaExactControls.build/Debug/OriginalSefariaEngine-t.build/Objects-normal/arm64/SefariaNavigationParser.d -emit-const-values-path /Users/m1/builds/pro02-torah-20261202/.build-maktabah-sefaria-exact/out/Intermediates.noindex/OriginalSefariaExactControls.build/Debug/OriginalSefariaEngine-t.build/Objects-normal/arm64/SefariaNavigationParser.swiftconstvalues -emit-reference-dependencies-path /Users/m1/builds/pro02-torah-20261202/.build-maktabah-sefaria-exact/out/Intermediates.noindex/OriginalSefariaExactControls.build/Debug/OriginalSefariaEngine-t.build/Objects-normal/arm64/SefariaNavigationParser.swiftdeps -serialize-diagnostics-path /Users/m1/builds/pro02-torah-20261202/.build-maktabah-sefaria-exact/out/Intermediates.noindex/OriginalSefariaExactControls.build/Debug/OriginalSefariaEngine-t.build/Objects-normal/arm64/SefariaNavigationParser.dia -target arm64-apple-macos26.0 -disable-cross-import-overlay-search -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/m1/builds/pro02-torah-20261202/.build-maktabah-sefaria-exact/out/Intermediates.noindex/OriginalSefariaExactControls.build/Debug/OriginalSefariaEngine-t.build/Objects-normal/arm64/OriginalSefariaEngine-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -I /Users/m1/builds/pro02-torah-20261202/.build-maktabah-sefaria-exact/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/pro02-torah-20261202/.build-maktabah-sefaria-exact/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -module-cache-path /Users/m1/builds/pro02-torah-20261202/.build-maktabah-sefaria-exact/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -color-diagnostics -Xcc -fcolor-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=5 -swift-version 5 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/pro02-torah-20261202/.build-maktabah-sefaria-exact/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact/Tests/HQ -enable-anonymous-context-mangled-names -file-compilation-dir /Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact/Tests/HQ -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/m1/builds/pro02-torah-20261202/.build-maktabah-sefaria-exact/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/Users/m1/builds/pro02-torah-20261202/.build-maktabah-sefaria-exact/out/Products/Debug/include -Xcc -I/Users/m1/builds/pro02-torah-20261202/.build-maktabah-sefaria-exact/out/Intermediates.noindex/OriginalSefariaExactControls.build/Debug/OriginalSefariaEngine-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/pro02-torah-20261202/.build-maktabah-sefaria-exact/out/Intermediates.noindex/OriginalSefariaExactControls.build/Debug/OriginalSefariaEngine-t.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/pro02-torah-20261202/.build-maktabah-sefaria-exact/out/Intermediates.noindex/OriginalSefariaExactControls.build/Debug/OriginalSefariaEngine-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name OriginalSefariaEngine -package-name sefaria_exact -const-gather-protocols-file /Users/m1/builds/pro02-torah-20261202/.build-maktabah-sefaria-exact/out/Intermediates.noindex/OriginalSefariaExactControls.build/Debug/OriginalSefariaEngine-t.build/Objects-normal/arm64/OriginalSefariaEngine_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.0 -target-sdk-version 27.0 -target-sdk-name macosx27.0 -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -parse-as-library -o /Users/m1/builds/pro02-torah-20261202/.build-maktabah-sefaria-exact/out/Intermediates.noindex/OriginalSefariaExactControls.build/Debug/OriginalSefariaEngine-t.build/Objects-normal/arm64/SefariaNavigationParser.o -debug-module-path /Users/m1/builds/pro02-torah-20261202/.build-maktabah-sefaria-exact/out/Intermediates.noindex/OriginalSefariaExactControls.build/Debug/OriginalSefariaEngine-t.build/Objects-normal/arm64/OriginalSefariaEngine.swiftmodule -index-unit-output-path /OriginalSefariaExactControls.build/Debug/OriginalSefariaEngine-t.build/Objects-normal/arm64/SefariaNavigationParser.o -index-store-path /Users/m1/builds/pro02-torah-20261202/.build-maktabah-sefaria-exact/out -index-system-modules
+error: Build failed
+error: fatalError

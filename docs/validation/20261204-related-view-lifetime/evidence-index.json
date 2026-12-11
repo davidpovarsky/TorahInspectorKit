@@ -1,0 +1,133 @@
+{
+  "base_commit": "9c1a9e1d7e0a6166a4a109e07bff167c70dbb24a",
+  "branch": "pinkha/completion-related-view-lifetime-20261204",
+  "files": [
+    {
+      "bytes": 6725,
+      "path": "README.md",
+      "sha256": "61c64a24e428f184812e2b7636fa4ae3bc4f0fb83aacef8c58b5d93b2de7ed56"
+    },
+    {
+      "bytes": 69296,
+      "path": "baseline-source-manifest.json",
+      "sha256": "093e110eba7f7bca99a05c62144d6f1feaf2b5097191af780565c55f0b2327c8"
+    },
+    {
+      "bytes": 69296,
+      "path": "diagnostics/hosting-r1-source-manifest.json",
+      "sha256": "a93d46737f741189fe6a8cae431c52bb083301650de2650ae7990924710baf33"
+    },
+    {
+      "bytes": 14289,
+      "path": "diagnostics/hosting-r1-test.swift.txt",
+      "sha256": "6c327c93585296759ddf6dc57aa9d11fa8a5f7f722a037dbc0176707099c0d6c"
+    },
+    {
+      "bytes": 4063,
+      "path": "logs/green-r1.log",
+      "sha256": "a2696de3cbbf9e6267bb0958a0cf3515c2aee8d800fa23be1abc3a60006d0042"
+    },
+    {
+      "bytes": 12195,
+      "path": "logs/hosting-r1.log",
+      "sha256": "87ef296d3b5822106793e590776cbd330c5e356e477f9857f4e088ca8044394f"
+    },
+    {
+      "bytes": 6468,
+      "path": "logs/hosting-r2.log",
+      "sha256": "d74806ef1f7746fce0ff8e343b1dc661def3ea58a336d1f299ca5c86be26f255"
+    },
+    {
+      "bytes": 3862,
+      "path": "logs/red-r1.log",
+      "sha256": "857261ef0120633b49f6b1e6a8cf207331d1daa9c9f7363e9fbab65afd6dcd6b"
+    },
+    {
+      "bytes": 3059,
+      "path": "native-runner.py",
+      "sha256": "5f5f398b8de5a40cc8c63165d09619e58f703bad7d9d0dd61b9be857da5f44be"
+    },
+    {
+      "bytes": 1373,
+      "path": "receipts/green-r1.json",
+      "sha256": "88f46d9309de7e6f2e8611af8d167a3bdffa3118b1983b84b0f1fcad9d897211"
+    },
+    {
+      "bytes": 1427,
+      "path": "receipts/hosting-r1.json",
+      "sha256": "0b9763e33bdec13ac49273758e3311627a065260267285304f253a944a01bdca"
+    },
+    {
+      "bytes": 1426,
+      "path": "receipts/hosting-r2.json",
+      "sha256": "a6c715675397ed572609cb23564dd7649e248e5119f5de5b6470d828235e1b42"
+    },
+    {
+      "bytes": 1433,
+      "path": "receipts/red-r1.json",
+      "sha256": "c97b29057822bbaa5f64ba00d157be83db8ec8035b7e7baad080ab975e444812"
+    },
+    {
+      "bytes": 69296,
+      "path": "source-manifest.json",
+      "sha256": "366ae51b5e52679238a2868d95cf35cd579417eb37fcd77c1c802645b5b8583e"
+    }
+  ],
+  "phases": [
+    {
+      "assessment": "fixture compile failure",
+      "job_id": "job_6f8b449f5316",
+      "log_sha256": "87ef296d3b5822106793e590776cbd330c5e356e477f9857f4e088ca8044394f",
+      "phase": "hosting-r1",
+      "production_sha256": "761a7a7e356df4b9c00cde9db5ced8bf208bb694e7400123250a339bc68989dd",
+      "required_summary_present": false,
+      "source_files": 464,
+      "source_unchanged": true,
+      "swift_returncode": 1,
+      "test_sha256": "6c327c93585296759ddf6dc57aa9d11fa8a5f7f722a037dbc0176707099c0d6c",
+      "validation_returncode": 1
+    },
+    {
+      "assessment": "component PASS",
+      "job_id": "job_0b35930278a2",
+      "log_sha256": "d74806ef1f7746fce0ff8e343b1dc661def3ea58a336d1f299ca5c86be26f255",
+      "phase": "hosting-r2",
+      "production_sha256": "761a7a7e356df4b9c00cde9db5ced8bf208bb694e7400123250a339bc68989dd",
+      "required_summary_present": true,
+      "source_files": 464,
+      "source_unchanged": true,
+      "swift_returncode": 0,
+      "test_sha256": "6ea2e5e8ab0d5aa58518251db59ea7c9bc1b7a6adb5024a9595270c45723626c",
+      "validation_returncode": 0
+    },
+    {
+      "assessment": "product regression FAIL: obsolete retired-source read",
+      "job_id": "job_13892ad3f235",
+      "log_sha256": "857261ef0120633b49f6b1e6a8cf207331d1daa9c9f7363e9fbab65afd6dcd6b",
+      "phase": "red-r1",
+      "production_sha256": "761a7a7e356df4b9c00cde9db5ced8bf208bb694e7400123250a339bc68989dd",
+      "required_summary_present": false,
+      "source_files": 464,
+      "source_unchanged": true,
+      "swift_returncode": 1,
+      "test_sha256": "6ea2e5e8ab0d5aa58518251db59ea7c9bc1b7a6adb5024a9595270c45723626c",
+      "validation_returncode": 1
+    },
+    {
+      "assessment": "component PASS",
+      "job_id": "job_4aad82c7d998",
+      "log_sha256": "a2696de3cbbf9e6267bb0958a0cf3515c2aee8d800fa23be1abc3a60006d0042",
+      "phase": "green-r1",
+      "production_sha256": "3c832fbfc89ede4bd4b3fa345bb9a0d39b122a086d7414cbb52881e441e1c8a6",
+      "required_summary_present": true,
+      "source_files": 464,
+      "source_unchanged": true,
+      "swift_returncode": 0,
+      "test_sha256": "6ea2e5e8ab0d5aa58518251db59ea7c9bc1b7a6adb5024a9595270c45723626c",
+      "validation_returncode": 0
+    }
+  ],
+  "schema_version": 1,
+  "scope": "original mounted related-documents component, not full App",
+  "source_manifest_sha256": "366ae51b5e52679238a2868d95cf35cd579417eb37fcd77c1c802645b5b8583e"
+}

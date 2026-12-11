@@ -1,0 +1,17 @@
+{
+  "cleanup": false,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_2f8b131094fc4e3b8d0f16c3bb550a25/audit-native96-plus10.py"
+  ],
+  "cwd": null,
+  "duration": 2.89,
+  "hub_request_id": "hreq_0fe2f5aca1b34f29",
+  "interpreter": "python3",
+  "ok": false,
+  "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_2f8b131094fc4e3b8d0f16c3bb550a25/audit-native96-plus10.py\", line 30, in <module>\n    pl=r/'paired-producer-native-r2-controls.log';records=[json.loads(s) for s in pl.read_text().splitlines() if s.strip()]\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_2f8b131094fc4e3b8d0f16c3bb550a25/audit-native96-plus10.py\", line 30, in <listcomp>\n    pl=r/'paired-producer-native-r2-controls.log';records=[json.loads(s) for s in pl.read_text().splitlines() if s.strip()]\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/decoder.py\", line 340, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 5 (char 4)",
+  "returncode": 1,
+  "script_path": "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_2f8b131094fc4e3b8d0f16c3bb550a25/audit-native96-plus10.py",
+  "sudo": false,
+  "workdir": "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_2f8b131094fc4e3b8d0f16c3bb550a25"
+}

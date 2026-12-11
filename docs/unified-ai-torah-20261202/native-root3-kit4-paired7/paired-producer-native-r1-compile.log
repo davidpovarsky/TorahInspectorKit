@@ -1,0 +1,124 @@
+/Users/m1/builds/pro02-torah-20261202/MaktabahPairedProducer/Tests/HQ/otz-pro02-paired-generation-20261202/CorpusGenerationControls.swift:35:47: error: call to main actor-isolated static method 'asset(_:at:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 33 |         let root: URL
+ 34 |         var shared: URL { root.appendingPathComponent("shared", isDirectory: true) }
+ 35 |         var database: Fixture.Asset { Fixture.asset(.database, at: shared) }
+    |                                               `- error: call to main actor-isolated static method 'asset(_:at:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 36 |         var index: Fixture.Asset { Fixture.asset(.zayit, at: shared) }
+ 37 |         var preparedDatabase: URL {
+
+/Users/m1/builds/pro02-torah-20261202/paired-producer-native-r1/MigrationPublicationFixture.swift:49:17: note: calls to static method 'asset(_:at:)' from outside of its actor context are implicitly asynchronous
+ 47 |         try JSONSerialization.data(withJSONObject: value, options: [.sortedKeys]).write(to: url)
+ 48 |     }
+ 49 |     static func asset(_ kind: Kind, at root: URL) -> Asset {
+    |                 `- note: calls to static method 'asset(_:at:)' from outside of its actor context are implicitly asynchronous
+ 50 |         switch kind {
+ 51 |         case .database:
+
+/Users/m1/builds/pro02-torah-20261202/MaktabahPairedProducer/Tests/HQ/otz-pro02-paired-generation-20261202/CorpusGenerationControls.swift:36:44: error: call to main actor-isolated static method 'asset(_:at:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 34 |         var shared: URL { root.appendingPathComponent("shared", isDirectory: true) }
+ 35 |         var database: Fixture.Asset { Fixture.asset(.database, at: shared) }
+ 36 |         var index: Fixture.Asset { Fixture.asset(.zayit, at: shared) }
+    |                                            `- error: call to main actor-isolated static method 'asset(_:at:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 37 |         var preparedDatabase: URL {
+ 38 |             database.payload.appendingPathExtension("installing-412-AF4BAE98-6A48-4D2B-A3ED-BC719524D848")
+
+/Users/m1/builds/pro02-torah-20261202/paired-producer-native-r1/MigrationPublicationFixture.swift:49:17: note: calls to static method 'asset(_:at:)' from outside of its actor context are implicitly asynchronous
+ 47 |         try JSONSerialization.data(withJSONObject: value, options: [.sortedKeys]).write(to: url)
+ 48 |     }
+ 49 |     static func asset(_ kind: Kind, at root: URL) -> Asset {
+    |                 `- note: calls to static method 'asset(_:at:)' from outside of its actor context are implicitly asynchronous
+ 50 |         switch kind {
+ 51 |         case .database:
+
+/Users/m1/builds/pro02-torah-20261202/MaktabahPairedProducer/Tests/HQ/otz-pro02-paired-generation-20261202/CorpusGenerationControls.swift:45:38: error: main actor-isolated static property 'profile' can not be referenced from a nonisolated context
+ 43 |         var marker: URL { shared.appendingPathComponent("Otzaria/corpus-generation-pending.json") }
+ 44 |         var candidate: ITorahSharedContainer.CorpusGenerationCandidate {
+ 45 |             .init(profileID: Fixture.profile, profileVersion: 1,
+    |                                      `- error: main actor-isolated static property 'profile' can not be referenced from a nonisolated context
+ 46 |                   database: preparedDatabase, databaseManifest: newDatabaseMetadata,
+ 47 |                   index: preparedIndex, indexManifest: newIndexMetadata,
+
+/Users/m1/builds/pro02-torah-20261202/paired-producer-native-r1/MigrationPublicationFixture.swift:36:16: note: static property declared here
+ 34 |     enum Kind: String { case database, otzaria, zayit, lexical }
+ 35 |     static let fm = FileManager.default
+ 36 |     static let profile = "production"
+    |                `- note: static property declared here
+ 37 | 
+ 38 |     static func require(_ value: @autoclosure () throws -> Bool, _ message: String) throws {
+
+/Users/m1/builds/pro02-torah-20261202/MaktabahPairedProducer/Tests/HQ/otz-pro02-paired-generation-20261202/CorpusGenerationControls.swift:46:65: error: main actor-isolated static property 'newDatabaseMetadata' can not be referenced from a nonisolated context
+ 21 |     static let archiveDigest = String(repeating: "b", count: 64)
+ 22 |     static let databaseDigest = String(repeating: "c", count: 64)
+ 23 |     static let newDatabaseMetadata = Data("""
+    |                `- note: static property declared here
+ 24 |         {"profileID":"production","profileVersion":1,"new":"database",
+ 25 |          "digest":"sha256:\(sourceDigest)","multipart":{"digest":"sha256:\(archiveDigest)"}}
+    :
+ 44 |         var candidate: ITorahSharedContainer.CorpusGenerationCandidate {
+ 45 |             .init(profileID: Fixture.profile, profileVersion: 1,
+ 46 |                   database: preparedDatabase, databaseManifest: newDatabaseMetadata,
+    |                                                                 `- error: main actor-isolated static property 'newDatabaseMetadata' can not be referenced from a nonisolated context
+ 47 |                   index: preparedIndex, indexManifest: newIndexMetadata,
+ 48 |                   sourceAssetSHA256: sourceDigest, archiveSHA256: archiveDigest,
+
+/Users/m1/builds/pro02-torah-20261202/MaktabahPairedProducer/Tests/HQ/otz-pro02-paired-generation-20261202/CorpusGenerationControls.swift:47:56: error: main actor-isolated static property 'newIndexMetadata' can not be referenced from a nonisolated context
+ 25 |          "digest":"sha256:\(sourceDigest)","multipart":{"digest":"sha256:\(archiveDigest)"}}
+ 26 |         """.utf8)
+ 27 |     static let newIndexMetadata = Data("""
+    |                `- note: static property declared here
+ 28 |         {"profileID":"production","profileVersion":1,"new":"index",
+ 29 |          "requiredDatabase":{"compressedAssetSHA256":"\(sourceDigest)","canonicalSHA256":"\(databaseDigest)"}}
+    :
+ 45 |             .init(profileID: Fixture.profile, profileVersion: 1,
+ 46 |                   database: preparedDatabase, databaseManifest: newDatabaseMetadata,
+ 47 |                   index: preparedIndex, indexManifest: newIndexMetadata,
+    |                                                        `- error: main actor-isolated static property 'newIndexMetadata' can not be referenced from a nonisolated context
+ 48 |                   sourceAssetSHA256: sourceDigest, archiveSHA256: archiveDigest,
+ 49 |                   databaseSHA256: databaseDigest)
+
+/Users/m1/builds/pro02-torah-20261202/MaktabahPairedProducer/Tests/HQ/otz-pro02-paired-generation-20261202/CorpusGenerationControls.swift:48:38: error: main actor-isolated static property 'sourceDigest' can not be referenced from a nonisolated context
+ 18 |     static let oldDatabaseMetadata = Data("{\"profileID\":\"production\",\"old\":\"database\"}".utf8)
+ 19 |     static let oldIndexMetadata = Data("{\"profileID\":\"production\",\"old\":\"index\"}".utf8)
+ 20 |     static let sourceDigest = String(repeating: "a", count: 64)
+    |                `- note: static property declared here
+ 21 |     static let archiveDigest = String(repeating: "b", count: 64)
+ 22 |     static let databaseDigest = String(repeating: "c", count: 64)
+    :
+ 46 |                   database: preparedDatabase, databaseManifest: newDatabaseMetadata,
+ 47 |                   index: preparedIndex, indexManifest: newIndexMetadata,
+ 48 |                   sourceAssetSHA256: sourceDigest, archiveSHA256: archiveDigest,
+    |                                      `- error: main actor-isolated static property 'sourceDigest' can not be referenced from a nonisolated context
+ 49 |                   databaseSHA256: databaseDigest)
+ 50 |         }
+
+/Users/m1/builds/pro02-torah-20261202/MaktabahPairedProducer/Tests/HQ/otz-pro02-paired-generation-20261202/CorpusGenerationControls.swift:48:67: error: main actor-isolated static property 'archiveDigest' can not be referenced from a nonisolated context
+ 19 |     static let oldIndexMetadata = Data("{\"profileID\":\"production\",\"old\":\"index\"}".utf8)
+ 20 |     static let sourceDigest = String(repeating: "a", count: 64)
+ 21 |     static let archiveDigest = String(repeating: "b", count: 64)
+    |                `- note: static property declared here
+ 22 |     static let databaseDigest = String(repeating: "c", count: 64)
+ 23 |     static let newDatabaseMetadata = Data("""
+    :
+ 46 |                   database: preparedDatabase, databaseManifest: newDatabaseMetadata,
+ 47 |                   index: preparedIndex, indexManifest: newIndexMetadata,
+ 48 |                   sourceAssetSHA256: sourceDigest, archiveSHA256: archiveDigest,
+    |                                                                   `- error: main actor-isolated static property 'archiveDigest' can not be referenced from a nonisolated context
+ 49 |                   databaseSHA256: databaseDigest)
+ 50 |         }
+
+/Users/m1/builds/pro02-torah-20261202/MaktabahPairedProducer/Tests/HQ/otz-pro02-paired-generation-20261202/CorpusGenerationControls.swift:49:35: error: main actor-isolated static property 'databaseDigest' can not be referenced from a nonisolated context
+ 20 |     static let sourceDigest = String(repeating: "a", count: 64)
+ 21 |     static let archiveDigest = String(repeating: "b", count: 64)
+ 22 |     static let databaseDigest = String(repeating: "c", count: 64)
+    |                `- note: static property declared here
+ 23 |     static let newDatabaseMetadata = Data("""
+ 24 |         {"profileID":"production","profileVersion":1,"new":"database",
+    :
+ 47 |                   index: preparedIndex, indexManifest: newIndexMetadata,
+ 48 |                   sourceAssetSHA256: sourceDigest, archiveSHA256: archiveDigest,
+ 49 |                   databaseSHA256: databaseDigest)
+    |                                   `- error: main actor-isolated static property 'databaseDigest' can not be referenced from a nonisolated context
+ 50 |         }
+ 51 |     }
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>

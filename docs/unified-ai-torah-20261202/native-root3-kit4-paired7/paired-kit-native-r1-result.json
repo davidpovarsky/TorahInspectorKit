@@ -1,0 +1,122 @@
+{
+  "source_sha": "96c94e6d730516982fc51bbdaaf78a0a2ce46963",
+  "source_tree": "f3aae12b79f3b9afd5b4e9602261c0b83bded595",
+  "scope": "Four NEW original TorahCorpusGroupedPublicationTests methods against canonical Kit generation admission. Constructed original manifests and leases; no actual corpus, Zayit engine, signed device or prior forty-method execution.",
+  "expected_cases": [
+    "publishingFencePrecedesPayloadOpenAndAlwaysReleasesLease",
+    "committedGroupBindsSourceAssetArchiveAndCanonicalDigestsSeparately",
+    "retainedManifestAndCanonicalReplacementCannotInheritCommit",
+    "unknownPhaseAndLatePublicationRejectResultWithoutRetainingRuntimeLease"
+  ],
+  "phases": [
+    {
+      "phase": "four-new-original-kit-grouped-methods",
+      "started": "2026-12-02T07:52:49.654207+00:00",
+      "seconds": 39.157694417,
+      "exit": 0,
+      "log": "/Users/m1/builds/pro02-torah-20261202/paired-kit-native-r1.log",
+      "log_sha256": "e6db3ebd6e133d85c236063bc2e9e8fdf7f967c67cfc2f65d439fe25396c9332",
+      "xml_records": [
+        {
+          "path": "/Users/m1/builds/pro02-torah-20261202/paired-kit-native-r1-swift-testing.xml",
+          "bytes": 1012,
+          "sha256": "bf3a789a58d33187ca47bb776dc34f8224d5edaea0c5d3774fe64caea724015b",
+          "cases": [
+            {
+              "name": "committedGroupBindsSourceAssetArchiveAndCanonicalDigestsSeparately()",
+              "class": "TorahInspectorCoreTests.TorahCorpusGroupedPublicationTests",
+              "time": "0.013484666",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "retainedManifestAndCanonicalReplacementCannotInheritCommit()",
+              "class": "TorahInspectorCoreTests.TorahCorpusGroupedPublicationTests",
+              "time": "0.025165083",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "unknownPhaseAndLatePublicationRejectResultWithoutRetainingRuntimeLease()",
+              "class": "TorahInspectorCoreTests.TorahCorpusGroupedPublicationTests",
+              "time": "0.011803208",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "publishingFencePrecedesPayloadOpenAndAlwaysReleasesLease()",
+              "class": "TorahInspectorCoreTests.TorahCorpusGroupedPublicationTests",
+              "time": "0.011755875",
+              "failures": 0,
+              "skipped": 0
+            }
+          ]
+        }
+      ],
+      "actual_passed": [
+        "publishingFencePrecedesPayloadOpenAndAlwaysReleasesLease",
+        "committedGroupBindsSourceAssetArchiveAndCanonicalDigestsSeparately",
+        "retainedManifestAndCanonicalReplacementCannotInheritCommit",
+        "unknownPhaseAndLatePublicationRejectResultWithoutRetainingRuntimeLease"
+      ],
+      "actual_suite_counts": [
+        4
+      ]
+    }
+  ],
+  "started": "2026-12-02T07:52:49.160936+00:00",
+  "source_input_count": 44,
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "target_triple": "arm64-apple-macos26.0",
+  "plan": {
+    "workspace": "/Users/m1/builds/pro02-torah-20261202/TorahCorpusKit",
+    "workspace_lock_key": "6e72939478187f1652643baf.workspace.lock",
+    "project": "TorahInspectorKitGrouped",
+    "profile": "swiftpm-pro02",
+    "job_key": "a6462919c729d14c562fbb2e",
+    "package_key": "7be6be935dba7ec7bc14e7c8",
+    "derived": "/Users/m1/caches/managed/derived/a6462919c729d14c562fbb2e",
+    "sources": "/Users/m1/caches/managed/sources/a6462919c729d14c562fbb2e",
+    "packages": "/Users/m1/caches/managed/packages/7be6be935dba7ec7bc14e7c8"
+  },
+  "peer_phase_admission": [],
+  "phase_admission_reason": "The original overlapping Lorvex single test-without-building, if still live, receives 2GiB runtime result growth allowance. Retain 10GiB shared margin and 1GiB own bound; unrelated unclassified native phases require separate admission.",
+  "free_bytes": 15857889280,
+  "incremental_estimate_bytes": 1073741824,
+  "shared_margin_bytes": 10737418240,
+  "current_peer_allowance_bytes": 0,
+  "scratch_bytes_before": 0,
+  "other_native_processes": [],
+  "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 340929 \nPages purgeable: 628 \nPages purged: 107258913 \n\nSwap I/O:\nSwapins: 23852826 \nSwapouts: 27661807 \n\nPage Q counts:\nPages active: 228312 \nPages inactive: 214555 \nPages speculative: 13835 \nPages throttled: 0 \nPages wired down: 148959 \n\nCompressor Stats:\nPages used by compressor: 68458 \nPages decompressed: 1727187521 \nPages compressed: 2579691939 \n\nFile I/O:\nPageins: 1755711802 \nPageouts: 7877418 \n\nSystem-wide memory free percentage: 78%\n",
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pro02-torah-20261202/TorahCorpusKit",
+    "--scratch-path",
+    "/Users/m1/builds/pro02-torah-20261202/.build-kit-grouped",
+    "--cache-path",
+    "/Users/m1/Library/Caches/org.swift.swiftpm",
+    "--jobs",
+    "1",
+    "--triple",
+    "arm64-apple-macos26.0",
+    "-Xswiftc",
+    "-strict-concurrency=complete",
+    "--filter",
+    "TorahCorpusGroupedPublicationTests",
+    "--xunit-output",
+    "/Users/m1/builds/pro02-torah-20261202/paired-kit-native-r1.xml"
+  ],
+  "own_pid": 13733,
+  "own_pgid": 13733,
+  "scratch_bytes_after": 215101440,
+  "source_inputs_unchanged": true,
+  "changed_inputs": [],
+  "head_unchanged": true,
+  "tracked_status": "",
+  "completed": "2026-12-02T07:53:28.912898+00:00",
+  "exit": 0,
+  "free_bytes_after": 15639535616,
+  "own_marker_removed": true
+}

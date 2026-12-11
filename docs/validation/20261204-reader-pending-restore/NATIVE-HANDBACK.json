@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-04T06:55:26.891462+00:00",
+  "source_unchanged": true,
+  "inputs": 532,
+  "matching_native_processes": [],
+  "own_storage_pin_removed": true,
+  "free_bytes": 104042897408,
+  "retained_source": "/Users/m1/builds/TorahInspectorKit-completion-reader-pending-restore-20261204/source",
+  "ordinary": "PASS1method1case",
+  "requested": "FAIL1method2cases1issue;ordinarycasePASS,cancanonicalcaseFAIL"
+}
