@@ -18,6 +18,25 @@ struct TorahCorpusAccessTests {
         #expect(throws: TorahCorpusAccessError.invalidPath) { try TorahCorpusPaths(rootURL: URL(string: "https://example.org")!) }
     }
 
+    @Test func hostDirectoryOwnsProductionAndProfileResources() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let production = try TorahCorpusPaths(rootURL: root, corpusDirectoryName: "Host.Library")
+        let sample = try TorahCorpusPaths(rootURL: root, corpusDirectoryName: "Host.Library", profileID: "sample")
+        let base = production.rootURL.path + "/Host.Library"
+        #expect(production.databaseURL.path == base + "/seforim.db")
+        #expect(sample.zayitIndexURL.path == base + "/Profiles/sample/zayitSearch/zayit-search-index")
+        #expect(sample.lexicalDatabaseURL.path == base + "/SearchResources/lexical.db")
+        #expect(sample.corpusGenerationRecordURL.path == base + "/corpus-generation-pending.json")
+        #expect(sample.locksURL.path == base + "/.locks")
+        #expect(sample.otzariaRootURL == sample.corpusRootURL)
+        #expect(!FileManager.default.fileExists(atPath: root.path))
+        for invalid in ["", ".", "..", "nested/path", "bad\0name", String(repeating: "x", count: 129)] {
+            #expect(throws: TorahCorpusAccessError.invalidPath) {
+                try TorahCorpusPaths(rootURL: root, corpusDirectoryName: invalid)
+            }
+        }
+    }
+
     @Test func actualFileBytesAreCheckedAndLeaseIsHeldAcrossOperation() async throws {
         let fixture = try await CorpusFixture.make()
         defer { fixture.remove() }

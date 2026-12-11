@@ -33,19 +33,32 @@ public enum TorahCorpusAccessError: Error, LocalizedError, Codable, Equatable, S
 public struct TorahCorpusPaths: Hashable, Sendable {
     public static let appGroupIdentifier = "group.com.davidpovarsky.itorah"
     public let rootURL: URL
+    public let corpusDirectoryName: String
     public let profileID: String
     public let profileVersion: Int
 
     public init(rootURL: URL, profileID: String = "production", profileVersion: Int = 1) throws {
+        try self.init(rootURL: rootURL, corpusDirectoryName: "Otzaria", profileID: profileID, profileVersion: profileVersion)
+    }
+
+    /// Select the single directory used by the host's installer for both data and locks.
+    /// The host must use the same layout and publication protocol as the original installer.
+    public init(rootURL: URL, corpusDirectoryName: String, profileID: String = "production", profileVersion: Int = 1) throws {
         guard rootURL.isFileURL, rootURL.path.hasPrefix("/"), profileVersion > 0,
-              profileID != ".", profileID != "..", !profileID.isEmpty, profileID.utf8.count <= 128,
-              profileID.unicodeScalars.allSatisfy({
-                  (48...57).contains($0.value) || (65...90).contains($0.value)
-                    || (97...122).contains($0.value) || [45, 46, 95].contains($0.value)
-              }) else { throw TorahCorpusAccessError.invalidPath }
+              Self.isValidComponent(corpusDirectoryName), Self.isValidComponent(profileID)
+        else { throw TorahCorpusAccessError.invalidPath }
         self.rootURL = rootURL.resolvingSymlinksInPath().standardizedFileURL
+        self.corpusDirectoryName = corpusDirectoryName
         self.profileID = profileID
         self.profileVersion = profileVersion
+    }
+
+    private static func isValidComponent(_ value: String) -> Bool {
+        value != "." && value != ".." && !value.isEmpty && value.utf8.count <= 128
+            && value.unicodeScalars.allSatisfy {
+                (48...57).contains($0.value) || (65...90).contains($0.value)
+                    || (97...122).contains($0.value) || [45, 46, 95].contains($0.value)
+            }
     }
 
     public static func resolveAppGroup(profileID: String = "production", profileVersion: Int = 1) throws -> Self {
@@ -59,30 +72,32 @@ public struct TorahCorpusPaths: Hashable, Sendable {
         #endif
     }
 
-    public var otzariaRootURL: URL { rootURL.appendingPathComponent("Otzaria", isDirectory: true) }
-    public var locksURL: URL { otzariaRootURL.appendingPathComponent(".locks", isDirectory: true) }
+    public var corpusRootURL: URL { rootURL.appendingPathComponent(corpusDirectoryName, isDirectory: true) }
+    /// Compatibility spelling for the configured corpus root.
+    public var otzariaRootURL: URL { corpusRootURL }
+    public var locksURL: URL { corpusRootURL.appendingPathComponent(".locks", isDirectory: true) }
     /// Original producer's single grouped-publication fence. It lives above the
     /// profile roots because the original lexical resource is shared.
     public var corpusGenerationRecordURL: URL {
-        otzariaRootURL.appendingPathComponent("corpus-generation-pending.json")
+        corpusRootURL.appendingPathComponent("corpus-generation-pending.json")
     }
     public var databaseRootURL: URL {
-        profileID == "production" ? otzariaRootURL : profileRootURL.appendingPathComponent("database", isDirectory: true)
+        profileID == "production" ? corpusRootURL : profileRootURL.appendingPathComponent("database", isDirectory: true)
     }
     public var databaseURL: URL { databaseRootURL.appendingPathComponent("seforim.db") }
     public var databaseManifestURL: URL { databaseRootURL.appendingPathComponent("seforim-installation.json") }
     public var zayitRootURL: URL {
-        profileID == "production" ? otzariaRootURL.appendingPathComponent("Zayit", isDirectory: true)
+        profileID == "production" ? corpusRootURL.appendingPathComponent("Zayit", isDirectory: true)
             : profileRootURL.appendingPathComponent("zayitSearch", isDirectory: true)
     }
     public var zayitIndexURL: URL { zayitRootURL.appendingPathComponent("zayit-search-index", isDirectory: true) }
     public var zayitManifestURL: URL { zayitRootURL.appendingPathComponent("zayit-installation.json") }
     public var zayitMetadataURL: URL { zayitIndexURL.appendingPathComponent("zayit-index-metadata.json") }
     public var lexicalDatabaseURL: URL {
-        otzariaRootURL.appendingPathComponent("SearchResources", isDirectory: true).appendingPathComponent("lexical.db")
+        corpusRootURL.appendingPathComponent("SearchResources", isDirectory: true).appendingPathComponent("lexical.db")
     }
     private var profileRootURL: URL {
-        otzariaRootURL.appendingPathComponent("Profiles", isDirectory: true).appendingPathComponent(profileID, isDirectory: true)
+        corpusRootURL.appendingPathComponent("Profiles", isDirectory: true).appendingPathComponent(profileID, isDirectory: true)
     }
 }
 

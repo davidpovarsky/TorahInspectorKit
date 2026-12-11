@@ -62,6 +62,25 @@ final class TorahCorpusFileLeaseTests: XCTestCase, @unchecked Sendable {
         }
     }
 
+    func testHostDirectoryOwnsLeaseAndReplacementInvalidatesIt() async throws {
+        let original = try fixture()
+        defer { try? FileManager.default.removeItem(at: original.rootURL) }
+        let paths = try TorahCorpusPaths(rootURL: original.rootURL, corpusDirectoryName: "HostLibrary")
+        try FileManager.default.createDirectory(at: paths.corpusRootURL, withIntermediateDirectories: false)
+        let lease = try await TorahCorpusFileLeaseProvider(waitTimeout: .zero).acquireReadLease(paths: paths)
+        defer { lease.release() }
+        XCTAssertEqual(try probe(paths, mode: "write").0, 73)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: original.locksURL.path))
+        try lease.validate()
+
+        let displaced = paths.rootURL.appendingPathComponent("PreviousLibrary")
+        try FileManager.default.moveItem(at: paths.corpusRootURL, to: displaced)
+        try FileManager.default.createDirectory(at: paths.corpusRootURL, withIntermediateDirectories: false)
+        XCTAssertThrowsError(try lease.validate()) { error in
+            XCTAssertEqual(error as? TorahCorpusAccessError, .staleGeneration)
+        }
+    }
+
     func testEveryOriginalMutationLockIsProtected() async throws {
         let paths = try fixture()
         defer { try? FileManager.default.removeItem(at: paths.rootURL) }

@@ -71,7 +71,7 @@ private final class FileLeaseState: @unchecked Sendable {
     }
 
     private let mutex = NSLock()
-    private let rootURL: URL
+    private let paths: TorahCorpusPaths
     private let rootDescriptor: Int32
     private let rootIdentity: Identity
     private let otzariaDescriptor: Int32
@@ -81,10 +81,10 @@ private final class FileLeaseState: @unchecked Sendable {
     private var heldFiles: [HeldFile]
     private var active = true
 
-    private init(rootURL: URL, rootDescriptor: Int32, rootIdentity: Identity,
+    private init(paths: TorahCorpusPaths, rootDescriptor: Int32, rootIdentity: Identity,
                  otzariaDescriptor: Int32, otzariaIdentity: Identity,
                  directoryDescriptor: Int32, directoryIdentity: Identity, heldFiles: [HeldFile]) {
-        self.rootURL = rootURL
+        self.paths = paths
         self.rootDescriptor = rootDescriptor
         self.rootIdentity = rootIdentity
         self.otzariaDescriptor = otzariaDescriptor
@@ -107,8 +107,8 @@ private final class FileLeaseState: @unchecked Sendable {
         var rootStatus = stat()
         guard fstat(rootFD, &rootStatus) == 0 else { throw posixError() }
 
-        let otzariaFD = openat(rootFD, "Otzaria", O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
-        guard otzariaFD >= 0 else { throw TorahCorpusAccessError.missing("Otzaria") }
+        let otzariaFD = openat(rootFD, paths.corpusDirectoryName, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
+        guard otzariaFD >= 0 else { throw TorahCorpusAccessError.missing(paths.corpusDirectoryName) }
         var ownsOtzaria = true
         defer { if ownsOtzaria { close(otzariaFD) } }
         var otzariaStatus = stat()
@@ -169,7 +169,7 @@ private final class FileLeaseState: @unchecked Sendable {
             files.append(HeldFile(name: name + ".lock", descriptor: descriptor, identity: Identity(status)))
         }
 
-        let result = FileLeaseState(rootURL: paths.rootURL, rootDescriptor: rootFD, rootIdentity: Identity(rootStatus),
+        let result = FileLeaseState(paths: paths, rootDescriptor: rootFD, rootIdentity: Identity(rootStatus),
                                     otzariaDescriptor: otzariaFD, otzariaIdentity: Identity(otzariaStatus),
                                     directoryDescriptor: directory, directoryIdentity: directoryIdentity, heldFiles: files)
         handedOff = true
@@ -190,6 +190,7 @@ private final class FileLeaseState: @unchecked Sendable {
         defer { mutex.unlock() }
         guard active else { throw TorahCorpusAccessError.leaseUnavailable }
 
+        let rootURL = paths.rootURL
         var openedRoot = stat()
         var namedRoot = stat()
         var openedOtzaria = stat()
@@ -201,7 +202,7 @@ private final class FileLeaseState: @unchecked Sendable {
               rootIdentity.matches(openedRoot), rootIdentity.matches(namedRoot),
               namedRoot.st_mode & mode_t(S_IFMT) == mode_t(S_IFDIR),
               fstat(otzariaDescriptor, &openedOtzaria) == 0,
-              fstatat(rootDescriptor, "Otzaria", &namedOtzaria, AT_SYMLINK_NOFOLLOW) == 0,
+              fstatat(rootDescriptor, paths.corpusDirectoryName, &namedOtzaria, AT_SYMLINK_NOFOLLOW) == 0,
               otzariaIdentity.matches(openedOtzaria), otzariaIdentity.matches(namedOtzaria),
               namedOtzaria.st_mode & mode_t(S_IFMT) == mode_t(S_IFDIR),
               fstat(directoryDescriptor, &openDirectory) == 0,
