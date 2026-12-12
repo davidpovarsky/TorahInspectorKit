@@ -61,6 +61,23 @@ enum TorahInspectorPresentation {
         return preferred ?? fallback ?? work.title
     }
 
+    static func commentaryGroupTitle(_ group: TorahSourceGroup, locale: Locale) -> String {
+        let prefersHebrew = Self.prefersHebrew(locale)
+        let preferred = prefersHebrew ? group.hebrewTitle : group.title
+        let fallback = prefersHebrew ? group.title : group.hebrewTitle
+        return preferred ?? fallback ?? group.title
+    }
+
+    static func relatedLimitationKeys(_ reasons: [TorahRelatedDocumentsLimitation]) -> [String] {
+        var keys: [String] = []
+        if reasons.contains(.blockAssociationsNotIndexed) { keys.append("Block links are not included") }
+        if reasons.contains(.sourceQuotesNotIndexed) { keys.append("Source quotes are not included") }
+        if reasons.contains(.indexFreshnessUnverified) { keys.append("Index freshness is unverified") }
+        if reasons.contains(.resultLimitReached) { keys.append("Some results were omitted due to the result limit") }
+        if reasons.contains(.staleCandidates) { keys.append("Some indexed results could not be verified") }
+        return keys
+    }
+
     static func categoryTitle(_ category: TorahSourceCategory, locale: Locale) -> String {
         let key: String
         switch category {

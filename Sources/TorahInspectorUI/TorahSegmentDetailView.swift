@@ -279,7 +279,7 @@ public struct TorahSegmentDetailView: View {
                 for group in items {
                     targets.append(TorahInspectorNavigationTarget(
                         anchor: .commentaryGroup(id: group.id, quoting: quoting),
-                        title: commentaryGroupTitle(group), tool: .commentaries, group: group))
+                        title: TorahInspectorPresentation.commentaryGroupTitle(group, locale: locale), tool: .commentaries, group: group))
                     // Follow the original renderer's work/entry branch exactly.
                     let entries = group.works.count > 1 ? group.works.flatMap(\.entries) : group.entries
                     for source in entries {
@@ -561,7 +561,7 @@ public struct TorahSegmentDetailView: View {
             .padding(.top, 10)
         } label: {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(commentaryGroupTitle(group))
+                Text(TorahInspectorPresentation.commentaryGroupTitle(group, locale: locale))
                     .font(.headline)
                     .lineLimit(2)
                     .background { originalNavigationWitness(
@@ -619,7 +619,7 @@ public struct TorahSegmentDetailView: View {
                     .lineSpacing(isCommentary ? 4 : 3)
                     .textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .environment(\.layoutDirection, layoutDirection(for: fullText))
+                    .environment(\.layoutDirection, TorahInspectorPresentation.layoutDirection(for: fullText))
             } else if let snippet = resolvedSnippet(for: source) {
                 Text(snippet)
                     .font(isCommentary ? .system(size: 15) : .caption)
@@ -980,7 +980,7 @@ public struct TorahSegmentDetailView: View {
                         navigationLifetime.identityWillChange()
                         actions.onOpenNote?(note, selection, notesDidChange)
                     } label: {
-                        noteRow(note)
+                        TorahInspectorNoteRow(note: note)
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("torah-inspector-note-\(note.id)")
@@ -1043,7 +1043,7 @@ public struct TorahSegmentDetailView: View {
                 } else if snapshot.coverage == .indexedTargetsOnly {
                     relatedCoverageNotice("Indexed documents and blocks in this Space; results may be incomplete")
                 }
-                ForEach(relatedLimitationKeys(snapshot.limitations), id: \.self) { key in
+                ForEach(TorahInspectorPresentation.relatedLimitationKeys(snapshot.limitations), id: \.self) { key in
                     relatedCoverageNotice(key)
                 }
                 if snapshot.documents.isEmpty {
@@ -1069,39 +1069,6 @@ public struct TorahSegmentDetailView: View {
             .font(.caption).foregroundStyle(configuration.theme.secondaryText)
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityIdentifier("torah-inspector-related-documents-unavailable")
-    }
-
-    private func relatedLimitationKeys(_ reasons: [TorahRelatedDocumentsLimitation]) -> [String] {
-        var keys: [String] = []
-        if reasons.contains(.blockAssociationsNotIndexed) { keys.append("Block links are not included") }
-        if reasons.contains(.sourceQuotesNotIndexed) { keys.append("Source quotes are not included") }
-        if reasons.contains(.indexFreshnessUnverified) { keys.append("Index freshness is unverified") }
-        if reasons.contains(.resultLimitReached) { keys.append("Some results were omitted due to the result limit") }
-        if reasons.contains(.staleCandidates) { keys.append("Some indexed results could not be verified") }
-        return keys
-    }
-
-    private func noteRow(_ note: TorahInspectorNote) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(note.selectedText)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .lineLimit(2)
-            Text(note.note)
-                .font(.system(size: 18))
-                .frame(maxWidth: .infinity, alignment: .leading)
-            if let tag = note.tag, !tag.isEmpty {
-                Text(tag)
-                    .font(.caption2)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(Color.primary.opacity(0.045))
-                    .clipShape(Capsule())
-            }
-        }
-        .padding(.horizontal, 18)
-        .padding(.vertical, 18)
-        .contentShape(Rectangle())
     }
 
     private var loadingRow: some View {
@@ -1147,34 +1114,8 @@ public struct TorahSegmentDetailView: View {
         TorahInspectorPresentation.reference(canonical: source.sourceRef, hebrew: source.sourceHebrewRef, locale: locale)
     }
 
-    private func commentaryTitle(_ source: TorahLinkedSource) -> String {
-        let prefersHebrew = TorahInspectorPresentation.prefersHebrew(locale)
-        let preferred = prefersHebrew ? source.hebrewCollectiveTitle : source.collectiveTitle
-        let fallback = prefersHebrew ? source.collectiveTitle : source.hebrewCollectiveTitle
-        return preferred ?? fallback ?? displayReference(source)
-    }
-
-    private func commentaryGroupTitle(_ group: TorahSourceGroup) -> String {
-        let prefersHebrew = TorahInspectorPresentation.prefersHebrew(locale)
-        let preferred = prefersHebrew ? group.hebrewTitle : group.title
-        let fallback = prefersHebrew ? group.title : group.hebrewTitle
-        return preferred ?? fallback ?? group.title
-    }
-
     private var segmentLayoutDirection: LayoutDirection {
-        layoutDirection(for: focus.text ?? focus.displayRef)
-    }
-
-    private func layoutDirection(for text: String) -> LayoutDirection {
-        for scalar in text.unicodeScalars {
-            switch scalar.value {
-            case 0x0590...0x08FF, 0xFB1D...0xFDFF, 0xFE70...0xFEFF:
-                return .rightToLeft
-            default:
-                if CharacterSet.letters.contains(scalar) { return .leftToRight }
-            }
-        }
-        return .leftToRight
+        TorahInspectorPresentation.layoutDirection(for: focus.text ?? focus.displayRef)
     }
 
     @MainActor
