@@ -1,0 +1,13 @@
+{
+  "task": "1221156949056505",
+  "base": "10cd5ed06d316b7e45935cbfd7bf2044947c24d5",
+  "branch": "pinkha/completion-reader-identity-baseline-20261204",
+  "readOnlyProduction": "Sources/TorahInspectorUI/TorahSourceReaderView.swift",
+  "productionSHA256": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8",
+  "newTest": "Tests/TorahInspectorUITests/BoundReaderIdentityHostTests.swift",
+  "sourceCustody": "original fc4 linked worktree missing, no release inferred; test-only owned frozen snapshot",
+  "nativeJob": "job_ffe2b56ce619",
+  "expectedMethods": 1,
+  "expectedCases": 2,
+  "oldMethodsRerun": 0
+}

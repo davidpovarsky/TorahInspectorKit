@@ -1,0 +1,90 @@
+Exact original full Package.swift graph; native BoundReaderIdentityHostTests only.
+Building for debugging...
+[2 / 6] TorahInspectorUI
+[3 / 7] TorahInspectorUI
+[8 / 10] TorahInspectorUI
+[9 / 11] TorahInspectorUI
+[14 / 17] TorahInspectorUITests-product
+[17 / 28] TorahInspectorUITests-product
+[18 / 28] TorahInspectorUITests-product
+/Users/m1/builds/TorahInspectorKit-completion-reader-byte-identity-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:94:21: [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m92 |[0;0m             #expect(true)
+ [0;36m93 |[0;0m         case .relationships, .segmentRelationships:
+ [0;36m94 |[0;0m             #expect([4;39mfalse[0;0m)
+    [0;36m|[0;0m                     `- [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m95 |[0;0m         }
+ [0;36m96 |[0;0m         switch modeRelationships {
+ [0;36m97 |[0;0m         case .relationships:
+ [0;36m98 |[0;0m             #expect([4;39mtrue[0;0m)
+    [0;36m|[0;0m                     `- [1;39mnote: [1;39m'#expect(_:_:)' will always pass here; use 'Bool(true)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m99 |[0;0m         case .sourceReader, .segmentRelationships:
+[0;36m100 |[0;0m             #expect(false)
+
+/Users/m1/builds/TorahInspectorKit-completion-reader-byte-identity-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:100:21: [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m98 |[0;0m             #expect(true)
+ [0;36m99 |[0;0m         case .sourceReader, .segmentRelationships:
+[0;36m100 |[0;0m             #expect([4;39mfalse[0;0m)
+    [0;36m|[0;0m                     `- [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+[0;36m101 |[0;0m         }
+[0;36m102 |[0;0m     }
+
+/Users/m1/builds/TorahInspectorKit-completion-reader-byte-identity-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:90:16: [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m88 |[0;0m         let modeDefault = TorahInspectorEntryMode.sourceReader
+ [0;36m89 |[0;0m         let modeRelationships = TorahInspectorEntryMode.relationships
+ [0;36m90 |[0;0m         switch modeDefault {
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m91 |[0;0m         case .sourceReader:
+ [0;36m92 |[0;0m             #expect(true)
+ [0;36m93 |[0;0m         case .relationships, .segmentRelationships:
+ [0;36m94 |[0;0m             [4;39m#expect(false)[0;0m
+    [0;36m|[0;0m             `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkValue(false,expression: .__fromSyntaxNode("false"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                      `- [1;39mnote: [1;39mwill never be executed[0;0m
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+ [0;36m95 |[0;0m         }
+ [0;36m96 |[0;0m         switch modeRelationships {
+
+/Users/m1/builds/TorahInspectorKit-completion-reader-byte-identity-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:96:16: [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m94 |[0;0m             #expect(false)
+ [0;36m95 |[0;0m         }
+ [0;36m96 |[0;0m         switch modeRelationships {
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m97 |[0;0m         case .relationships:
+ [0;36m98 |[0;0m             #expect(true)
+ [0;36m99 |[0;0m         case .sourceReader, .segmentRelationships:
+[0;36m100 |[0;0m             [4;39m#expect(false)[0;0m
+    [0;36m|[0;0m             `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkValue(false,expression: .__fromSyntaxNode("false"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                      `- [1;39mnote: [1;39mwill never be executed[0;0m
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+[0;36m101 |[0;0m         }
+[0;36m102 |[0;0m     }
+[19 / 28] TorahInspectorUITests-product
+[20 / 28] TorahInspectorUITests-product
+[21 / 28] TorahInspectorUITests-product
+[23 / 28] TorahInspectorUITests-product
+[24 / 28] TorahInspectorUITests-product
+[25 / 28] TorahInspectorUITests-product
+[27 / 28] TorahInspectorUITests-product
+Build complete! (8,63 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original native reader identity baseline" started.
+◇ Test actualOriginalReaderRestoresTheRequestedLateRow(kind:) started.
+◇ Test case passing 1 argument kind → .ordinary to actualOriginalReaderRestoresTheRequestedLateRow(kind:) started.
+READER_NATIVE_GEOMETRY ordinary offset 4100.0 content 5243.0 viewport 760.0 reads 1 saved Native Reader 1:79
+◇ Test case passing 1 argument kind → .equivalentLatin to actualOriginalReaderRestoresTheRequestedLateRow(kind:) started.
+READER_NATIVE_GEOMETRY equivalentLatin offset 4100.0 content 5243.0 viewport 760.0 reads 1 saved Native Reader 1:79
+✔ Test actualOriginalReaderRestoresTheRequestedLateRow(kind:) with 2 test cases passed after 1.037 seconds.
+◇ Test unboundOriginalReaderPreservesNormalizedReferenceMatching() started.
+READER_NATIVE_UNBOUND_NORMALIZATION offset 4100.0 content 5243.0 viewport 760.0 reads 1 source_bound false
+✔ Test unboundOriginalReaderPreservesNormalizedReferenceMatching() passed after 0.721 seconds.
+◇ Test nativeScrollAndOriginalSessionRestoreAreObservable() started.
+READER_NATIVE_MANUAL_SCROLL offset 3774.96 content 5243.0 viewport 760.0 saved Native Reader 1:72
+READER_NATIVE_REOPEN offset 3761.0 content 5243.0 viewport 760.0 reads 2 original_saved Native Reader 1:72 now_saved Native Reader 1:72
+✔ Test nativeScrollAndOriginalSessionRestoreAreObservable() passed after 1.591 seconds.
+✔ Suite "Original native reader identity baseline" passed after 3.351 seconds.
+✔ Test run with 3 tests in 1 suite passed after 3.351 seconds.

@@ -1,0 +1,12 @@
+{
+  "captured_at": "2026-12-10T15:10:36.968923+00:00",
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "uid": 501,
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "scope": "Original TorahInspectorKit production AISurface mounted in NSHostingView on macOS; no full application/iPad/device acceptance",
+  "conversation_id": "conv-b1d564284a25480897fa233d908265cf",
+  "agent_id": "agent-b6885630b648434b9689a5c8ebbcffec",
+  "run_id": "chat-bc35e56ae94b4673b5bf5f9abaab95fa"
+}

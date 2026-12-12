@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-04T07:39:28.219765+00:00",
+  "input_count": 570,
+  "manifest_sha256": "a69ffa62ac4541a21ecec9110ee59cc43c47e472ec2b3a8da2bb950d812fa41d",
+  "new_selection": "previous-direction method only; original next baseline retained without replay",
+  "production_diff": "",
+  "reader_sha256": "eacebb21e7e8e45e7ead39ba1e0092afe515c984f962a3dd4c983fc9df5f1e60",
+  "test_sha256": "1731d609918916e5acd4396e9d9fae02c6003444f30e024c0f924c5c35d4fa10"
+}

@@ -1,0 +1,9 @@
+{
+  "verified": true,
+  "sha256": "512acbb4c4b412bee31684432891fc56225fc7325b4f4fda37d34bf71b893b38",
+  "bytes": 254969,
+  "remote": "dev_archive_crypt:evidence/Otzaria/inspector-ai-repository-b1d56428/otz-inspector-ai-repository-b1d56428-native-evidence.tar.gz",
+  "readback": "/Users/m1/builds/otz-inspector-ai-repository-b1d56428/readback/otz-inspector-ai-repository-b1d56428-native-evidence.tar.gz",
+  "verified_members": 9,
+  "source_unchanged": true
+}

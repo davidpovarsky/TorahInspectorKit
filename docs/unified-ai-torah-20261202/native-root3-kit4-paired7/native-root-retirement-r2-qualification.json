@@ -1,0 +1,75 @@
+{
+  "at": "2026-12-02T07:53:33.186076+00:00",
+  "source_sha": "541e120f0371385bc4e4f2eaa93915d22740b980",
+  "source_tree": "b88e2fdee9b89cbc44effe4432b23c1ccc039393",
+  "source_input_count": 231,
+  "source_inputs_unchanged": true,
+  "scope": "Three NEW methods of the actual original ChavrusaUIRoutingHost lifecycle primitive with retained completion carriers; original full package/UIRouting/Actions compilation. No UIKit application, Hanlin SDK/model, signed-device, real corpus or original closed cohort execution.",
+  "native_status": "PASS",
+  "methods": 3,
+  "failures": 0,
+  "skips": 0,
+  "actual_methods": [
+    {
+      "name": "testFailedOriginalDrainStaysBlockingAcrossRepeatedRootReplacement",
+      "status": "passed",
+      "seconds": 0.008
+    },
+    {
+      "name": "testHeldOriginalDrainBlocksReplacementButNotAnotherWindow",
+      "status": "passed",
+      "seconds": 0.0
+    },
+    {
+      "name": "testStaleCompletionAndDisappearanceCannotPublishOrRetireSuccessor",
+      "status": "passed",
+      "seconds": 0.0
+    }
+  ],
+  "build_seconds": 41.01,
+  "runtime_seconds_from_original_suite": 0.009,
+  "native_command_success_evidence": "The exact retained runner raises this specific collection assertion only in its code == 0 branch after subprocess.wait. Original XCTest records name all three passing methods and final selected-suite 3/0/0. Wrapper remains exit97; no new execution.",
+  "collector_status": "FAILED_MISSING_REQUESTED_XCTEST_XML",
+  "original_wrapper_exit": 97,
+  "xml_limitation": "Requested XCTest XML absent. Actual native-root-retirement-r2-swift-testing.xml exists with zero SwiftTesting cases; it does not represent the three XCTest methods. No synthetic XML is produced.",
+  "receipts": [
+    {
+      "path": "/Users/m1/builds/pro02-torah-20261202/native-root-retirement-r2-result.json",
+      "bytes": 4965,
+      "sha256": "bf7e76e57413d1f21f5770a3750751786c8ceb27b8efd7d5915f9feb12850a6e"
+    },
+    {
+      "path": "/Users/m1/builds/pro02-torah-20261202/native-root-retirement-r2.log",
+      "bytes": 3985,
+      "sha256": "e2df78cf1b2362e9155aface096f7384bde4368acf0d779c17809dae0d1c9464"
+    },
+    {
+      "path": "/Users/m1/builds/pro02-torah-20261202/native-root-retirement-r2-inputs.json",
+      "bytes": 52310,
+      "sha256": "d6253375cdc5611d61850637cd058beb4d79907cd61679caafc50ecf967d8e02"
+    },
+    {
+      "path": "/Users/m1/builds/pro02-torah-20261202/native-root-retirement-r2-launch.json",
+      "bytes": 4261,
+      "sha256": "dc14880e8467dfe63cf255745c619d6d338a5c5d1731863418f82952578c8e70"
+    },
+    {
+      "path": "/Users/m1/builds/pro02-torah-20261202/native-root-retirement-r2-swift-testing.xml",
+      "bytes": 180,
+      "sha256": "bfa112ca6a9cd0d42df2b1bf83d551d4aeb906923d87aea5f4fa29b44d0bc54a"
+    },
+    {
+      "path": "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_6a5efdb9ad374f41acff78ae4dad0f16/native-root-retirement-r2.py",
+      "bytes": 8031,
+      "sha256": "c2b5db63ca2b8dd5cf0cbb5b3d7d00d3c424b76b4d4fed36ce6669095117e490"
+    }
+  ],
+  "native_binaries": [
+    {
+      "path": "/Users/m1/builds/pro02-torah-20261202/.build-maktabah-root-retirement/out/Products/Debug/ChavrusaUIRoutingHostTests.xctest/Contents/MacOS/ChavrusaUIRoutingHostTests",
+      "bytes": 14732096,
+      "sha256": "7c8bb61f034cfae6bcb034db75d5a5141133db783df336b678d366bbfab263a0"
+    }
+  ],
+  "reexecuted": false
+}

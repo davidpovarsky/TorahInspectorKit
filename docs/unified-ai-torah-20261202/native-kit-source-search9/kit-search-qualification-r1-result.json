@@ -1,0 +1,17 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": false,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_fa3a5a36ee3545d0bc67279905959bcc/kit-search-native9-root-qualification.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_fa3a5a36ee3545d0bc67279905959bcc/kit-search-native9-root-qualification.py\", line 28, in <module>\n    assert len(bs)==1,bs\nAssertionError: [{'path': '/Users/m1/builds/pro02-torah-20261202/.build-kit-unified-search/out/Products/Debug/TorahInspectorUITests.xctest/Contents/MacOS/TorahInspectorUITests', 'bytes': 10999280, 'sha256': 'c51a869c64a1c956aed63078ea2795882faf07ae3f5a80f930fdb9006b97fb02'}, {'path': '/Users/m1/builds/pro02-torah-20261202/.build-kit-unified-search/out/Products/Debug/TorahInspectorCoreTests.xctest/Contents/MacOS/TorahInspectorCoreTests', 'bytes': 4921168, 'sha256': '253b0a49f17e9537792a493be96d8e746f83b9dcd58a78347b83322ca31795c9'}]",
+  "duration": 0.65,
+  "returncode": 1,
+  "script_path": "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_fa3a5a36ee3545d0bc67279905959bcc/kit-search-native9-root-qualification.py",
+  "workdir": "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_fa3a5a36ee3545d0bc67279905959bcc",
+  "hub_request_id": "hreq_e564cbbe6e8b4581"
+}

@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_5a7f29e6917d45bb88713ac556e1c349/script.py"
+  ],
+  "output": "{\"at\": \"2026-12-04T07:08:38.116655+00:00\", \"new_root_exists\": false, \"same_scope_native\": [], \"other_swift_count\": 0, \"other_swift_sample\": [], \"free_bytes\": 101925904384, \"swap\": \"vm.swapusage: total = 7168.00M  used = 6165.56M  free = 1002.44M  (encrypted)\\n\"}",
+  "duration": 0.25,
+  "returncode": 0
+}

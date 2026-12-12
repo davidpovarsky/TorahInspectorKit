@@ -1,0 +1,79 @@
+Exact original full Package.swift graph; native new adjacent-page failure/retry and cancellation methods only; no accepted method replay.
+Building for debugging...
+[4 / 7] TorahInspectorUITests-product
+[7 / 10] TorahInspectorUITests-product
+[13 / 15] TorahInspectorUITests-product
+[21 / 27] TorahInspectorCoreTests-product
+[24 / 38] TorahInspectorCoreTests-product
+[25 / 38] TorahInspectorCoreTests-product
+[26 / 38] TorahInspectorCoreTests-product
+[29 / 40] TorahInspectorCoreTests-product
+[32 / 40] TorahInspectorCoreTests-product
+[35 / 40] TorahInspectorCoreTests-product
+[36 / 40] TorahInspectorCoreTests-product
+[38 / 40] TorahInspectorCoreTests-product
+Build complete! (7,16 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original native reader identity baseline" started.
+◇ Test originalMountedReaderExposesAndRetriesFailedAdjacentPage(direction:) started.
+◇ Test case passing 1 argument direction → .previous to originalMountedReaderExposesAndRetriesFailedAdjacentPage(direction:) started.
+READER_NATIVE_PAGE_FAILURE previous reads ["Recovery Page 2", "Recovery Page 1"] retained ["Recovery Page 2"] rows [100] controls []
+✘ Test originalMountedReaderExposesAndRetriesFailedAdjacentPage(direction:) recorded an issue with 1 argument direction → .previous at BoundReaderIdentityHostTests.swift:610:9: Expectation failed: retryButtons.count == 1
+↳ A real adjacent-page failure must expose an original native Retry action
+↳ retryButtons.count == 1 → false
+↳   retryButtons.count → 0
+◇ Test case passing 1 argument direction → .next to originalMountedReaderExposesAndRetriesFailedAdjacentPage(direction:) started.
+✘ Test originalMountedReaderExposesAndRetriesFailedAdjacentPage(direction:) with 2 test cases failed after 3.924 seconds with 2 issues.
+◇ Test originalMountedReaderKeepsCancelledAdjacentReadSilent(direction:) started.
+◇ Test case passing 1 argument direction → .previous to originalMountedReaderKeepsCancelledAdjacentReadSilent(direction:) started.
+READER_NATIVE_PAGE_CANCELLATION previous reads ["Recovery Page 2", "Recovery Page 1"] retained ["Recovery Page 2"] controls []
+◇ Test case passing 1 argument direction → .next to originalMountedReaderKeepsCancelledAdjacentReadSilent(direction:) started.
+✘ Test originalMountedReaderKeepsCancelledAdjacentReadSilent(direction:) recorded an issue with 1 argument direction → .next at BoundReaderIdentityHostTests.swift:647:28: Expectation failed: fixture.session.snapshot(for: fixture.selection, validatedSource: fixture.source)
+↳ fixture.session.snapshot(for: fixture.selection, validatedSource: fixture.source) → nil
+↳   fixture.session → TorahInspectorUI.TorahReaderSessionState
+↳     _snapshots → [:]
+↳     _$observationRegistrar → ObservationRegistrar(extent: Observation.ObservationRegistrar.(unknown context at $2afbcd96c).Extent)
+↳       extent → Observation.ObservationRegistrar.(unknown context at $2afbcd96c).Extent
+↳         context → Context(state: Observation._ManagedCriticalState<Observation.ObservationRegistrar.(unknown context at $2afbcd9b0).State>(buffer: Observation._ManagedCriticalState<Observation.ObservationRegistrar.(unknown context at $2afbcd9b0).State>.(unknown context at $2afbcd84c).LockedBuffer))
+↳           state → _ManagedCriticalState<State>(buffer: Observation._ManagedCriticalState<Observation.ObservationRegistrar.(unknown context at $2afbcd9b0).State>.(unknown context at $2afbcd84c).LockedBuffer)
+↳             buffer → Observation._ManagedCriticalState<Observation.ObservationRegistrar.(unknown context at $2afbcd9b0).State>.(unknown context at $2afbcd84c).LockedBuffer
+↳   fixture.selection → TorahInspectorSelection(providerID: "native-reader-recovery", canonicalRef: "Recovery Page 1", preferredSegmentRef: Optional("Recovery Page 1"), scope: TorahInspectorCore.TorahInspectorSelectionScope.segment, displayMetadata: nil, expectedSource: Optional(TorahInspectorCore.TorahSourceReference(providerID: "native-reader-recovery", stableBookID: "fixture/recovery", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "Recovery Page 1", sectionRef: nil, startLine: nil, endLine: nil)), sourceContext: nil)
+↳     providerID → "native-reader-recovery"
+↳     canonicalRef → "Recovery Page 1"
+↳     preferredSegmentRef → "Recovery Page 1"
+↳       some → "Recovery Page 1"
+↳     scope → .segment
+↳     displayMetadata → nil
+↳     expectedSource → TorahSourceReference(providerID: "native-reader-recovery", stableBookID: "fixture/recovery", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "Recovery Page 1", sectionRef: nil, startLine: nil, endLine: nil)
+↳       some → TorahSourceReference(providerID: "native-reader-recovery", stableBookID: "fixture/recovery", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "Recovery Page 1", sectionRef: nil, startLine: nil, endLine: nil)
+↳         providerID → "native-reader-recovery"
+↳         stableBookID → "fixture/recovery"
+↳         editionID → "original-edition"
+↳         profileID → "native-component-fixture"
+↳           some → "native-component-fixture"
+↳         generationID → "generation-1"
+↳           some → "generation-1"
+↳         canonicalRef → "Recovery Page 1"
+↳         sectionRef → nil
+↳         startLine → nil
+↳         endLine → nil
+↳     sourceContext → nil
+↳   fixture.source → TorahSourceReference(providerID: "native-reader-recovery", stableBookID: "fixture/recovery", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "Recovery Page 1", sectionRef: nil, startLine: nil, endLine: nil)
+↳     providerID → "native-reader-recovery"
+↳     stableBookID → "fixture/recovery"
+↳     editionID → "original-edition"
+↳     profileID → "native-component-fixture"
+↳       some → "native-component-fixture"
+↳     generationID → "generation-1"
+↳       some → "generation-1"
+↳     canonicalRef → "Recovery Page 1"
+↳     sectionRef → nil
+↳     startLine → nil
+↳     endLine → nil
+✘ Test originalMountedReaderKeepsCancelledAdjacentReadSilent(direction:) with 2 test cases failed after 3.393 seconds with 1 issue.
+✘ Suite "Original native reader identity baseline" failed after 7.319 seconds with 3 issues.
+✘ Test run with 2 tests in 1 suite failed after 7.319 seconds with 3 issues.
+Note: Some test targets reported failures:
+  - TorahInspectorUITests (Swift Testing)

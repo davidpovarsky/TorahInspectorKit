@@ -1,0 +1,149 @@
+Exact original full Package.swift graph; native NotesPanelHostTests only.
+Building for debugging...
+[Pre-planning 1 / 211]
+[Planning deferred tasks]
+[55 / 108] TorahInspectorKit_TorahInspectorUI
+[59 / 108]
+[60 / 109] TorahInspectorCore
+[65 / 159]
+[69 / 159]
+[70 / 159]
+[75 / 159]
+[78 / 159]
+[80 / 159]
+[84 / 159]
+[86 / 159]
+[89 / 159]
+[93 / 159]
+[95 / 159]
+[96 / 159]
+[99 / 159]
+[102 / 159] TorahInspectorCore
+[104 / 159] TorahInspectorCore
+[111 / 159] TorahInspectorUI
+[114 / 159] TorahInspectorCore
+[115 / 159] TorahInspectorCore
+[116 / 159] TorahInspectorCore
+[116 / 159]
+[125 / 161]
+[127 / 200]
+[131 / 217]
+[134 / 217]
+[137 / 217]
+[138 / 217]
+[140 / 217]
+[144 / 217]
+[146 / 217]
+[148 / 217]
+[149 / 217]
+[153 / 217]
+[154 / 217]
+[158 / 217] TorahInspectorUI
+[159 / 217]
+[168 / 217] TorahInspectorUI
+[169 / 217] TorahInspectorCoreTests-product
+[170 / 217] TorahInspectorUI
+[172 / 217] TorahInspectorUI
+[178 / 217] TorahInspectorUI
+[179 / 217] TorahInspectorUITests-product
+[180 / 217] TorahInspectorUITests-product
+[182 / 217] TorahInspectorUI
+[183 / 217] TorahInspectorCoreTests-product
+[185 / 217] TorahInspectorCoreTests-product
+[186 / 217] TorahInspectorCoreTests-product
+[187 / 217] TorahInspectorCoreTests-product
+[188 / 217] TorahInspectorCoreTests-product
+[189 / 217] TorahInspectorCoreTests-product
+[190 / 217] TorahInspectorCoreTests-product
+[191 / 217] TorahInspectorCoreTests-product
+[192 / 217] TorahInspectorCoreTests-product
+[192 / 217]
+[196 / 217] TorahInspectorUITests-product
+[200 / 217] TorahInspectorUI
+[207 / 218] TorahInspectorUITests-product
+[210 / 230]
+error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204
+    
+macro expansion @ObservationTracked:2:6: [1;31merror: [1;39minit accessor cannot refer to property '_repository'; init accessors can refer only to stored properties[0;0m
+`- /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/source/Tests/TorahInspectorUITests/NotesPanelHostTests.swift:29:6: [1;39mnote: [1;39mexpanded code originates here[0;0m
+ [0;36m27 |[0;0m             )]
+ [0;36m28 |[0;0m         }
+ [0;36m29 |[0;0m     )
+[0;36m    +--- [0;0mmacro expansion @ObservationTracked [0;36m---------------------------[0;0m
+[0;36m    |[0;0m [0;36m1 |[0;0m {
+[0;36m    |[0;0m [0;36m2 |[0;0m     @storageRestrictions(initializes: _repository)
+[0;36m    |[0;0m   [0;36m|[0;0m      `- [1;31merror: [1;39minit accessor cannot refer to property '_repository'; init accessors can refer only to stored properties[0;0m
+[0;36m    |[0;0m [0;36m3 |[0;0m     init(initialValue) {
+[0;36m    |[0;0m [0;36m4 |[0;0m       _repository = initialValue
+[0;36m    +----------------------------------------[0;0m[0;36m---------------------------[0;0m
+ [0;36m30 |[0;0m 
+ [0;36m31 |[0;0m     var focus: TorahInspectorFocus {
+
+/Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/source/Tests/TorahInspectorUITests/NotesPanelHostTests.swift:18:5: [1;31merror: [1;39m'lazy' cannot be used on a computed property[0;0m
+ [0;36m16 |[0;0m     private(set) var didChange: TorahInspectorHostActions.NotesDidChange?
+ [0;36m17 |[0;0m 
+ [0;36m18 |[0;0m     lazy var repository = TorahInspectorRepository(
+    [0;36m|[0;0m     `- [1;31merror: [1;39m'lazy' cannot be used on a computed property[0;0m
+ [0;36m19 |[0;0m         textFetcher: { _, _ in throw TorahError.noText },
+ [0;36m20 |[0;0m         notesFetcher: { [weak self] selection in
+
+/Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/source/Tests/TorahInspectorUITests/NotesPanelHostTests.swift:23:18: [1;31merror: [1;39mmain actor-isolated property 'reads' can not be mutated from a Sendable closure[0;0m
+ [0;36m12 |[0;0m private final class NotesPanelFixture {
+ [0;36m13 |[0;0m     var reference = "Genesis 1:1"
+ [0;36m14 |[0;0m     private(set) var reads: [String: Int] = [:]
+    [0;36m|[0;0m                      `- [1;39mnote: [1;39mmutation of this property is only permitted within the actor[0;0m
+ [0;36m15 |[0;0m     private(set) var openActions = 0
+ [0;36m16 |[0;0m     private(set) var didChange: TorahInspectorHostActions.NotesDidChange?
+    [0;36m:[0;0m
+ [0;36m21 |[0;0m             guard let self else { throw CancellationError() }
+ [0;36m22 |[0;0m             let reference = selection.canonicalRef
+ [0;36m23 |[0;0m             self.reads[reference, default: 0] += 1
+    [0;36m|[0;0m                  |- [1;31merror: [1;39mmain actor-isolated property 'reads' can not be mutated from a Sendable closure[0;0m
+    [0;36m|[0;0m                  `- [1;39mnote: [1;39mconsider declaring an isolated method on 'MainActor' to perform the mutation[0;0m
+ [0;36m24 |[0;0m             return [TorahInspectorNote(
+ [0;36m25 |[0;0m                 id: reference, selectedText: reference,
+
+/Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/source/Tests/TorahInspectorUITests/NotesPanelHostTests.swift:26:63: [1;31merror: [1;39mmain actor-isolated property 'reads' cannot be accessed from outside of the actor[0;0m
+ [0;36m24 |[0;0m             return [TorahInspectorNote(
+ [0;36m25 |[0;0m                 id: reference, selectedText: reference,
+ [0;36m26 |[0;0m                 note: "Original note \(reference) read \([4;39mself.reads[reference, default: 0][0;0m)"
+    [0;36m|[0;0m                                                               `- [1;31merror: [1;39mmain actor-isolated property 'reads' cannot be accessed from outside of the actor[0;0m
+ [0;36m27 |[0;0m             )]
+ [0;36m28 |[0;0m         }
+
+macro expansion @ObservationTracked:4:30: [1;31merror: [1;39mfailed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)[0;0m
+`- /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/source/Tests/TorahInspectorUITests/NotesPanelHostTests.swift:29:6: [1;39mnote: [1;39mexpanded code originates here[0;0m
+ [0;36m27 |[0;0m             )]
+ [0;36m28 |[0;0m         }
+ [0;36m29 |[0;0m     )
+[0;36m    +--- [0;0mmacro expansion @ObservationTracked [0;36m---------------------------[0;0m
+[0;36m    |[0;0m [0;36m2 |[0;0m private
+[0;36m    |[0;0m [0;36m3 |[0;0m 
+[0;36m    |[0;0m [0;36m4 |[0;0m     lazy  var _repository  = [4;39mTorahInspectorRepository([0;0m
+[0;36m    |[0;0m   [0;36m|[0;0m                              `- [1;31merror: [1;39mfailed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)[0;0m
+[0;36m    |[0;0m [0;36m5 |[0;0m         textFetcher: { _, _ in
+[0;36m    |[0;0m [0;36m6 |[0;0m             throw TorahError.noText
+[0;36m    +----------------------------------------[0;0m[0;36m---------------------------[0;0m
+ [0;36m30 |[0;0m 
+ [0;36m31 |[0;0m     var focus: TorahInspectorFocus {
+
+/Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/source/Tests/TorahInspectorUITests/NotesPanelHostTests.swift:88:46: [1;31merror: [1;39m'any' has no effect on concrete type 'NSAccessibility'[0;0m
+ [0;36m86 |[0;0m     }
+ [0;36m87 |[0;0m 
+ [0;36m88 |[0;0m     func noteButton(_ reference: String) -> (any NSAccessibility)? {
+    [0;36m|[0;0m                                              `- [1;31merror: [1;39m'any' has no effect on concrete type 'NSAccessibility'[0;0m
+ [0;36m89 |[0;0m         descendants(view).first {
+ [0;36m90 |[0;0m             $0.accessibilityIdentifier() == "torah-inspector-note-\(reference)"
+
+/Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/source/Tests/TorahInspectorUITests/NotesPanelHostTests.swift:94:68: [1;31merror: [1;39m'any' has no effect on concrete type 'NSAccessibility'[0;0m
+ [0;36m92 |[0;0m     }
+ [0;36m93 |[0;0m 
+ [0;36m94 |[0;0m     private func descendants(_ candidate: Any, depth: Int = 0) -> [any NSAccessibility] {
+    [0;36m|[0;0m                                                                    `- [1;31merror: [1;39m'any' has no effect on concrete type 'NSAccessibility'[0;0m
+ [0;36m95 |[0;0m         guard depth < 24, let element = candidate as? any NSAccessibility else { return [] }
+ [0;36m96 |[0;0m         return [element] + (element.accessibilityChildren() ?? []).flatMap {
+Failed frontend command:
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -emit-module -experimental-skip-non-inlinable-function-bodies-without-types /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/.build/out/Intermediates.noindex/TorahInspectorKit.build/Debug/TorahInspectorUITests-p.build/DerivedSources/test_entry_point.swift /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/source/Tests/TorahInspectorUITests/NotesPanelHostTests.swift /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/source/Tests/TorahInspectorUITests/TorahDocumentLoadLifetimeTests.swift /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/source/Tests/TorahInspectorUITests/TorahInspectorAICapabilityTests.swift /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/source/Tests/TorahInspectorUITests/TorahInspectorNotePermissionsTests.swift /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/source/Tests/TorahInspectorUITests/TorahInspectorUnifiedSearchTests.swift /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/source/Tests/TorahInspectorUITests/TorahRelatedDocumentsAccessStateTests.swift -target arm64-apple-macos14.0 -module-can-import-version Testing 2084 0 -module-can-import-version XCTest 25228 0 -disable-cross-import-overlay-search -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/AppKit.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreGraphics.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreImage.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreTransferable.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/Foundation.swiftoverlay -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing/libTestingMacros.dylib\#\#TestingMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/.build/out/Intermediates.noindex/TorahInspectorKit.build/Debug/TorahInspectorUITests-p.build/Objects-normal/arm64/TorahInspectorUITests-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -I /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/.build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/.build/out/Products/Debug/PackageFrameworks -F /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/.build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -module-cache-path /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/.build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -color-diagnostics -Xcc -fcolor-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204 -enable-anonymous-context-mangled-names -file-compilation-dir /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204 -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/.build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/.build/out/Products/Debug/include -Xcc -I/Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/.build/out/Intermediates.noindex/TorahInspectorKit.build/Debug/TorahInspectorUITests-p.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/.build/out/Intermediates.noindex/TorahInspectorKit.build/Debug/TorahInspectorUITests-p.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/.build/out/Intermediates.noindex/TorahInspectorKit.build/Debug/TorahInspectorUITests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name TorahInspectorUITests -package-name source -const-gather-protocols-file /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/.build/out/Intermediates.noindex/TorahInspectorKit.build/Debug/TorahInspectorUITests-p.build/Objects-normal/arm64/TorahInspectorUITests_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.0 -target-sdk-version 27.0 -target-sdk-name macosx27.0 -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -emit-module-doc-path /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/.build/out/Intermediates.noindex/TorahInspectorKit.build/Debug/TorahInspectorUITests-p.build/Objects-normal/arm64/TorahInspectorUITests.swiftdoc -emit-module-source-info-path /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/.build/out/Intermediates.noindex/TorahInspectorKit.build/Debug/TorahInspectorUITests-p.build/Objects-normal/arm64/TorahInspectorUITests.swiftsourceinfo -serialize-diagnostics-path /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/.build/out/Intermediates.noindex/TorahInspectorKit.build/Debug/TorahInspectorUITests-p.build/Objects-normal/arm64/TorahInspectorUITests-primary-emit-module.dia -emit-dependencies-path /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/.build/out/Intermediates.noindex/TorahInspectorKit.build/Debug/TorahInspectorUITests-p.build/Objects-normal/arm64/TorahInspectorUITests-primary-emit-module.d -parse-as-library -o /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/.build/out/Intermediates.noindex/TorahInspectorKit.build/Debug/TorahInspectorUITests-p.build/Objects-normal/arm64/TorahInspectorUITests.swiftmodule -emit-abi-descriptor-path /Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/.build/out/Intermediates.noindex/TorahInspectorKit.build/Debug/TorahInspectorUITests-p.build/Objects-normal/arm64/TorahInspectorUITests.abi.json
+[213 / 230] TorahInspectorUITests-product
+error: Build failed
+error: fatalError

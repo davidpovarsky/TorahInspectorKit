@@ -1,0 +1,12 @@
+{
+  "started": "2026-12-02T09:45:01.540396+00:00",
+  "source": "c3313f751e07360097a112cc90161a3ab057b08a",
+  "tree": "2b35f6bf6421968cfd01c8f8831b4a18ff318f10",
+  "scope": "Only immutable original source staging and symlink-target verification; zero resolver/compiler/Native.",
+  "exit": 0,
+  "physical_inputs": 13,
+  "source_links": 11,
+  "ledger_sha256": "918c9cfea540993e361728eec7c265a0035ad8f69715be59e9aa1e8f3cac3dd9",
+  "free_bytes": 13301313536,
+  "completed": "2026-12-02T09:45:03.551410+00:00"
+}

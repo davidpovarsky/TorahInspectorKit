@@ -1,0 +1,332 @@
+{
+  "source_sha": "02c9fc7474bb720f95502daf85d458288dc16090",
+  "source_tree": "46642e5a37967797a89ed35e9e0ff5a6eef99720",
+  "scope": "18 NEW original PinkhaKit/SharedTorah methods, expected30 parameter invocations. Constructed original Sefaria HTTP client fixtures, same registry, pure original durable-note identity/admission helpers. No live Sefaria, UIKit/app service compilation, actual native note writer, whole App, SDK/auth, corpus/device qualification or prior cohort rerun.",
+  "expected_methods": [
+    "searchPostReusesOriginalRetryPath",
+    "metadataOnlySearchDeduplicatesAndPagesOriginalOffsets",
+    "cursorsBindExactQueryLimitAndProvider",
+    "missingOrAmbiguousLanguageNeverSelectsFallback",
+    "inconsistentServiceIdentityIsRefused",
+    "exactEditionReadRejectsFallbackWarningsAndLanguageChange",
+    "exactEditionReadRejectsInconsistentReferenceMetadata",
+    "exactEditionReadUsesOriginalFormatterAndMetadata",
+    "cancelledMetadataStopsTheOriginalSearchRequest",
+    "searchReadAndCitationPreserveTheExistingEditionBytes",
+    "sourceContextNavigationUsesTheSameOriginalEditionWithoutFallback",
+    "failedSefariaPagePreservesOtherProviderHitsAndTheNetworkGate",
+    "generationChangesDoNotHideAnEditionButOtherSourcesRemainDistinct",
+    "selectedRelationshipRequiresARealResolvedAddressAndMatchingContext",
+    "exactAndLegacyNotesUseTheirOriginalBacklinksWithoutUpgradingLegacy",
+    "malformedOrFutureExactMetadataCannotFallBackToLegacy",
+    "originalCreationRetryRefusesCoarseEditionCollisionsAndPreservesMetadata",
+    "admittedUnlinkCannotBroadenOrEraseChangedRecordsOnRetry"
+  ],
+  "expected_invocations": 30,
+  "source_ledger_sha256": "d4434dbea88403c6f0540851878bdf93d5f9e99fb9bfe92b6918cec03a362fce",
+  "phases": [
+    {
+      "phase": "new-original-pinkha-source-notes18",
+      "started": "2026-12-02T09:45:27.317870+00:00",
+      "seconds": 20.926588332999998,
+      "native_exit": 0,
+      "log": "/Users/m1/builds/pro02-torah-20261202/pinkha-source-native-r3.log",
+      "log_sha256": "d661cf62d76c16fa14291498081490796be5ea317124a3d0014bb0a31e4c481e",
+      "xml_records": [
+        {
+          "path": "/Users/m1/builds/pro02-torah-20261202/pinkha-source-native-r3-swift-testing.xml",
+          "bytes": 3199,
+          "sha256": "d23d503d3cfefaafb921f3a7ef1b88f81e5a9b9d97975dc50ac21bd3b7a7af22",
+          "cases": [
+            {
+              "name": "failedSefariaPagePreservesOtherProviderHitsAndTheNetworkGate()",
+              "class": "PinkhaSharedTorahTests.SefariaSharedSearchRegistrationTests",
+              "time": "0.006209375",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "sourceContextNavigationUsesTheSameOriginalEditionWithoutFallback()",
+              "class": "PinkhaSharedTorahTests.SefariaSharedSearchRegistrationTests",
+              "time": "0.012128125",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "searchReadAndCitationPreserveTheExistingEditionBytes()",
+              "class": "PinkhaSharedTorahTests.SefariaSharedSearchRegistrationTests",
+              "time": "0.012080375",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "admittedUnlinkCannotBroadenOrEraseChangedRecordsOnRetry()",
+              "class": "PinkhaKitTests.TorahNoteSourceIdentityTests",
+              "time": "0.002044417",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "originalCreationRetryRefusesCoarseEditionCollisionsAndPreservesMetadata()",
+              "class": "PinkhaKitTests.TorahNoteSourceIdentityTests",
+              "time": "0.003657",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "exactAndLegacyNotesUseTheirOriginalBacklinksWithoutUpgradingLegacy()",
+              "class": "PinkhaKitTests.TorahNoteSourceIdentityTests",
+              "time": "0.001994833",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "generationChangesDoNotHideAnEditionButOtherSourcesRemainDistinct()",
+              "class": "PinkhaKitTests.TorahNoteSourceIdentityTests",
+              "time": "0.004529416",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "malformedOrFutureExactMetadataCannotFallBackToLegacy(payload:)",
+              "class": "PinkhaKitTests.TorahNoteSourceIdentityTests",
+              "time": "0.002033167",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "selectedRelationshipRequiresARealResolvedAddressAndMatchingContext()",
+              "class": "PinkhaKitTests.TorahNoteSourceIdentityTests",
+              "time": "0.00460625",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "exactEditionReadRejectsFallbackWarningsAndLanguageChange(mode:)",
+              "class": "PinkhaKitTests.SefariaSearchProviderTests",
+              "time": "0.005614958",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "inconsistentServiceIdentityIsRefused(mode:)",
+              "class": "PinkhaKitTests.SefariaSearchProviderTests",
+              "time": "0.005752958",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "missingOrAmbiguousLanguageNeverSelectsFallback(mode:)",
+              "class": "PinkhaKitTests.SefariaSearchProviderTests",
+              "time": "0.005751208",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "searchPostReusesOriginalRetryPath()",
+              "class": "PinkhaKitTests.SefariaSearchProviderTests",
+              "time": "0.00526425",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "exactEditionReadRejectsInconsistentReferenceMetadata(mode:)",
+              "class": "PinkhaKitTests.SefariaSearchProviderTests",
+              "time": "0.005800167",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "cancelledMetadataStopsTheOriginalSearchRequest()",
+              "class": "PinkhaKitTests.SefariaSearchProviderTests",
+              "time": "0.005937417",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "cursorsBindExactQueryLimitAndProvider()",
+              "class": "PinkhaKitTests.SefariaSearchProviderTests",
+              "time": "0.008992958",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "metadataOnlySearchDeduplicatesAndPagesOriginalOffsets()",
+              "class": "PinkhaKitTests.SefariaSearchProviderTests",
+              "time": "0.008998208",
+              "failures": 0,
+              "skipped": 0
+            },
+            {
+              "name": "exactEditionReadUsesOriginalFormatterAndMetadata()",
+              "class": "PinkhaKitTests.SefariaSearchProviderTests",
+              "time": "0.00694325",
+              "failures": 0,
+              "skipped": 0
+            }
+          ]
+        }
+      ],
+      "passed_method_lines": [
+        "\u2714 Test failedSefariaPagePreservesOtherProviderHitsAndTheNetworkGate() passed after 0.006 seconds.",
+        "\u2714 Test searchReadAndCitationPreserveTheExistingEditionBytes() passed after 0.012 seconds.",
+        "\u2714 Test sourceContextNavigationUsesTheSameOriginalEditionWithoutFallback() passed after 0.012 seconds.",
+        "\u2714 Test run with 3 tests in 1 suite passed after 0.012 seconds.",
+        "\u2714 Test exactAndLegacyNotesUseTheirOriginalBacklinksWithoutUpgradingLegacy() passed after 0.001 seconds.",
+        "\u2714 Test malformedOrFutureExactMetadataCannotFallBackToLegacy(payload:) with 4 test cases passed after 0.002 seconds.",
+        "\u2714 Test admittedUnlinkCannotBroadenOrEraseChangedRecordsOnRetry() passed after 0.002 seconds.",
+        "\u2714 Test originalCreationRetryRefusesCoarseEditionCollisionsAndPreservesMetadata() passed after 0.003 seconds.",
+        "\u2714 Test generationChangesDoNotHideAnEditionButOtherSourcesRemainDistinct() passed after 0.004 seconds.",
+        "\u2714 Test selectedRelationshipRequiresARealResolvedAddressAndMatchingContext() passed after 0.004 seconds.",
+        "\u2714 Test searchPostReusesOriginalRetryPath() passed after 0.005 seconds.",
+        "\u2714 Test inconsistentServiceIdentityIsRefused(mode:) with 3 test cases passed after 0.005 seconds.",
+        "\u2714 Test missingOrAmbiguousLanguageNeverSelectsFallback(mode:) with 2 test cases passed after 0.005 seconds.",
+        "\u2714 Test exactEditionReadRejectsFallbackWarningsAndLanguageChange(mode:) with 4 test cases passed after 0.005 seconds.",
+        "\u2714 Test exactEditionReadRejectsInconsistentReferenceMetadata(mode:) with 4 test cases passed after 0.005 seconds.",
+        "\u2714 Test cancelledMetadataStopsTheOriginalSearchRequest() passed after 0.005 seconds.",
+        "\u2714 Test exactEditionReadUsesOriginalFormatterAndMetadata() passed after 0.006 seconds.",
+        "\u2714 Test cursorsBindExactQueryLimitAndProvider() passed after 0.008 seconds.",
+        "\u2714 Test metadataOnlySearchDeduplicatesAndPagesOriginalOffsets() passed after 0.008 seconds.",
+        "\u2714 Test run with 15 tests in 2 suites passed after 0.009 seconds."
+      ],
+      "suite_summaries": [
+        "\u2714 Test run with 3 tests in 1 suite passed after 0.012 seconds.",
+        "\u2714 Test run with 15 tests in 2 suites passed after 0.009 seconds."
+      ]
+    }
+  ],
+  "started": "2026-12-02T09:45:26.712690+00:00",
+  "prior_attempt": "R1 compiler failure3f421ed9 before tests; R2 source-equal preparation refused existing scratch mkdir before Swift. Both retained. Reuse original compatible intermediates with exist_ok.",
+  "source_input_count": 414,
+  "declared_locks": [
+    {
+      "checkout": "TorahCorpusKit",
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/Hanlin/Packages/HanlinExternalBridge/Package.resolved",
+      "bytes": 1771,
+      "sha256": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+      "copy": "/Users/m1/builds/pro02-torah-20261202/pinkha-source-native-r3-declared-TorahCorpusKit-docs_unified-ai-torah-20261202_native-bridge8_Hanlin_Packages_HanlinExternalBridge_Package.resolved"
+    },
+    {
+      "checkout": "TorahCorpusKit",
+      "path": "docs/unified-ai-torah-20261202/native-reader6/Maktabah/Package.resolved",
+      "bytes": 378,
+      "sha256": "f1bcadb744a6b5d9b813ab2bb6966d2304b0aae9613f6814ccfc75a6b0017fe0",
+      "copy": "/Users/m1/builds/pro02-torah-20261202/pinkha-source-native-r3-declared-TorahCorpusKit-docs_unified-ai-torah-20261202_native-reader6_Maktabah_Package.resolved"
+    }
+  ],
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "target_triple": "arm64-apple-macos26.0",
+  "plan": {
+    "workspace": "/Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch",
+    "workspace_lock_key": "d42531cc7c9864db5557f1ea.workspace.lock",
+    "project": "PinkhaExactSourceNotes",
+    "profile": "swiftpm-pro02",
+    "job_key": "63d76f8e8fb0de0c721f725e",
+    "package_key": "055d89c66ee87f6f7142b0a4",
+    "derived": "/Users/m1/caches/managed/derived/63d76f8e8fb0de0c721f725e",
+    "sources": "/Users/m1/caches/managed/sources/63d76f8e8fb0de0c721f725e",
+    "packages": "/Users/m1/caches/managed/packages/055d89c66ee87f6f7142b0a4"
+  },
+  "free_bytes_before": 13300953088,
+  "incremental_estimate_bytes": 1610612736,
+  "shared_os_margin_bytes": 8589934592,
+  "peer_allowance_bytes": 2147483648,
+  "peer_phases": [
+    {
+      "pid": 44114,
+      "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -xctestrun /Users/m1/builds/lorvex-rich-native-20261129/DerivedData/Build/Products/LorvexMobileUITests_iphonesimulator27.0-arm64.workspace-he-native-ui-c76522e8-ipad-he-triplet-first-events-v4.xctestrun -destination platform=iOS Simulator,id=D25DCACB-0026-4160-AC2A-E8328E71B861 -destination-timeout 90 -jobs 2 -parallel-testing-enabled NO -collect-test-diagnostics never -testLanguage he -testRegion IL -resultBundlePath /Users/m1/builds/lorvex-rich-native-20261129/native-ui-c76522e8-ipad-he-triplet-first-events-v4/ipad-he/rich-task/result.xcresult -only-testing:LorvexMobileUITests/RichContentIntegrationTests/testTaskContentPersistsOriginalControlsAndPerformsCanonicalAction test-without-building",
+      "phase": "original single Lorvex UI test-without-building",
+      "allowance_bytes": 2147483648
+    }
+  ],
+  "scratch_bytes_before": 301981696,
+  "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 69%",
+  "admission_reason": "Original package scratch previously below1.3GiB; 1.5GiB own ceiling,2GiB per known runtime-only Lorvex phase and8GiB shared OS margin. Last free trend14.47\u219214.01GB over10min. No peer stopped or storage deleted.",
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit",
+    "--scratch-path",
+    "/Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18",
+    "--cache-path",
+    "/Users/m1/Library/Caches/org.swift.swiftpm",
+    "--jobs",
+    "1",
+    "--triple",
+    "arm64-apple-macos26.0",
+    "-Xswiftc",
+    "-strict-concurrency=complete",
+    "--filter",
+    "SefariaSearchProviderTests|SefariaSharedSearchRegistrationTests|TorahNoteSourceIdentityTests",
+    "--xunit-output",
+    "/Users/m1/builds/pro02-torah-20261202/pinkha-source-native-r3.xml"
+  ],
+  "environment": {
+    "TORAH_INSPECTOR_KIT_ROOT": "/Users/m1/builds/pro02-torah-20261202/TorahCorpusKit",
+    "OTZARIA_SHARED_CORPUS_ROOT": "/Users/m1/builds/pro02-torah-20261202/Maktabah"
+  },
+  "own_pid": 44946,
+  "own_pgid": 44946,
+  "scratch_bytes_after": 348639232,
+  "test_binaries": [
+    {
+      "path": "/Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/Products/Debug/PinkhaKitTests.xctest/Contents/MacOS/PinkhaKitTests",
+      "bytes": 14276000,
+      "sha256": "d122df2bcb9459d207dfea91b371f0d4cf407f9634279fc381446f90b073fb32"
+    },
+    {
+      "path": "/Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/Products/Debug/PinkhaSharedTorahTests.xctest/Contents/MacOS/PinkhaSharedTorahTests",
+      "bytes": 9619552,
+      "sha256": "2fb3845b40877e0e54d8443818194e88b33eac383f898752c1a59a6233ca61ab"
+    }
+  ],
+  "changed_inputs_before_lock_restore": [],
+  "actual_solver_locks": [
+    {
+      "path": "/Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Package.resolved",
+      "bytes": 378,
+      "sha256": "32afeb63c45a786441ce2be464ca9203cf8880e768c81f5aeaeb13f8f588b0db",
+      "copy": "/Users/m1/builds/pro02-torah-20261202/pinkha-source-native-r3-actual-Modules_PinkhaKit_Package.resolved",
+      "pins": {
+        "originHash": "08123edc096d22771e03f71b7e142a4d70c04569085c850a7d41b9dcce468774",
+        "pins": [
+          {
+            "identity": "zstd",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/facebook/zstd.git",
+            "state": {
+              "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+              "version": "1.5.7"
+            }
+          }
+        ],
+        "version": 3
+      }
+    }
+  ],
+  "declared_lock_restorations": [],
+  "source_inputs_unchanged_after_original_lock_restore": true,
+  "checkouts_after": {
+    "AnytypeSefariaSearch": {
+      "head": "02c9fc7474bb720f95502daf85d458288dc16090",
+      "tree": "46642e5a37967797a89ed35e9e0ff5a6eef99720",
+      "tracked_diff": ""
+    },
+    "TorahCorpusKit": {
+      "head": "2421b58f0aec4a82a12cd3deacfa6827060ee66e",
+      "tree": "832b82ef9c8577e3ac79799574bb94619aad100b",
+      "tracked_diff": ""
+    },
+    "Maktabah": {
+      "head": "ea148d6551f5068b51070f07a0281affd05fdb92",
+      "tree": "c38efeea4a02fe4e4777d3f5e9b6e869b872a0ec",
+      "tracked_diff": ""
+    }
+  },
+  "completed": "2026-12-02T09:45:48.492950+00:00",
+  "runner_exit": 0,
+  "coverage_qualification": "PENDING independent actual raw/XML method+parameter verification; native exit alone is not PASS",
+  "free_bytes_after": 13251428352,
+  "own_marker_removed": true
+}

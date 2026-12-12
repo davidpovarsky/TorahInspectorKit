@@ -1,0 +1,8 @@
+{
+  "reviewer": "/root/engine_documents",
+  "result": "CLEAR",
+  "scope": "Read-only literal native receipt/log and source verification; no rerun",
+  "receipt_sha256": "c8cf4c4433465e4fb6bfa79388250c98fefa323bdf7498fffbeb5f79b7b542fc",
+  "raw_log_sha256": "e34ab49e66db481f777f9efceae40f1cd4c2dce84f380f9e651dc014da1557e9",
+  "finding": "Personally read child0/validator0/required terminal summary for exactly3methods4cases. All55compiler inputs match548-entry manifest. Bound canonical target4100 versus prior131, ordinary4100, unbound normalization4100/source_boundfalse, actual save/reopenrow72/offset3761/read2. No whole-App/iPad/producer acceptance inferred."
+}

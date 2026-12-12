@@ -1,0 +1,39 @@
+Building for debugging...
+[Computing dependencies]
+[Using on-disk description]
+[1 / 134]
+[1 / 33] HanlinExternalBridgeTests-product
+[3 / 21] HanlinExternalBridgeUITests-product
+[4 / 29] HanlinExternalBridgeTests-product
+[10 / 27] HanlinExternalBridgeTests-product
+[12 / 27] HanlinExternalBridgeTests-product
+[15 / 27] HanlinExternalBridgeTests-product
+[16 / 27] HanlinExternalBridgeTests-product
+[17 / 27] HanlinExternalBridgeTests-product
+[18 / 27] HanlinExternalBridgeTests-product
+[18 / 27] HanlinExternalBridge-product
+[20 / 27]
+[22 / 27] HanlinExternalBridgeUITests-product
+Build complete! (6,48 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite HanlinBridgeHostSceneTests started.
+◇ Test absentInstallationHasNoConnectionOrGrantActions() started.
+◇ Test inactivePermissionEnableCannotCallNativeAuthority() started.
+◇ Test failedLateFactoryDrainBlocksEveryRetirementAwait() started.
+◇ Test oneInstallationCannotBeClaimedByAnotherWindow() started.
+◇ Test observationAndVisibilityNeverInvokeSetupOrOAuth() started.
+◇ Test retirementDrainsLateFactoryAndCannotActivateItsSession() started.
+◇ Test reentrantNativeValidatorCannotPublishInstallation() started.
+◇ Test hostNoticesHaveEnglishAndHebrewText() started.
+✔ Test absentInstallationHasNoConnectionOrGrantActions() passed after 0.010 seconds.
+✔ Test hostNoticesHaveEnglishAndHebrewText() passed after 0.009 seconds.
+✔ Test reentrantNativeValidatorCannotPublishInstallation() passed after 0.010 seconds.
+✔ Test observationAndVisibilityNeverInvokeSetupOrOAuth() passed after 0.010 seconds.
+✔ Test retirementDrainsLateFactoryAndCannotActivateItsSession() passed after 0.010 seconds.
+✔ Test oneInstallationCannotBeClaimedByAnotherWindow() passed after 0.010 seconds.
+✔ Test inactivePermissionEnableCannotCallNativeAuthority() passed after 0.010 seconds.
+✔ Test failedLateFactoryDrainBlocksEveryRetirementAwait() passed after 0.010 seconds.
+✔ Suite HanlinBridgeHostSceneTests passed after 0.010 seconds.
+✔ Test run with 8 tests in 1 suite passed after 0.011 seconds.

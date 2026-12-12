@@ -1,0 +1,21 @@
+{
+  "base_prefix_chars": 23489,
+  "correction": "Require exact existing prefix via startswith and exactly one blank separator; product/test bytes unchanged; no native rerun.",
+  "current_prefix_chars": 23490,
+  "event": "Initial publication qualification stopped before staging at an overly strict separator comparison.",
+  "literal_patch_serialization": {
+    "patches": [
+      {
+        "name": "measured-candidate-r9-delta.patch",
+        "sha256": "99d9b0c5fedbcba2c01fd850c9f1e8cce42b389d8fc391ae7c94e045dd6c8bf8"
+      },
+      {
+        "name": "production-diff.patch",
+        "sha256": "122338e4c63343d50cc4324a9bd46c28fd77ab975f2e7857b560fbd349dff497"
+      }
+    ],
+    "reason": "Literal unified diff context lines include a single space and trigger diff --check as newly added artifact lines.",
+    "resolution": "Encode the exact raw patch bytes in JSON with their SHA-256; no production/test/native artifact bytes change. Original raw patches remain in the owned execution evidence directory."
+  },
+  "observed_difference": "One blank line is inserted AFTER the complete byte-identical accepted-test prefix, before the new fixture enum."
+}

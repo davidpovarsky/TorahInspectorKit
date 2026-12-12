@@ -1,0 +1,167 @@
+Building for debugging...
+[Pre-planning 1 / 211]
+[Planning deferred tasks]
+[12 / 108]
+[57 / 109] TorahInspectorKit_TorahInspectorUI
+[58 / 159]
+[61 / 159]
+[65 / 159]
+[67 / 159]
+[69 / 159]
+[72 / 159]
+[74 / 159]
+[77 / 159]
+[79 / 159]
+[82 / 159]
+[83 / 159]
+[85 / 159]
+[87 / 159]
+[88 / 159]
+[90 / 159]
+[91 / 159]
+[93 / 159] TorahInspectorKit_TorahInspectorUI
+[94 / 159]
+[97 / 159]
+[100 / 159] TorahInspectorCore
+[102 / 159] TorahInspectorCore
+[109 / 159] TorahInspectorCore
+[110 / 159] TorahInspectorUI
+[111 / 159] TorahInspectorUI
+[113 / 159] TorahInspectorCore
+[114 / 159] TorahInspectorCore
+[115 / 159]
+[121 / 160]
+[123 / 199]
+[125 / 199]
+[126 / 199]
+[129 / 199]
+[130 / 199]
+[133 / 199]
+[134 / 199]
+[136 / 199]
+[137 / 199]
+[138 / 199]
+[140 / 199]
+[142 / 199]
+[143 / 199]
+[144 / 199]
+[147 / 199]
+[149 / 199]
+[151 / 199] TorahInspectorUI
+[153 / 199] TorahInspectorUI
+[159 / 199] TorahInspectorUI
+[160 / 199] TorahInspectorUI
+[161 / 199] TorahInspectorUITests-product
+[163 / 199] TorahInspectorUI
+[164 / 199] TorahInspectorUI
+[166 / 199] TorahInspectorUI
+[166 / 199]
+[174 / 200] TorahInspectorUI
+[175 / 216]
+[177 / 216]
+[179 / 216]
+[180 / 216]
+[181 / 216] TorahInspectorCoreTests-product
+[182 / 216] TorahInspectorCoreTests-product
+[184 / 216] TorahInspectorCoreTests-product
+[190 / 216] TorahInspectorCoreTests-product
+[192 / 216] TorahInspectorCoreTests-product
+[193 / 216] TorahInspectorCoreTests-product
+[194 / 216] TorahInspectorCoreTests-product
+[195 / 216] TorahInspectorCoreTests-product
+[195 / 216]
+[197 / 216] TorahInspectorCore-product
+[202 / 217] TorahInspectorUITests-product
+[205 / 226]
+[207 / 226] TorahInspectorUITests-product
+/Users/m1/builds/pro02-torah-20261202/TorahCorpusKit/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:94:21: [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m92 |[0;0m             #expect(true)
+ [0;36m93 |[0;0m         case .relationships, .segmentRelationships:
+ [0;36m94 |[0;0m             #expect([4;39mfalse[0;0m)
+    [0;36m|[0;0m                     `- [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m95 |[0;0m         }
+ [0;36m96 |[0;0m         switch modeRelationships {
+ [0;36m97 |[0;0m         case .relationships:
+ [0;36m98 |[0;0m             #expect([4;39mtrue[0;0m)
+    [0;36m|[0;0m                     `- [1;39mnote: [1;39m'#expect(_:_:)' will always pass here; use 'Bool(true)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m99 |[0;0m         case .sourceReader, .segmentRelationships:
+[0;36m100 |[0;0m             #expect(false)
+
+/Users/m1/builds/pro02-torah-20261202/TorahCorpusKit/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:100:21: [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m98 |[0;0m             #expect(true)
+ [0;36m99 |[0;0m         case .sourceReader, .segmentRelationships:
+[0;36m100 |[0;0m             #expect([4;39mfalse[0;0m)
+    [0;36m|[0;0m                     `- [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+[0;36m101 |[0;0m         }
+[0;36m102 |[0;0m     }
+
+/Users/m1/builds/pro02-torah-20261202/TorahCorpusKit/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:90:16: [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m88 |[0;0m         let modeDefault = TorahInspectorEntryMode.sourceReader
+ [0;36m89 |[0;0m         let modeRelationships = TorahInspectorEntryMode.relationships
+ [0;36m90 |[0;0m         switch modeDefault {
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m91 |[0;0m         case .sourceReader:
+ [0;36m92 |[0;0m             #expect(true)
+ [0;36m93 |[0;0m         case .relationships, .segmentRelationships:
+ [0;36m94 |[0;0m             [4;39m#expect(false)[0;0m
+    [0;36m|[0;0m             `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkValue(false,expression: .__fromSyntaxNode("false"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                      `- [1;39mnote: [1;39mwill never be executed[0;0m
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+ [0;36m95 |[0;0m         }
+ [0;36m96 |[0;0m         switch modeRelationships {
+
+/Users/m1/builds/pro02-torah-20261202/TorahCorpusKit/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:96:16: [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m94 |[0;0m             #expect(false)
+ [0;36m95 |[0;0m         }
+ [0;36m96 |[0;0m         switch modeRelationships {
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m97 |[0;0m         case .relationships:
+ [0;36m98 |[0;0m             #expect(true)
+ [0;36m99 |[0;0m         case .sourceReader, .segmentRelationships:
+[0;36m100 |[0;0m             [4;39m#expect(false)[0;0m
+    [0;36m|[0;0m             `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkValue(false,expression: .__fromSyntaxNode("false"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                      `- [1;39mnote: [1;39mwill never be executed[0;0m
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+[0;36m101 |[0;0m         }
+[0;36m102 |[0;0m     }
+[209 / 226] TorahInspectorUITests-product
+[214 / 226] TorahInspectorUITests-product
+[216 / 226] TorahInspectorUITests-product
+[217 / 226] TorahInspectorUITests-product
+[217 / 226] AllIncludingTests
+[219 / 226] AllIncludingTests
+Build complete! (46,80 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original Inspector unified search presentation" started.
+◇ Test continuedPageUsesOnlyOriginalNonexhaustedCursor() started.
+◇ Test originalValidatorWithdrawalBlocksPublicationAndLibraryAction() started.
+◇ Test allAndCorpusScopesUseRegistryAndPreserveOfflinePartialFailure() started.
+◇ Test cancelledHeldSearchCannotReplaceCurrentResultsOrOpenAfterRetirement() started.
+◇ Test statusAndReaderRestorationRequireRealGenerationWitnesses() started.
+✔ Test statusAndReaderRestorationRequireRealGenerationWitnesses() passed after 0.007 seconds.
+✔ Test originalValidatorWithdrawalBlocksPublicationAndLibraryAction() passed after 0.371 seconds.
+✔ Test continuedPageUsesOnlyOriginalNonexhaustedCursor() passed after 0.371 seconds.
+✔ Test allAndCorpusScopesUseRegistryAndPreserveOfflinePartialFailure() passed after 0.372 seconds.
+✔ Test cancelledHeldSearchCannotReplaceCurrentResultsOrOpenAfterRetirement() passed after 0.649 seconds.
+✔ Suite "Original Inspector unified search presentation" passed after 0.649 seconds.
+✔ Test run with 5 tests in 1 suite passed after 0.649 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Inspector exact source reads and transfers" started.
+◇ Test adjacentOriginalReferenceKeepsResolvedEditionAndGeneration() started.
+◇ Test missingNotesCapabilityIsNotAnEmptyOriginalNotesResult() started.
+◇ Test searchSelectionAndActualTransferKeepEditionBytesAndLegacyDecode() started.
+◇ Test strictRepositoryRefusesUnversionedCacheAndMissingBridge() started.
+✔ Test searchSelectionAndActualTransferKeepEditionBytesAndLegacyDecode() passed after 0.001 seconds.
+✔ Test missingNotesCapabilityIsNotAnEmptyOriginalNotesResult() passed after 0.002 seconds.
+✔ Test adjacentOriginalReferenceKeepsResolvedEditionAndGeneration() passed after 0.002 seconds.
+✔ Test strictRepositoryRefusesUnversionedCacheAndMissingBridge() passed after 0.002 seconds.
+✔ Suite "Inspector exact source reads and transfers" passed after 0.002 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.002 seconds.

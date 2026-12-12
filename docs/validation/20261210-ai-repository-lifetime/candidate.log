@@ -1,0 +1,19 @@
+Building for debugging...
+[Using on-disk description]
+[1 / 5]
+[2 / 6] TorahInspectorUI
+[3 / 7] TorahInspectorUI
+[7 / 12] TorahInspectorUI
+[11 / 14] TorahInspectorUITests-product
+[12 / 13] TorahInspectorUITests-product
+Build complete! (3,20 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original mounted Inspector AI repository ownership" started.
+◇ Test replacementRetiresPreviousRepositoryWithoutChangingSourceOrHostID() started.
+✔ Test replacementRetiresPreviousRepositoryWithoutChangingSourceOrHostID() passed after 1.274 seconds.
+◇ Test ordinaryRedrawPreservesTheCurrentRepositoryContext() started.
+✔ Test ordinaryRedrawPreservesTheCurrentRepositoryContext() passed after 0.400 seconds.
+✔ Suite "Original mounted Inspector AI repository ownership" passed after 1.674 seconds.
+✔ Test run with 2 tests in 1 suite passed after 1.674 seconds.

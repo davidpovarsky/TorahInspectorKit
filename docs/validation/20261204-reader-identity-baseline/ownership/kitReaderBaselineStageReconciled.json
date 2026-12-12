@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_baaf67cfca5141cbb3018068f10d0b60/script.py"
+  ],
+  "output": "{\"at\": 1796364922.3226051, \"native_processes\": [\"30142 (swift-frontend) (swift-frontend)\"], \"new_root_exists\": false}",
+  "duration": 0.27,
+  "returncode": 0
+}

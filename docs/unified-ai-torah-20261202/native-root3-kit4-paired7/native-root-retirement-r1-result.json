@@ -1,0 +1,45 @@
+{
+  "source_sha": "541e120f0371385bc4e4f2eaa93915d22740b980",
+  "source_tree": "b88e2fdee9b89cbc44effe4432b23c1ccc039393",
+  "scope": "Three NEW methods of the actual original ChavrusaUIRoutingHost lifecycle primitive with retained completion carriers; original full package/UIRouting/Actions compilation. No UIKit application, Hanlin SDK/model, signed-device, real corpus or original closed cohort execution.",
+  "expected_cases": [
+    "testHeldOriginalDrainBlocksReplacementButNotAnotherWindow",
+    "testFailedOriginalDrainStaysBlockingAcrossRepeatedRootReplacement",
+    "testStaleCompletionAndDisappearanceCannotPublishOrRetireSuccessor"
+  ],
+  "phases": [],
+  "started": "2026-12-02T07:40:36.188351+00:00",
+  "source_input_count": 231,
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "target_triple": "arm64-apple-macos26.0",
+  "plan": {
+    "workspace": "/Users/m1/builds/pro02-torah-20261202/MaktabahRoot",
+    "workspace_lock_key": "3260731650f47a0e86c1b51f.workspace.lock",
+    "project": "ChavrusaUIRoutingHost",
+    "profile": "swiftpm-pro02",
+    "job_key": "a0cfcd3379449fa6d3eac237",
+    "package_key": "c00d69444016f8b08cc7c2dd",
+    "derived": "/Users/m1/caches/managed/derived/a0cfcd3379449fa6d3eac237",
+    "sources": "/Users/m1/caches/managed/sources/a0cfcd3379449fa6d3eac237",
+    "packages": "/Users/m1/caches/managed/packages/c00d69444016f8b08cc7c2dd"
+  },
+  "free_bytes": 15756922880,
+  "incremental_estimate_bytes": 1073741824,
+  "shared_margin_bytes": 10737418240,
+  "current_peer_allowance_bytes": 8589934592,
+  "scratch_bytes_before": 0,
+  "other_native_processes": [
+    " 9558  7232       00:40 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+  ],
+  "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 7166 \nPages purgeable: 4696 \nPages purged: 107241333 \n\nSwap I/O:\nSwapins: 23852792 \nSwapouts: 27661807 \n\nPage Q counts:\nPages active: 355759 \nPages inactive: 352145 \nPages speculative: 3401 \nPages throttled: 0 \nPages wired down: 223393 \n\nCompressor Stats:\nPages used by compressor: 73184 \nPages decompressed: 1727138705 \nPages compressed: 2579558543 \n\nFile I/O:\nPageins: 1755394251 \nPageouts: 7877411 \n\nSystem-wide memory free percentage: 70%\n",
+  "runner_error": "AssertionError('Current phase capacity does not fit; inspect peer phase before any retry')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_91de0a4785b14480ad3cf7ff3ae53498/native-root-retirement-r1.py\", line 42, in <module>\n    assert free>=need+margin+peer_allowance,\"Current phase capacity does not fit; inspect peer phase before any retry\"\nAssertionError: Current phase capacity does not fit; inspect peer phase before any retry\n",
+  "source_inputs_unchanged": true,
+  "changed_inputs": [],
+  "head_unchanged": true,
+  "tracked_status": "",
+  "completed": "2026-12-02T07:40:36.958652+00:00",
+  "exit": 1,
+  "free_bytes_after": 15756922880,
+  "own_marker_removed": true
+}

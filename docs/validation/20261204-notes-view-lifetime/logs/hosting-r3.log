@@ -1,0 +1,20 @@
+Exact original full Package.swift graph; native NotesPanelHostTests only.
+Building for debugging...
+[2 / 4] TorahInspectorUITests-product
+[4 / 6] TorahInspectorUITests-product
+[9 / 10] TorahInspectorUITests-product
+Build complete! (1,78 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original native Notes panel refresh ownership" started.
+◇ Test currentNativeNoteActionRefreshesTheOriginalPanel() started.
+NOTES_HOST_TIMEOUT original native note button Genesis 1:1 reads ["Genesis 1:1": 1] visible true frame (0.0, 0.0, 680.0, 760.0)
+NOTES_HOST_CHILDREN []
+NOTES_HOST_ELEMENTS [["Optional(__C.NSAccessibilityRole(_rawValue: AXGroup))", "nil"]]
+✘ Test currentNativeNoteActionRefreshesTheOriginalPanel() recorded an issue at NotesPanelHostTests.swift:138:6: Caught error: .timedOut("original native note button Genesis 1:1")
+✘ Test currentNativeNoteActionRefreshesTheOriginalPanel() failed after 6.250 seconds with 1 issue.
+✘ Suite "Original native Notes panel refresh ownership" failed after 6.250 seconds with 1 issue.
+✘ Test run with 1 test in 1 suite failed after 6.250 seconds with 1 issue.
+Note: Some test targets reported failures:
+  - TorahInspectorUITests (Swift Testing)

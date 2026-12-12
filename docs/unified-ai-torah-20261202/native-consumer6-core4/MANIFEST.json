@@ -1,0 +1,319 @@
+{
+  "sealed_at": "2026-12-02T06:19:39.181232+00:00",
+  "actual_new_methods": 10,
+  "prior_new_methods": 79,
+  "cumulative_new_methods": 89,
+  "source_inputs_unchanged": {
+    "consumer6": 469,
+    "core4": 63
+  },
+  "cohorts": [
+    {
+      "name": "original shared provider3",
+      "job": "job_29985e065776",
+      "source": "d47d78591fe60d189393795c2fd68a3f281c73f8",
+      "phase": {
+        "phase": "shared-provider3",
+        "command": [
+          "swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaKit",
+          "--scratch-path",
+          "/Users/m1/builds/pro02-torah-20261202/.build-notebook",
+          "--cache-path",
+          "/Users/m1/Library/Caches/org.swift.swiftpm",
+          "--jobs",
+          "1",
+          "--filter",
+          "SharedSourceCompositionTests"
+        ],
+        "started": "2026-12-02T06:00:54.353962+00:00",
+        "seconds": 25.43000275,
+        "exit": 0,
+        "log": "/Users/m1/builds/pro02-torah-20261202/pinkha-shared-native-r2-shared-provider3.log",
+        "log_sha256": "cde7ab7f3763e6e0fcacb00f8fec72b6ec101c23477c3ddeda981878f4ee32c2",
+        "actual_passed": [
+          "unavailableLocalRuntimeAdvertisesNoLocalCapabilitiesAndPerformsNoNetworkIO",
+          "unchangedWordsFromAnotherEditionCannotSatisfyOldTransfer",
+          "sourceTransferUsesOriginalProviderWithExactEditionSelector"
+        ],
+        "expected_methods": [
+          "unavailableLocalRuntimeAdvertisesNoLocalCapabilitiesAndPerformsNoNetworkIO",
+          "sourceTransferUsesOriginalProviderWithExactEditionSelector",
+          "unchangedWordsFromAnotherEditionCannotSatisfyOldTransfer"
+        ],
+        "resolved_sha256": "32afeb63c45a786441ce2be464ca9203cf8880e768c81f5aeaeb13f8f588b0db",
+        "pins": [
+          {
+            "identity": "zstd",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/facebook/zstd.git",
+            "state": {
+              "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+              "version": "1.5.7"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "original picker3",
+      "job": "job_3f2385461b05",
+      "source": "aaade3aa0c28d722c91f4bd89739448de610c204",
+      "phase": {
+        "phase": "provider-picker3",
+        "command": [
+          "swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/pro02-torah-20261202/Anytype/Modules/PinkhaTorahPresentation",
+          "--scratch-path",
+          "/Users/m1/builds/pro02-torah-20261202/.build-notebook",
+          "--cache-path",
+          "/Users/m1/Library/Caches/org.swift.swiftpm",
+          "--jobs",
+          "1",
+          "--filter",
+          "SharedProviderSelectionTests"
+        ],
+        "started": "2026-12-02T06:12:29.464606+00:00",
+        "seconds": 5.927742666,
+        "exit": 0,
+        "log": "/Users/m1/builds/pro02-torah-20261202/pinkha-shared-native-r3-provider-picker3.log",
+        "log_sha256": "5111c454e67ea2ab37e9b90a48612f814e3435eed3cf188d243ec2e9d12b2c01",
+        "actual_passed": [
+          "oldProviderResultCannotResolveOrApplyAfterProviderSwitch",
+          "explicitLocalProviderPreservesItsOpaqueAddressAndPayload",
+          "providerSwitchRetiresAnAlreadySuspendedSearch"
+        ],
+        "expected_methods": [
+          "explicitLocalProviderPreservesItsOpaqueAddressAndPayload",
+          "providerSwitchRetiresAnAlreadySuspendedSearch",
+          "oldProviderResultCannotResolveOrApplyAfterProviderSwitch"
+        ],
+        "resolved_sha256": "cb1ad182000e2afc5d1b2c5a54f6ae8450a6a71812516530af9d640b1c3c31ca",
+        "pins": [
+          {
+            "identity": "zstd",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/facebook/zstd.git",
+            "state": {
+              "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+              "version": "1.5.7"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "original Core4",
+      "job": "job_189366894b3f",
+      "source": "bbe843cb024a63a52e17bc23b2107bd9c373bcf3",
+      "core_tree": "65c2ba136a1d3ee9f436b028231762f7601287ec",
+      "phase": {
+        "phase": "new-original-core4",
+        "command": [
+          "swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/pro02-torah-20261202/MaktabahActions/Source/Otzaria/Actions",
+          "--scratch-path",
+          "/Users/m1/builds/pro02-torah-20261202/.build-maktabah-actions",
+          "--cache-path",
+          "/Users/m1/Library/Caches/org.swift.swiftpm",
+          "--jobs",
+          "1",
+          "-Xswiftc",
+          "-strict-concurrency=complete",
+          "--filter",
+          "ReadSectionActionTests/testNative"
+        ],
+        "started": "2026-12-02T06:08:49.131769+00:00",
+        "seconds": 30.360382375,
+        "exit": 0,
+        "log": "/Users/m1/builds/pro02-torah-20261202/original-core-native-r1-tests.log",
+        "log_sha256": "258dd7269f1a801536909f0e653fdc751cd140df865d6fb2d522912028425c3b",
+        "actual_passed": [
+          "testNativeContributionCannotLeakToNestedRequestOrOrdinaryReplay",
+          "testNativeContributionRejectsForeignReferencesAndOversizePayload",
+          "testNativeContributionUsesOriginalWorkPolicyAndActionBudget",
+          "testNativeWorkerHandoffWaitsAfterCancellationReturned"
+        ]
+      }
+    }
+  ],
+  "limits": "Only focused actual test methods; synthetic transports/source/lifetime controls. No live service, real installed DB/index pair, full native app/editor/OAuth/device acceptance. R1 compile failure and R2 picker compile failure ran zero affected tests. Provider3 passed once in R2 and was not rerun in R3.",
+  "files": [
+    {
+      "path": "original-core-native-r1-input.json",
+      "bytes": 10088,
+      "sha256": "3a41d86b235d65edd8fe3e8a29f4673510a824eada2c5c1403351a7065b9360d"
+    },
+    {
+      "path": "original-core-native-r1-launch.json",
+      "bytes": 2685,
+      "sha256": "41a96937998c24113b603575f472a20c750de23b8cb90df758cfcba0dd83815a"
+    },
+    {
+      "path": "original-core-native-r1-result.json",
+      "bytes": 4064,
+      "sha256": "5c8674429cc38cb1580ba8744ff9335e56c18919ff151433a8d9a87068b96f97"
+    },
+    {
+      "path": "original-core-native-r1-tests.log",
+      "bytes": 3289,
+      "sha256": "258dd7269f1a801536909f0e653fdc751cd140df865d6fb2d522912028425c3b"
+    },
+    {
+      "path": "pinkha-native-source-r1.json",
+      "bytes": 206,
+      "sha256": "79ffb6af79f80e47b8e5c532848f19df13b8d195070f9c91644f9aed2631931f"
+    },
+    {
+      "path": "pinkha-native-source-r2.json",
+      "bytes": 252,
+      "sha256": "7c601653265b0218fe4a042ff14ac5c71ec7934132d2dae12c48ce2561474c14"
+    },
+    {
+      "path": "pinkha-native-source-r3.json",
+      "bytes": 164,
+      "sha256": "d0637989783b76227b88412d795726a117ecd121563eebc6c026ccfed61771ea"
+    },
+    {
+      "path": "pinkha-shared-native-r1-declared-presentation-Package.resolved",
+      "bytes": 379,
+      "sha256": "fb7e2381a6b7dedf2e41b532c6da402583fe03412bbbfaa62e9f3b4d5e217c7b"
+    },
+    {
+      "path": "pinkha-shared-native-r1-final-local-Package.resolved",
+      "bytes": 379,
+      "sha256": "fb7e2381a6b7dedf2e41b532c6da402583fe03412bbbfaa62e9f3b4d5e217c7b"
+    },
+    {
+      "path": "pinkha-shared-native-r1-input.json",
+      "bytes": 69560,
+      "sha256": "dadd82d4896d20a71b6feb5b5a4c8b846e20dddffcf639c7273e90d6c680e387"
+    },
+    {
+      "path": "pinkha-shared-native-r1-launch.json",
+      "bytes": 3278,
+      "sha256": "2fd1b4dc5fed9fc1975d7c90c0c85b716482025d6852c2826204560566f513de"
+    },
+    {
+      "path": "pinkha-shared-native-r1-result.json",
+      "bytes": 4992,
+      "sha256": "310e9520a3df1b9a515d1d59420488895f96fec2de1c8996d667ef0f9da47d42"
+    },
+    {
+      "path": "pinkha-shared-native-r1-shared-provider3-Package.resolved",
+      "bytes": 378,
+      "sha256": "32afeb63c45a786441ce2be464ca9203cf8880e768c81f5aeaeb13f8f588b0db"
+    },
+    {
+      "path": "pinkha-shared-native-r1-shared-provider3.log",
+      "bytes": 16518,
+      "sha256": "edec1edbb9b98e17e88b4cd8cf748c0f9139a121b80acf276de60693073d2e74"
+    },
+    {
+      "path": "pinkha-shared-native-r2-declared-presentation-Package.resolved",
+      "bytes": 379,
+      "sha256": "fb7e2381a6b7dedf2e41b532c6da402583fe03412bbbfaa62e9f3b4d5e217c7b"
+    },
+    {
+      "path": "pinkha-shared-native-r2-final-local-Package.resolved",
+      "bytes": 378,
+      "sha256": "cb1ad182000e2afc5d1b2c5a54f6ae8450a6a71812516530af9d640b1c3c31ca"
+    },
+    {
+      "path": "pinkha-shared-native-r2-input.json",
+      "bytes": 69560,
+      "sha256": "871ea643f44f64903f84929e6cf429c22cee0a1e87739a445211eb30dbdfac5f"
+    },
+    {
+      "path": "pinkha-shared-native-r2-launch.json",
+      "bytes": 5344,
+      "sha256": "a42585b2b14ebe0dd98abcd99821374023c7797153d77e2902ad8e1c84dc60ed"
+    },
+    {
+      "path": "pinkha-shared-native-r2-provider-picker3-Package.resolved",
+      "bytes": 378,
+      "sha256": "cb1ad182000e2afc5d1b2c5a54f6ae8450a6a71812516530af9d640b1c3c31ca"
+    },
+    {
+      "path": "pinkha-shared-native-r2-provider-picker3.log",
+      "bytes": 12429,
+      "sha256": "49fd5cdb78f5ea88eff84b1c7381bb343abb9cdc8077f90b3c724ba0843fdcb9"
+    },
+    {
+      "path": "pinkha-shared-native-r2-result.json",
+      "bytes": 7046,
+      "sha256": "813f2a048e5915f2c47393b08cffccc5c4d6895b69c5a833a3e4ebc1ef100aec"
+    },
+    {
+      "path": "pinkha-shared-native-r2-shared-provider3-Package.resolved",
+      "bytes": 378,
+      "sha256": "32afeb63c45a786441ce2be464ca9203cf8880e768c81f5aeaeb13f8f588b0db"
+    },
+    {
+      "path": "pinkha-shared-native-r2-shared-provider3.log",
+      "bytes": 5927,
+      "sha256": "cde7ab7f3763e6e0fcacb00f8fec72b6ec101c23477c3ddeda981878f4ee32c2"
+    },
+    {
+      "path": "pinkha-shared-native-r3-declared-presentation-Package.resolved",
+      "bytes": 379,
+      "sha256": "fb7e2381a6b7dedf2e41b532c6da402583fe03412bbbfaa62e9f3b4d5e217c7b"
+    },
+    {
+      "path": "pinkha-shared-native-r3-final-local-Package.resolved",
+      "bytes": 378,
+      "sha256": "cb1ad182000e2afc5d1b2c5a54f6ae8450a6a71812516530af9d640b1c3c31ca"
+    },
+    {
+      "path": "pinkha-shared-native-r3-input.json",
+      "bytes": 69560,
+      "sha256": "eae10d8a8a574c8666f5612b7e135247f0797be2b5ce9bd9dc3692010834985b"
+    },
+    {
+      "path": "pinkha-shared-native-r3-launch.json",
+      "bytes": 3861,
+      "sha256": "5e4efc7fc1d77d3a50d0d4a015cc1dcc2a43b19c1a54c5cb2183477ff9586107"
+    },
+    {
+      "path": "pinkha-shared-native-r3-provider-picker3-Package.resolved",
+      "bytes": 378,
+      "sha256": "cb1ad182000e2afc5d1b2c5a54f6ae8450a6a71812516530af9d640b1c3c31ca"
+    },
+    {
+      "path": "pinkha-shared-native-r3-provider-picker3.log",
+      "bytes": 1374,
+      "sha256": "5111c454e67ea2ab37e9b90a48612f814e3435eed3cf188d243ec2e9d12b2c01"
+    },
+    {
+      "path": "pinkha-shared-native-r3-result.json",
+      "bytes": 5757,
+      "sha256": "fd61f7834031fa292e47e68190d71f8757c25ada3c8ea35cef0fa0a688f1dcb2"
+    },
+    {
+      "path": "run-original-core-native-r1.py",
+      "bytes": 6158,
+      "sha256": "773e3fb2e96d7c524e407167d301ab5fa25f59608184540aa4f984948e4ffae0"
+    },
+    {
+      "path": "run-pinkha-shared-native-r1.py",
+      "bytes": 8888,
+      "sha256": "b0d0d1b0fe98bd1a85cd026dcad36bb4d742064c750cbd62bc41b4bc02e5af28"
+    },
+    {
+      "path": "run-pinkha-shared-native-r2.py",
+      "bytes": 9237,
+      "sha256": "fdb1f69b48ba57fcedf4502d2db559b70d1d5800015b83bb4643a4c0e3808e1b"
+    },
+    {
+      "path": "run-pinkha-shared-native-r3.py",
+      "bytes": 9341,
+      "sha256": "8a1858047d0a56e99ea34a92c44bbeb4ef4aada2dcd88f1317b68427cddd9eb0"
+    }
+  ]
+}

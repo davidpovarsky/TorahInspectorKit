@@ -1,0 +1,92 @@
+{
+  "source_sha": "64965b65c9be72a03973ff7472d585abeb09b4b4",
+  "source_tree": "66b7e59caa37bb2e6fb674d240dd0b17d0741ab0",
+  "package_trees": {
+    "Packages/HanlinAgentSDK": "edc841df0824a315596532302c3b7f62e632d8b6",
+    "Packages/HanlinPlatform": "646605449ced5f9261769d809477c7d339dffd47",
+    "Packages/HanlinExternalBridge": "314f8f96b0f1f8e2091b078c6b1747395b8518c5"
+  },
+  "started": "2026-12-02T05:27:24.525180+00:00",
+  "phases": [
+    {
+      "phase": "new-host8",
+      "started": "2026-12-02T05:27:24.525180+00:00",
+      "seconds": 10.026014333000001,
+      "exit": 0,
+      "log": "/Users/m1/builds/pro02-torah-20261202/bridge-host-native-r4-tests.log",
+      "log_sha256": "dbbafc15f48aa5cd2f7d3ab040db435292aee8731fe939093c3f3820b90c2168"
+    }
+  ],
+  "scope": "Eight NEW HanlinBridgeHostSceneTests only; exact nested original package composition; no full root SDK, App, Simulator, model, account, device or deployment acceptance.",
+  "prior_attempts": [
+    {
+      "path": "/Users/m1/builds/pro02-torah-20261202/bridge-host-native-r1-result.json",
+      "sha256": "c598af0dfea9eaf24e56664c9f3b1a71181fa165924c3c9e99c8fbf683937822"
+    },
+    {
+      "path": "/Users/m1/builds/pro02-torah-20261202/bridge-host-native-r2-result.json",
+      "sha256": "5ddbabb5c8cdc1cbac97c8e104c710bd9c65b291e2da3f262a13902dc862c76a"
+    },
+    {
+      "path": "/Users/m1/builds/pro02-torah-20261202/bridge-host-native-r3-result.json",
+      "sha256": "b2e53f8e6a9071fc1519edb383488bb5de6e1000ec14c9213dd7d0b5a40b5fb1"
+    }
+  ],
+  "repair": "Three required async closures extracted to locals; original production and all assertions unchanged. R2 frontend assertion recordArgumentList at test line147; zero tests.",
+  "expected_test_methods": [
+    "absentInstallationHasNoConnectionOrGrantActions",
+    "observationAndVisibilityNeverInvokeSetupOrOAuth",
+    "retirementDrainsLateFactoryAndCannotActivateItsSession",
+    "failedLateFactoryDrainBlocksEveryRetirementAwait",
+    "reentrantNativeValidatorCannotPublishInstallation",
+    "oneInstallationCannotBeClaimedByAnotherWindow",
+    "inactivePermissionEnableCannotCallNativeAuthority",
+    "hostNoticesHaveEnglishAndHebrewText"
+  ],
+  "source_inputs": 713,
+  "plan": {
+    "workspace": "/Users/m1/builds/pro02-torah-20261202/Hanlin/Packages/HanlinExternalBridge",
+    "workspace_lock_key": "7a4dc95fcc4a467de3a3b068.workspace.lock",
+    "project": "HanlinBridgeHostScene",
+    "profile": "swiftpm-pro02",
+    "job_key": "eaa732ce95d722deb3364254",
+    "package_key": "ab2df561e3152bede79c59a6",
+    "derived": "/Users/m1/caches/managed/derived/eaa732ce95d722deb3364254",
+    "sources": "/Users/m1/caches/managed/sources/eaa732ce95d722deb3364254",
+    "packages": "/Users/m1/caches/managed/packages/ab2df561e3152bede79c59a6"
+  },
+  "free_bytes": 18873290752,
+  "incremental_estimate_bytes": 536870912,
+  "margin_bytes": 2147483648,
+  "scratch_bytes_before": 1200115712,
+  "other_native_processes": [],
+  "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 91129 \nPages purgeable: 942 \nPages purged: 107092835 \n\nSwap I/O:\nSwapins: 23852165 \nSwapouts: 27661807 \n\nPage Q counts:\nPages active: 205474 \nPages inactive: 272688 \nPages speculative: 230501 \nPages throttled: 0 \nPages wired down: 151676 \n\nCompressor Stats:\nPages used by compressor: 63580 \nPages decompressed: 1726734102 \nPages compressed: 2578669457 \n\nFile I/O:\nPageins: 1750920992 \nPageouts: 7877168 \n\nSystem-wide memory free percentage: 78%\n",
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pro02-torah-20261202/Hanlin/Packages/HanlinExternalBridge",
+    "--scratch-path",
+    "/Users/m1/builds/pro02-torah-20261202/.build-hanlin",
+    "--cache-path",
+    "/Users/m1/Library/Caches/org.swift.swiftpm",
+    "--force-resolved-versions",
+    "--jobs",
+    "1",
+    "--filter",
+    "HanlinBridgeHostSceneTests",
+    "--xunit-output",
+    "/Users/m1/builds/pro02-torah-20261202/bridge-host-native-r4-tests.xml"
+  ],
+  "resolved_before_sha256": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+  "resolved_after_sha256": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+  "resolved_pins_unchanged": true,
+  "scratch_bytes_after": 1274671104,
+  "source_inputs_unchanged": true,
+  "changed_inputs": [],
+  "completed": "2026-12-02T05:27:36.184171+00:00",
+  "exit": 0,
+  "free_bytes_after": 18798735360,
+  "own_marker_removed": true
+}

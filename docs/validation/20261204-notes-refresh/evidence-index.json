@@ -1,0 +1,43 @@
+{
+  "scope": "Original TorahInspectorRepository Notes request lifetime only",
+  "base_sha": "0ab744a41e9179550caab4b5d3e44d22d3931c79",
+  "production": {
+    "path": "Sources/TorahInspectorCore/TorahInspectorRepository.swift",
+    "before_sha256": "7d04e086565377e9adec95ccbe1fd2bceb0f495a9bd1e128bb792a4e461746d6",
+    "after_sha256": "ab4ea479826b9a07d406d2949e861c0ce895ed94d91e7bfcde0112a3eb63c010"
+  },
+  "test": {
+    "path": "Tests/TorahInspectorCoreTests/NotesRefreshLifetimeTests.swift",
+    "sha256": "4a8fd907f269da2d84ad31c3a37612bbf19f37ed0d83e800859aee0e1490c7f5",
+    "unchanged_between_red_and_green": true,
+    "methods": 5,
+    "case_invocations": 12
+  },
+  "red": {
+    "result": "red-result.json",
+    "log": "red-native.log",
+    "exit_code": 1,
+    "issues": 23,
+    "log_sha256": "f0caf44b74f5e37378bb11b42753d2e0852c2584a607798b22f9dd763d4c434f",
+    "manifest_sha256": "8f2b7c1dcff2232358af0971af3a8333aa532e206c66076e93af8f1646cc8d37",
+    "verified_files": 422
+  },
+  "green": {
+    "result": "green-result.json",
+    "log": "green-native.log",
+    "exit_code": 0,
+    "issues": 0,
+    "log_sha256": "1afc8f8ee66ad8e7ba1f61cc2c44fb086e068d3994f6de750094d8c4cae98673",
+    "manifest_sha256": "9a9b1a59ad8d69c0d3e067109cc265c4f75d1de91f059c302fe41044440a8fe2",
+    "verified_files": 422
+  },
+  "native_workspace": "/Users/m1/builds/TorahInspectorKit-completion-note-refresh-20261204",
+  "paired_consumer_sha": "354d66492c4c5503e3f2c92cc579b23630bc04ab",
+  "producer_intake_task": "1221155239678734",
+  "not_claimed": [
+    "Full App/native menu interaction",
+    "Physical device/signed App Group",
+    "Live corpus/engine",
+    "Default SDK adoption/release"
+  ]
+}

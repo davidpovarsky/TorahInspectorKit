@@ -1,0 +1,18 @@
+Exact original full Package.swift graph; native NotesPanelHostTests only.
+Building for debugging...
+[Starting]
+[2 / 4] TorahInspectorUITests-product
+[4 / 6] TorahInspectorUITests-product
+[9 / 10] TorahInspectorUITests-product
+Build complete! (2,15 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original native Notes panel refresh ownership" started.
+◇ Test currentNativeNoteActionRefreshesTheOriginalPanel() started.
+NOTES_NATIVE_PRESS Genesis 1:1 SwiftUI.HostingScrollView.PlatformGroupContainer document (0.0, 0.0, 680.0, 106.0) windowPoint (340.0, 539.0) openActions 1 openedSource Genesis 1:1
+2026-12-04 05:26:53.291 swiftpm-testing-helper[80136:3031710] +[NSXPCSharedListener endpointForReply:withListenerName:replyErrorCode:]: an error occurred while attempting to obtain endpoint for listener 'ClientCallsAuxiliary': Connection interrupted
+NOTES_NATIVE_ASSERTIONS_COMPLETE current ["Genesis 1:1": 2] 1
+✔ Test currentNativeNoteActionRefreshesTheOriginalPanel() passed after 0.747 seconds.
+✔ Suite "Original native Notes panel refresh ownership" passed after 0.748 seconds.
+✔ Test run with 1 test in 1 suite passed after 0.748 seconds.

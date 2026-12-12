@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+    <testsuite name="TestResults" errors="0" tests="5" failures="0" skipped="0" time="0.649631875">
+        <testcase classname="TorahInspectorUITests.TorahInspectorUnifiedSearchTests" name="originalValidatorWithdrawalBlocksPublicationAndLibraryAction()" time="0.3714355"/>
+        <testcase classname="TorahInspectorUITests.TorahInspectorUnifiedSearchTests" name="cancelledHeldSearchCannotReplaceCurrentResultsOrOpenAfterRetirement()" time="0.649058292"/>
+        <testcase classname="TorahInspectorUITests.TorahInspectorUnifiedSearchTests" name="allAndCorpusScopesUseRegistryAndPreserveOfflinePartialFailure()" time="0.372188333"/>
+        <testcase classname="TorahInspectorUITests.TorahInspectorUnifiedSearchTests" name="statusAndReaderRestorationRequireRealGenerationWitnesses()" time="0.007343708"/>
+        <testcase classname="TorahInspectorUITests.TorahInspectorUnifiedSearchTests" name="continuedPageUsesOnlyOriginalNonexhaustedCursor()" time="0.371925959"/>
+    </testsuite>
+    <testsuite name="TestResults" errors="0" tests="4" failures="0" skipped="0" time="0.002824583">
+        <testcase classname="TorahInspectorCoreTests.TorahInspectorExactSourceTests" name="missingNotesCapabilityIsNotAnEmptyOriginalNotesResult()" time="0.002217375"/>
+        <testcase classname="TorahInspectorCoreTests.TorahInspectorExactSourceTests" name="strictRepositoryRefusesUnversionedCacheAndMissingBridge()" time="0.002531834"/>
+        <testcase classname="TorahInspectorCoreTests.TorahInspectorExactSourceTests" name="adjacentOriginalReferenceKeepsResolvedEditionAndGeneration()" time="0.00253775"/>
+        <testcase classname="TorahInspectorCoreTests.TorahInspectorExactSourceTests" name="searchSelectionAndActualTransferKeepEditionBytesAndLegacyDecode()" time="0.0018535"/>
+    </testsuite>
+</testsuites>

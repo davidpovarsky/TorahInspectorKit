@@ -1,0 +1,58 @@
+{
+  "owner": "PINKHA-COMPLETION-PRO / torah_integration",
+  "base_sha": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+  "source_manifest_sha256": "650dd5599f9eebea2754c028d6f439df84fb84428bdee9e0e3f7747bf2163c8e",
+  "verified_files": 418,
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "command": [
+    "swift",
+    "test",
+    "--jobs",
+    "1",
+    "--package-path",
+    "/Users/m1/builds/TorahInspectorKit-completion-note-permission-20261204/source",
+    "--scratch-path",
+    "/Users/m1/builds/TorahInspectorKit-completion-note-permission-20261204/.build",
+    "--filter",
+    "TorahInspectorNotePermissionsTests"
+  ],
+  "started_at": "2026-12-04T03:25:28.783006+00:00",
+  "pid": 49720,
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "xcode_version": "Xcode 27.0\nBuild version 27A266a\n",
+  "swift_pid": 49725,
+  "recorded_at": "2026-12-04T03:28:10.544865+00:00",
+  "swift_returncode": null,
+  "wrapper_returncode": 1,
+  "wrapper_job_id": "job_8bf0dc6b5adf",
+  "wrapper_failure": "Post-run bookkeeping TypeError: PosixPath indexed instead of joined. Child wait had finished; its return code was not persisted. No test rerun.",
+  "build_completed": true,
+  "test_methods_passed": 5,
+  "parameterized_case_invocations": 7,
+  "test_summary": "Test run with 5 tests in 1 suite passed after 0.001 seconds.",
+  "test_result_source": "Observed actual original Swift Testing output, not inferred from wrapper exit.",
+  "postcheck_source_unchanged": true,
+  "log_sha256": "bdc779bdbde3607b909d9e6101d6854c95e28e2f90477512022e7aee19542e93",
+  "changed_source_files": [
+    {
+      "path": "Sources/TorahInspectorCore/Models.swift",
+      "bytes": 28030,
+      "sha256": "df346b6d59016abf5d41f90e39f4709a7a67380df803d8e64036b03b9da3c3ea"
+    },
+    {
+      "path": "Sources/TorahInspectorUI/TorahInspectorHostActions.swift",
+      "bytes": 5616,
+      "sha256": "3eb3d9e158064cc557932d1b40a49a921429f9f78967d6033fe5afcd598dd278"
+    },
+    {
+      "path": "Sources/TorahInspectorUI/TorahSegmentDetailView.swift",
+      "bytes": 65713,
+      "sha256": "eb10a84fa2fdb4f29527e86b69427cb8af2045623d0fe140833ec03415cd7d3b"
+    },
+    {
+      "path": "Tests/TorahInspectorUITests/TorahInspectorNotePermissionsTests.swift",
+      "bytes": 4579,
+      "sha256": "7d307b550d632282dd0d6edb6e17985ef69e5b92c79c7730dfdacb23aa11e509"
+    }
+  ]
+}

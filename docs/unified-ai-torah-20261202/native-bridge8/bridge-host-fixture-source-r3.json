@@ -1,0 +1,10 @@
+{
+  "source_sha": "64965b65c9be72a03973ff7472d585abeb09b4b4",
+  "tree": "66b7e59caa37bb2e6fb674d240dd0b17d0741ab0",
+  "bridge_tree": "314f8f96b0f1f8e2091b078c6b1747395b8518c5",
+  "path": "Packages/HanlinExternalBridge/Tests/HanlinExternalBridgeTests/HanlinBridgeHostSceneTests.swift",
+  "previous_sha256": "e33b966da4bb7d26aae2d8052cf8ab4f62ec269b82eec1878d0da41e64a720ee",
+  "sha256": "b242ffbf6d15d1b735709f00b0ed79ef04c5b5e63a891c41c50369d141d8332a",
+  "time": "2026-12-02T05:17:06.389257+00:00",
+  "scope": "Fixture-only three required-closure syntax repairs; all production and other package bytes unchanged."
+}

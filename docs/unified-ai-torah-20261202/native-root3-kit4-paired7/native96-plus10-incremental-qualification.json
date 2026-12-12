@@ -1,0 +1,41 @@
+{
+  "application_device_acceptance": false,
+  "at": "2026-12-02T08:15:06.272385+00:00",
+  "audit_r1_collector_failure": "Non-JSON expected cleanup-retention diagnostic; original raw log and failed collector result retained. Parser now validates the one original diagnostic separately.",
+  "component_methods": 7,
+  "kit": {
+    "inputs": 44,
+    "log": "e6db3ebd6e133d85c236063bc2e9e8fdf7f967c67cfc2f65d439fe25396c9332",
+    "native_methods": 4,
+    "source": "96c94e6d730516982fc51bbdaaf78a0a2ce46963",
+    "tree": "f3aae12b79f3b9afd5b4e9602261c0b83bded595",
+    "xml": "bf3a789a58d33187ca47bb776dc34f8224d5edaea0c5d3774fe64caea724015b"
+  },
+  "paired_producer": {
+    "binary": "54c55ae7c3b2f3a426d3d956d12c10dbe10931fd17faba55e7814897559d086a",
+    "compiler_inputs": 7,
+    "log": "babf54410cc172c44f3d99b1064a58708d7011a4a5d1e7314fb00d024a0e454d",
+    "physical_inputs": 20,
+    "retained_r1_compile_failure": "fd308d94891e461ca616f3e5152252c8e16a93d3b002d79a1e47484a1553e228",
+    "scope": "Seven NEW grouped original DB and Zayit publication controls on native Apple Swift. Whole original storage journal and profile/fixture support; original helper loses only @main in compiler input. Actual killed writer and two live OS reader helpers use tiny real SQLite and fixture index directory. No actual Kit/app reader, real corpus/Zayit engine, full product/application compile, signed-device or power-loss proof.",
+    "source": "9b8c35c5ce73c0919bb1e18da02b2a58bc05121f",
+    "standalone_controls": 7,
+    "tree": "439750f1b16ed250155a2a1fca36f69361383fd3"
+  },
+  "read_only_qualification": true,
+  "real_corpus_native_index_acceptance": false,
+  "root": {
+    "audit": "77edcb5066dc6ff29ab5272ad3dcb46f7277bc913f4fd6761eedd14c2e46ca11",
+    "inputs": 231,
+    "native_methods": 3,
+    "scope": "Original root-retirement bookkeeping; actual full App integration files are witnesses, not compiled here.",
+    "source": "541e120f0371385bc4e4f2eaa93915d22740b980",
+    "tree": "b88e2fdee9b89cbc44effe4432b23c1ccc039393",
+    "wrapper_exit": 97,
+    "xml_testcases": 0
+  },
+  "standalone_controls": 7,
+  "tests_reexecuted": false,
+  "total_p2_methods": 96,
+  "total_p2_standalone": 10
+}

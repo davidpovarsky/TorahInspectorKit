@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="7.2542e-05"/>
+    <testsuite name="TestResults" errors="0" tests="4" failures="0" skipped="0" time="0.062641083">
+        <testcase classname="TorahInspectorCoreTests.TorahCorpusGroupedPublicationTests" name="committedGroupBindsSourceAssetArchiveAndCanonicalDigestsSeparately()" time="0.013484666"/>
+        <testcase classname="TorahInspectorCoreTests.TorahCorpusGroupedPublicationTests" name="retainedManifestAndCanonicalReplacementCannotInheritCommit()" time="0.025165083"/>
+        <testcase classname="TorahInspectorCoreTests.TorahCorpusGroupedPublicationTests" name="unknownPhaseAndLatePublicationRejectResultWithoutRetainingRuntimeLease()" time="0.011803208"/>
+        <testcase classname="TorahInspectorCoreTests.TorahCorpusGroupedPublicationTests" name="publishingFencePrecedesPayloadOpenAndAlwaysReleasesLease()" time="0.011755875"/>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-04T07:08:34.514052+00:00",
+  "base": "ec9a8b4c013079467f691304aedecf5d61f4f667",
+  "input_count": 548,
+  "compiler_input_count": 55,
+  "archive_sha256": "e32e580428ca973319d706911f52e21484413eb40a7ea45cd052fbbc8fb02701",
+  "archive_bytes": 1410341,
+  "manifest_sha256": "1c3e13e41f34e77533de852b57fb22ae4649a9ed1d6c9f9d81064e19ff8bae84",
+  "reader_sha256": "bed342309655bd8fe8e5bf2edb565608fb4c99705c5958c85144870821cebd88",
+  "test_sha256": "97b89121d7a482bac2c8d54d9d4ab2d4d948efdb0a0224ec22456ce39c683f66"
+}

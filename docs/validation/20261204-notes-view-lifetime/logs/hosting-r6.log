@@ -1,0 +1,13 @@
+Exact original full Package.swift graph; native NotesPanelHostTests only.
+Building for debugging...
+[1 / 4]
+[2 / 4] TorahInspectorUITests-product
+[4 / 6] TorahInspectorUITests-product
+[10 / 11] TorahInspectorUITests-product
+Build complete! (2,12 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original native Notes panel refresh ownership" started.
+◇ Test currentNativeNoteActionRefreshesTheOriginalPanel() started.
+NOTES_NATIVE_PRESS Genesis 1:1 SwiftUI.HostingScrollView.PlatformGroupContainer document (0.0, 0.0, 680.0, 106.0) windowPoint (340.0, 539.0)

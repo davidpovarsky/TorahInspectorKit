@@ -1,0 +1,107 @@
+Fetching https://github.com/facebook/zstd.git from cache
+Fetched https://github.com/facebook/zstd.git from cache (2.20s)
+Computing version for https://github.com/facebook/zstd.git
+Computed https://github.com/facebook/zstd.git at 1.5.7 (2.79s)
+Creating working copy for https://github.com/facebook/zstd.git
+Working copy of https://github.com/facebook/zstd.git resolved at 1.5.7
+Building for debugging...
+[Constructing description]
+[Planning deferred tasks]
+[12 / 171]
+[55 / 171] libzstd
+[61 / 182]
+[65 / 182]
+[69 / 182]
+[72 / 182] libzstd
+[75 / 182] libzstd
+[78 / 182] libzstd
+[83 / 182] libzstd
+[85 / 182] libzstd
+[90 / 182] libzstd
+[94 / 182] libzstd
+[99 / 182] libzstd
+[106 / 182] libzstd
+[111 / 182] libzstd
+[116 / 182] libzstd
+[123 / 182] libzstd
+[127 / 183] libzstd
+[129 / 233]
+[133 / 233]
+[136 / 233]
+[137 / 233]
+[140 / 233]
+[142 / 233]
+[143 / 233]
+[145 / 233]
+[147 / 233]
+[150 / 233]
+[151 / 233]
+[153 / 233]
+[156 / 233]
+[158 / 233]
+[159 / 233]
+[160 / 233] libzstd
+[162 / 233]
+[163 / 233]
+[166 / 233]
+[168 / 233] TorahInspectorCore
+[171 / 233] TorahInspectorCore
+[177 / 233] TorahInspectorCore
+[178 / 233] TorahInspectorCore
+[179 / 233] TorahInspectorCore
+[180 / 233] TorahInspectorCore-product
+[181 / 233] TorahInspectorCore-product
+[182 / 233] TorahInspectorCore
+[183 / 233] OtzariaSharedCorpus
+[186 / 234]
+[189 / 246] OtzariaSharedCorpus
+[191 / 246] OtzariaSharedCorpus
+[198 / 246] OtzariaSharedCorpus
+[199 / 246] OtzariaSharedCorpus
+[200 / 246] OtzariaSharedCorpus
+[203 / 246] OtzariaSharedCorpus
+[204 / 246] OtzariaSharedCorpus
+[209 / 247]
+[211 / 253] OtzariaSharedZayit
+[213 / 253] OtzariaSharedZayit
+[219 / 253] OtzariaSharedZayit
+[220 / 253] OtzariaSharedZayitTests-product
+[225 / 253] OtzariaSharedZayit
+[229 / 254]
+[230 / 259] OtzariaSharedZayit
+[231 / 259]
+[233 / 259] OtzariaSharedCorpusTests-product
+[235 / 259] OtzariaSharedCorpusTests-product
+[241 / 259]
+[246 / 260] OtzariaSharedZayitTests-product
+[248 / 263] OtzariaSharedZayitTests-product
+[249 / 263] OtzariaSharedZayitTests-product
+[250 / 263] OtzariaSharedZayitTests-product
+[256 / 263] OtzariaSharedZayitTests-product
+[261 / 263] OtzariaSharedCorpusTests-product
+Build complete! (31,38 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original shared Zayit bindings" started.
+➜ Test "Original iOS binary searches and reopens an actual paired fixture" skipped.
+◇ Test "No artifact means no production runtime or provider" started.
+✔ Test "No artifact means no production runtime or provider" passed after 0.007 seconds.
+✔ Suite "Original shared Zayit bindings" passed after 0.007 seconds.
+✔ Test run with 2 tests in 1 suite passed after 0.007 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original Otzaria reader export" started.
+◇ Test "A missing start and a missing range end never substitute a neighboring row" started.
+◇ Test "Retirement cancels and drains a lease held across an original validator await" started.
+◇ Test "Exported facade decodes actual split Zstd rows and preserves source identity" started.
+◇ Test "Concrete registry factory reopens its range and uses original TOC and links" started.
+◇ Test "Book tokens reject another reader and a new canonical generation" started.
+✔ Test "Retirement cancels and drains a lease held across an original validator await" passed after 0.044 seconds.
+✔ Test "Book tokens reject another reader and a new canonical generation" passed after 0.063 seconds.
+✔ Test "Exported facade decodes actual split Zstd rows and preserves source identity" passed after 0.068 seconds.
+✔ Test "A missing start and a missing range end never substitute a neighboring row" passed after 0.069 seconds.
+✔ Test "Concrete registry factory reopens its range and uses original TOC and links" passed after 0.173 seconds.
+✔ Suite "Original Otzaria reader export" passed after 0.174 seconds.
+✔ Test run with 5 tests in 1 suite passed after 0.174 seconds.

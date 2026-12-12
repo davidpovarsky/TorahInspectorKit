@@ -1,0 +1,32 @@
+Exact original full Package.swift graph; native original previous Retry saved-viewport transition diagnostic only; no accepted method replay.
+Building for debugging...
+[2 / 5] TorahInspectorUITests-product
+[4 / 7] TorahInspectorUITests-product
+[10 / 12] TorahInspectorUITests-product
+Build complete! (3,34 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original native reader identity baseline" started.
+◇ Test originalMountedReaderExposesAndRetriesFailedAdjacentPage(direction:) started.
+◇ Test case passing 1 argument direction → .previous to originalMountedReaderExposesAndRetriesFailedAdjacentPage(direction:) started.
+READER_NATIVE_PAGE_PRESENTATION previous bitmap 680 760 host_bounds (0.0, 0.0, 680.0, 760.0) host_flipped true
+READER_NATIVE_PAGE_FAILURE previous reads ["Recovery Page 2", "Recovery Page 1"] retained ["Recovery Page 2"] rows [100] before_viewport TorahReaderViewport(providerID: "native-reader-recovery", sectionReference: "Recovery Page 2", segmentReference: "Recovery Page 2:1", relativePosition: 0.15161518297697368, loadedSectionReferences: ["Recovery Page 2"]) controls []
+READER_NATIVE_PAGE_ACTION_EVENT target SwiftUI.(unknown context at $1bcc96584)._FocusRingView target_rect (16.0, 39.0, 57.0, 24.0) host_point (44.5, 51.0) window_point (44.5, 709.0) hit SwiftUI.HostingScrollView.PlatformGroupContainer
+2026-12-04 09:47:55.959 swiftpm-testing-helper[97057:3947711] +[NSXPCSharedListener endpointForReply:withListenerName:replyErrorCode:]: an error occurred while attempting to obtain endpoint for listener 'ClientCallsAuxiliary': Connection interrupted
+READER_NATIVE_PAGE_PRESENTATION previous bitmap 680 760 host_bounds (0.0, 0.0, 680.0, 760.0) host_flipped true
+READER_NATIVE_RETRY_TRANSITION previous 0 offset 5256.0 content 10506.0 saved_section Recovery Page 1 saved_segment Recovery Page 1:100 saved_relative 0.0
+READER_NATIVE_RETRY_TRANSITION previous 1 offset 5256.0 content 10506.0 saved_section Recovery Page 1 saved_segment Recovery Page 1:100 saved_relative 0.0
+READER_NATIVE_RETRY_TRANSITION previous 2 offset 5256.0 content 10506.0 saved_section Recovery Page 1 saved_segment Recovery Page 1:100 saved_relative 0.0
+READER_NATIVE_RETRY_TRANSITION previous 3 offset 5256.0 content 10506.0 saved_section Recovery Page 1 saved_segment Recovery Page 1:100 saved_relative 0.0
+READER_NATIVE_PAGE_RETRY previous reads ["Recovery Page 2", "Recovery Page 1", "Recovery Page 1"] retained ["Recovery Page 1", "Recovery Page 2"] rows [100, 100] content 10506.0 offset 5256.0 visible Recovery Page 1 remaining_controls []
+✘ Test originalMountedReaderExposesAndRetriesFailedAdjacentPage(direction:) recorded an issue with 1 argument direction → .previous at BoundReaderIdentityHostTests.swift:727:13: Expectation failed: after.viewport.sectionReference.utf8.elementsEqual(fixture.source.canonicalRef.utf8)
+↳ Prepending after Retry preserves the current source viewport
+↳ after.viewport.sectionReference.utf8.elementsEqual(fixture.source.canonicalRef.utf8) → false
+↳   after.viewport.sectionReference.utf8 → Recovery Page 1
+↳   fixture.source.canonicalRef.utf8 → Recovery Page 2
+✘ Test originalMountedReaderExposesAndRetriesFailedAdjacentPage(direction:) with 1 test case failed after 10.802 seconds with 1 issue.
+✘ Suite "Original native reader identity baseline" failed after 10.802 seconds with 1 issue.
+✘ Test run with 1 test in 1 suite failed after 10.802 seconds with 1 issue.
+Note: Some test targets reported failures:
+  - TorahInspectorUITests (Swift Testing)

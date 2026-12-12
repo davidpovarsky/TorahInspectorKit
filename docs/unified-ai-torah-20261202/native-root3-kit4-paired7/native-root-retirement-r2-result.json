@@ -1,0 +1,75 @@
+{
+  "source_sha": "541e120f0371385bc4e4f2eaa93915d22740b980",
+  "source_tree": "b88e2fdee9b89cbc44effe4432b23c1ccc039393",
+  "scope": "Three NEW methods of the actual original ChavrusaUIRoutingHost lifecycle primitive with retained completion carriers; original full package/UIRouting/Actions compilation. No UIKit application, Hanlin SDK/model, signed-device, real corpus or original closed cohort execution.",
+  "expected_cases": [
+    "testHeldOriginalDrainBlocksReplacementButNotAnotherWindow",
+    "testFailedOriginalDrainStaysBlockingAcrossRepeatedRootReplacement",
+    "testStaleCompletionAndDisappearanceCannotPublishOrRetireSuccessor"
+  ],
+  "phases": [],
+  "started": "2026-12-02T07:45:44.944164+00:00",
+  "source_input_count": 231,
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "target_triple": "arm64-apple-macos26.0",
+  "plan": {
+    "workspace": "/Users/m1/builds/pro02-torah-20261202/MaktabahRoot",
+    "workspace_lock_key": "3260731650f47a0e86c1b51f.workspace.lock",
+    "project": "ChavrusaUIRoutingHost",
+    "profile": "swiftpm-pro02",
+    "job_key": "a0cfcd3379449fa6d3eac237",
+    "package_key": "c00d69444016f8b08cc7c2dd",
+    "derived": "/Users/m1/caches/managed/derived/a0cfcd3379449fa6d3eac237",
+    "sources": "/Users/m1/caches/managed/sources/a0cfcd3379449fa6d3eac237",
+    "packages": "/Users/m1/caches/managed/packages/c00d69444016f8b08cc7c2dd"
+  },
+  "peer_phase_admission": [
+    {
+      "pid": 9558,
+      "observed_command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -xctestrun /Users/m1/builds/lorvex-rich-native-20261129/DerivedData/Build/Products/LorvexMobileUITests_iphonesimulator27.0-arm64.workspace-he-native-ui-c76522e8-ipad-he-triplet-first-events-v2.xctestrun -destination platform=iOS Simulator,id=FCD2241A-4A9B-4AF8-A4AC-2C7F99AB9A54 -destination-timeout 90 -jobs 2 -parallel-testing-enabled NO -collect-test-diagnostics never -testLanguage he -testRegion IL -resultBundlePath /Users/m1/builds/lorvex-rich-native-20261129/native-ui-c76522e8-ipad-he-triplet-first-events-v2/ipad-he/matrix/result.xcresult -only-testing:LorvexMobileUITests/TaskMatrixIntegrationTests/testMatrixCanonicalEditsAndCancellationSurviveRelaunch test-without-building",
+      "phase": "original Lorvex single UI test-without-building"
+    }
+  ],
+  "retry_reason": "R1 stopped before any compiler/test because current peer was unclassified. Same actual peer is now observed running original single Lorvex UI test-without-building; allow 2GiB runtime result growth, retain 10GiB shared margin and 1GiB own bound.",
+  "free_bytes": 15959830528,
+  "incremental_estimate_bytes": 1073741824,
+  "shared_margin_bytes": 10737418240,
+  "current_peer_allowance_bytes": 2147483648,
+  "scratch_bytes_before": 0,
+  "other_native_processes": [
+    " 9558  7232       05:49 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+  ],
+  "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 30446 \nPages purgeable: 3639 \nPages purged: 107248756 \n\nSwap I/O:\nSwapins: 23852806 \nSwapouts: 27661807 \n\nPage Q counts:\nPages active: 355873 \nPages inactive: 318270 \nPages speculative: 37593 \nPages throttled: 0 \nPages wired down: 195181 \n\nCompressor Stats:\nPages used by compressor: 77685 \nPages decompressed: 1727139502 \nPages compressed: 2579576432 \n\nFile I/O:\nPageins: 1755575579 \nPageouts: 7877415 \n\nSystem-wide memory free percentage: 73%\n",
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pro02-torah-20261202/MaktabahRoot/Source/ChavrusaText/UIRoutingHost",
+    "--scratch-path",
+    "/Users/m1/builds/pro02-torah-20261202/.build-maktabah-root-retirement",
+    "--cache-path",
+    "/Users/m1/Library/Caches/org.swift.swiftpm",
+    "--jobs",
+    "1",
+    "--triple",
+    "arm64-apple-macos26.0",
+    "-Xswiftc",
+    "-strict-concurrency=complete",
+    "--filter",
+    "NativeRoutingRootRetirementTests",
+    "--xunit-output",
+    "/Users/m1/builds/pro02-torah-20261202/native-root-retirement-r2.xml"
+  ],
+  "own_pid": 12016,
+  "own_pgid": 12016,
+  "runner_error": "AssertionError('Successful runtime lacks actual original XCTest XML')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_6a5efdb9ad374f41acff78ae4dad0f16/native-root-retirement-r2.py\", line 76, in <module>\n    elif code==0:raise AssertionError(\"Successful runtime lacks actual original XCTest XML\")\nAssertionError: Successful runtime lacks actual original XCTest XML\n",
+  "source_inputs_unchanged": true,
+  "changed_inputs": [],
+  "head_unchanged": true,
+  "tracked_status": "",
+  "completed": "2026-12-02T07:46:29.615671+00:00",
+  "exit": 97,
+  "free_bytes_after": 15739686912,
+  "own_marker_removed": true
+}

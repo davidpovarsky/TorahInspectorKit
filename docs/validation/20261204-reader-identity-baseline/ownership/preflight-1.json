@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_3287568aaef24750868e1589f6463e2f/script.py"
+  ],
+  "output": "{\"at\": 1796364725.9610848, \"host\": \"b9c3396a-d75c-4700-870e-9cb7387c97ae\", \"free_bytes\": 111821996032, \"vm\": [\"Mach Virtual Memory Statistics: (page size of 16384 bytes)\", \"Pages free:                                     4889.\", \"Pages active:                                 271232.\", \"Pages inactive:                               162036.\", \"Pages speculative:                               121.\", \"Pages throttled:                                   0.\", \"Pages wired down:                             316924.\", \"Pages purgeable:                                6131.\"], \"processes\": [], \"own_new_native_root_exists\": false, \"source_reader_sha256\": \"a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8\", \"source_test_exists\": false, \"cache_owner_marker\": []}",
+  "duration": 0.19,
+  "returncode": 0
+}

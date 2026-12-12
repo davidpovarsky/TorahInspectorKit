@@ -1,0 +1,6 @@
+{
+  "ok": true,
+  "output": "{\"at\": \"2026-12-04T06:49:45.303932+00:00\", \"command\": [\"sudo\", \"-n\", \"-u\", \"d_povarsky\", \"scp\", \"-o\", \"BatchMode=yes\", \"-o\", \"ConnectTimeout=12\", \"/mnt/development/projects/agent-evidence/pinkha-completion-reader-pending-restore-20261204/native-source.tar.gz\", \"/mnt/development/projects/agent-evidence/pinkha-completion-reader-pending-restore-20261204/green-source-manifest.json\", \"scaleway-mac-2:/Users/m1/builds/TorahInspectorKit-completion-reader-pending-restore-20261204/\"], \"returncode\": 0, \"stdout\": \"\", \"stderr\": \"\"}",
+  "duration": 3.77,
+  "returncode": 0
+}

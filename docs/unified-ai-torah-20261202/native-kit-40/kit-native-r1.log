@@ -1,0 +1,244 @@
+Building for debugging...
+[Constructing description]
+[Planning deferred tasks]
+[12 / 108]
+[55 / 109] TorahInspectorKit_TorahInspectorUI
+[60 / 159]
+[63 / 159]
+[66 / 159]
+[67 / 159]
+[69 / 159]
+[72 / 159]
+[74 / 159]
+[77 / 159]
+[80 / 159]
+[82 / 159]
+[84 / 159]
+[87 / 159]
+[89 / 159]
+[90 / 159]
+[91 / 159] TorahInspectorKit_TorahInspectorUI
+[92 / 159] TorahInspectorKit_TorahInspectorUI
+[93 / 159]
+[96 / 159]
+[98 / 159] TorahInspectorCore
+[99 / 159] TorahInspectorCore
+[100 / 159] TorahInspectorCore
+[106 / 159] TorahInspectorCore
+[108 / 159] TorahInspectorUI
+[110 / 159] TorahInspectorCore
+[111 / 159] TorahInspectorCore
+[112 / 159] TorahInspectorCore
+[113 / 159] TorahInspectorCore
+[113 / 159]
+[121 / 160] TorahInspectorKit_TorahInspectorUI
+[124 / 199]
+[126 / 199]
+[128 / 199]
+[129 / 199]
+[131 / 199]
+[133 / 199]
+[135 / 199]
+[136 / 199]
+[138 / 199]
+[140 / 199]
+[142 / 199]
+[143 / 199]
+[144 / 199]
+[147 / 199]
+[148 / 199]
+[149 / 199]
+[151 / 199] TorahInspectorUI
+[152 / 199] TorahInspectorUI
+[153 / 199] TorahInspectorUI
+[160 / 199] TorahInspectorUI
+[161 / 199] TorahInspectorUITests-product
+[162 / 199] TorahInspectorUITests-product
+[163 / 199] TorahInspectorUI
+[165 / 199] TorahInspectorUI
+[166 / 199] TorahInspectorUI
+[166 / 199] TorahInspectorKit_TorahInspectorUI
+[174 / 200] TorahInspectorUI
+[177 / 215]
+[179 / 215] TorahInspectorUI
+[180 / 215]
+[182 / 215] TorahInspectorCoreTests-product
+[184 / 215] TorahInspectorCoreTests-product
+[189 / 215] TorahInspectorCoreTests-product
+[191 / 215] TorahInspectorCoreTests-product
+[193 / 215] TorahInspectorCoreTests-product
+[194 / 215] TorahInspectorCoreTests-product
+[194 / 215]
+[196 / 215] TorahInspectorCore-product
+[201 / 216] TorahInspectorUITests-product
+[204 / 224]
+[206 / 224] TorahInspectorUITests-product
+[208 / 224] TorahInspectorUITests-product
+[213 / 224] TorahInspectorUITests-product
+[215 / 224] TorahInspectorUITests-product
+/Users/m1/builds/pro02-torah-20261202/TorahInspectorKit/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:94:21: [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m92 |[0;0m             #expect(true)
+ [0;36m93 |[0;0m         case .relationships, .segmentRelationships:
+ [0;36m94 |[0;0m             #expect([4;39mfalse[0;0m)
+    [0;36m|[0;0m                     `- [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m95 |[0;0m         }
+ [0;36m96 |[0;0m         switch modeRelationships {
+ [0;36m97 |[0;0m         case .relationships:
+ [0;36m98 |[0;0m             #expect([4;39mtrue[0;0m)
+    [0;36m|[0;0m                     `- [1;39mnote: [1;39m'#expect(_:_:)' will always pass here; use 'Bool(true)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m99 |[0;0m         case .sourceReader, .segmentRelationships:
+[0;36m100 |[0;0m             #expect(false)
+
+/Users/m1/builds/pro02-torah-20261202/TorahInspectorKit/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:100:21: [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m98 |[0;0m             #expect(true)
+ [0;36m99 |[0;0m         case .sourceReader, .segmentRelationships:
+[0;36m100 |[0;0m             #expect([4;39mfalse[0;0m)
+    [0;36m|[0;0m                     `- [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+[0;36m101 |[0;0m         }
+[0;36m102 |[0;0m     }
+
+/Users/m1/builds/pro02-torah-20261202/TorahInspectorKit/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:90:16: [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m88 |[0;0m         let modeDefault = TorahInspectorEntryMode.sourceReader
+ [0;36m89 |[0;0m         let modeRelationships = TorahInspectorEntryMode.relationships
+ [0;36m90 |[0;0m         switch modeDefault {
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m91 |[0;0m         case .sourceReader:
+ [0;36m92 |[0;0m             #expect(true)
+ [0;36m93 |[0;0m         case .relationships, .segmentRelationships:
+ [0;36m94 |[0;0m             [4;39m#expect(false)[0;0m
+    [0;36m|[0;0m             `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkValue(false,expression: .__fromSyntaxNode("false"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                      `- [1;39mnote: [1;39mwill never be executed[0;0m
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+ [0;36m95 |[0;0m         }
+ [0;36m96 |[0;0m         switch modeRelationships {
+
+/Users/m1/builds/pro02-torah-20261202/TorahInspectorKit/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:96:16: [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m94 |[0;0m             #expect(false)
+ [0;36m95 |[0;0m         }
+ [0;36m96 |[0;0m         switch modeRelationships {
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m97 |[0;0m         case .relationships:
+ [0;36m98 |[0;0m             #expect(true)
+ [0;36m99 |[0;0m         case .sourceReader, .segmentRelationships:
+[0;36m100 |[0;0m             [4;39m#expect(false)[0;0m
+    [0;36m|[0;0m             `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkValue(false,expression: .__fromSyntaxNode("false"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                      `- [1;39mnote: [1;39mwill never be executed[0;0m
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+[0;36m101 |[0;0m         }
+[0;36m102 |[0;0m     }
+[217 / 224] TorahInspectorCoreTests-product
+[222 / 224]
+Build complete! (42,53 secs)
+Test Suite 'Selected tests' started at 2026-12-02 03:08:31.058.
+Test Suite 'TorahInspectorUITests.xctest' started at 2026-12-02 03:08:31.059.
+Test Suite 'TorahInspectorUITests.xctest' passed at 2026-12-02 03:08:31.059.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-02 03:08:31.059.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-02 03:08:31.128.
+Test Suite 'TorahInspectorCoreTests.xctest' started at 2026-12-02 03:08:31.128.
+Test Suite 'TorahCorpusFileLeaseTests' started at 2026-12-02 03:08:31.128.
+Test Case '-[TorahInspectorCoreTests.TorahCorpusFileLeaseTests testBusyWriterTimesOutAndCancelledWaitReleasesPartialLocks]' started.
+Test Case '-[TorahInspectorCoreTests.TorahCorpusFileLeaseTests testBusyWriterTimesOutAndCancelledWaitReleasesPartialLocks]' passed (0.186 seconds).
+Test Case '-[TorahInspectorCoreTests.TorahCorpusFileLeaseTests testCancelledRequestNeverAcquiresOwnership]' started.
+Test Case '-[TorahInspectorCoreTests.TorahCorpusFileLeaseTests testCancelledRequestNeverAcquiresOwnership]' passed (0.003 seconds).
+Test Case '-[TorahInspectorCoreTests.TorahCorpusFileLeaseTests testEveryOriginalMutationLockIsProtected]' started.
+Test Case '-[TorahInspectorCoreTests.TorahCorpusFileLeaseTests testEveryOriginalMutationLockIsProtected]' passed (0.098 seconds).
+Test Case '-[TorahInspectorCoreTests.TorahCorpusFileLeaseTests testIndependentProcessReaderSharesLeaseButOriginalWriterCannotPublish]' started.
+Test Case '-[TorahInspectorCoreTests.TorahCorpusFileLeaseTests testIndependentProcessReaderSharesLeaseButOriginalWriterCannotPublish]' passed (0.087 seconds).
+Test Case '-[TorahInspectorCoreTests.TorahCorpusFileLeaseTests testMissingCorpusDoesNotCreateAReplacement]' started.
+Test Case '-[TorahInspectorCoreTests.TorahCorpusFileLeaseTests testMissingCorpusDoesNotCreateAReplacement]' passed (0.001 seconds).
+Test Case '-[TorahInspectorCoreTests.TorahCorpusFileLeaseTests testReplacedAncestorSymlinkInvalidatesOriginalLease]' started.
+Test Case '-[TorahInspectorCoreTests.TorahCorpusFileLeaseTests testReplacedAncestorSymlinkInvalidatesOriginalLease]' passed (0.002 seconds).
+Test Case '-[TorahInspectorCoreTests.TorahCorpusFileLeaseTests testReplacedLockInodeInvalidatesLease]' started.
+Test Case '-[TorahInspectorCoreTests.TorahCorpusFileLeaseTests testReplacedLockInodeInvalidatesLease]' passed (0.002 seconds).
+Test Case '-[TorahInspectorCoreTests.TorahCorpusFileLeaseTests testSymlinkedLockDirectoryIsRejectedWithoutFollowingIt]' started.
+Test Case '-[TorahInspectorCoreTests.TorahCorpusFileLeaseTests testSymlinkedLockDirectoryIsRejectedWithoutFollowingIt]' passed (0.001 seconds).
+Test Suite 'TorahCorpusFileLeaseTests' passed at 2026-12-02 03:08:31.508.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.379 (0.380) seconds
+Test Suite 'TorahInspectorCoreTests.xctest' passed at 2026-12-02 03:08:31.508.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.379 (0.380) seconds
+Test Suite 'Selected tests' passed at 2026-12-02 03:08:31.508.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.379 (0.381) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Optional Inspector AI source context" started.
+◇ Test explicitInjectionAddsOneToolAndLegacyBindingsRemainCompatible() started.
+◇ Test simultaneousInspectorOwnersDoNotShareRetirement() started.
+◇ Test lateCompletionCannotUseAContextAfterTabOrSheetRetirement() started.
+◇ Test reentrantRetirementCannotPassValidationOrCurrentRead() started.
+◇ Test restoredAIToolCannotEnableAnAbsentHost() started.
+◇ Test contextRetainsExactFocusAndRepositoryWithoutFetchingContent() started.
+◇ Test noAIHostPreservesItsOriginalTools() started.
+◇ Test originalSourceInvalidationRejectsRetainedContext() started.
+◇ Test retiringAContextIsOneShotAndCannotReviveOnReturnToSameSource() started.
+◇ Test aiLabelsAreLocalized() started.
+✔ Test simultaneousInspectorOwnersDoNotShareRetirement() passed after 0.001 seconds.
+✔ Test contextRetainsExactFocusAndRepositoryWithoutFetchingContent() passed after 0.027 seconds.
+✔ Test reentrantRetirementCannotPassValidationOrCurrentRead() passed after 0.028 seconds.
+✔ Test originalSourceInvalidationRejectsRetainedContext() passed after 0.028 seconds.
+✔ Test retiringAContextIsOneShotAndCannotReviveOnReturnToSameSource() passed after 0.028 seconds.
+✔ Test noAIHostPreservesItsOriginalTools() passed after 0.028 seconds.
+✔ Test restoredAIToolCannotEnableAnAbsentHost() passed after 0.028 seconds.
+✔ Test explicitInjectionAddsOneToolAndLegacyBindingsRemainCompatible() passed after 0.028 seconds.
+✔ Test aiLabelsAreLocalized() passed after 0.028 seconds.
+✔ Test lateCompletionCannotUseAContextAfterTabOrSheetRetirement() passed after 0.029 seconds.
+✔ Suite "Optional Inspector AI source context" passed after 0.029 seconds.
+✔ Test run with 10 tests in 1 suite passed after 0.029 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "PRO02 provider registry" started.
+◇ Suite "PRO02 shared corpus validation" started.
+◇ Test rejectsInventedCapabilitiesAndDuplicateProviders() started.
+◇ Test unknownCapabilitiesAreUnavailableRatherThanFabricatedEmptyData() started.
+◇ Test exactSegmentCitationCannotBeRelabeledWithSiblingText() started.
+◇ Test providerErrorDoesNotDiscardOtherResultsAndInvalidCursorIsRejected() started.
+◇ Test offlineSearchNeverCallsOnlineProviderAndKeepsLocalProvenance() started.
+◇ Test searchCannotRouteDeclaredCorpusHitsIntoAnotherTextProvider() started.
+◇ Test replacingProviderRejectsItsLateResponse() started.
+◇ Test citationReadsExactHebrewTextInsteadOfTrustingSearchSnippet() started.
+◇ Test malformedProviderFiltersAndIgnoredCursorKeysAreRejected() started.
+◇ Test continuationDoesNotRestartExhaustedProviders() started.
+◇ Test cancellationRejectsLateTextAndNeverStartsPreCancelledRequests() started.
+◇ Test resolvesOriginalProfileLayoutWithoutCreatingPrivateCopies() started.
+◇ Test mismatchedEditionAndGenerationAreRejected() started.
+◇ Test identityRoundTripPreservesNiqqudUnicodeBytesAndEditions() started.
+✔ Test unknownCapabilitiesAreUnavailableRatherThanFabricatedEmptyData() passed after 0.001 seconds.
+✔ Test mismatchedEditionAndGenerationAreRejected() passed after 0.001 seconds.
+✔ Test identityRoundTripPreservesNiqqudUnicodeBytesAndEditions() passed after 0.001 seconds.
+✔ Test providerErrorDoesNotDiscardOtherResultsAndInvalidCursorIsRejected() passed after 0.001 seconds.
+✔ Test searchCannotRouteDeclaredCorpusHitsIntoAnotherTextProvider() passed after 0.001 seconds.
+✔ Test resolvesOriginalProfileLayoutWithoutCreatingPrivateCopies() passed after 0.001 seconds.
+✔ Test rejectsInventedCapabilitiesAndDuplicateProviders() passed after 0.001 seconds.
+✔ Test replacingProviderRejectsItsLateResponse() passed after 0.001 seconds.
+✔ Test malformedProviderFiltersAndIgnoredCursorKeysAreRejected() passed after 0.001 seconds.
+✔ Test citationReadsExactHebrewTextInsteadOfTrustingSearchSnippet() passed after 0.001 seconds.
+◇ Test actualFileBytesAreCheckedAndLeaseIsHeldAcrossOperation() started.
+✔ Test continuationDoesNotRestartExhaustedProviders() passed after 0.001 seconds.
+✔ Test cancellationRejectsLateTextAndNeverStartsPreCancelledRequests() passed after 0.001 seconds.
+✔ Test exactSegmentCitationCannotBeRelabeledWithSiblingText() passed after 0.001 seconds.
+✔ Test offlineSearchNeverCallsOnlineProviderAndKeepsLocalProvenance() passed after 0.001 seconds.
+✔ Suite "PRO02 provider registry" passed after 0.001 seconds.
+✔ Test actualFileBytesAreCheckedAndLeaseIsHeldAcrossOperation() passed after 0.013 seconds.
+◇ Test mismatchedProfileDigestAndIndexGenerationAreRejected() started.
+✔ Test mismatchedProfileDigestAndIndexGenerationAreRejected() passed after 0.017 seconds.
+◇ Test checksumRejectsCorruptedDatabaseWithAValidSQLiteHeader() started.
+✔ Test checksumRejectsCorruptedDatabaseWithAValidSQLiteHeader() passed after 0.004 seconds.
+◇ Test missingAndOversizedManifestsFailClosed() started.
+✔ Test missingAndOversizedManifestsFailClosed() passed after 0.004 seconds.
+◇ Test symlinkCannotRedirectCorpusReadOutsideSharedRoot() started.
+✔ Test symlinkCannotRedirectCorpusReadOutsideSharedRoot() passed after 0.002 seconds.
+◇ Test lateManifestChangeNeverPublishesTheOldResult() started.
+✔ Test lateManifestChangeNeverPublishesTheOldResult() passed after 0.007 seconds.
+◇ Test cancellationReleasesLeaseAndRejectsPublication() started.
+✔ Test cancellationReleasesLeaseAndRejectsPublication() passed after 0.007 seconds.
+◇ Test absentOriginalLeaseCannotBeSubstitutedWithPrivateFallback() started.
+✔ Test absentOriginalLeaseCannotBeSubstitutedWithPrivateFallback() passed after 0.002 seconds.
+✔ Suite "PRO02 shared corpus validation" passed after 0.062 seconds.
+✔ Test run with 22 tests in 2 suites passed after 0.062 seconds.

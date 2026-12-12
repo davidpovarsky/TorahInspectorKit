@@ -1,0 +1,29 @@
+SwiftUI.NSHostingView<TorahInspectorUITests.(unknown context at $10a492dac).OriginalReaderIdentityFixtureView> | (0.0, 0.0, 680.0, 760.0) | (0.0, 0.0, 680.0, 760.0) | flipped=true | hidden=false
+SwiftUI.HostingScrollView.PlatformContainer | (0.0, 0.0, 680.0, 760.0) | (0.0, 0.0, 680.0, 760.0) | flipped=false | hidden=false
+SwiftUI.HostingScrollView | (0.0, 0.0, 680.0, 760.0) | (0.0, 0.0, 680.0, 760.0) | flipped=true | hidden=false
+AppKit.NSScrollPocket.(unknown context at $188b730c4).BackdropView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=false
+SwiftUI.HostingClipView | (0.0, 0.0, 680.0, 760.0) | (0.0, 0.0, 680.0, 760.0) | flipped=true | hidden=false
+SwiftUI.(unknown context at $1bccce6b8).DocumentView | (0.0, 0.0, 680.0, 167.0) | (0.0, 0.0, 680.0, 167.0) | flipped=true | hidden=false
+SwiftUI.HostingScrollView.PlatformGroupContainer | (0.0, 0.0, 680.0, 167.0) | (0.0, 0.0, 680.0, 167.0) | flipped=true | hidden=false
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 50.0, 648.0, 35.0) | (16.0, 50.0, 648.0, 35.0) | flipped=true | hidden=false
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 126.0, 57.0, 24.0) | (16.0, 126.0, 57.0, 24.0) | flipped=true | hidden=false
+SwiftUI.AppKitPlatformViewHost<SwiftUI.(unknown context at $1bcca5818).PlatformViewRepresentableAdaptor<SwiftUI.AppKitProgressView>> | (324.0, 103.0, 32.0, 32.0) | (324.0, 103.0, 32.0, 32.0) | flipped=false | hidden=true
+NSProgressIndicator | (0.0, 0.0, 32.0, 32.0) | (324.0, 103.0, 32.0, 32.0) | flipped=true | hidden=false
+AppKit.NSScrollPocket | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=false
+AppKit.NSScrollPocket.(unknown context at $188b732f4).PocketMask | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=true
+NSView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=false
+NSView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=true
+AppKit.NSScrollPocket.(unknown context at $188b73464).PocketBlur | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=true
+AppKit.NSScrollPocket.(unknown context at $188b73388).PortalView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=false
+AppKit.NSHardPocketView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=true
+AppKit.(unknown context at $188b73918)._NSLayerBasedFillColorView | (0.0, 0.0, 0.0, 1.0) | (0.0, -1.0, 0.0, 1.0) | flipped=false | hidden=false
+AppKit.NSScrollPocket.(unknown context at $188b73974).LuminanceAdjustment | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=true
+NSView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=false
+NSView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=false
+AppKit.NSScrollPocket.(unknown context at $188b730c4).BackdropView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=false
+_NSScrollViewContentBackgroundView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=false
+NSView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=false
+NSView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=false
+NSView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=false
+AppKit.NSScrollPocket.(unknown context at $188b73388).PortalView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=false
+NSScroller | (0.0, 0.0, 0.0, 100.0) | (0.0, 0.0, 0.0, 100.0) | flipped=true | hidden=true

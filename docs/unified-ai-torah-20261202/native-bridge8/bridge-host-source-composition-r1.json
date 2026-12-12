@@ -1,0 +1,27 @@
+{
+  "time": "2026-12-02T04:49:43.855584+00:00",
+  "public_package_source": "db6780fa6badfe27ce488da198ddd602f1a33e5c",
+  "public_tree": "24789fd8d31ef7ee9ddb54499260d19bdd3f6efa",
+  "bridge_package_tree": "49ec921fb4621661518907719687ad2fb91588ca",
+  "unchanged_original_dependency_trees": {
+    "Packages/HanlinAgentSDK": "edc841df0824a315596532302c3b7f62e632d8b6",
+    "Packages/HanlinPlatform": "646605449ced5f9261769d809477c7d339dffd47"
+  },
+  "workspace": "/Users/m1/builds/pro02-torah-20261202/Hanlin/Packages/HanlinExternalBridge",
+  "scratch": "/Users/m1/builds/pro02-torah-20261202/.build-hanlin",
+  "plan": {
+    "workspace": "/Users/m1/builds/pro02-torah-20261202/Hanlin/Packages/HanlinExternalBridge",
+    "workspace_lock_key": "7a4dc95fcc4a467de3a3b068.workspace.lock",
+    "project": "HanlinBridgeHostScene",
+    "profile": "swiftpm-pro02",
+    "job_key": "eaa732ce95d722deb3364254",
+    "package_key": "ab2df561e3152bede79c59a6",
+    "derived": "/Users/m1/caches/managed/derived/eaa732ce95d722deb3364254",
+    "sources": "/Users/m1/caches/managed/sources/eaa732ce95d722deb3364254",
+    "packages": "/Users/m1/caches/managed/packages/ab2df561e3152bede79c59a6"
+  },
+  "original_lock_sha256": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+  "free_bytes": 30374424576,
+  "kind": "exact original nested package source composition; no complete root SDK claim",
+  "reuse": "Existing P2 closed Hanlin13 scratch; exact same AgentSDK/Platform source paths and trees. Only new bridge package target; no existing test cohorts replayed."
+}

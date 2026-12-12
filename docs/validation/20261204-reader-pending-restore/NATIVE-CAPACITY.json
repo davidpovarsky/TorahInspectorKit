@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_6d878516b6b74100b74dcb19ee7d874f/script.py"
+  ],
+  "output": "{\"at\": \"2026-12-04T06:47:53.440954+00:00\", \"existing_baseline\": true, \"new_root_exists\": false, \"free_bytes\": 104390434816, \"memory\": \"Mach Virtual Memory Statistics: (page size of 16384 bytes)\\nPages free:                                     4190.\\nPages active:                                 214336.\\nPages inactive:                               212037.\\nPages speculative:                              1899.\\nPages throttled:                                   0.\\nPages wired down:                             340655.\\nPages purgeable:                                3068.\\n\\\"Translation faults\\\":                     4181567476.\\nPages copy-on-write:                        60209269.\\nPages zero filled:                        2493139624.\\nPages reactivated:                         372377099.\\nPages purged:                               14147785.\\nFile-backed pages:                            129519.\\nAnonymous pages:                              298753.\\nPages stored in compressor:                   764975.\\nPages occupied by compressor:                 241931.\\nDecompressions:                            365224581.\\nCompressions:                              453456815.\\nPageins:                                   147983947.\\nPageouts:                                     965134.\\nSwapins:                                    10825379.\\nSwapouts:                                   13023380.\\n\", \"swap\": \"vm.swapusage: total = 7168.00M  used = 6019.44M  free = 1148.56M  (encrypted)\\n\", \"same_scope_compilers_or_tests\": [], \"other_swift_count\": 0, \"other_swift_sample\": [], \"baseline_reader_sha\": \"a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8\"}",
+  "duration": 0.25,
+  "returncode": 0
+}

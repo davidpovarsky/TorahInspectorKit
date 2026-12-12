@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_714c99dff840440592e37cff37b78216/script.py"
+  ],
+  "output": "{\"at\": 1796364945.3899899, \"new_root_exists\": false}",
+  "duration": 0.19,
+  "returncode": 0,
+  "_notice": "You have 3 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them."
+}

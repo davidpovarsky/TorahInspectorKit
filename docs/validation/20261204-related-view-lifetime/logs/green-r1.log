@@ -1,0 +1,40 @@
+Exact original full Package.swift graph; native RelatedDocumentsPanelHostTests only.
+Building for debugging...
+[2 / 6] TorahInspectorUI
+[3 / 7] TorahInspectorUI
+[8 / 10] TorahInspectorUI
+[9 / 11] TorahInspectorUI
+[12 / 15] TorahInspectorUITests-product
+[15 / 18] TorahInspectorUITests-product
+[17 / 18] TorahInspectorUITests-product
+Build complete! (11,70 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original native related-documents panel ownership" started.
+◇ Test currentOriginalActionRefreshesAndOpensCurrentResult() started.
+RELATED_NATIVE_PRESS add-note SwiftUI.HostingScrollView.PlatformGroupContainer bounds (0.0, 0.0, 680.0, 108.0) flipped true point (85.0, 24.0) adds 1 opens 0
+2026-12-04 06:01:05.233 swiftpm-testing-helper[95969:3149095] +[NSXPCSharedListener endpointForReply:withListenerName:replyErrorCode:]: an error occurred while attempting to obtain endpoint for listener 'ClientCallsAuxiliary': Connection interrupted
+RELATED_NATIVE_PRESS related-row SwiftUI.HostingScrollView.PlatformGroupContainer bounds (0.0, 0.0, 680.0, 108.0) flipped true point (340.0, 73.0) adds 1 opens 1
+✔ Test currentOriginalActionRefreshesAndOpensCurrentResult() passed after 1.029 seconds.
+◇ Test retiredOriginalCallbackInvalidatesWithoutLoadingOrReplacingTheCurrentPanel() started.
+RELATED_NATIVE_PRESS add-note SwiftUI.HostingScrollView.PlatformGroupContainer bounds (0.0, 0.0, 680.0, 108.0) flipped true point (85.0, 24.0) adds 1 opens 0
+RELATED_NATIVE_PRESS related-row SwiftUI.HostingScrollView.PlatformGroupContainer bounds (0.0, 0.0, 680.0, 108.0) flipped true point (340.0, 73.0) adds 1 opens 1
+RELATED_NATIVE_PRESS add-note SwiftUI.HostingScrollView.PlatformGroupContainer bounds (0.0, 0.0, 680.0, 108.0) flipped true point (85.0, 24.0) adds 2 opens 1
+RELATED_NATIVE_PRESS related-row SwiftUI.HostingScrollView.PlatformGroupContainer bounds (0.0, 0.0, 680.0, 108.0) flipped true point (340.0, 73.0) adds 2 opens 2
+✔ Test retiredOriginalCallbackInvalidatesWithoutLoadingOrReplacingTheCurrentPanel() passed after 1.727 seconds.
+◇ Test aHeldOriginalRefreshCannotPublishAfterFocusRetires(providerFails:) started.
+◇ Test case passing 1 argument providerFails → false to aHeldOriginalRefreshCannotPublishAfterFocusRetires(providerFails:) started.
+RELATED_NATIVE_PRESS add-note SwiftUI.HostingScrollView.PlatformGroupContainer bounds (0.0, 0.0, 680.0, 108.0) flipped true point (85.0, 24.0) adds 1 opens 0
+RELATED_NATIVE_PRESS related-row SwiftUI.HostingScrollView.PlatformGroupContainer bounds (0.0, 0.0, 680.0, 108.0) flipped true point (340.0, 73.0) adds 1 opens 1
+◇ Test case passing 1 argument providerFails → true to aHeldOriginalRefreshCannotPublishAfterFocusRetires(providerFails:) started.
+RELATED_NATIVE_PRESS add-note SwiftUI.HostingScrollView.PlatformGroupContainer bounds (0.0, 0.0, 680.0, 108.0) flipped true point (85.0, 24.0) adds 1 opens 0
+RELATED_NATIVE_PRESS related-row SwiftUI.HostingScrollView.PlatformGroupContainer bounds (0.0, 0.0, 680.0, 108.0) flipped true point (340.0, 73.0) adds 1 opens 1
+✔ Test aHeldOriginalRefreshCannotPublishAfterFocusRetires(providerFails:) with 2 test cases passed after 2.695 seconds.
+◇ Test originalRetryReloadsTheCurrentPanelAfterProviderFailure() started.
+RELATED_NATIVE_PRESS add-note SwiftUI.HostingScrollView.PlatformGroupContainer bounds (0.0, 0.0, 680.0, 108.0) flipped true point (85.0, 24.0) adds 1 opens 0
+RELATED_NATIVE_PRESS retry SwiftUI.HostingScrollView.PlatformGroupContainer bounds (0.0, 0.0, 680.0, 227.0) flipped true point (340.0, 94.0) adds 1 opens 0
+RELATED_NATIVE_PRESS related-row SwiftUI.HostingScrollView.PlatformGroupContainer bounds (0.0, 0.0, 680.0, 108.0) flipped true point (340.0, 73.0) adds 1 opens 1
+✔ Test originalRetryReloadsTheCurrentPanelAfterProviderFailure() passed after 1.302 seconds.
+✔ Suite "Original native related-documents panel ownership" passed after 6.755 seconds.
+✔ Test run with 4 tests in 1 suite passed after 6.755 seconds.

@@ -1,0 +1,13 @@
+{
+  "compiler_inputs_verified": 55,
+  "log_sha256": "f5481bab7be96e4f2f95f64422c3e9ab6c189c0c700a97647c1d7e1f325790e3",
+  "native_manifest_input_count": 570,
+  "receipt_sha256": "be5d160d39664c6169fff91217f91e77b00fb0ef5f18600a7d703e56474b32b2",
+  "recorded_at": "2026-12-04T07:55:06.167700+00:00",
+  "result": "CLEAR",
+  "review_message": "Independent SOURCE + literal native receipt/log review CLEAR for exact ReaderView SHA882d6b46 and test1731d609. Actual baseea2/ownbranch; only two duplicate guards and private outer ForEach key change, public IDs/authority/row keys/scroll algorithms untouched. Raw R3 retained2methods6cases/5issues confirms admission alone insufficient. R4 receipt be5d160d + raw f5481bab match actual child0/validator0 and required terminal2methods6casesPASS; checked actual native geometry [1,100]/5144/scroll3703.68 exact NFD and [100,100]/10464/restore5316 exact current NFD. Legacy aliases retain one read. All55 current compiler inputs exactly match570-file manifest d6666422. No source edit/native rerun/pin/shared-ref action by me; scope remains original macOS component, not App/iPad/live corpus.",
+  "reviewer": "/root/engine_documents",
+  "scope": "Independent read-only source and actual native receipt/log review; no rerun or mutation",
+  "source_sha256": "882d6b4667ff118f524fc0841b07695aefd9f0b8e6f6386ae8fc3caaba07ef6a",
+  "test_sha256": "1731d609918916e5acd4396e9d9fae02c6003444f30e024c0f924c5c35d4fa10"
+}

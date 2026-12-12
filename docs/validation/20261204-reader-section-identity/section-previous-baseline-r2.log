@@ -1,0 +1,41 @@
+Exact original full Package.swift graph; native new previous-section method only; no accepted method replay.
+Building for debugging...
+[4 / 7] TorahInspectorUITests-product
+[6 / 9] TorahInspectorUITests-product
+[12 / 14] TorahInspectorUITests-product
+Build complete! (2,97 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original native reader identity baseline" started.
+◇ Test originalMountedReaderPrependsDistinctBoundAdjacentSections(kind:) started.
+◇ Test case passing 1 argument kind → .ordinaryBound to originalMountedReaderPrependsDistinctBoundAdjacentSections(kind:) started.
+READER_NATIVE_PREVIOUS_SECTION ordinaryBound request_utf8 [[78, 97, 116, 105, 118, 101, 32, 80, 97, 103, 101, 32, 50], [78, 97, 116, 105, 118, 101, 32, 80, 97, 103, 101, 32, 49]] section_utf8 [[78, 97, 116, 105, 118, 101, 32, 80, 97, 103, 101, 32, 49], [78, 97, 116, 105, 118, 101, 32, 80, 97, 103, 101, 32, 50]] rows [100, 100] before_content 5348.0 content 10464.0 offset 5316.0 visible_section_utf8 [78, 97, 116, 105, 118, 101, 32, 80, 97, 103, 101, 32, 50]
+◇ Test case passing 1 argument kind → .equivalentBound to originalMountedReaderPrependsDistinctBoundAdjacentSections(kind:) started.
+READER_NATIVE_PREVIOUS_SECTION equivalentBound request_utf8 [[67, 97, 102, 101, 204, 129, 32, 80, 97, 103, 101], [67, 97, 102, 195, 169, 32, 80, 97, 103, 101]] section_utf8 [[67, 97, 102, 101, 204, 129, 32, 80, 97, 103, 101]] rows [100] before_content 5348.0 content 5244.0 offset 0.0 visible_section_utf8 [67, 97, 102, 101, 204, 129, 32, 80, 97, 103, 101]
+✘ Test originalMountedReaderPrependsDistinctBoundAdjacentSections(kind:) recorded an issue with 1 argument kind → .equivalentBound at BoundReaderIdentityHostTests.swift:390:13: Expectation failed: snapshot.sections.count == 2
+↳ A distinct bound previous section must survive its actual native scroll-triggered read
+↳ snapshot.sections.count == 2 → false
+↳   snapshot.sections.count → 1
+✘ Test originalMountedReaderPrependsDistinctBoundAdjacentSections(kind:) recorded an issue with 1 argument kind → .equivalentBound at BoundReaderIdentityHostTests.swift:392:13: Expectation failed: snapshot.sections.first?.sectionRef.utf8.elementsEqual(pair.initial.utf8) == true
+↳ snapshot.sections.first?.sectionRef.utf8.elementsEqual(pair.initial.utf8) == true → false
+↳   snapshot.sections.first?.sectionRef.utf8.elementsEqual(pair.initial.utf8) → false
+↳     some → false
+↳     some → true
+✘ Test originalMountedReaderPrependsDistinctBoundAdjacentSections(kind:) recorded an issue with 1 argument kind → .equivalentBound at BoundReaderIdentityHostTests.swift:393:13: Expectation failed: snapshot.sections.first?.resolvedSource?.canonicalRef.utf8.elementsEqual(pair.initial.utf8) == true
+↳ snapshot.sections.first?.resolvedSource?.canonicalRef.utf8.elementsEqual(pair.initial.utf8) == true → false
+↳   snapshot.sections.first?.resolvedSource?.canonicalRef.utf8.elementsEqual(pair.initial.utf8) → false
+↳     some → false
+↳     some → true
+✘ Test originalMountedReaderPrependsDistinctBoundAdjacentSections(kind:) recorded an issue with 1 argument kind → .equivalentBound at BoundReaderIdentityHostTests.swift:394:13: Expectation failed: geometry.contentHeight > initialGeometry.contentHeight * 1.6
+↳ The original native document must include both hundred-row sections
+↳ geometry.contentHeight > initialGeometry.contentHeight * 1.6 → false
+↳   geometry.contentHeight → 5244.0
+↳   initialGeometry.contentHeight * 1.6 → 8556.800000000001
+◇ Test case passing 1 argument kind → .equivalentUnbound to originalMountedReaderPrependsDistinctBoundAdjacentSections(kind:) started.
+READER_NATIVE_PREVIOUS_SECTION equivalentUnbound request_utf8 [[67, 97, 102, 101, 204, 129, 32, 80, 97, 103, 101]] section_utf8 [[67, 97, 102, 101, 204, 129, 32, 80, 97, 103, 101]] rows [100] before_content 5348.0 content 5268.0 offset 0.0 visible_section_utf8 [67, 97, 102, 101, 204, 129, 32, 80, 97, 103, 101]
+✘ Test originalMountedReaderPrependsDistinctBoundAdjacentSections(kind:) with 3 test cases failed after 9.533 seconds with 4 issues.
+✘ Suite "Original native reader identity baseline" failed after 9.534 seconds with 4 issues.
+✘ Test run with 1 test in 1 suite failed after 9.534 seconds with 4 issues.
+Note: Some test targets reported failures:
+  - TorahInspectorUITests (Swift Testing)

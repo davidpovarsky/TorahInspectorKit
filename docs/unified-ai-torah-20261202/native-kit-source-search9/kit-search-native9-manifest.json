@@ -1,0 +1,55 @@
+{
+  "schema": "pro02.native-kit9-evidence-manifest/1",
+  "files": [
+    {
+      "path": "kit-search-qualification-r1.py",
+      "bytes": 4823,
+      "sha256": "5734d0421c8181d341e5d796af778072997c394abd81dd2c64669d5dc0c535a3"
+    },
+    {
+      "path": "kit-search-qualification-r1-result.json",
+      "bytes": 1395,
+      "sha256": "c28a7b2d7bff0a60b86255fa57c712127300aca62e5196a86656273998bc123e"
+    },
+    {
+      "path": "kit-search-qualification-r2.py",
+      "bytes": 11571,
+      "sha256": "353927bc6c606e1745bb0e9ce2773f110ea2aaea981d7ad86e792e5d0b46e095"
+    },
+    {
+      "path": "kit-search-source-r1.json",
+      "bytes": 9445,
+      "sha256": "305bdb766006bf82eb4c47dad143f4a6356e72753e5a760c1410d93b5ed51fc8"
+    },
+    {
+      "path": "kit-search-native-r1-inputs.json",
+      "bytes": 9445,
+      "sha256": "305bdb766006bf82eb4c47dad143f4a6356e72753e5a760c1410d93b5ed51fc8"
+    },
+    {
+      "path": "kit-search-native-r1-launch.json",
+      "bytes": 4719,
+      "sha256": "35dc8e9768656cea9980bfaaffa7d01c5cacf2ca2ffe02ec9d8c66517a2fc074"
+    },
+    {
+      "path": "kit-search-native-r1-result.json",
+      "bytes": 9381,
+      "sha256": "be83655cc9b994896f013f9e60da4dc47fbd448ba7e56d551e3e5eeed14a3b3f"
+    },
+    {
+      "path": "kit-search-native-r1.log",
+      "bytes": 8905,
+      "sha256": "3579d058917120752d06cd23ee5ab36c4226ea1931ea972ffae67a6953a03212"
+    },
+    {
+      "path": "kit-search-native-r1-swift-testing.xml",
+      "bytes": 1858,
+      "sha256": "f95247c1a05b76b5e0967fbdae355e3841ae2f103023ffaa4b308983a631d9e7"
+    },
+    {
+      "path": "kit-search-native-r1-qualification.json",
+      "bytes": 3203,
+      "sha256": "2a1327cb7521b0a9ca3c5e3121fe09838fa495470e68ad59dc49162b99a40852"
+    }
+  ]
+}

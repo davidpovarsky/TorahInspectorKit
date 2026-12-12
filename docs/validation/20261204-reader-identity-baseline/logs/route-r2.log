@@ -1,0 +1,26 @@
+Exact original full Package.swift graph; native BoundReaderIdentityHostTests only.
+Building for debugging...
+[Computing dependencies]
+[1 / 10]
+[4 / 7] TorahInspectorUITests-product
+[6 / 9] TorahInspectorUITests-product
+[12 / 14] TorahInspectorUITests-product
+[14 / 14] TorahInspectorUITests-product
+Build complete! (3,67 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original native reader identity baseline" started.
+◇ Test nativeScrollAndOriginalSessionRestoreAreObservable() started.
+READER_NATIVE_MANUAL_SCROLL offset 3774.96 content 5243.0 viewport 760.0 saved Native Reader 1:72
+READER_NATIVE_REOPEN offset 0.0 content 5243.0 viewport 760.0 reads 2 original_saved Native Reader 1:72 now_saved Native Reader 1:1
+✘ Test nativeScrollAndOriginalSessionRestoreAreObservable() recorded an issue at BoundReaderIdentityHostTests.swift:238:9: Expectation failed: reopened.offset > reopened.contentHeight * 0.55
+↳ The original mounted reader must restore its own captured late viewport
+↳ reopened.offset > reopened.contentHeight * 0.55 → false
+↳   reopened.offset → 0.0
+↳   reopened.contentHeight * 0.55 → 2883.65
+✘ Test nativeScrollAndOriginalSessionRestoreAreObservable() failed after 2.324 seconds with 1 issue.
+✘ Suite "Original native reader identity baseline" failed after 2.325 seconds with 1 issue.
+✘ Test run with 1 test in 1 suite failed after 2.325 seconds with 1 issue.
+Note: Some test targets reported failures:
+  - TorahInspectorUITests (Swift Testing)

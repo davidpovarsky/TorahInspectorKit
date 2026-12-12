@@ -1,0 +1,70 @@
+{
+  "source": "c3313f751e07360097a112cc90161a3ab057b08a",
+  "tree": "2b35f6bf6421968cfd01c8f8831b4a18ff318f10",
+  "expected_methods": [
+    "exactSegmentUsesOnlyTheVerifiedNamedEdition",
+    "strictReadRejectsUnprovenReferenceOrEdition",
+    "sectionFollowsActualAddressesAndRetainsVersionHoles",
+    "incompleteSectionIsRefusedWithoutPartialPublication",
+    "searchUsesMetadataOnlyAndAdvancesByRawRows",
+    "exactPagePreservesOriginalBooleanContinuation",
+    "partialServiceResponseCannotBecomeExactHits",
+    "originalCancellationStopsHeldTransportAndPublishesNothing",
+    "originalTransientInvalidationRefusesLateMetadata",
+    "postReceiptCapsAndRequestCapsRefuseResults"
+  ],
+  "expected_invocations": 25,
+  "scope": "10 NEW constructed original Sefaria engine methods/25 invocations through11 actual production source symlinks. Original HTTPClient/RemoteStore/DTO/formatter/navigation/library models; no alternate engine. No live API, real corpus, UI/full App, auth, signing/device or performance qualification.",
+  "source_ledger_sha256": "918c9cfea540993e361728eec7c265a0035ad8f69715be59e9aa1e8f3cac3dd9",
+  "phases": [],
+  "started": "2026-12-02T09:47:36.728502+00:00",
+  "physical_inputs": 13,
+  "source_links": 11,
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "target_triple": "arm64-apple-macos26.0",
+  "language_mode": "Original Package.swift .v5",
+  "plan": {
+    "workspace": "/Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact",
+    "workspace_lock_key": "22b5bcb0ba4462b89892c530.workspace.lock",
+    "project": "MaktabahOriginalSefariaExact",
+    "profile": "swiftpm-pro02",
+    "job_key": "0200a047590ee2f03b5f2b41",
+    "package_key": "32abff3e7f5c338f78f7c30e",
+    "derived": "/Users/m1/caches/managed/derived/0200a047590ee2f03b5f2b41",
+    "sources": "/Users/m1/caches/managed/sources/0200a047590ee2f03b5f2b41",
+    "packages": "/Users/m1/caches/managed/packages/32abff3e7f5c338f78f7c30e"
+  },
+  "free_bytes_before": 13342834688,
+  "incremental_estimate_bytes": 1073741824,
+  "shared_os_margin_bytes": 8589934592,
+  "peer_allowance_bytes": 2147483648,
+  "peer_phases": [
+    {
+      "pid": 44114,
+      "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -xctestrun /Users/m1/builds/lorvex-rich-native-20261129/DerivedData/Build/Products/LorvexMobileUITests_iphonesimulator27.0-arm64.workspace-he-native-ui-c76522e8-ipad-he-triplet-first-events-v4.xctestrun -destination platform=iOS Simulator,id=D25DCACB-0026-4160-AC2A-E8328E71B861 -destination-timeout 90 -jobs 2 -parallel-testing-enabled NO -collect-test-diagnostics never -testLanguage he -testRegion IL -resultBundlePath /Users/m1/builds/lorvex-rich-native-20261129/native-ui-c76522e8-ipad-he-triplet-first-events-v4/ipad-he/rich-task/result.xcresult -only-testing:LorvexMobileUITests/RichContentIntegrationTests/testTaskContentPersistsOriginalControlsAndPerformsCanonicalAction test-without-building",
+      "phase": "original single Lorvex runtime-only test",
+      "allowance_bytes": 2147483648
+    }
+  ],
+  "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 69%",
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pro02-torah-20261202/MaktabahSefariaExact/Tests/HQ/sefaria-exact",
+    "--scratch-path",
+    "/Users/m1/builds/pro02-torah-20261202/.build-maktabah-sefaria-exact",
+    "--cache-path",
+    "/Users/m1/Library/Caches/org.swift.swiftpm",
+    "--jobs",
+    "1",
+    "--triple",
+    "arm64-apple-macos26.0",
+    "--filter",
+    "SefariaExactSourceTests",
+    "--xunit-output",
+    "/Users/m1/builds/pro02-torah-20261202/maktabah-sefaria-native-r1.xml"
+  ],
+  "own_pid": 45914,
+  "own_pgid": 45914
+}

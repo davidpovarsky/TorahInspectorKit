@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+    <testsuite name="TestResults" errors="0" tests="3" failures="0" skipped="0" time="0.012509916">
+        <testcase classname="PinkhaSharedTorahTests.SefariaSharedSearchRegistrationTests" name="failedSefariaPagePreservesOtherProviderHitsAndTheNetworkGate()" time="0.006209375"/>
+        <testcase classname="PinkhaSharedTorahTests.SefariaSharedSearchRegistrationTests" name="sourceContextNavigationUsesTheSameOriginalEditionWithoutFallback()" time="0.012128125"/>
+        <testcase classname="PinkhaSharedTorahTests.SefariaSharedSearchRegistrationTests" name="searchReadAndCitationPreserveTheExistingEditionBytes()" time="0.012080375"/>
+    </testsuite>
+    <testsuite name="TestResults" errors="0" tests="15" failures="0" skipped="0" time="0.009440334">
+        <testcase classname="PinkhaKitTests.TorahNoteSourceIdentityTests" name="admittedUnlinkCannotBroadenOrEraseChangedRecordsOnRetry()" time="0.002044417"/>
+        <testcase classname="PinkhaKitTests.TorahNoteSourceIdentityTests" name="originalCreationRetryRefusesCoarseEditionCollisionsAndPreservesMetadata()" time="0.003657"/>
+        <testcase classname="PinkhaKitTests.TorahNoteSourceIdentityTests" name="exactAndLegacyNotesUseTheirOriginalBacklinksWithoutUpgradingLegacy()" time="0.001994833"/>
+        <testcase classname="PinkhaKitTests.TorahNoteSourceIdentityTests" name="generationChangesDoNotHideAnEditionButOtherSourcesRemainDistinct()" time="0.004529416"/>
+        <testcase classname="PinkhaKitTests.TorahNoteSourceIdentityTests" name="malformedOrFutureExactMetadataCannotFallBackToLegacy(payload:)" time="0.002033167"/>
+        <testcase classname="PinkhaKitTests.TorahNoteSourceIdentityTests" name="selectedRelationshipRequiresARealResolvedAddressAndMatchingContext()" time="0.00460625"/>
+        <testcase classname="PinkhaKitTests.SefariaSearchProviderTests" name="exactEditionReadRejectsFallbackWarningsAndLanguageChange(mode:)" time="0.005614958"/>
+        <testcase classname="PinkhaKitTests.SefariaSearchProviderTests" name="inconsistentServiceIdentityIsRefused(mode:)" time="0.005752958"/>
+        <testcase classname="PinkhaKitTests.SefariaSearchProviderTests" name="missingOrAmbiguousLanguageNeverSelectsFallback(mode:)" time="0.005751208"/>
+        <testcase classname="PinkhaKitTests.SefariaSearchProviderTests" name="searchPostReusesOriginalRetryPath()" time="0.00526425"/>
+        <testcase classname="PinkhaKitTests.SefariaSearchProviderTests" name="exactEditionReadRejectsInconsistentReferenceMetadata(mode:)" time="0.005800167"/>
+        <testcase classname="PinkhaKitTests.SefariaSearchProviderTests" name="cancelledMetadataStopsTheOriginalSearchRequest()" time="0.005937417"/>
+        <testcase classname="PinkhaKitTests.SefariaSearchProviderTests" name="cursorsBindExactQueryLimitAndProvider()" time="0.008992958"/>
+        <testcase classname="PinkhaKitTests.SefariaSearchProviderTests" name="metadataOnlySearchDeduplicatesAndPagesOriginalOffsets()" time="0.008998208"/>
+        <testcase classname="PinkhaKitTests.SefariaSearchProviderTests" name="exactEditionReadUsesOriginalFormatterAndMetadata()" time="0.00694325"/>
+    </testsuite>
+</testsuites>

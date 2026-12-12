@@ -1,0 +1,27 @@
+{
+  "data": [
+    {
+      "gid": "1221156971914380",
+      "completed": false,
+      "modified_at": "2026-12-04T06:07:17.694Z",
+      "name": "PINKHA-COMPLETION-PRO | Research — preserve unknown metadata before mutation",
+      "parent": {
+        "gid": "1219881052325191",
+        "name": "[P1][IDEA 01] סל מקורות נבחרים — איסוף וגרירה למסמכי Pinkha"
+      },
+      "permalink_url": "https://app.asana.com/1/1219597879016953/project/1219604672449660/task/1221156971914380"
+    },
+    {
+      "gid": "1221156688270879",
+      "completed": true,
+      "modified_at": "2026-12-04T06:04:20.430Z",
+      "name": "PINKHA-COMPLETION-PRO | IDEA07 — preserve readable bookmark metadata before CAS",
+      "parent": {
+        "gid": "1219878944126484",
+        "name": "[P2][IDEA 07] מהדורות יזומות והשוואת נוסחים לחידוש"
+      },
+      "permalink_url": "https://app.asana.com/1/1219597879016953/project/1219604672449660/task/1221156688270879"
+    }
+  ],
+  "next_page": null
+}

@@ -1,0 +1,35 @@
+Exact original full Package.swift graph; native original adjacent-page failure recovery action baseline only; no accepted method replay.
+Building for debugging...
+[Starting]
+[2 / 6] TorahInspectorUI
+[3 / 7] TorahInspectorUI
+[8 / 13] TorahInspectorUI
+[9 / 14] TorahInspectorUI
+[12 / 15] TorahInspectorUITests-product
+[14 / 17] TorahInspectorUITests-product
+[20 / 22] TorahInspectorUITests-product
+Build complete! (7,10 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original native reader identity baseline" started.
+◇ Test originalMountedReaderExposesAndRetriesFailedAdjacentPage(direction:) started.
+◇ Test case passing 1 argument direction → .previous to originalMountedReaderExposesAndRetriesFailedAdjacentPage(direction:) started.
+READER_NATIVE_PAGE_PRESENTATION previous bitmap 680 760 host_bounds (0.0, 0.0, 680.0, 760.0) host_flipped true
+READER_NATIVE_PAGE_FAILURE previous reads ["Recovery Page 2", "Recovery Page 1"] retained ["Recovery Page 2"] rows [100] controls []
+✘ Test originalMountedReaderExposesAndRetriesFailedAdjacentPage(direction:) recorded an issue with 1 argument direction → .previous at BoundReaderIdentityHostTests.swift:681:9: Expectation failed: retryTargets.count == 1
+↳ A real adjacent-page failure must expose an original native Retry action
+↳ retryTargets.count == 1 → false
+↳   retryTargets.count → 0
+◇ Test case passing 1 argument direction → .next to originalMountedReaderExposesAndRetriesFailedAdjacentPage(direction:) started.
+READER_NATIVE_PAGE_PRESENTATION next bitmap 680 760 host_bounds (0.0, 0.0, 680.0, 760.0) host_flipped true
+READER_NATIVE_PAGE_FAILURE next reads ["Recovery Page 1", "Recovery Page 2"] retained ["Recovery Page 1"] rows [1] controls []
+✘ Test originalMountedReaderExposesAndRetriesFailedAdjacentPage(direction:) recorded an issue with 1 argument direction → .next at BoundReaderIdentityHostTests.swift:681:9: Expectation failed: retryTargets.count == 1
+↳ A real adjacent-page failure must expose an original native Retry action
+↳ retryTargets.count == 1 → false
+↳   retryTargets.count → 0
+✘ Test originalMountedReaderExposesAndRetriesFailedAdjacentPage(direction:) with 2 test cases failed after 3.703 seconds with 2 issues.
+✘ Suite "Original native reader identity baseline" failed after 3.704 seconds with 2 issues.
+✘ Test run with 1 test in 1 suite failed after 3.704 seconds with 2 issues.
+Note: Some test targets reported failures:
+  - TorahInspectorUITests (Swift Testing)

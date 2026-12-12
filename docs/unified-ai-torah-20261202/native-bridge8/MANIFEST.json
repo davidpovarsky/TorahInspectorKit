@@ -1,0 +1,125 @@
+{
+  "sealed_at": "2026-12-02T05:40:11.776362+00:00",
+  "actual_test_methods": [
+    "absentInstallationHasNoConnectionOrGrantActions",
+    "hostNoticesHaveEnglishAndHebrewText",
+    "reentrantNativeValidatorCannotPublishInstallation",
+    "observationAndVisibilityNeverInvokeSetupOrOAuth",
+    "retirementDrainsLateFactoryAndCannotActivateItsSession",
+    "oneInstallationCannotBeClaimedByAnotherWindow",
+    "inactivePermissionEnableCannotCallNativeAuthority",
+    "failedLateFactoryDrainBlocksEveryRetirementAwait"
+  ],
+  "actual_new_tests": 8,
+  "actual_success_job": "job_924509b37c6a",
+  "source_sha": "64965b65c9be72a03973ff7472d585abeb09b4b4",
+  "source_tree": "66b7e59caa37bb2e6fb674d240dd0b17d0741ab0",
+  "package_trees": {
+    "Packages/HanlinAgentSDK": "edc841df0824a315596532302c3b7f62e632d8b6",
+    "Packages/HanlinPlatform": "646605449ced5f9261769d809477c7d339dffd47",
+    "Packages/HanlinExternalBridge": "314f8f96b0f1f8e2091b078c6b1747395b8518c5"
+  },
+  "scope": "Eight NEW HanlinBridgeHostSceneTests only; exact nested original package composition; no full root SDK, App, Simulator, model, account, device or deployment acceptance.",
+  "input_count": 713,
+  "resolved_lock_sha256": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+  "xunit_exists": false,
+  "authority": "Actual Swift Testing stdout; no xUnit artifact was produced.",
+  "prior_attempts": "R1 and R3 resource preflight refusal (zero compilers/tests); R2 Swift6.4 compiler frontend assertion while compiling test fixture (zero tests); R4 all eight actual methods pass after fixture-expression-only repair.",
+  "files": [
+    {
+      "path": "run-bridge-host-native-r1.py",
+      "bytes": 7194,
+      "sha256": "a8b2dde074720d7096920b2caa6f787f6c56e6f7cd2dbd25eb177ec44a704360"
+    },
+    {
+      "path": "bridge-host-native-r1-input.json",
+      "bytes": 118700,
+      "sha256": "87a9cbeb854687e5c96e18988a03b40e3bea3fd003c0bbbede66c4cad0e3074f"
+    },
+    {
+      "path": "bridge-host-native-r1-result.json",
+      "bytes": 3152,
+      "sha256": "c598af0dfea9eaf24e56664c9f3b1a71181fa165924c3c9e99c8fbf683937822"
+    },
+    {
+      "path": "run-bridge-host-native-r2.py",
+      "bytes": 7559,
+      "sha256": "a2cd06f0daa09efcb8473093c7a9ef0ebe1e2ab4af8628d264d69241e5deee37"
+    },
+    {
+      "path": "bridge-host-native-r2-input.json",
+      "bytes": 118700,
+      "sha256": "87a9cbeb854687e5c96e18988a03b40e3bea3fd003c0bbbede66c4cad0e3074f"
+    },
+    {
+      "path": "bridge-host-native-r2-result.json",
+      "bytes": 4154,
+      "sha256": "5ddbabb5c8cdc1cbac97c8e104c710bd9c65b291e2da3f262a13902dc862c76a"
+    },
+    {
+      "path": "bridge-host-native-r2-launch.json",
+      "bytes": 3386,
+      "sha256": "1c2b6e6ee86fedc8306f70c85ff62f1c2b81d13587b8938a9501588e21ce8e95"
+    },
+    {
+      "path": "bridge-host-native-r2-tests.log",
+      "bytes": 33046,
+      "sha256": "d2fcdc9cec6da8b825a0547de809b88dc778179fb53900a0ce45ffff8bb4ad33"
+    },
+    {
+      "path": "run-bridge-host-native-r3.py",
+      "bytes": 7590,
+      "sha256": "bf6e1816611d744b01c24998d608b1887889c4acc7e36b6e7499c8e4e8041607"
+    },
+    {
+      "path": "bridge-host-native-r3-input.json",
+      "bytes": 118700,
+      "sha256": "eeca614fcce28dbcd76cfbb00a55b95d28171c80d541325567034121c544610c"
+    },
+    {
+      "path": "bridge-host-native-r3-result.json",
+      "bytes": 3733,
+      "sha256": "b2e53f8e6a9071fc1519edb383488bb5de6e1000ec14c9213dd7d0b5a40b5fb1"
+    },
+    {
+      "path": "run-bridge-host-native-r4.py",
+      "bytes": 7595,
+      "sha256": "5d177ba976426b446292c9c0fba00883a844c7940bc36919f5c5cdf89293b707"
+    },
+    {
+      "path": "bridge-host-native-r4-input.json",
+      "bytes": 118700,
+      "sha256": "eeca614fcce28dbcd76cfbb00a55b95d28171c80d541325567034121c544610c"
+    },
+    {
+      "path": "bridge-host-native-r4-result.json",
+      "bytes": 4622,
+      "sha256": "85bfa6ee22f019c950fe642b5f33365eb9f62d29d03884ef2deb19039f14fed6"
+    },
+    {
+      "path": "bridge-host-native-r4-launch.json",
+      "bytes": 3848,
+      "sha256": "4f6756fa71bc84106154e5f3f8c4bc473832690fe485d98207bec12af9164adb"
+    },
+    {
+      "path": "bridge-host-native-r4-tests.log",
+      "bytes": 2171,
+      "sha256": "dbbafc15f48aa5cd2f7d3ab040db435292aee8731fe939093c3f3820b90c2168"
+    },
+    {
+      "path": "bridge-host-source-composition-r1.json",
+      "bytes": 1564,
+      "sha256": "936f01dd59e0751c1ec599d0bbacd04c67e3872a4e5566039dd702f4a59793f8"
+    },
+    {
+      "path": "bridge-host-fixture-source-r3.json",
+      "bytes": 617,
+      "sha256": "4447c3754e3b5588dab87ef6bd6c1eb0e763dd6919ab5f2221757694442be25c"
+    },
+    {
+      "path": "Hanlin/Packages/HanlinExternalBridge/Package.resolved",
+      "bytes": 1771,
+      "sha256": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca"
+    }
+  ]
+}

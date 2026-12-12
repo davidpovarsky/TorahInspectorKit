@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-04T07:34:37.402690+00:00",
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "d_povarsky",
+    "scp",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=12",
+    "/mnt/development/projects/agent-evidence/pinkha-completion-reader-section-identity-20261204/baseline-native-source.tar.gz",
+    "/mnt/development/projects/agent-evidence/pinkha-completion-reader-section-identity-20261204/baseline-source-manifest.json",
+    "scaleway-mac-2:/Users/m1/builds/TorahInspectorKit-completion-reader-section-identity-20261204/"
+  ],
+  "exit": 0,
+  "stderr": "",
+  "stdout": ""
+}

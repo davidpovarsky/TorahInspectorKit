@@ -1,0 +1,47 @@
+{
+  "schema": "pro02-native-reader-evidence-v1",
+  "tested_source": "f09c1c68a26b95e036b2bf380025c2c74d872db2",
+  "actual_passed": 6,
+  "explicit_skipped": 1,
+  "packet": {
+    "bytes": 22320,
+    "sha256": "d8023e55cef9d8973631953158333d0a45ccf269dcc18c91dc312e18af0f0688"
+  },
+  "members": [
+    {
+      "path": "run-maktabah-native-r1.py",
+      "bytes": 4561,
+      "sha256": "f35bd339c1345da4955afade68432f3569171dc1d60824c3b06d021d99cd577d"
+    },
+    {
+      "path": "maktabah-native-r1-input.json",
+      "bytes": 46412,
+      "sha256": "5a545e79c285eea32f98e4efefa594d338e9154460a552f4ba8ac30d80f52dad"
+    },
+    {
+      "path": "maktabah-native-r1-result.json",
+      "bytes": 2923,
+      "sha256": "070bdd74d5b9f53bd59e102278431cfbdbfcc275a98531f3dd0ae8e14ee29418"
+    },
+    {
+      "path": "maktabah-native-r1-tests.log",
+      "bytes": 4320,
+      "sha256": "64db32dbff5db2e9b5d9679032fc4cfefda032a6f94f1879b066b80116839c33"
+    },
+    {
+      "path": "maktabah-source-receipt-r2.json",
+      "bytes": 516,
+      "sha256": "9de9e0ff6710f72fbca5911759f8ec8497cdd60bb8da6faf9d45a4bffc726413"
+    },
+    {
+      "path": "Maktabah/Package.resolved",
+      "bytes": 378,
+      "sha256": "f1bcadb744a6b5d9b813ab2bb6966d2304b0aae9613f6814ccfc75a6b0017fe0"
+    },
+    {
+      "path": "zayit-existing-binary-binding.json",
+      "bytes": 2711,
+      "sha256": "0ceaab9d4790a50c225cc8c13cb3378c9f307703ef8342eb5b880f2ac06970a9"
+    }
+  ]
+}

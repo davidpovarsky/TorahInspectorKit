@@ -1,0 +1,51 @@
+{
+  "at": "2026-12-04T07:46:48.837492+00:00",
+  "hb_collected": 1796370289,
+  "head": "ea2fd77e714ee6f2e27987c00d466a3fc58977b9",
+  "processes": [],
+  "sessions": [
+    {
+      "agent_id": "completion-engine-6537eafe9cf646db8af3f54096e523ea",
+      "at": 1796370279,
+      "evidence": "Task1221158167721833: 7867B projection0.02763s; no material stall, no product edit. Initial missing-try compile failure retained; corrected1PASS568inputs stable. Only new method selected, old2 unchanged. Preparing test-only proof successor4c013.",
+      "run": "chat-23218ee0410343b08c24a55d3b14a462",
+      "stage": "Original Unicode diagnostic 1 native method PASS; product unchanged",
+      "state": "working"
+    },
+    {
+      "agent_id": "agent-a9f9e343ac4f4100948c2923a746e53a",
+      "at": 1796370118,
+      "evidence": "Task1221158166982378 R1/R2 each1method3cases red4; actual two registry reads but missing section/native content.570stable. Fresh07:40 native/Git/HB/Asana clean. Only two ReaderView bound duplicate guards now reserved; outer-ID unchanged pending observation.",
+      "run": "chat-94700f7a2bfc49c6925dd6128440ad92",
+      "stage": "Reader next and previous exact sections lost: native8issues; narrow guard fix",
+      "state": "working"
+    },
+    {
+      "agent_id": "agent-7a8df5a8ad0c4af292b4b3b84033c8fd",
+      "at": 1796297984,
+      "evidence": "Sefaria exact read and paginated search/open verified live; SHAs 60756ffc and 61e70755 restored; real local Zayit v40 installation and UI consumer device gate still pending",
+      "run": "chat-de46fcc4f65145a8923983eed0d1da06",
+      "stage": "Original provider runs and recovery artifacts restored from encrypted archive",
+      "state": "waiting"
+    },
+    {
+      "agent_id": "agent-7c1acf47d4b643018bafe63d66727b57",
+      "at": 1796293838,
+      "evidence": "8h PASS after 28801.028s. 1,921 fixture publications, 15,368 coherent reads and 7,684 each for early lock denials, typed busy replies and later exclusive acquisitions. 24h due Dec 3 22:17:34 UTC. Verified original workers still active.",
+      "run": "chat-154b51e39e154ed3a0ff2dcb39a5f4c1",
+      "stage": "TorahInspectorKit 8-hour original QA checkpoint verified; 24-hour run continues",
+      "state": "working"
+    },
+    {
+      "agent_id": "agent-cb86a2f018264cbb866170cb8a485118",
+      "at": 1796230502,
+      "evidence": "/mnt/development/projects/itorah-quality-lab-runs/conv-5ee2d430ae46417b9e9d341cd2f1bd15/torah-registry-2421b58f-r1/summary.json",
+      "run": "chat-30e3e729eefa403b95a3c78e046303c4",
+      "stage": "Scoped PASS20000; 115 archived payloads fresh-restored+extracted SHA/modes verified; corpus/native acceptance open",
+      "state": "done"
+    }
+  ],
+  "source_sha256": "63fb8a4849f92551a7f6d498009c6449d29caf55c6c23bb89c0963852ffd4a9f",
+  "status": " M Sources/TorahInspectorUI/TorahSourceReaderView.swift\n M Tests/TorahInspectorUITests/BoundReaderIdentityHostTests.swift\n",
+  "test_sha256": "1731d609918916e5acd4396e9d9fae02c6003444f30e024c0f924c5c35d4fa10"
+}

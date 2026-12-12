@@ -1,0 +1,247 @@
+Building for debugging...
+[Pre-planning 1 / 211]
+[Planning deferred tasks]
+[12 / 108]
+[57 / 109]
+[58 / 159]
+[61 / 159]
+[65 / 159]
+[66 / 159]
+[69 / 159]
+[73 / 159]
+[75 / 159]
+[77 / 159] TorahInspectorKit_TorahInspectorUI
+[78 / 159]
+[81 / 159]
+[82 / 159]
+[85 / 159]
+[88 / 159]
+[91 / 159]
+[92 / 159]
+[93 / 159]
+[94 / 159]
+[95 / 159]
+[96 / 159]
+[99 / 159]
+[101 / 159] TorahInspectorCore
+[109 / 159] TorahInspectorCore
+[110 / 159] TorahInspectorUI
+[111 / 159] TorahInspectorUI
+[113 / 159] TorahInspectorCore
+[114 / 159] TorahInspectorCore
+[115 / 159] TorahInspectorCore
+[116 / 159] TorahInspectorCore
+[116 / 159]
+[121 / 160]
+[123 / 199]
+[124 / 199]
+[127 / 199]
+[128 / 199]
+[130 / 199]
+[132 / 199]
+[134 / 199]
+[136 / 199]
+[138 / 199]
+[139 / 199]
+[140 / 199]
+[142 / 199]
+[144 / 199]
+[146 / 199]
+[147 / 199]
+[148 / 199]
+[151 / 199] TorahInspectorUI
+[152 / 199] TorahInspectorUI
+[153 / 199] TorahInspectorUI
+[159 / 199] TorahInspectorUI
+[160 / 199] TorahInspectorUI
+[161 / 199] TorahInspectorUI
+[163 / 199] TorahInspectorUI
+[164 / 199] TorahInspectorUI
+[165 / 199] TorahInspectorUI
+[166 / 199] TorahInspectorUI
+[166 / 199]
+[174 / 200] TorahInspectorUI
+[175 / 217]
+[178 / 217]
+[179 / 217]
+[180 / 217]
+[182 / 217] TorahInspectorCoreTests-product
+[184 / 217] TorahInspectorCoreTests-product
+[190 / 217] TorahInspectorCoreTests-product
+[191 / 217] TorahInspectorCoreTests-product
+[193 / 217] TorahInspectorCoreTests-product
+[194 / 217] TorahInspectorCoreTests-product
+[195 / 217] TorahInspectorCoreTests-product
+[196 / 217] TorahInspectorCoreTests-product
+[196 / 217]
+[198 / 217] TorahInspectorCore-product
+[203 / 218] TorahInspectorUITests-product
+[206 / 228]
+[208 / 228] TorahInspectorUITests-product
+[210 / 228] TorahInspectorUITests-product
+/Users/m1/builds/TorahInspectorKit-completion-note-refresh-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:94:21: [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m92 |[0;0m             #expect(true)
+ [0;36m93 |[0;0m         case .relationships, .segmentRelationships:
+ [0;36m94 |[0;0m             #expect([4;39mfalse[0;0m)
+    [0;36m|[0;0m                     `- [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m95 |[0;0m         }
+ [0;36m96 |[0;0m         switch modeRelationships {
+ [0;36m97 |[0;0m         case .relationships:
+ [0;36m98 |[0;0m             #expect([4;39mtrue[0;0m)
+    [0;36m|[0;0m                     `- [1;39mnote: [1;39m'#expect(_:_:)' will always pass here; use 'Bool(true)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m99 |[0;0m         case .sourceReader, .segmentRelationships:
+[0;36m100 |[0;0m             #expect(false)
+
+/Users/m1/builds/TorahInspectorKit-completion-note-refresh-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:100:21: [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m98 |[0;0m             #expect(true)
+ [0;36m99 |[0;0m         case .sourceReader, .segmentRelationships:
+[0;36m100 |[0;0m             #expect([4;39mfalse[0;0m)
+    [0;36m|[0;0m                     `- [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+[0;36m101 |[0;0m         }
+[0;36m102 |[0;0m     }
+
+/Users/m1/builds/TorahInspectorKit-completion-note-refresh-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:90:16: [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m88 |[0;0m         let modeDefault = TorahInspectorEntryMode.sourceReader
+ [0;36m89 |[0;0m         let modeRelationships = TorahInspectorEntryMode.relationships
+ [0;36m90 |[0;0m         switch modeDefault {
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m91 |[0;0m         case .sourceReader:
+ [0;36m92 |[0;0m             #expect(true)
+ [0;36m93 |[0;0m         case .relationships, .segmentRelationships:
+ [0;36m94 |[0;0m             [4;39m#expect(false)[0;0m
+    [0;36m|[0;0m             `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkValue(false,expression: .__fromSyntaxNode("false"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                      `- [1;39mnote: [1;39mwill never be executed[0;0m
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+ [0;36m95 |[0;0m         }
+ [0;36m96 |[0;0m         switch modeRelationships {
+
+/Users/m1/builds/TorahInspectorKit-completion-note-refresh-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:96:16: [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m94 |[0;0m             #expect(false)
+ [0;36m95 |[0;0m         }
+ [0;36m96 |[0;0m         switch modeRelationships {
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m97 |[0;0m         case .relationships:
+ [0;36m98 |[0;0m             #expect(true)
+ [0;36m99 |[0;0m         case .sourceReader, .segmentRelationships:
+[0;36m100 |[0;0m             [4;39m#expect(false)[0;0m
+    [0;36m|[0;0m             `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkValue(false,expression: .__fromSyntaxNode("false"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                      `- [1;39mnote: [1;39mwill never be executed[0;0m
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+[0;36m101 |[0;0m         }
+[0;36m102 |[0;0m     }
+[215 / 228] TorahInspectorUITests-product
+[217 / 228] TorahInspectorUITests-product
+[218 / 228] TorahInspectorUITests-product
+[219 / 228] TorahInspectorUITests-product
+[219 / 228] AllIncludingTests
+[221 / 228] TorahInspectorCoreTests-product
+Build complete! (42,63 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Notes request invalidation and caller lifetime" started.
+◇ Test invalidationRejectsEveryWaiterEvenWhenHostIgnoresCancellation(readFails:) started.
+◇ Test case passing 1 argument readFails → false to invalidationRejectsEveryWaiterEvenWhenHostIgnoresCancellation(readFails:) started.
+✘ Test invalidationRejectsEveryWaiterEvenWhenHostIgnoresCancellation(readFails:) recorded an issue with 1 argument readFails → false at NotesRefreshLifetimeTests.swift:102:21: Issue recorded
+↳ A cancelled or invalidated notes waiter returned rows
+✘ Test invalidationRejectsEveryWaiterEvenWhenHostIgnoresCancellation(readFails:) recorded an issue with 1 argument readFails → false at NotesRefreshLifetimeTests.swift:102:21: Issue recorded
+↳ A cancelled or invalidated notes waiter returned rows
+✘ Test invalidationRejectsEveryWaiterEvenWhenHostIgnoresCancellation(readFails:) recorded an issue with 1 argument readFails → false at NotesRefreshLifetimeTests.swift:160:9: Expectation failed: repository.cachedNotes(for: selection) == nil
+↳ repository.cachedNotes(for: selection) == nil → false
+↳   repository.cachedNotes(for: selection) → [TorahInspectorCore.TorahInspectorNote(id: "note", selectedText: "בְּרֵאשִׁית", note: "הערה קודמת", tag: nil, canDelete: true)]
+↳     some → [TorahInspectorCore.TorahInspectorNote(id: "note", selectedText: "בְּרֵאשִׁית", note: "הערה קודמת", tag: nil, canDelete: true)]
+◇ Test case passing 1 argument readFails → true to invalidationRejectsEveryWaiterEvenWhenHostIgnoresCancellation(readFails:) started.
+✘ Test invalidationRejectsEveryWaiterEvenWhenHostIgnoresCancellation(readFails:) recorded an issue with 1 argument readFails → true at NotesRefreshLifetimeTests.swift:104:9: Expectation failed: error is CancellationError
+↳ error is CancellationError → false
+↳   error → .readFailed
+↳   CancellationError → NotesRefreshFixtureError
+✘ Test invalidationRejectsEveryWaiterEvenWhenHostIgnoresCancellation(readFails:) recorded an issue with 1 argument readFails → true at NotesRefreshLifetimeTests.swift:104:9: Expectation failed: error is CancellationError
+↳ error is CancellationError → false
+↳   error → .readFailed
+↳   CancellationError → NotesRefreshFixtureError
+✘ Test invalidationRejectsEveryWaiterEvenWhenHostIgnoresCancellation(readFails:) with 2 test cases failed after 0.003 seconds with 5 issues.
+◇ Test retiredCompletionCannotRemoveOrReplaceNewPendingRefresh(readFails:) started.
+◇ Test case passing 1 argument readFails → false to retiredCompletionCannotRemoveOrReplaceNewPendingRefresh(readFails:) started.
+✘ Test retiredCompletionCannotRemoveOrReplaceNewPendingRefresh(readFails:) recorded an issue with 1 argument readFails → false at NotesRefreshLifetimeTests.swift:102:21: Issue recorded
+↳ A cancelled or invalidated notes waiter returned rows
+✘ Test retiredCompletionCannotRemoveOrReplaceNewPendingRefresh(readFails:) recorded an issue with 1 argument readFails → false at NotesRefreshLifetimeTests.swift:181:9: Expectation failed: repository.cachedNotes(for: selection) == nil
+↳ repository.cachedNotes(for: selection) == nil → false
+↳   repository.cachedNotes(for: selection) → [TorahInspectorCore.TorahInspectorNote(id: "note", selectedText: "בְּרֵאשִׁית", note: "הערה קודמת", tag: nil, canDelete: true)]
+↳     some → [TorahInspectorCore.TorahInspectorNote(id: "note", selectedText: "בְּרֵאשִׁית", note: "הערה קודמת", tag: nil, canDelete: true)]
+✘ Test retiredCompletionCannotRemoveOrReplaceNewPendingRefresh(readFails:) recorded an issue with 1 argument readFails → false at NotesRefreshLifetimeTests.swift:115:9: Expectation failed: rows == expected
+↳ rows == expected → false
+↳   rows → [TorahInspectorCore.TorahInspectorNote(id: "note", selectedText: "בְּרֵאשִׁית", note: "הערה קודמת", tag: nil, canDelete: true)]
+↳   expected → [TorahInspectorCore.TorahInspectorNote(id: "note", selectedText: "בְּרֵאשִׁית", note: "הערה מעודכנת", tag: nil, canDelete: false)]
+◇ Test case passing 1 argument readFails → true to retiredCompletionCannotRemoveOrReplaceNewPendingRefresh(readFails:) started.
+✘ Test retiredCompletionCannotRemoveOrReplaceNewPendingRefresh(readFails:) recorded an issue with 1 argument readFails → true at NotesRefreshLifetimeTests.swift:104:9: Expectation failed: error is CancellationError
+↳ error is CancellationError → false
+↳   error → .readFailed
+↳   CancellationError → NotesRefreshFixtureError
+✘ Test retiredCompletionCannotRemoveOrReplaceNewPendingRefresh(readFails:) recorded an issue with 1 argument readFails → true at NotesRefreshLifetimeTests.swift:115:9: Expectation failed: rows == expected
+↳ rows == expected → false
+↳   rows → [TorahInspectorCore.TorahInspectorNote(id: "unexpected-third-read", selectedText: "", note: "", tag: nil, canDelete: true)]
+↳   expected → [TorahInspectorCore.TorahInspectorNote(id: "note", selectedText: "בְּרֵאשִׁית", note: "הערה מעודכנת", tag: nil, canDelete: false)]
+✘ Test retiredCompletionCannotRemoveOrReplaceNewPendingRefresh(readFails:) recorded an issue with 1 argument readFails → true at NotesRefreshLifetimeTests.swift:190:9: Expectation failed: gate.calls == 2
+↳ gate.calls == 2 → false
+↳   gate.calls → 3
+✘ Test retiredCompletionCannotRemoveOrReplaceNewPendingRefresh(readFails:) with 2 test cases failed after 0.001 seconds with 6 issues.
+◇ Test retiredCompletionCannotOverwriteCompletedRefresh(readFails:) started.
+◇ Test case passing 1 argument readFails → false to retiredCompletionCannotOverwriteCompletedRefresh(readFails:) started.
+✘ Test retiredCompletionCannotOverwriteCompletedRefresh(readFails:) recorded an issue with 1 argument readFails → false at NotesRefreshLifetimeTests.swift:102:21: Issue recorded
+↳ A cancelled or invalidated notes waiter returned rows
+✘ Test retiredCompletionCannotOverwriteCompletedRefresh(readFails:) recorded an issue with 1 argument readFails → false at NotesRefreshLifetimeTests.swift:211:9: Expectation failed: repository.cachedNotes(for: selection) == currentRows
+↳ repository.cachedNotes(for: selection) == currentRows → false
+↳   repository.cachedNotes(for: selection) → [TorahInspectorCore.TorahInspectorNote(id: "note", selectedText: "בְּרֵאשִׁית", note: "הערה קודמת", tag: nil, canDelete: true)]
+↳     some → [TorahInspectorCore.TorahInspectorNote(id: "note", selectedText: "בְּרֵאשִׁית", note: "הערה קודמת", tag: nil, canDelete: true)]
+↳   currentRows → [TorahInspectorCore.TorahInspectorNote(id: "note", selectedText: "בְּרֵאשִׁית", note: "הערה מעודכנת", tag: nil, canDelete: false)]
+✘ Test retiredCompletionCannotOverwriteCompletedRefresh(readFails:) recorded an issue with 1 argument readFails → false at NotesRefreshLifetimeTests.swift:212:9: Expectation failed: try await repository.notes(for: selection) == currentRows
+↳ try await repository.notes(for: selection) == currentRows → <not evaluated>
+◇ Test case passing 1 argument readFails → true to retiredCompletionCannotOverwriteCompletedRefresh(readFails:) started.
+✘ Test retiredCompletionCannotOverwriteCompletedRefresh(readFails:) recorded an issue with 1 argument readFails → true at NotesRefreshLifetimeTests.swift:104:9: Expectation failed: error is CancellationError
+↳ error is CancellationError → false
+↳   error → .readFailed
+↳   CancellationError → NotesRefreshFixtureError
+✘ Test retiredCompletionCannotOverwriteCompletedRefresh(readFails:) with 2 test cases failed after 0.001 seconds with 4 issues.
+◇ Test cancellingOneWaiterPreservesOtherWaiterAndOrdinaryCache(cancelCreator:readFails:) started.
+◇ Test case passing 2 arguments cancelCreator → false, readFails → false to cancellingOneWaiterPreservesOtherWaiterAndOrdinaryCache(cancelCreator:readFails:) started.
+✘ Test cancellingOneWaiterPreservesOtherWaiterAndOrdinaryCache(cancelCreator:readFails:) recorded an issue with 2 arguments cancelCreator → false, readFails → false at NotesRefreshLifetimeTests.swift:102:21: Issue recorded
+↳ A cancelled or invalidated notes waiter returned rows
+◇ Test case passing 2 arguments cancelCreator → false, readFails → true to cancellingOneWaiterPreservesOtherWaiterAndOrdinaryCache(cancelCreator:readFails:) started.
+✘ Test cancellingOneWaiterPreservesOtherWaiterAndOrdinaryCache(cancelCreator:readFails:) recorded an issue with 2 arguments cancelCreator → false, readFails → true at NotesRefreshLifetimeTests.swift:104:9: Expectation failed: error is CancellationError
+↳ error is CancellationError → false
+↳   error → .readFailed
+↳   CancellationError → NotesRefreshFixtureError
+◇ Test case passing 2 arguments cancelCreator → true, readFails → false to cancellingOneWaiterPreservesOtherWaiterAndOrdinaryCache(cancelCreator:readFails:) started.
+✘ Test cancellingOneWaiterPreservesOtherWaiterAndOrdinaryCache(cancelCreator:readFails:) recorded an issue with 2 arguments cancelCreator → true, readFails → false at NotesRefreshLifetimeTests.swift:102:21: Issue recorded
+↳ A cancelled or invalidated notes waiter returned rows
+◇ Test case passing 2 arguments cancelCreator → true, readFails → true to cancellingOneWaiterPreservesOtherWaiterAndOrdinaryCache(cancelCreator:readFails:) started.
+✘ Test cancellingOneWaiterPreservesOtherWaiterAndOrdinaryCache(cancelCreator:readFails:) recorded an issue with 2 arguments cancelCreator → true, readFails → true at NotesRefreshLifetimeTests.swift:104:9: Expectation failed: error is CancellationError
+↳ error is CancellationError → false
+↳   error → .readFailed
+↳   CancellationError → NotesRefreshFixtureError
+✘ Test cancellingOneWaiterPreservesOtherWaiterAndOrdinaryCache(cancelCreator:readFails:) with 4 test cases failed after 0.001 seconds with 4 issues.
+◇ Test preCancelledReadDoesNotFetchOrReturnCachedRows(hasCache:) started.
+◇ Test case passing 1 argument hasCache → false to preCancelledReadDoesNotFetchOrReturnCachedRows(hasCache:) started.
+✘ Test preCancelledReadDoesNotFetchOrReturnCachedRows(hasCache:) recorded an issue with 1 argument hasCache → false at NotesRefreshLifetimeTests.swift:102:21: Issue recorded
+↳ A cancelled or invalidated notes waiter returned rows
+✘ Test preCancelledReadDoesNotFetchOrReturnCachedRows(hasCache:) recorded an issue with 1 argument hasCache → false at NotesRefreshLifetimeTests.swift:264:9: Expectation failed: gate.calls == (hasCache ? 1 : 0)
+↳ gate.calls == (hasCache ? 1 : 0) → false
+↳   gate.calls → 1
+↳   (hasCache ? 1 : 0) → 0
+✘ Test preCancelledReadDoesNotFetchOrReturnCachedRows(hasCache:) recorded an issue with 1 argument hasCache → false at NotesRefreshLifetimeTests.swift:265:9: Expectation failed: repository.cachedNotes(for: selection) == (hasCache ? currentRows : nil)
+↳ repository.cachedNotes(for: selection) == (hasCache ? currentRows : nil) → false
+↳   repository.cachedNotes(for: selection) → [TorahInspectorCore.TorahInspectorNote(id: "note", selectedText: "בְּרֵאשִׁית", note: "הערה מעודכנת", tag: nil, canDelete: false)]
+↳     some → [TorahInspectorCore.TorahInspectorNote(id: "note", selectedText: "בְּרֵאשִׁית", note: "הערה מעודכנת", tag: nil, canDelete: false)]
+↳   (hasCache ? currentRows : nil) → nil
+◇ Test case passing 1 argument hasCache → true to preCancelledReadDoesNotFetchOrReturnCachedRows(hasCache:) started.
+✘ Test preCancelledReadDoesNotFetchOrReturnCachedRows(hasCache:) recorded an issue with 1 argument hasCache → true at NotesRefreshLifetimeTests.swift:102:21: Issue recorded
+↳ A cancelled or invalidated notes waiter returned rows
+✘ Test preCancelledReadDoesNotFetchOrReturnCachedRows(hasCache:) with 2 test cases failed after 0.001 seconds with 4 issues.
+✘ Suite "Notes request invalidation and caller lifetime" failed after 0.006 seconds with 23 issues.
+✘ Test run with 5 tests in 1 suite failed after 0.006 seconds with 23 issues.
+Note: Some test targets reported failures:
+  - TorahInspectorCoreTests (Swift Testing)

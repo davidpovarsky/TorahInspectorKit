@@ -1,0 +1,290 @@
+Exact original full Package.swift graph; native ExactSourceSegmentMatchingTests only.
+Building for debugging...
+[4 / 7] TorahInspectorUITests-product
+[6 / 9] TorahInspectorUITests-product
+[12 / 14] TorahInspectorUITests-product
+Build complete! (1,86 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original exact source segment matching" started.
+◇ Test boundRegistryReadSelectsTheExactSegment(references:binding:) started.
+◇ Test ordinaryBoundReferenceRemainsAvailable() started.
+◇ Test legacyUnboundReadKeepsExistingEquivalentReferenceMatching(references:) started.
+◇ Test boundSectionDoesNotSubstituteAnEquivalentReference(references:) started.
+◇ Test case passing 1 argument references → .composedLatin to legacyUnboundReadKeepsExistingEquivalentReferenceMatching(references:) started.
+◇ Test case passing 1 argument references → .composedLatin to boundSectionDoesNotSubstituteAnEquivalentReference(references:) started.
+◇ Test case passing 1 argument references → .reorderedHebrewMarks to legacyUnboundReadKeepsExistingEquivalentReferenceMatching(references:) started.
+◇ Test case passing 1 argument references → .reorderedHebrewMarks to boundSectionDoesNotSubstituteAnEquivalentReference(references:) started.
+◇ Test case passing 2 arguments references → .reorderedHebrewMarks, binding → .sourceContext to boundRegistryReadSelectsTheExactSegment(references:binding:) started.
+◇ Test case passing 2 arguments references → .composedLatin, binding → .expectedSource to boundRegistryReadSelectsTheExactSegment(references:binding:) started.
+◇ Test case passing 2 arguments references → .composedLatin, binding → .sourceContext to boundRegistryReadSelectsTheExactSegment(references:binding:) started.
+◇ Test case passing 2 arguments references → .reorderedHebrewMarks, binding → .expectedSource to boundRegistryReadSelectsTheExactSegment(references:binding:) started.
+✔ Test legacyUnboundReadKeepsExistingEquivalentReferenceMatching(references:) with 2 test cases passed after 0.001 seconds.
+✘ Test boundSectionDoesNotSubstituteAnEquivalentReference(references:) recorded an issue with 1 argument references → .composedLatin at ExactSourceSegmentMatchingTests.swift:67:9: Expectation failed: !selection.prefers(resolved.segments[0])
+↳ !selection.prefers(resolved.segments[0]) → true
+↳   selection.prefers(resolved.segments[0]) → false
+↳     selection → TorahInspectorSelection(providerID: "original-fixture", canonicalRef: "Café 1:1", preferredSegmentRef: Optional("Café 1:1"), scope: TorahInspectorCore.TorahInspectorSelectionScope.segment, displayMetadata: nil, expectedSource: nil, sourceContext: Optional(TorahInspectorCore.TorahSourceReference(providerID: "original-fixture", stableBookID: "fixture/book", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "Café 1:1", sectionRef: nil, startLine: nil, endLine: nil)))
+↳       providerID → "original-fixture"
+↳       canonicalRef → "Café 1:1"
+↳       preferredSegmentRef → "Café 1:1"
+↳         some → "Café 1:1"
+↳       scope → .segment
+↳       displayMetadata → nil
+↳       expectedSource → nil
+↳       sourceContext → TorahSourceReference(providerID: "original-fixture", stableBookID: "fixture/book", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "Café 1:1", sectionRef: nil, startLine: nil, endLine: nil)
+↳         some → TorahSourceReference(providerID: "original-fixture", stableBookID: "fixture/book", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "Café 1:1", sectionRef: nil, startLine: nil, endLine: nil)
+↳           providerID → "original-fixture"
+↳           stableBookID → "fixture/book"
+↳           editionID → "original-edition"
+↳           profileID → "native-component-fixture"
+↳             some → "native-component-fixture"
+↳           generationID → "generation-1"
+↳             some → "generation-1"
+↳           canonicalRef → "Café 1:1"
+↳           sectionRef → nil
+↳           startLine → nil
+↳           endLine → nil
+↳     resolved.segments[0] → TorahTextSegment(id: "Café 1:1", canonicalRef: "Café 1:1", hebrewRef: nil, text: "טקסט ממקור אחר", ordinal: 0)
+↳       id → "Café 1:1"
+↳       canonicalRef → "Café 1:1"
+↳       hebrewRef → nil
+↳       text → "טקסט ממקור אחר"
+↳       ordinal → 0
+✘ Test boundSectionDoesNotSubstituteAnEquivalentReference(references:) recorded an issue with 1 argument references → .composedLatin at ExactSourceSegmentMatchingTests.swift:68:9: Expectation failed: TorahInspectorSegmentResolver.segment(
+            in: resolved, preferredReference: pair.requested) == nil
+↳ TorahInspectorSegmentResolver.segment(
+              in: resolved, preferredReference: pair.requested) == nil → false
+↳   TorahInspectorSegmentResolver.segment(
+                in: resolved, preferredReference: pair.requested) → TorahTextSegment(id: "Café 1:1", canonicalRef: "Café 1:1", hebrewRef: nil, text: "טקסט ממקור אחר", ordinal: 0)
+↳     some → TorahTextSegment(id: "Café 1:1", canonicalRef: "Café 1:1", hebrewRef: nil, text: "טקסט ממקור אחר", ordinal: 0)
+↳       id → "Café 1:1"
+↳       canonicalRef → "Café 1:1"
+↳       hebrewRef → nil
+↳       text → "טקסט ממקור אחר"
+↳       ordinal → 0
+✘ Test boundRegistryReadSelectsTheExactSegment(references:binding:) recorded an issue with 2 arguments references → .composedLatin, binding → .expectedSource at ExactSourceSegmentMatchingTests.swift:26:9: Expectation failed: !selection.prefers(resolved.segments[0])
+↳ !selection.prefers(resolved.segments[0]) → true
+↳   selection.prefers(resolved.segments[0]) → false
+↳     selection → TorahInspectorSelection(providerID: "original-fixture", canonicalRef: "Café 1:1", preferredSegmentRef: Optional("Café 1:1"), scope: TorahInspectorCore.TorahInspectorSelectionScope.segment, displayMetadata: nil, expectedSource: Optional(TorahInspectorCore.TorahSourceReference(providerID: "original-fixture", stableBookID: "fixture/book", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "Café 1:1", sectionRef: nil, startLine: nil, endLine: nil)), sourceContext: nil)
+↳       providerID → "original-fixture"
+↳       canonicalRef → "Café 1:1"
+↳       preferredSegmentRef → "Café 1:1"
+↳         some → "Café 1:1"
+↳       scope → .segment
+↳       displayMetadata → nil
+↳       expectedSource → TorahSourceReference(providerID: "original-fixture", stableBookID: "fixture/book", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "Café 1:1", sectionRef: nil, startLine: nil, endLine: nil)
+↳         some → TorahSourceReference(providerID: "original-fixture", stableBookID: "fixture/book", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "Café 1:1", sectionRef: nil, startLine: nil, endLine: nil)
+↳           providerID → "original-fixture"
+↳           stableBookID → "fixture/book"
+↳           editionID → "original-edition"
+↳           profileID → "native-component-fixture"
+↳             some → "native-component-fixture"
+↳           generationID → "generation-1"
+↳             some → "generation-1"
+↳           canonicalRef → "Café 1:1"
+↳           sectionRef → nil
+↳           startLine → nil
+↳           endLine → nil
+↳       sourceContext → nil
+↳     resolved.segments[0] → TorahTextSegment(id: "Café 1:1", canonicalRef: "Café 1:1", hebrewRef: nil, text: "טקסט ממקור אחר", ordinal: 0)
+↳       id → "Café 1:1"
+↳       canonicalRef → "Café 1:1"
+↳       hebrewRef → nil
+↳       text → "טקסט ממקור אחר"
+↳       ordinal → 0
+✘ Test boundRegistryReadSelectsTheExactSegment(references:binding:) recorded an issue with 2 arguments references → .composedLatin, binding → .expectedSource at ExactSourceSegmentMatchingTests.swift:31:9: Expectation failed: selected.canonicalRef.utf8.elementsEqual(pair.requested.utf8)
+↳ selected.canonicalRef.utf8.elementsEqual(pair.requested.utf8) → false
+↳   selected.canonicalRef.utf8 → Café 1:1
+↳   pair.requested.utf8 → Café 1:1
+✘ Test boundRegistryReadSelectsTheExactSegment(references:binding:) recorded an issue with 2 arguments references → .composedLatin, binding → .expectedSource at ExactSourceSegmentMatchingTests.swift:32:9: Expectation failed: selected.text == "הטקסט המדויק"
+↳ selected.text == "הטקסט המדויק" → false
+↳   selected.text → "טקסט ממקור אחר"
+✘ Test boundRegistryReadSelectsTheExactSegment(references:binding:) recorded an issue with 2 arguments references → .composedLatin, binding → .expectedSource at ExactSourceSegmentMatchingTests.swift:38:9: Expectation failed: decoded.canonicalRef.utf8.elementsEqual(pair.requested.utf8)
+↳ decoded.canonicalRef.utf8.elementsEqual(pair.requested.utf8) → false
+↳   decoded.canonicalRef.utf8 → Café 1:1
+↳   pair.requested.utf8 → Café 1:1
+✘ Test boundRegistryReadSelectsTheExactSegment(references:binding:) recorded an issue with 2 arguments references → .composedLatin, binding → .expectedSource at ExactSourceSegmentMatchingTests.swift:40:9: Expectation failed: decoded.text == "הטקסט המדויק"
+↳ decoded.text == "הטקסט המדויק" → false
+↳   decoded.text → "טקסט ממקור אחר"
+✘ Test boundRegistryReadSelectsTheExactSegment(references:binding:) recorded an issue with 2 arguments references → .reorderedHebrewMarks, binding → .expectedSource at ExactSourceSegmentMatchingTests.swift:26:9: Expectation failed: !selection.prefers(resolved.segments[0])
+↳ !selection.prefers(resolved.segments[0]) → true
+↳   selection.prefers(resolved.segments[0]) → false
+↳     selection → TorahInspectorSelection(providerID: "original-fixture", canonicalRef: "שָׁ 1:1", preferredSegmentRef: Optional("שָׁ 1:1"), scope: TorahInspectorCore.TorahInspectorSelectionScope.segment, displayMetadata: nil, expectedSource: Optional(TorahInspectorCore.TorahSourceReference(providerID: "original-fixture", stableBookID: "fixture/book", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "שָׁ 1:1", sectionRef: nil, startLine: nil, endLine: nil)), sourceContext: nil)
+↳       providerID → "original-fixture"
+↳       canonicalRef → "שָׁ 1:1"
+↳       preferredSegmentRef → "שָׁ 1:1"
+↳         some → "שָׁ 1:1"
+↳       scope → .segment
+↳       displayMetadata → nil
+↳       expectedSource → TorahSourceReference(providerID: "original-fixture", stableBookID: "fixture/book", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "שָׁ 1:1", sectionRef: nil, startLine: nil, endLine: nil)
+↳         some → TorahSourceReference(providerID: "original-fixture", stableBookID: "fixture/book", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "שָׁ 1:1", sectionRef: nil, startLine: nil, endLine: nil)
+↳           providerID → "original-fixture"
+↳           stableBookID → "fixture/book"
+↳           editionID → "original-edition"
+↳           profileID → "native-component-fixture"
+↳             some → "native-component-fixture"
+↳           generationID → "generation-1"
+↳             some → "generation-1"
+↳           canonicalRef → "שָׁ 1:1"
+↳           sectionRef → nil
+↳           startLine → nil
+↳           endLine → nil
+↳       sourceContext → nil
+↳     resolved.segments[0] → TorahTextSegment(id: "שָׁ 1:1", canonicalRef: "שָׁ 1:1", hebrewRef: nil, text: "טקסט ממקור אחר", ordinal: 0)
+↳       id → "שָׁ 1:1"
+↳       canonicalRef → "שָׁ 1:1"
+↳       hebrewRef → nil
+↳       text → "טקסט ממקור אחר"
+↳       ordinal → 0
+✘ Test boundRegistryReadSelectsTheExactSegment(references:binding:) recorded an issue with 2 arguments references → .reorderedHebrewMarks, binding → .expectedSource at ExactSourceSegmentMatchingTests.swift:31:9: Expectation failed: selected.canonicalRef.utf8.elementsEqual(pair.requested.utf8)
+↳ selected.canonicalRef.utf8.elementsEqual(pair.requested.utf8) → false
+↳   selected.canonicalRef.utf8 → שָׁ 1:1
+↳   pair.requested.utf8 → שָׁ 1:1
+✘ Test boundRegistryReadSelectsTheExactSegment(references:binding:) recorded an issue with 2 arguments references → .reorderedHebrewMarks, binding → .expectedSource at ExactSourceSegmentMatchingTests.swift:32:9: Expectation failed: selected.text == "הטקסט המדויק"
+↳ selected.text == "הטקסט המדויק" → false
+↳   selected.text → "טקסט ממקור אחר"
+✘ Test boundRegistryReadSelectsTheExactSegment(references:binding:) recorded an issue with 2 arguments references → .reorderedHebrewMarks, binding → .expectedSource at ExactSourceSegmentMatchingTests.swift:38:9: Expectation failed: decoded.canonicalRef.utf8.elementsEqual(pair.requested.utf8)
+↳ decoded.canonicalRef.utf8.elementsEqual(pair.requested.utf8) → false
+↳   decoded.canonicalRef.utf8 → שָׁ 1:1
+↳   pair.requested.utf8 → שָׁ 1:1
+✘ Test boundRegistryReadSelectsTheExactSegment(references:binding:) recorded an issue with 2 arguments references → .reorderedHebrewMarks, binding → .expectedSource at ExactSourceSegmentMatchingTests.swift:40:9: Expectation failed: decoded.text == "הטקסט המדויק"
+↳ decoded.text == "הטקסט המדויק" → false
+↳   decoded.text → "טקסט ממקור אחר"
+✘ Test boundRegistryReadSelectsTheExactSegment(references:binding:) recorded an issue with 2 arguments references → .reorderedHebrewMarks, binding → .sourceContext at ExactSourceSegmentMatchingTests.swift:26:9: Expectation failed: !selection.prefers(resolved.segments[0])
+↳ !selection.prefers(resolved.segments[0]) → true
+↳   selection.prefers(resolved.segments[0]) → false
+↳     selection → TorahInspectorSelection(providerID: "original-fixture", canonicalRef: "שָׁ 1:1", preferredSegmentRef: Optional("שָׁ 1:1"), scope: TorahInspectorCore.TorahInspectorSelectionScope.segment, displayMetadata: nil, expectedSource: nil, sourceContext: Optional(TorahInspectorCore.TorahSourceReference(providerID: "original-fixture", stableBookID: "fixture/book", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "שָׁ 1:1", sectionRef: nil, startLine: nil, endLine: nil)))
+↳       providerID → "original-fixture"
+↳       canonicalRef → "שָׁ 1:1"
+↳       preferredSegmentRef → "שָׁ 1:1"
+↳         some → "שָׁ 1:1"
+↳       scope → .segment
+↳       displayMetadata → nil
+↳       expectedSource → nil
+↳       sourceContext → TorahSourceReference(providerID: "original-fixture", stableBookID: "fixture/book", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "שָׁ 1:1", sectionRef: nil, startLine: nil, endLine: nil)
+↳         some → TorahSourceReference(providerID: "original-fixture", stableBookID: "fixture/book", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "שָׁ 1:1", sectionRef: nil, startLine: nil, endLine: nil)
+↳           providerID → "original-fixture"
+↳           stableBookID → "fixture/book"
+↳           editionID → "original-edition"
+↳           profileID → "native-component-fixture"
+↳             some → "native-component-fixture"
+↳           generationID → "generation-1"
+↳             some → "generation-1"
+↳           canonicalRef → "שָׁ 1:1"
+↳           sectionRef → nil
+↳           startLine → nil
+↳           endLine → nil
+↳     resolved.segments[0] → TorahTextSegment(id: "שָׁ 1:1", canonicalRef: "שָׁ 1:1", hebrewRef: nil, text: "טקסט ממקור אחר", ordinal: 0)
+↳       id → "שָׁ 1:1"
+↳       canonicalRef → "שָׁ 1:1"
+↳       hebrewRef → nil
+↳       text → "טקסט ממקור אחר"
+↳       ordinal → 0
+✘ Test boundRegistryReadSelectsTheExactSegment(references:binding:) recorded an issue with 2 arguments references → .reorderedHebrewMarks, binding → .sourceContext at ExactSourceSegmentMatchingTests.swift:31:9: Expectation failed: selected.canonicalRef.utf8.elementsEqual(pair.requested.utf8)
+↳ selected.canonicalRef.utf8.elementsEqual(pair.requested.utf8) → false
+↳   selected.canonicalRef.utf8 → שָׁ 1:1
+↳   pair.requested.utf8 → שָׁ 1:1
+✘ Test boundRegistryReadSelectsTheExactSegment(references:binding:) recorded an issue with 2 arguments references → .reorderedHebrewMarks, binding → .sourceContext at ExactSourceSegmentMatchingTests.swift:32:9: Expectation failed: selected.text == "הטקסט המדויק"
+↳ selected.text == "הטקסט המדויק" → false
+↳   selected.text → "טקסט ממקור אחר"
+✘ Test boundRegistryReadSelectsTheExactSegment(references:binding:) recorded an issue with 2 arguments references → .reorderedHebrewMarks, binding → .sourceContext at ExactSourceSegmentMatchingTests.swift:38:9: Expectation failed: decoded.canonicalRef.utf8.elementsEqual(pair.requested.utf8)
+↳ decoded.canonicalRef.utf8.elementsEqual(pair.requested.utf8) → false
+↳   decoded.canonicalRef.utf8 → שָׁ 1:1
+↳   pair.requested.utf8 → שָׁ 1:1
+✘ Test boundRegistryReadSelectsTheExactSegment(references:binding:) recorded an issue with 2 arguments references → .reorderedHebrewMarks, binding → .sourceContext at ExactSourceSegmentMatchingTests.swift:40:9: Expectation failed: decoded.text == "הטקסט המדויק"
+↳ decoded.text == "הטקסט המדויק" → false
+↳   decoded.text → "טקסט ממקור אחר"
+✘ Test boundRegistryReadSelectsTheExactSegment(references:binding:) recorded an issue with 2 arguments references → .composedLatin, binding → .sourceContext at ExactSourceSegmentMatchingTests.swift:26:9: Expectation failed: !selection.prefers(resolved.segments[0])
+↳ !selection.prefers(resolved.segments[0]) → true
+↳   selection.prefers(resolved.segments[0]) → false
+↳     selection → TorahInspectorSelection(providerID: "original-fixture", canonicalRef: "Café 1:1", preferredSegmentRef: Optional("Café 1:1"), scope: TorahInspectorCore.TorahInspectorSelectionScope.segment, displayMetadata: nil, expectedSource: nil, sourceContext: Optional(TorahInspectorCore.TorahSourceReference(providerID: "original-fixture", stableBookID: "fixture/book", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "Café 1:1", sectionRef: nil, startLine: nil, endLine: nil)))
+↳       providerID → "original-fixture"
+↳       canonicalRef → "Café 1:1"
+↳       preferredSegmentRef → "Café 1:1"
+↳         some → "Café 1:1"
+↳       scope → .segment
+↳       displayMetadata → nil
+↳       expectedSource → nil
+↳       sourceContext → TorahSourceReference(providerID: "original-fixture", stableBookID: "fixture/book", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "Café 1:1", sectionRef: nil, startLine: nil, endLine: nil)
+↳         some → TorahSourceReference(providerID: "original-fixture", stableBookID: "fixture/book", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "Café 1:1", sectionRef: nil, startLine: nil, endLine: nil)
+↳           providerID → "original-fixture"
+↳           stableBookID → "fixture/book"
+↳           editionID → "original-edition"
+↳           profileID → "native-component-fixture"
+↳             some → "native-component-fixture"
+↳           generationID → "generation-1"
+↳             some → "generation-1"
+↳           canonicalRef → "Café 1:1"
+↳           sectionRef → nil
+↳           startLine → nil
+↳           endLine → nil
+↳     resolved.segments[0] → TorahTextSegment(id: "Café 1:1", canonicalRef: "Café 1:1", hebrewRef: nil, text: "טקסט ממקור אחר", ordinal: 0)
+↳       id → "Café 1:1"
+↳       canonicalRef → "Café 1:1"
+↳       hebrewRef → nil
+↳       text → "טקסט ממקור אחר"
+↳       ordinal → 0
+✘ Test boundRegistryReadSelectsTheExactSegment(references:binding:) recorded an issue with 2 arguments references → .composedLatin, binding → .sourceContext at ExactSourceSegmentMatchingTests.swift:31:9: Expectation failed: selected.canonicalRef.utf8.elementsEqual(pair.requested.utf8)
+↳ selected.canonicalRef.utf8.elementsEqual(pair.requested.utf8) → false
+↳   selected.canonicalRef.utf8 → Café 1:1
+↳   pair.requested.utf8 → Café 1:1
+✘ Test boundRegistryReadSelectsTheExactSegment(references:binding:) recorded an issue with 2 arguments references → .composedLatin, binding → .sourceContext at ExactSourceSegmentMatchingTests.swift:32:9: Expectation failed: selected.text == "הטקסט המדויק"
+↳ selected.text == "הטקסט המדויק" → false
+↳   selected.text → "טקסט ממקור אחר"
+✘ Test boundRegistryReadSelectsTheExactSegment(references:binding:) recorded an issue with 2 arguments references → .composedLatin, binding → .sourceContext at ExactSourceSegmentMatchingTests.swift:38:9: Expectation failed: decoded.canonicalRef.utf8.elementsEqual(pair.requested.utf8)
+↳ decoded.canonicalRef.utf8.elementsEqual(pair.requested.utf8) → false
+↳   decoded.canonicalRef.utf8 → Café 1:1
+↳   pair.requested.utf8 → Café 1:1
+✘ Test boundRegistryReadSelectsTheExactSegment(references:binding:) recorded an issue with 2 arguments references → .composedLatin, binding → .sourceContext at ExactSourceSegmentMatchingTests.swift:40:9: Expectation failed: decoded.text == "הטקסט המדויק"
+↳ decoded.text == "הטקסט המדויק" → false
+↳   decoded.text → "טקסט ממקור אחר"
+✔ Test ordinaryBoundReferenceRemainsAvailable() passed after 0.005 seconds.
+✘ Test boundSectionDoesNotSubstituteAnEquivalentReference(references:) recorded an issue with 1 argument references → .reorderedHebrewMarks at ExactSourceSegmentMatchingTests.swift:67:9: Expectation failed: !selection.prefers(resolved.segments[0])
+↳ !selection.prefers(resolved.segments[0]) → true
+↳   selection.prefers(resolved.segments[0]) → false
+↳     selection → TorahInspectorSelection(providerID: "original-fixture", canonicalRef: "שָׁ 1:1", preferredSegmentRef: Optional("שָׁ 1:1"), scope: TorahInspectorCore.TorahInspectorSelectionScope.segment, displayMetadata: nil, expectedSource: nil, sourceContext: Optional(TorahInspectorCore.TorahSourceReference(providerID: "original-fixture", stableBookID: "fixture/book", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "שָׁ 1:1", sectionRef: nil, startLine: nil, endLine: nil)))
+↳       providerID → "original-fixture"
+↳       canonicalRef → "שָׁ 1:1"
+↳       preferredSegmentRef → "שָׁ 1:1"
+↳         some → "שָׁ 1:1"
+↳       scope → .segment
+↳       displayMetadata → nil
+↳       expectedSource → nil
+↳       sourceContext → TorahSourceReference(providerID: "original-fixture", stableBookID: "fixture/book", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "שָׁ 1:1", sectionRef: nil, startLine: nil, endLine: nil)
+↳         some → TorahSourceReference(providerID: "original-fixture", stableBookID: "fixture/book", editionID: "original-edition", profileID: Optional("native-component-fixture"), generationID: Optional("generation-1"), canonicalRef: "שָׁ 1:1", sectionRef: nil, startLine: nil, endLine: nil)
+↳           providerID → "original-fixture"
+↳           stableBookID → "fixture/book"
+↳           editionID → "original-edition"
+↳           profileID → "native-component-fixture"
+↳             some → "native-component-fixture"
+↳           generationID → "generation-1"
+↳             some → "generation-1"
+↳           canonicalRef → "שָׁ 1:1"
+↳           sectionRef → nil
+↳           startLine → nil
+↳           endLine → nil
+↳     resolved.segments[0] → TorahTextSegment(id: "שָׁ 1:1", canonicalRef: "שָׁ 1:1", hebrewRef: nil, text: "טקסט ממקור אחר", ordinal: 0)
+↳       id → "שָׁ 1:1"
+↳       canonicalRef → "שָׁ 1:1"
+↳       hebrewRef → nil
+↳       text → "טקסט ממקור אחר"
+↳       ordinal → 0
+✘ Test boundSectionDoesNotSubstituteAnEquivalentReference(references:) recorded an issue with 1 argument references → .reorderedHebrewMarks at ExactSourceSegmentMatchingTests.swift:68:9: Expectation failed: TorahInspectorSegmentResolver.segment(
+            in: resolved, preferredReference: pair.requested) == nil
+↳ TorahInspectorSegmentResolver.segment(
+              in: resolved, preferredReference: pair.requested) == nil → false
+↳   TorahInspectorSegmentResolver.segment(
+                in: resolved, preferredReference: pair.requested) → TorahTextSegment(id: "שָׁ 1:1", canonicalRef: "שָׁ 1:1", hebrewRef: nil, text: "טקסט ממקור אחר", ordinal: 0)
+↳     some → TorahTextSegment(id: "שָׁ 1:1", canonicalRef: "שָׁ 1:1", hebrewRef: nil, text: "טקסט ממקור אחר", ordinal: 0)
+↳       id → "שָׁ 1:1"
+↳       canonicalRef → "שָׁ 1:1"
+↳       hebrewRef → nil
+↳       text → "טקסט ממקור אחר"
+↳       ordinal → 0
+✘ Test boundSectionDoesNotSubstituteAnEquivalentReference(references:) with 2 test cases failed after 0.005 seconds with 4 issues.
+✘ Test boundRegistryReadSelectsTheExactSegment(references:binding:) with 4 test cases failed after 0.005 seconds with 20 issues.
+✘ Suite "Original exact source segment matching" failed after 0.006 seconds with 24 issues.
+✘ Test run with 4 tests in 1 suite failed after 0.006 seconds with 24 issues.
+Note: Some test targets reported failures:
+  - TorahInspectorUITests (Swift Testing)

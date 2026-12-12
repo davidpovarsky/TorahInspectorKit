@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-02T09:42:07.199678+00:00",
+  "head": "02c9fc7474bb720f95502daf85d458288dc16090",
+  "tree": "46642e5a37967797a89ed35e9e0ff5a6eef99720",
+  "input_count": 414,
+  "changed_inputs": [
+    "AnytypeSefariaSearch:Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNoteSourceIdentityTests.swift"
+  ],
+  "ledger_sha256": "d4434dbea88403c6f0540851878bdf93d5f9e99fb9bfe92b6918cec03a362fce",
+  "source_clean": true,
+  "free_bytes": 13339303936,
+  "prior_native_failure_retained": true
+}

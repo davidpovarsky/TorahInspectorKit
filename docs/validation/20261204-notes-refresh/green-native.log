@@ -1,0 +1,51 @@
+Building for debugging...
+[2 / 6] TorahInspectorCore
+[3 / 7] TorahInspectorCore
+[8 / 12] TorahInspectorCore
+[11 / 13] TorahInspectorCoreTests-product
+[13 / 20] TorahInspectorCoreTests-product
+[14 / 20] TorahInspectorCoreTests-product
+[15 / 20] TorahInspectorCoreTests-product
+[16 / 20] TorahInspectorCoreTests-product
+[17 / 20] TorahInspectorCoreTests-product
+[18 / 20] TorahInspectorCoreTests-product
+[22 / 23] TorahInspectorCoreTests-product
+[25 / 29] TorahInspectorUI
+[26 / 30] TorahInspectorUI
+[30 / 39] TorahInspectorUI
+[31 / 39] TorahInspectorUI
+[32 / 39] TorahInspectorUI
+[33 / 39] TorahInspectorUI
+[34 / 39] TorahInspectorUI
+[38 / 40] TorahInspectorUITests-product
+[40 / 42] TorahInspectorUITests-product
+[44 / 45] TorahInspectorUITests-product
+Build complete! (18,02 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Notes request invalidation and caller lifetime" started.
+◇ Test invalidationRejectsEveryWaiterEvenWhenHostIgnoresCancellation(readFails:) started.
+◇ Test case passing 1 argument readFails → false to invalidationRejectsEveryWaiterEvenWhenHostIgnoresCancellation(readFails:) started.
+◇ Test case passing 1 argument readFails → true to invalidationRejectsEveryWaiterEvenWhenHostIgnoresCancellation(readFails:) started.
+✔ Test invalidationRejectsEveryWaiterEvenWhenHostIgnoresCancellation(readFails:) with 2 test cases passed after 0.001 seconds.
+◇ Test retiredCompletionCannotRemoveOrReplaceNewPendingRefresh(readFails:) started.
+◇ Test case passing 1 argument readFails → false to retiredCompletionCannotRemoveOrReplaceNewPendingRefresh(readFails:) started.
+◇ Test case passing 1 argument readFails → true to retiredCompletionCannotRemoveOrReplaceNewPendingRefresh(readFails:) started.
+✔ Test retiredCompletionCannotRemoveOrReplaceNewPendingRefresh(readFails:) with 2 test cases passed after 0.001 seconds.
+◇ Test retiredCompletionCannotOverwriteCompletedRefresh(readFails:) started.
+◇ Test case passing 1 argument readFails → false to retiredCompletionCannotOverwriteCompletedRefresh(readFails:) started.
+◇ Test case passing 1 argument readFails → true to retiredCompletionCannotOverwriteCompletedRefresh(readFails:) started.
+✔ Test retiredCompletionCannotOverwriteCompletedRefresh(readFails:) with 2 test cases passed after 0.001 seconds.
+◇ Test cancellingOneWaiterPreservesOtherWaiterAndOrdinaryCache(cancelCreator:readFails:) started.
+◇ Test case passing 2 arguments cancelCreator → false, readFails → false to cancellingOneWaiterPreservesOtherWaiterAndOrdinaryCache(cancelCreator:readFails:) started.
+◇ Test case passing 2 arguments cancelCreator → false, readFails → true to cancellingOneWaiterPreservesOtherWaiterAndOrdinaryCache(cancelCreator:readFails:) started.
+◇ Test case passing 2 arguments cancelCreator → true, readFails → false to cancellingOneWaiterPreservesOtherWaiterAndOrdinaryCache(cancelCreator:readFails:) started.
+◇ Test case passing 2 arguments cancelCreator → true, readFails → true to cancellingOneWaiterPreservesOtherWaiterAndOrdinaryCache(cancelCreator:readFails:) started.
+✔ Test cancellingOneWaiterPreservesOtherWaiterAndOrdinaryCache(cancelCreator:readFails:) with 4 test cases passed after 0.001 seconds.
+◇ Test preCancelledReadDoesNotFetchOrReturnCachedRows(hasCache:) started.
+◇ Test case passing 1 argument hasCache → false to preCancelledReadDoesNotFetchOrReturnCachedRows(hasCache:) started.
+◇ Test case passing 1 argument hasCache → true to preCancelledReadDoesNotFetchOrReturnCachedRows(hasCache:) started.
+✔ Test preCancelledReadDoesNotFetchOrReturnCachedRows(hasCache:) with 2 test cases passed after 0.001 seconds.
+✔ Suite "Notes request invalidation and caller lifetime" passed after 0.003 seconds.
+✔ Test run with 5 tests in 1 suite passed after 0.003 seconds.

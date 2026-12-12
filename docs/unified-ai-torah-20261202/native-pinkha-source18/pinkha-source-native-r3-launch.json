@@ -1,0 +1,101 @@
+{
+  "source_sha": "02c9fc7474bb720f95502daf85d458288dc16090",
+  "source_tree": "46642e5a37967797a89ed35e9e0ff5a6eef99720",
+  "scope": "18 NEW original PinkhaKit/SharedTorah methods, expected30 parameter invocations. Constructed original Sefaria HTTP client fixtures, same registry, pure original durable-note identity/admission helpers. No live Sefaria, UIKit/app service compilation, actual native note writer, whole App, SDK/auth, corpus/device qualification or prior cohort rerun.",
+  "expected_methods": [
+    "searchPostReusesOriginalRetryPath",
+    "metadataOnlySearchDeduplicatesAndPagesOriginalOffsets",
+    "cursorsBindExactQueryLimitAndProvider",
+    "missingOrAmbiguousLanguageNeverSelectsFallback",
+    "inconsistentServiceIdentityIsRefused",
+    "exactEditionReadRejectsFallbackWarningsAndLanguageChange",
+    "exactEditionReadRejectsInconsistentReferenceMetadata",
+    "exactEditionReadUsesOriginalFormatterAndMetadata",
+    "cancelledMetadataStopsTheOriginalSearchRequest",
+    "searchReadAndCitationPreserveTheExistingEditionBytes",
+    "sourceContextNavigationUsesTheSameOriginalEditionWithoutFallback",
+    "failedSefariaPagePreservesOtherProviderHitsAndTheNetworkGate",
+    "generationChangesDoNotHideAnEditionButOtherSourcesRemainDistinct",
+    "selectedRelationshipRequiresARealResolvedAddressAndMatchingContext",
+    "exactAndLegacyNotesUseTheirOriginalBacklinksWithoutUpgradingLegacy",
+    "malformedOrFutureExactMetadataCannotFallBackToLegacy",
+    "originalCreationRetryRefusesCoarseEditionCollisionsAndPreservesMetadata",
+    "admittedUnlinkCannotBroadenOrEraseChangedRecordsOnRetry"
+  ],
+  "expected_invocations": 30,
+  "source_ledger_sha256": "d4434dbea88403c6f0540851878bdf93d5f9e99fb9bfe92b6918cec03a362fce",
+  "phases": [],
+  "started": "2026-12-02T09:45:26.712690+00:00",
+  "prior_attempt": "R1 compiler failure3f421ed9 before tests; R2 source-equal preparation refused existing scratch mkdir before Swift. Both retained. Reuse original compatible intermediates with exist_ok.",
+  "source_input_count": 414,
+  "declared_locks": [
+    {
+      "checkout": "TorahCorpusKit",
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/Hanlin/Packages/HanlinExternalBridge/Package.resolved",
+      "bytes": 1771,
+      "sha256": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+      "copy": "/Users/m1/builds/pro02-torah-20261202/pinkha-source-native-r3-declared-TorahCorpusKit-docs_unified-ai-torah-20261202_native-bridge8_Hanlin_Packages_HanlinExternalBridge_Package.resolved"
+    },
+    {
+      "checkout": "TorahCorpusKit",
+      "path": "docs/unified-ai-torah-20261202/native-reader6/Maktabah/Package.resolved",
+      "bytes": 378,
+      "sha256": "f1bcadb744a6b5d9b813ab2bb6966d2304b0aae9613f6814ccfc75a6b0017fe0",
+      "copy": "/Users/m1/builds/pro02-torah-20261202/pinkha-source-native-r3-declared-TorahCorpusKit-docs_unified-ai-torah-20261202_native-reader6_Maktabah_Package.resolved"
+    }
+  ],
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "target_triple": "arm64-apple-macos26.0",
+  "plan": {
+    "workspace": "/Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch",
+    "workspace_lock_key": "d42531cc7c9864db5557f1ea.workspace.lock",
+    "project": "PinkhaExactSourceNotes",
+    "profile": "swiftpm-pro02",
+    "job_key": "63d76f8e8fb0de0c721f725e",
+    "package_key": "055d89c66ee87f6f7142b0a4",
+    "derived": "/Users/m1/caches/managed/derived/63d76f8e8fb0de0c721f725e",
+    "sources": "/Users/m1/caches/managed/sources/63d76f8e8fb0de0c721f725e",
+    "packages": "/Users/m1/caches/managed/packages/055d89c66ee87f6f7142b0a4"
+  },
+  "free_bytes_before": 13300953088,
+  "incremental_estimate_bytes": 1610612736,
+  "shared_os_margin_bytes": 8589934592,
+  "peer_allowance_bytes": 2147483648,
+  "peer_phases": [
+    {
+      "pid": 44114,
+      "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -xctestrun /Users/m1/builds/lorvex-rich-native-20261129/DerivedData/Build/Products/LorvexMobileUITests_iphonesimulator27.0-arm64.workspace-he-native-ui-c76522e8-ipad-he-triplet-first-events-v4.xctestrun -destination platform=iOS Simulator,id=D25DCACB-0026-4160-AC2A-E8328E71B861 -destination-timeout 90 -jobs 2 -parallel-testing-enabled NO -collect-test-diagnostics never -testLanguage he -testRegion IL -resultBundlePath /Users/m1/builds/lorvex-rich-native-20261129/native-ui-c76522e8-ipad-he-triplet-first-events-v4/ipad-he/rich-task/result.xcresult -only-testing:LorvexMobileUITests/RichContentIntegrationTests/testTaskContentPersistsOriginalControlsAndPerformsCanonicalAction test-without-building",
+      "phase": "original single Lorvex UI test-without-building",
+      "allowance_bytes": 2147483648
+    }
+  ],
+  "scratch_bytes_before": 301981696,
+  "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 69%",
+  "admission_reason": "Original package scratch previously below1.3GiB; 1.5GiB own ceiling,2GiB per known runtime-only Lorvex phase and8GiB shared OS margin. Last free trend14.47\u219214.01GB over10min. No peer stopped or storage deleted.",
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit",
+    "--scratch-path",
+    "/Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18",
+    "--cache-path",
+    "/Users/m1/Library/Caches/org.swift.swiftpm",
+    "--jobs",
+    "1",
+    "--triple",
+    "arm64-apple-macos26.0",
+    "-Xswiftc",
+    "-strict-concurrency=complete",
+    "--filter",
+    "SefariaSearchProviderTests|SefariaSharedSearchRegistrationTests|TorahNoteSourceIdentityTests",
+    "--xunit-output",
+    "/Users/m1/builds/pro02-torah-20261202/pinkha-source-native-r3.xml"
+  ],
+  "environment": {
+    "TORAH_INSPECTOR_KIT_ROOT": "/Users/m1/builds/pro02-torah-20261202/TorahCorpusKit",
+    "OTZARIA_SHARED_CORPUS_ROOT": "/Users/m1/builds/pro02-torah-20261202/Maktabah"
+  },
+  "own_pid": 44946,
+  "own_pgid": 44946
+}

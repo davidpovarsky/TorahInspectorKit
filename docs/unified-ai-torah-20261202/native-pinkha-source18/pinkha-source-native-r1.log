@@ -1,0 +1,209 @@
+Fetching https://github.com/facebook/zstd.git from cache
+Fetched https://github.com/facebook/zstd.git from cache (0.80s)
+Computing version for https://github.com/facebook/zstd.git
+Computed https://github.com/facebook/zstd.git at 1.5.7 (1.37s)
+Creating working copy for https://github.com/facebook/zstd.git
+Working copy of https://github.com/facebook/zstd.git resolved at 1.5.7
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 362]
+[Planning deferred tasks]
+[12 / 244]
+[85 / 244] libzstd
+[87 / 255]
+[93 / 255]
+[98 / 255]
+[101 / 255] libzstd
+[103 / 255] libzstd
+[107 / 255] libzstd
+[110 / 255] libzstd
+[111 / 255] libzstd
+[114 / 255] libzstd
+[118 / 255] libzstd
+[123 / 255] libzstd
+[127 / 255] libzstd
+[136 / 255] libzstd
+[142 / 255] libzstd
+[150 / 255] libzstd
+[155 / 255]
+[157 / 256] libzstd
+[160 / 306]
+[163 / 306]
+[165 / 306]
+[167 / 306]
+[169 / 306]
+[172 / 306]
+[173 / 306]
+[175 / 306] libzstd
+[177 / 306]
+[179 / 306]
+[181 / 306]
+[183 / 306]
+[186 / 306]
+[188 / 306]
+[189 / 306]
+[191 / 306]
+[192 / 306] libzstd
+[193 / 306] libzstd-product
+[195 / 306]
+[197 / 306] libzstd-product
+[198 / 306] TorahInspectorCore
+[200 / 306] TorahInspectorCore
+[206 / 306] TorahInspectorCore
+[207 / 306] TorahInspectorCore-product
+[208 / 306] TorahInspectorCore-product
+[209 / 306] TorahInspectorCore-product
+[210 / 306] TorahInspectorCore
+[212 / 306] TorahInspectorCore
+[213 / 306] TorahInspectorCore
+[213 / 306] PinkhaKit
+[233 / 306]
+[238 / 307]
+[240 / 318] PinkhaKit_PinkhaKit
+[242 / 318] PinkhaKit
+[249 / 318] PinkhaKit
+[250 / 318] PinkhaKitTests-product
+[251 / 318] PinkhaKit
+[253 / 318] PinkhaKit
+[254 / 318] PinkhaKit
+[255 / 318] PinkhaKit
+[256 / 318] PinkhaKit
+[256 / 318]
+[261 / 319] OtzariaSharedCorpus
+[265 / 331] OtzariaSharedCorpus
+[267 / 331] OtzariaSharedCorpus
+[273 / 331] OtzariaSharedCorpus
+[274 / 331] OtzariaSharedZayit
+[275 / 331] OtzariaSharedZayit
+[276 / 331] OtzariaSharedCorpus-product
+[279 / 331] OtzariaSharedCorpus
+[280 / 331] OtzariaSharedCorpus
+[280 / 331]
+[283 / 332] OtzariaSharedCorpus
+[285 / 338] OtzariaSharedZayit
+[293 / 338] OtzariaSharedZayit
+[294 / 338] OtzariaSharedZayit-product
+[300 / 339] PinkhaKitTests-product
+[303 / 380]
+[304 / 380]
+[306 / 380]
+[309 / 380]
+[310 / 380]
+[312 / 380]
+[314 / 380]
+[316 / 380]
+[317 / 380]
+[319 / 380]
+[321 / 380]
+[323 / 380]
+[325 / 380]
+[328 / 380]
+[330 / 381] PinkhaSharedTorah
+[332 / 386] PinkhaSharedTorah
+[335 / 386]
+[342 / 386] PinkhaSharedTorah
+[344 / 386] PinkhaSharedTorah
+[349 / 386] PinkhaSharedTorahTests-product
+[351 / 386] PinkhaKitTests-product
+/Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahAssociationConcurrencyProbeTests.swift:26:34: [1;33mwarning: [1;39m'setDocumentAssociations(objectId:items:spaceId:)' is deprecated: Use addAssociation/upsertAssociation/updateAssociation per item[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m24 |[0;0m         let repository = ProbeRepository()
+[0;36m25 |[0;0m         do {
+[0;36m26 |[0;0m             try await repository.setDocumentAssociations(objectId: "document", items: [], spaceId: "space")
+   [0;36m|[0;0m                                  `- [1;33mwarning: [1;39m'setDocumentAssociations(objectId:items:spaceId:)' is deprecated: Use addAssociation/upsertAssociation/updateAssociation per item[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m27 |[0;0m             Issue.record("Document snapshot replacement unexpectedly succeeded")
+[0;36m28 |[0;0m         } catch let error as TorahAssociationRepositoryError {
+
+/Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahAssociationConcurrencyProbeTests.swift:35:34: [1;33mwarning: [1;39m'setBlockAssociations(objectId:blockId:items:spaceId:)' is deprecated: Use addAssociation/upsertAssociation/updateAssociation per item[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m33 |[0;0m 
+[0;36m34 |[0;0m         do {
+[0;36m35 |[0;0m             try await repository.setBlockAssociations(
+   [0;36m|[0;0m                                  `- [1;33mwarning: [1;39m'setBlockAssociations(objectId:blockId:items:spaceId:)' is deprecated: Use addAssociation/upsertAssociation/updateAssociation per item[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m36 |[0;0m                 objectId: "document",
+[0;36m37 |[0;0m                 blockId: "block",
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[353 / 386] PinkhaKitTests-product
+[355 / 386] PinkhaKitTests-product
+[356 / 386] PinkhaKitTests-product
+[357 / 386] PinkhaKitTests-product
+[358 / 386] PinkhaKitTests-product
+/Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5NoteCreationFlowTests.swift:124:19: [1;33mwarning: [1;39m'permitted' mutated after capture by sendable closure[0;0m
+ [0;36m84 |[0;0m         let flow = T5NoteCreationFlow()
+ [0;36m85 |[0;0m         let barrier = T5NoteWriteBarrier()
+ [0;36m86 |[0;0m         var permitted = true
+    [0;36m|[0;0m             `- [1;39mnote: [1;39mvariable defined here[0;0m
+ [0;36m87 |[0;0m         var creates = 0
+ [0;36m88 |[0;0m         var sourceWrites = 0
+ [0;36m89 |[0;0m         var textWrites = 0
+ [0;36m90 |[0;0m         var originWrites = 0
+ [0;36m91 |[0;0m         let authorize: T5NoteCreationFlow.Authorize = {
+    [0;36m|[0;0m                                                       `- [1;39mnote: [1;39mvariable captured by sendable closure[0;0m
+ [0;36m92 |[0;0m             guard permitted else { throw TorahAssociationRepositoryError.permissionDenied }
+    [0;36m|[0;0m                   `- [1;39mnote: [1;39mcapturing use[0;0m
+ [0;36m93 |[0;0m         }
+ [0;36m94 |[0;0m         let request = Task { @MainActor in
+    [0;36m:[0;0m
+[0;36m122 |[0;0m         #expect(originWrites == 0)
+[0;36m123 |[0;0m 
+[0;36m124 |[0;0m         permitted = true
+    [0;36m|[0;0m                   `- [1;33mwarning: [1;39m'permitted' mutated after capture by sendable closure[0;0m
+[0;36m125 |[0;0m         let resumed = try await flow.create(
+[0;36m126 |[0;0m             source: source, authorize: authorize,
+[360 / 386] PinkhaKitTests-product
+[361 / 386] PinkhaKitTests-product
+error: SwiftCompile normal arm64 /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNoteSourceIdentityTests.swift failed with a nonzero exit code. Command line:     cd /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules
+    builtin-SwiftPerFileCompile TorahNoteSourceIdentityTests.swift
+error: SwiftCompile normal arm64 /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahSemanticAnchorAssociationTests.swift failed with a nonzero exit code. Command line:     cd /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules
+    builtin-SwiftPerFileCompile TorahSemanticAnchorAssociationTests.swift
+error: SwiftCompile normal arm64 /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahTestSupport.swift failed with a nonzero exit code. Command line:     cd /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules
+    builtin-SwiftPerFileCompile TorahTestSupport.swift
+error: SwiftCompile normal arm64 /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/TorahLegacyAssociationCutoverPlanTests.swift failed with a nonzero exit code. Command line:     cd /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules
+    builtin-SwiftPerFileCompile TorahLegacyAssociationCutoverPlanTests.swift
+macro expansion #require:2:3: [1;31merror: [1;39mcall can throw, but it is not marked with 'try' and the error is not handled[0;0m
+`- /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNoteSourceIdentityTests.swift:70:108: [1;39mnote: [1;39mexpanded code originates here[0;0m
+ [0;36m68 |[0;0m         let exactOrigin = try origin(identity: identity)
+ [0;36m69 |[0;0m         let exactSource = try sourceLink(identity: identity)
+ [0;36m70 |[0;0m         let exactMatch = try [4;39m#require(identity.match(origin: exactOrigin, noteAssociations: [exactSource]))[0;0m
+    [0;36m|[0;0m                              `- [1;39mnote: [1;39min expansion of macro 'require' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #require [0;36m--------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkFunctionCall(identity.self,calling: {
+[0;36m    |[0;0m[0;36m2 |[0;0m   $0.match(origin: $1,noteAssociations: $2)
+[0;36m    |[0;0m  [0;36m|[0;0m   `- [1;31merror: [1;39mcall can throw, but it is not marked with 'try' and the error is not handled[0;0m
+[0;36m    |[0;0m[0;36m3 |[0;0m },exactOrigin,[exactSource],expression: .__fromFunctionCall(.__fromSyntaxNode("identity"),"match",("origin",.__fromSyntaxNode("exactOrigin")),("noteAssociations",.__fromSyntaxNode("[exactSource]"))),comments: [],isRequired: true,sourceLocation: Testing.SourceLocation.__here()).__required()
+[0;36m    +-----------------------------[0;0m[0;36m--------------------------------------[0;0m
+ [0;36m71 |[0;0m         #expect(!exactMatch.isUnversioned)
+ [0;36m72 |[0;0m         #expect(exactMatch.sourceAssociations == [exactSource])
+
+macro expansion #require:2:3: [1;31merror: [1;39mcall can throw, but it is not marked with 'try' and the error is not handled[0;0m
+`- /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNoteSourceIdentityTests.swift:80:122: [1;39mnote: [1;39mexpanded code originates here[0;0m
+ [0;36m78 |[0;0m         #expect(try identity.match(origin: legacyOrigin, noteAssociations: []) == nil)
+ [0;36m79 |[0;0m         #expect(try identity.match(origin: legacyOrigin, noteAssociations: [exactSource]) == nil)
+ [0;36m80 |[0;0m         let legacyMatch = try [4;39m#require(identity.match(origin: legacyOrigin, noteAssociations: [legacyLink, exactSource]))[0;0m
+    [0;36m|[0;0m                               `- [1;39mnote: [1;39min expansion of macro 'require' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #require [0;36m--------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkFunctionCall(identity.self,calling: {
+[0;36m    |[0;0m[0;36m2 |[0;0m   $0.match(origin: $1,noteAssociations: $2)
+[0;36m    |[0;0m  [0;36m|[0;0m   `- [1;31merror: [1;39mcall can throw, but it is not marked with 'try' and the error is not handled[0;0m
+[0;36m    |[0;0m[0;36m3 |[0;0m },legacyOrigin,[legacyLink, exactSource],expression: .__fromFunctionCall(.__fromSyntaxNode("identity"),"match",("origin",.__fromSyntaxNode("legacyOrigin")),("noteAssociations",.__fromSyntaxNode("[legacyLink, exactSource]"))),comments: [],isRequired: true,sourceLocation: Testing.SourceLocation.__here()).__required()
+[0;36m    +-----------------------------[0;0m[0;36m--------------------------------------[0;0m
+ [0;36m81 |[0;0m         #expect(legacyMatch.isUnversioned)
+ [0;36m82 |[0;0m         #expect(legacyMatch.sourceAssociations == [legacyLink])
+
+macro expansion #require:2:3: [1;31merror: [1;39mcall can throw, but it is not marked with 'try' and the error is not handled[0;0m
+`- /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNoteSourceIdentityTests.swift:139:95: [1;39mnote: [1;39mexpanded code originates here[0;0m
+[0;36m137 |[0;0m         let origin = try origin(identity: nil)
+[0;36m138 |[0;0m         let captured = try sourceLink(identity: nil, id: "captured-original-link")
+[0;36m139 |[0;0m         let match = try [4;39m#require(identity.match(origin: origin, noteAssociations: [captured]))[0;0m
+    [0;36m|[0;0m                         `- [1;39mnote: [1;39min expansion of macro 'require' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #require [0;36m--------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkFunctionCall(identity.self,calling: {
+[0;36m    |[0;0m[0;36m2 |[0;0m   $0.match(origin: $1,noteAssociations: $2)
+[0;36m    |[0;0m  [0;36m|[0;0m   `- [1;31merror: [1;39mcall can throw, but it is not marked with 'try' and the error is not handled[0;0m
+[0;36m    |[0;0m[0;36m3 |[0;0m },origin,[captured],expression: .__fromFunctionCall(.__fromSyntaxNode("identity"),"match",("origin",.__fromSyntaxNode("origin")),("noteAssociations",.__fromSyntaxNode("[captured]"))),comments: [],isRequired: true,sourceLocation: Testing.SourceLocation.__here()).__required()
+[0;36m    +-----------------------------[0;0m[0;36m--------------------------------------[0;0m
+[0;36m140 |[0;0m         let later = try sourceLink(identity: nil, id: "later-link")
+[0;36m141 |[0;0m         #expect(try match.remainingSourceAssociations(in: [captured, later]) == [captured])
+Failed frontend command:
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/DerivedSources/resource_bundle_accessor.swift /Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/DerivedSources/test_entry_point.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Editor/PinkhaSemanticTextAnchorTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Editor/PinkhaSemanticTypingContinuationTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Editor/PinkhaSerialTextEditQueueTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Editor/PinkhaTextInputRenderPolicyTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Hierarchy/PinkhaHierarchyCodecTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Hierarchy/PinkhaHierarchyReconciliationTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Hierarchy/PinkhaHierarchyTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaBootstrapOperationsTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaBootstrapRecoveryTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPrivateDirectoryMigrationTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaSpaceBootstrapEngineTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaSpaceManifestTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/RTL/PinkhaNavigationDirectionPolicyTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/RTL/PinkhaTextDirectionMarkerTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/RTL/PinkhaWritingDirectionPolicyTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaHierarchyTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaReferenceProviderTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaRelationshipProviderTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaSearchProviderTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaTextProviderTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaTopicLexicalProviderTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahAssociationConcurrencyProbeTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahAssociationIdentityTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahAssociationPayloadCodecTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahCanonicalAssociationsTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahImmutableAssociationPolicyTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahSourceJSONGuardTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5BlockReachabilityTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5ExpandedRelatedDocumentsQueryTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5ExpandedRelatedTargetsTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5NativeRelatedLookupCapabilityTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5NoteCreationFlowTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5SpaceRelatedDocumentsQueryTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahAuthorizedOperationReadTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahDerivedQueryProjectionTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahDocumentPropertyProjectionTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahHTTPTransportTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahInspectorRepositoryBridgeTests.swift /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNativeSchemaProvisionerTests.swift -primary-file /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNoteSourceIdentityTests.swift -primary-file /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahSemanticAnchorAssociationTests.swift -primary-file /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahTestSupport.swift -primary-file /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules/PinkhaKit/Tests/PinkhaKitTests/TorahLegacyAssociationCutoverPlanTests.swift -supplementary-output-file-map /Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/Objects-normal/arm64/supplementaryOutputs-20 -emit-localized-strings -emit-localized-strings-path /Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/Objects-normal/arm64 -target arm64-apple-macos26.0 -module-can-import-version Testing 2084 0 -module-can-import-version XCTest 25228 0 -disable-cross-import-overlay-search -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/AppKit.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreGraphics.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreImage.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreTransferable.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/Foundation.swiftoverlay -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing/libTestingMacros.dylib\#\#TestingMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/Objects-normal/arm64/PinkhaKitTests-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -I /Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/Products/Debug/PackageFrameworks -F /Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -module-cache-path /Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -color-diagnostics -Xcc -fcolor-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=5 -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -strict-concurrency\=complete -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules -enable-anonymous-context-mangled-names -file-compilation-dir /Users/m1/builds/pro02-torah-20261202/AnytypeSefariaSearch/Modules -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/Products/Debug/include -Xcc -I/Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name PinkhaKitTests -package-name pinkhakit -const-gather-protocols-file /Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/Objects-normal/arm64/PinkhaKitTests_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.0 -target-sdk-version 27.0 -target-sdk-name macosx27.0 -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -parse-as-library -o /Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/Objects-normal/arm64/TorahNoteSourceIdentityTests.o -o /Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/Objects-normal/arm64/TorahSemanticAnchorAssociationTests.o -o /Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/Objects-normal/arm64/TorahTestSupport.o -o /Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/Objects-normal/arm64/TorahLegacyAssociationCutoverPlanTests.o -debug-module-path /Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out/Intermediates.noindex/PinkhaKit.build/Debug/PinkhaKitTests-p.build/Objects-normal/arm64/PinkhaKitTests.swiftmodule -index-unit-output-path /PinkhaKit.build/Debug/PinkhaKitTests-p.build/Objects-normal/arm64/TorahNoteSourceIdentityTests.o -index-unit-output-path /PinkhaKit.build/Debug/PinkhaKitTests-p.build/Objects-normal/arm64/TorahSemanticAnchorAssociationTests.o -index-unit-output-path /PinkhaKit.build/Debug/PinkhaKitTests-p.build/Objects-normal/arm64/TorahTestSupport.o -index-unit-output-path /PinkhaKit.build/Debug/PinkhaKitTests-p.build/Objects-normal/arm64/TorahLegacyAssociationCutoverPlanTests.o -index-store-path /Users/m1/builds/pro02-torah-20261202/.build-pinkha-source-18/out -index-system-modules
+error: Build failed
+error: fatalError

@@ -1,0 +1,13 @@
+{
+  "archiveBytes": 1640401,
+  "archiveSHA256": "c2480f9dbd788768cbaa9ae07034b1cb310a0ee90da071e2d00604aeca123534",
+  "at": "2026-12-04T08:20:46.636160+00:00",
+  "base": "4414b6860c343cf9858a7b700de82dbabeb93f6f",
+  "compiler_inputs": 55,
+  "manifestSHA256": "e322783be72c9654a46db852b0a813b66c07ce9b3037f44e0a05785f057b330d",
+  "productionSHA256": "882d6b4667ff118f524fc0841b07695aefd9f0b8e6f6386ae8fc3caaba07ef6a",
+  "sourceStatus": " M Tests/TorahInspectorUITests/BoundReaderIdentityHostTests.swift\n",
+  "source_files": 611,
+  "task": "1221159724416035",
+  "testSHA256": "0285a335b91c357f6f69e27ce991ca3a7ae461e2f7369df141b64dca1c25b908"
+}

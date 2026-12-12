@@ -1,0 +1,71 @@
+{
+  "closed_at": "2026-12-02T03:10:02.271740+00:00",
+  "status": "CLOSED_NATIVE_HANLIN13_NOTEBOOK12; initial Notebook compile failure retained",
+  "files": [
+    {
+      "path": "hanlin-native-r1-input.json",
+      "bytes": 128437,
+      "sha256": "08ad3a62cc0ffd0dee4d451b3d78f47900dcbba68ce0400afad8752d083b8487"
+    },
+    {
+      "path": "hanlin-native-r1-result.json",
+      "bytes": 1682,
+      "sha256": "530ec5ae127ce61aa7c7de89118ccf5d4cc2d2f2178130106d4aa534f5650f20"
+    },
+    {
+      "path": "hanlin-native-r1-tools.log",
+      "bytes": 14291,
+      "sha256": "8d5134adfa485827485238b96e953a38b1a280efdaa076be8fac310808ae70c8"
+    },
+    {
+      "path": "hanlin-canonical-generation.json",
+      "bytes": 9088,
+      "sha256": "d239df4f22e59dccf66b2cc52108fa864e6076d7a213dcc96260f4f27f712552"
+    },
+    {
+      "path": "notebook-native-r1-input.json",
+      "bytes": 91072,
+      "sha256": "bbb08dacd2f8de249bf41a675f45d4618f13e2a687ccea934bf533a12160cf66"
+    },
+    {
+      "path": "notebook-native-r1-result.json",
+      "bytes": 1733,
+      "sha256": "66d1bacc769729c3d47c1fc483699aa89a3a3e3cecec9a0ab953f65ee54280e9"
+    },
+    {
+      "path": "notebook-native-r1-integration.log",
+      "bytes": 44462,
+      "sha256": "607cffb8d88afd88411a05f86fe33a461c0649197d82bd65cbe7456f24aad98c"
+    },
+    {
+      "path": "notebook-native-r2-input.json",
+      "bytes": 91072,
+      "sha256": "21d0380b63d024a62ef383d21a5c8bfec7b3cb11d71cf0a39ee67749381cee8a"
+    },
+    {
+      "path": "notebook-native-r2-result.json",
+      "bytes": 2349,
+      "sha256": "782faebaec418709c0c82de97ba2d7632f1ee7206f9585b8eacc8436e646d395"
+    },
+    {
+      "path": "notebook-native-r2-integration.log",
+      "bytes": 4629,
+      "sha256": "91c3f0d2a4b9c192aadf13bba1f5837c2a86e0196c96b5d4e93916ed3c03eff7"
+    },
+    {
+      "path": "notebook-native-r2-workspace.log",
+      "bytes": 8419,
+      "sha256": "8ce07cf2417ae9e4bf137fcfc414f6d37394327a1fb48d77d7d4b8a4111ac8f9"
+    },
+    {
+      "path": "run-consumer-native.py",
+      "bytes": 3670,
+      "sha256": "a8656fcccbc30563c19603e15653f1e958241a1f5d9d638cc0f92d1177cc12cf"
+    },
+    {
+      "path": "run-consumer-native-r2.py",
+      "bytes": 3680,
+      "sha256": "38d96d4c34cd097b6adac476193da0c5824619cebcf227199e7e5f6f373c6986"
+    }
+  ]
+}

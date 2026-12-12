@@ -1,0 +1,75 @@
+Building for debugging...
+[Planning deferred tasks]
+[12 / 72]
+[45 / 73] OtzariaActionCore_OtzariaActionCore
+[48 / 118]
+[52 / 118]
+[55 / 118]
+[57 / 118]
+[59 / 118]
+[62 / 118]
+[64 / 118]
+[67 / 118]
+[69 / 118]
+[72 / 118]
+[74 / 118]
+[76 / 118]
+[77 / 118]
+[79 / 118]
+[80 / 118]
+[82 / 118] OtzariaActionCore_OtzariaActionCore
+[84 / 118] OtzariaActionCore
+[86 / 118] OtzariaActionCore
+[92 / 118] OtzariaActionCore
+[93 / 118] OtzariaActionCoreTests-product
+[94 / 118] OtzariaActionCoreTests-product
+[96 / 118] OtzariaActionCore
+[98 / 118] OtzariaActionCore
+[99 / 118] OtzariaActionCore
+[99 / 118]
+[107 / 119] OtzariaActionCoreTests-product
+[110 / 163]
+[112 / 163]
+[115 / 163]
+[116 / 163]
+[119 / 163]
+[121 / 163]
+[123 / 163]
+[126 / 163]
+[127 / 163]
+[129 / 163]
+[131 / 163]
+[132 / 163]
+[134 / 163]
+[137 / 163]
+[139 / 163]
+[141 / 163]
+[142 / 163] OtzariaActionCoreTests-product
+[143 / 163] OtzariaActionCoreTests-product
+[145 / 163] OtzariaActionCoreTests-product
+[150 / 163] OtzariaActionCoreTests-product
+[152 / 163] OtzariaActionCoreTests-product
+[154 / 163] OtzariaActionCoreTests-product
+[155 / 163] OtzariaActionCoreTests-product
+[156 / 163] OtzariaActionCoreTests-product
+[157 / 163] OtzariaActionCoreTests-product
+[157 / 163] AllIncludingTests
+[159 / 163] OtzariaActionCore-product
+Build complete! (28,26 secs)
+Test Suite 'Selected tests' started at 2026-12-02 07:09:19.098.
+Test Suite 'OtzariaActionCoreTests.xctest' started at 2026-12-02 07:09:19.098.
+Test Suite 'ReadSectionActionTests' started at 2026-12-02 07:09:19.098.
+Test Case '-[OtzariaActionCoreTests.ReadSectionActionTests testNativeContributionCannotLeakToNestedRequestOrOrdinaryReplay]' started.
+Test Case '-[OtzariaActionCoreTests.ReadSectionActionTests testNativeContributionCannotLeakToNestedRequestOrOrdinaryReplay]' passed (0.022 seconds).
+Test Case '-[OtzariaActionCoreTests.ReadSectionActionTests testNativeContributionRejectsForeignReferencesAndOversizePayload]' started.
+Test Case '-[OtzariaActionCoreTests.ReadSectionActionTests testNativeContributionRejectsForeignReferencesAndOversizePayload]' passed (0.016 seconds).
+Test Case '-[OtzariaActionCoreTests.ReadSectionActionTests testNativeContributionUsesOriginalWorkPolicyAndActionBudget]' started.
+Test Case '-[OtzariaActionCoreTests.ReadSectionActionTests testNativeContributionUsesOriginalWorkPolicyAndActionBudget]' passed (0.016 seconds).
+Test Case '-[OtzariaActionCoreTests.ReadSectionActionTests testNativeWorkerHandoffWaitsAfterCancellationReturned]' started.
+Test Case '-[OtzariaActionCoreTests.ReadSectionActionTests testNativeWorkerHandoffWaitsAfterCancellationReturned]' passed (0.214 seconds).
+Test Suite 'ReadSectionActionTests' passed at 2026-12-02 07:09:19.367.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.268 (0.269) seconds
+Test Suite 'OtzariaActionCoreTests.xctest' passed at 2026-12-02 07:09:19.368.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.268 (0.269) seconds
+Test Suite 'Selected tests' passed at 2026-12-02 07:09:19.368.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.268 (0.270) seconds

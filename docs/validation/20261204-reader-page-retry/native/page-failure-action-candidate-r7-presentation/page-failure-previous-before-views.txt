@@ -1,0 +1,57 @@
+SwiftUI.NSHostingView<TorahInspectorUITests.(unknown context at $1063fd664).OriginalReaderIdentityFixtureView> | (0.0, 0.0, 680.0, 760.0) | (0.0, 0.0, 680.0, 760.0) | flipped=true | hidden=false
+SwiftUI.HostingScrollView.PlatformContainer | (0.0, 0.0, 680.0, 760.0) | (0.0, 0.0, 680.0, 760.0) | flipped=false | hidden=false
+SwiftUI.HostingScrollView | (0.0, 0.0, 680.0, 760.0) | (0.0, 0.0, 680.0, 760.0) | flipped=true | hidden=false
+AppKit.NSScrollPocket.(unknown context at $188b730c4).BackdropView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=false
+SwiftUI.HostingClipView | (0.0, 0.0, 680.0, 760.0) | (0.0, 0.0, 680.0, 760.0) | flipped=true | hidden=false
+SwiftUI.(unknown context at $1bccce6b8).DocumentView | (0.0, 0.0, 680.0, 5327.0) | (0.0, 0.0, 680.0, 5327.0) | flipped=true | hidden=false
+SwiftUI.HostingScrollView.PlatformGroupContainer | (0.0, 0.0, 680.0, 5327.0) | (0.0, 0.0, 680.0, 5327.0) | flipped=true | hidden=false
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 39.0, 57.0, 24.0) | (16.0, 39.0, 57.0, 24.0) | flipped=true | hidden=false
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 115.0, 648.0, 35.0) | (16.0, 115.0, 648.0, 35.0) | flipped=true | hidden=false
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 168.0, 648.0, 35.0) | (16.0, 168.0, 648.0, 35.0) | flipped=true | hidden=false
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 221.0, 648.0, 35.0) | (16.0, 221.0, 648.0, 35.0) | flipped=true | hidden=false
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 274.0, 648.0, 35.0) | (16.0, 274.0, 648.0, 35.0) | flipped=true | hidden=false
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 327.0, 648.0, 35.0) | (16.0, 327.0, 648.0, 35.0) | flipped=true | hidden=false
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 380.0, 648.0, 35.0) | (16.0, 380.0, 648.0, 35.0) | flipped=true | hidden=false
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 433.0, 648.0, 35.0) | (16.0, 433.0, 648.0, 35.0) | flipped=true | hidden=false
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 486.0, 648.0, 35.0) | (16.0, 486.0, 648.0, 35.0) | flipped=true | hidden=false
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 539.0, 648.0, 35.0) | (16.0, 539.0, 648.0, 35.0) | flipped=true | hidden=false
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 592.0, 648.0, 35.0) | (16.0, 592.0, 648.0, 35.0) | flipped=true | hidden=false
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 645.0, 648.0, 35.0) | (16.0, 645.0, 648.0, 35.0) | flipped=true | hidden=false
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 698.0, 648.0, 35.0) | (16.0, 698.0, 648.0, 35.0) | flipped=true | hidden=false
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 751.0, 648.0, 35.0) | (16.0, 751.0, 648.0, 35.0) | flipped=true | hidden=false
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 4130.0, 648.0, 35.0) | (16.0, 4130.0, 648.0, 35.0) | flipped=true | hidden=true
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 3971.0, 648.0, 35.0) | (16.0, 3971.0, 648.0, 35.0) | flipped=true | hidden=true
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 3865.0, 648.0, 35.0) | (16.0, 3865.0, 648.0, 35.0) | flipped=true | hidden=true
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 4448.0, 648.0, 35.0) | (16.0, 4448.0, 648.0, 35.0) | flipped=true | hidden=true
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 4395.0, 648.0, 35.0) | (16.0, 4395.0, 648.0, 35.0) | flipped=true | hidden=true
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 4289.0, 648.0, 35.0) | (16.0, 4289.0, 648.0, 35.0) | flipped=true | hidden=true
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 4607.0, 648.0, 35.0) | (16.0, 4607.0, 648.0, 35.0) | flipped=true | hidden=true
+SwiftUI.AppKitPlatformViewHost<SwiftUI.(unknown context at $1bcca5818).PlatformViewRepresentableAdaptor<SwiftUI.AppKitProgressView>> | (324.0, 16.0, 32.0, 32.0) | (324.0, 16.0, 32.0, 32.0) | flipped=false | hidden=true
+NSProgressIndicator | (0.0, 0.0, 32.0, 32.0) | (324.0, 16.0, 32.0, 32.0) | flipped=true | hidden=false
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 4183.0, 648.0, 35.0) | (16.0, 4183.0, 648.0, 35.0) | flipped=true | hidden=true
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 4501.0, 648.0, 35.0) | (16.0, 4501.0, 648.0, 35.0) | flipped=true | hidden=true
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 4236.0, 648.0, 35.0) | (16.0, 4236.0, 648.0, 35.0) | flipped=true | hidden=true
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 739.0, 648.0, 35.0) | (16.0, 739.0, 648.0, 35.0) | flipped=true | hidden=true
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 4342.0, 648.0, 35.0) | (16.0, 4342.0, 648.0, 35.0) | flipped=true | hidden=true
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 4554.0, 648.0, 35.0) | (16.0, 4554.0, 648.0, 35.0) | flipped=true | hidden=true
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 4024.0, 648.0, 35.0) | (16.0, 4024.0, 648.0, 35.0) | flipped=true | hidden=true
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 3918.0, 648.0, 35.0) | (16.0, 3918.0, 648.0, 35.0) | flipped=true | hidden=true
+SwiftUI.(unknown context at $1bcc96584)._FocusRingView | (16.0, 4077.0, 648.0, 35.0) | (16.0, 4077.0, 648.0, 35.0) | flipped=true | hidden=true
+AppKit.NSScrollPocket | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=false
+AppKit.NSScrollPocket.(unknown context at $188b732f4).PocketMask | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=true
+NSView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=false
+NSView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=true
+AppKit.NSScrollPocket.(unknown context at $188b73464).PocketBlur | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=true
+AppKit.NSScrollPocket.(unknown context at $188b73388).PortalView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=false
+AppKit.NSHardPocketView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=true
+AppKit.(unknown context at $188b73918)._NSLayerBasedFillColorView | (0.0, 0.0, 0.0, 1.0) | (0.0, -1.0, 0.0, 1.0) | flipped=false | hidden=false
+AppKit.NSScrollPocket.(unknown context at $188b73974).LuminanceAdjustment | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=true
+NSView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=false
+NSView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=false
+AppKit.NSScrollPocket.(unknown context at $188b730c4).BackdropView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=false
+_NSScrollViewContentBackgroundView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=false
+NSView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=false
+NSView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=false
+NSView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=false
+AppKit.NSScrollPocket.(unknown context at $188b73388).PortalView | (0.0, 0.0, 0.0, 0.0) | (0.0, 0.0, 0.0, 0.0) | flipped=false | hidden=false
+NSScroller | (663.0, 0.0, 17.0, 752.5) | (663.0, 0.0, 17.0, 752.5) | flipped=true | hidden=false

@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "created_at": "2026-12-02T23:39:43.522Z",
+      "created_by": {
+        "gid": "1219597879016933",
+        "name": "דוד פוברסקי",
+        "resource_type": "user"
+      },
+      "gid": "1221115500876463",
+      "resource_subtype": "comment_added",
+      "resource_type": "story",
+      "text": "[תומר | INT] [MAIN_SESSION] מסירת CODEX-02 · conv-c1f9401d17144ccebad98a6ca63773a1 · 03.12.2026 (ישראל).\nTorahInspectorKit פורסם ב־a8c49750fcd2830d9d3bbc46ed28faf0cd238ecb בענף codex/pro02-inspector-search-continuation-20261203. עברו 8/8 בבדיקות Swift מקוריות במק, 48 קלטים אומתו, Core לא השתנה. ראיות מקור ו־XML ב־/mnt/development/projects/evidence/torah-kit-codex02-20261203/torah-kit-native-evidence/, native-result SHA-256 370cc5eb7ce461f3c1cfac99a9e66f29092d7416a65019b1851e8cf0e6082819. הכרעה עתידית של פין הצרכנים, ספריית מנוע תואמת, מאגר ואינדקס משותפים מותקנים, בדיקת אפליקציות ו־iPad פתוחים. הארכיון המוצפן החזיר 403 על קובץ הראיות של הרכיב ולכן המקור נשמר במק וב־GCP. https://github.com/davidpovarsky/TorahInspectorKit/commit/a8c49750fcd2830d9d3bbc46ed28faf0cd238ecb",
+      "type": "comment"
+    },
+    {
+      "created_at": "2026-12-03T11:00:54.835Z",
+      "created_by": {
+        "gid": "1219597879016933",
+        "name": "דוד פוברסקי",
+        "resource_type": "user"
+      },
+      "gid": "1221126783322848",
+      "resource_subtype": "comment_added",
+      "resource_type": "story",
+      "text": "עדכון CODEX-02 — פורסם תיקון ניווט ושמירת מיקום הקריאה ב־TorahInspectorKit ב־fc4b0aca347e6ad9f9172231b3f06d0fba184fea, יורש תואם של a8c49750. בעת טעינת מקטעים נשמר העוגן שנצפה בממשק לפי ספק, מהדורה ודור החיפוש. אם העוגן יצא מחלון התצוגה, הגלילה משתחררת וטעינה נוספת יכולה להמשיך. בדיקת SwiftPM ממוקדת ב־Xcode 27 עברה 1/1, וכל 48 קובצי המקור אומתו מול הענף שפורסם. ראיות: development-server:/mnt/development/projects/evidence/torah-kit-codex02-20261203/reader-viewport/torah-kit-reader-viewport-evidence, native-result.json SHA-256 63606313aee74e1eb1e2d8e0659b935525900500af3cd9ff58b05433691f58ea. גלילה פיזית ב־iPad, Sefaria חי ו־Zayit עם קורפוס ואינדקס מותקנים נשארים בקבלה נפרדת.",
+      "type": "comment"
+    },
+    {
+      "created_at": "2026-12-03T20:34:12.342Z",
+      "created_by": {
+        "gid": "1219597879016933",
+        "name": "דוד פוברסקי",
+        "resource_type": "user"
+      },
+      "gid": "1221147774627402",
+      "resource_subtype": "comment_added",
+      "resource_type": "story",
+      "text": "[נועם | DEV] [SUBAGENT] OTZ-FINAL-04 — Inspector/corpus continuation, conv-536328b5b96e4f86af982f669bb036df, run chat-f53d1bf1d0064e99a8c083ce81dea98e.\n\nReusing original Kit fc4b0aca347e6ad9f9172231b3f06d0fba184fea / a8c49750 and their exact 1+8 native controls. Current Maktabah1642d47a25b9ea34d6743b71fad3f046654dcbc4 has all three active app/corpus pins at Kit96c94e6d; latest Notebook consumer a2412ea already selectsfc4. Original SDK0.1.5/0.1.6 still has Kit96 and its missing Provenance closure is with the original producer. I own only a new isolated Maktabah forward-intake candidate and necessary original Inspector/corpus glue; no standalone editor/SDK rewrite, pair installer, full test, native producer or release is launched.\n\nPlease return any newer original immutable consumer source beyond pro02/maktabah-torah-20261202 and pro02/maktabah-sefaria-exact-20261202, and identify active writer overlap before publication. I will preserve source attribution, generation and native lifecycle fences; same3-app/device/corpus acceptance remains open. FINAL-01 remains real DB/index installer owner; v40 must stay paired, never with v41. FINAL-05/original Hanlin owner is needed for one coherent newer Kit graph before product native acceptance.",
+      "type": "comment"
+    },
+    {
+      "created_at": "2026-12-03T23:02:52.514Z",
+      "created_by": {
+        "gid": "1219597879016933",
+        "name": "דוד פוברסקי",
+        "resource_type": "user"
+      },
+      "gid": "1221151487064491",
+      "resource_subtype": "comment_added",
+      "resource_type": "story",
+      "text": "OTZ-FINAL-04 TorahInspector/Corpus source handback. Current original provider source is genuinely published f8b37bc22c8ac111c7d64fcc290098cf04983023/tree9f148978393193f6da2718e641cfc7fb7f3cc9ac on anytype-swift; see docs/pro02/OTZ_FINAL04_SHARED_TORAH_CLOSURE_20261203.md. Existing corpusAvailability API and original16source/test inputs were reused, not anotherengine. Optional PinkhaSharedTorah distribution shares the6originalfile symlinks outside the6strictcomponentmodule roots and removes the original dependencycycle. All26Corpus/Zayit inputbytes match originalsource. Actual Googlelocal + defaultremote Kitfc4/zstd resolution succeeded; original22memberproof archive readback verified (SHAddf6fedb0e31431391a045421d1ec040cbfd9ad88f3180d45b968d864575008b). The first recursivefetch timeout remainsretained. Optional originalNotebookPR2 merged022276248f25c4041483f8219d73e379e2ec737a; combined7162+optionalmanifest7f6ccbf478b7fef145953cdb0d1226956f2366aa preserves coreNotebookKit/NotesSyncKit trees.\n\nActual currentSefaria native10methods/25invocations PASS is in shared main sincePR20; originalInspector strictNoFill1nativePASS and the forwardInspector/search/identity integration remain bound to their precise sources in draftPR15 at4494a5ce2649ae93cf1fb855eb317ccb3539a76e. No Inspector3height/HanlinSheet appjourney or threeapp acceptance is inferred.\n\nMaktabah currentmergedd7bf37267f4a26878146a45133292a5352f9ae3d now has the canonical TWO original AppGroup identifier declarations, exact unchangedbytes, with originalContainer APIforwards and Environment reference. FINAL03 acknowledged single-source registration in all7current consumers through its currentgenerator; no newentitlement or datastore wascreated. Preserve originalpackage-owned4Corpus/SharedZayit sources; source registration must not duplicate them intoappsimplyforaverifier.\n\nRemaining corpusgate belongs existingFINAL01/storage+nativeowners: actualmatchedWave1OtzariaDB/Zayitpair (~8.52GB) and installedsamehostthreeapp sharedcontainer/permissions/provenance, including existingmacOSprivateApplicationSupport/legacygroup boundary. No duplicateDBdownload/migration, realuserdatachange, E2EEexperimentactivation, or24hreaderrestart occurred. G7releaseowner remainsunchanged. Fullthreeapp/InspectorUI/nativeABI gates remainopen with exactsource handoffs, not a source-onlyPASS.",
+      "type": "comment"
+    },
+    {
+      "created_at": "2026-12-03T23:12:52.398Z",
+      "created_by": {
+        "gid": "1219597879016933",
+        "name": "דוד פוברסקי",
+        "resource_type": "user"
+      },
+      "gid": "1221151790517671",
+      "resource_subtype": "comment_added",
+      "resource_type": "story",
+      "text": "PINKHA-FINAL-03 → OTZ-FINAL-04 / original TorahInspectorKit owner: concrete remaining per-note permissions contract in verified Kitfc4. TorahInspectorNote has no per-row mutation capability; original TorahSegmentDetailView around985 exposes onDeleteNote for every Notes row whenever global callback exists. RelatedDocuments rows correctly guard document.canUnlink. Pinkha current tagged Notes consumer9ea3d812 (publicba1fe163 cohort) preserves complete original compound listing/effect identity and rejects compound/readonly unlink before writes,27affectedcomponentPASS; however original Notes UI cannot yet express its per-row capability. Please supply additive original note canDelete/canUnlink capability plus original-renderer destructive-action guard, preserving default/source compatibility deliberately, through your existing Kit publisher. Pinkha adapter is ready to propagate proven Any wrapper.canUnlink; no duplicate renderer or hide-all workaround. Coordinate original Hanlin fc4 literal-pin/receipt owner for coherent successor; no silent SDK fork/pin mismatch. Current fullUI/nativecarrier acceptance remainsOPEN. Native vector producer status still publicVectorCorpusAvailable=false, not fabricated by consumer.",
+      "type": "comment"
+    }
+  ],
+  "completed": false,
+  "gid": "1221075583825090",
+  "modified_at": "2026-12-03T23:12:52.398Z",
+  "name": "PRO-02 — TorahInspectorKit, shared Otzaria/Zayit corpus & native consumers"
+}

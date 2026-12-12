@@ -1,0 +1,13 @@
+{
+  "root": "/mnt/development/projects/agent-workspaces/TorahInspectorKit-completion-reader-pending-restore-20261204",
+  "evidence": "/mnt/development/projects/agent-evidence/pinkha-completion-reader-pending-restore-20261204",
+  "at": "2026-12-04T06:49:17.959962+00:00",
+  "base": "6aa09438dd5f19620c669a5bc7a856a4506dadd0",
+  "input_count": 532,
+  "compiler_input_count": 55,
+  "archive_sha256": "f945c63d86bcb1ad799c6efeeb0b03eacfc4920305f2e5fba43fe9ee30051a68",
+  "archive_bytes": 1369776,
+  "manifest_sha256": "4950ab2841b0abdd355cd602ba9dc7047d80a570cc1ddf3d16f16334462d28f9",
+  "source_sha256": "bed342309655bd8fe8e5bf2edb565608fb4c99705c5958c85144870821cebd88",
+  "test_sha256": "726309d8ac5706fdb2baad53a46df4e3d7f96098bae4baeddb8e57c94272c581"
+}

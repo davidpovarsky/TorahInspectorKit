@@ -1,13 +1,22 @@
+#if canImport(CoreTransferable)
 import CoreTransferable
+#endif
 import Foundation
+#if canImport(UniformTypeIdentifiers)
 import UniformTypeIdentifiers
 
 public extension UTType {
     static let torahSource = UTType(exportedAs: "com.gloiiire.pinkha.torahSource")
 }
+#endif
 
-public struct TorahSourceTransfer: Codable, Hashable, Sendable, Identifiable, Transferable {
-    public var id: String { "\(providerID):\(canonicalRef)" }
+public struct TorahSourceTransfer: Codable, Hashable, Sendable, Identifiable {
+    public var id: String {
+        let legacy = "\(providerID):\(canonicalRef)"
+        guard let sourceContext else { return legacy }
+        let identity = [providerID, canonicalRef, sourceContext.identityKey]
+        return "torah-transfer:" + ((try? JSONEncoder().encode(identity)) ?? Data()).base64EncodedString()
+    }
     public let providerID: String
     public let canonicalRef: String
     public let hebrewRef: String?
@@ -15,8 +24,12 @@ public struct TorahSourceTransfer: Codable, Hashable, Sendable, Identifiable, Tr
     public let text: String
     public let versionTitle: String?
     public let license: String?
+    public let direction: String?
     public let rawProviderPayload: String
     public let retrievedAt: Date
+    /// The actual read's source; canonicalRef identifies the selected segment
+    /// inside it. Consumers must re-read before authorizing a durable quote.
+    public let sourceContext: TorahSourceReference?
 
     public init(
         providerID: String,
@@ -26,8 +39,10 @@ public struct TorahSourceTransfer: Codable, Hashable, Sendable, Identifiable, Tr
         text: String,
         versionTitle: String? = nil,
         license: String? = nil,
+        direction: String? = nil,
         rawProviderPayload: String = "{}",
-        retrievedAt: Date = Date()
+        retrievedAt: Date = Date(),
+        sourceContext: TorahSourceReference? = nil
     ) {
         self.providerID = providerID
         self.canonicalRef = canonicalRef
@@ -36,8 +51,10 @@ public struct TorahSourceTransfer: Codable, Hashable, Sendable, Identifiable, Tr
         self.text = text
         self.versionTitle = versionTitle
         self.license = license
+        self.direction = direction
         self.rawProviderPayload = rawProviderPayload
         self.retrievedAt = retrievedAt
+        self.sourceContext = sourceContext
     }
 
     public init(segment: TorahTextSegment, document: TorahTextDocument) {
@@ -49,15 +66,13 @@ public struct TorahSourceTransfer: Codable, Hashable, Sendable, Identifiable, Tr
             text: segment.text,
             versionTitle: document.version.versionTitle,
             license: document.version.license,
-            rawProviderPayload: document.rawProviderPayload
+            direction: document.version.direction,
+            rawProviderPayload: document.rawProviderPayload,
+            sourceContext: document.resolvedSource
         )
     }
 
-    public static var transferRepresentation: some TransferRepresentation {
-        CodableRepresentation(contentType: .torahSource)
-        ProxyRepresentation(exporting: \.text)
-    }
-
+#if canImport(UniformTypeIdentifiers) && !os(Windows)
     public var itemProvider: NSItemProvider {
         let data = (try? JSONEncoder().encode(self)) ?? Data()
         let provider = NSItemProvider()
@@ -76,4 +91,14 @@ public struct TorahSourceTransfer: Codable, Hashable, Sendable, Identifiable, Tr
             completion(decoded)
         }
     }
+#endif
 }
+
+#if canImport(CoreTransferable) && canImport(UniformTypeIdentifiers)
+extension TorahSourceTransfer: Transferable {
+    public static var transferRepresentation: some TransferRepresentation {
+        CodableRepresentation(contentType: .torahSource)
+        ProxyRepresentation(exporting: \TorahSourceTransfer.text)
+    }
+}
+#endif

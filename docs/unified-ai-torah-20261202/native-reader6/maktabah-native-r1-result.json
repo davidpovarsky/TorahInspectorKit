@@ -1,0 +1,71 @@
+{
+  "name": "OtzariaSharedCorpus and absent original Zayit artifact",
+  "source_sha": "f09c1c68a26b95e036b2bf380025c2c74d872db2",
+  "source_tree": "e05c47f4ac68401589cc62009dae249bcfd01ea3",
+  "kit_implementation": "968893c1eb902b7a78e227cb6df9aa26980f96f2",
+  "plan": {
+    "workspace": "/Users/m1/builds/pro02-torah-20261202/Maktabah",
+    "workspace_lock_key": "1a0c37bd1e325d6cf1c02236.workspace.lock",
+    "project": "OtzariaSharedCorpus",
+    "profile": "swiftpm-pro02",
+    "job_key": "373dbeb8f9203e6cd3964823",
+    "package_key": "1631a7fb2b5e44c350e3218d",
+    "derived": "/Users/m1/caches/managed/derived/373dbeb8f9203e6cd3964823",
+    "sources": "/Users/m1/caches/managed/sources/373dbeb8f9203e6cd3964823",
+    "packages": "/Users/m1/caches/managed/packages/1631a7fb2b5e44c350e3218d"
+  },
+  "runner": "SwiftPM direct with original plan and same workspace lock; installed manager build accepts xcodebuild arguments only",
+  "coordinator_story": "1221080957180910: original App terminal; compatible independent work permitted under actual capacity",
+  "free_bytes": 37416058880,
+  "incremental_estimate_bytes": 3221225472,
+  "margin_bytes": 2147483648,
+  "started": "2026-12-02T04:00:16.036188+00:00",
+  "source_inputs": 322,
+  "platform": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "other_native_processes": [
+    "19004 91095   0.1  1.0       06:50 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+  ],
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pro02-torah-20261202/Maktabah",
+    "--scratch-path",
+    "/Users/m1/builds/pro02-torah-20261202/.build-maktabah-corpus",
+    "--jobs",
+    "1",
+    "--filter",
+    "OtzariaSharedCorpusTests|OtzariaSharedZayitTests"
+  ],
+  "phases": [
+    {
+      "phase": "reader-and-absence",
+      "exit": 0,
+      "seconds": 39.236457708,
+      "log": "/Users/m1/builds/pro02-torah-20261202/maktabah-native-r1-tests.log",
+      "log_sha256": "64db32dbff5db2e9b5d9679032fc4cfefda032a6f94f1879b066b80116839c33"
+    }
+  ],
+  "limits": [
+    "Synthetic SQLite/Zstd facade fixture uses original reader; no installed corpus claim.",
+    "Actual original-iOS-binary paired-corpus test is disabled on this macOS gate; no engine/runtime credit for skip.",
+    "No full App, Simulator, signing, model or device gate."
+  ],
+  "completed": "2026-12-02T04:00:55.772157+00:00",
+  "tracked_inputs_unchanged": true,
+  "changed_inputs": [],
+  "exit": 0,
+  "status_after": "?? .storage-pin\n?? Package.resolved\n",
+  "resolved_sha256": "f1bcadb744a6b5d9b813ab2bb6966d2304b0aae9613f6814ccfc75a6b0017fe0",
+  "resolved_pins": [
+    {
+      "identity": "zstd",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/facebook/zstd.git",
+      "state": {
+        "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+        "version": "1.5.7"
+      }
+    }
+  ]
+}

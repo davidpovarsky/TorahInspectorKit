@@ -1,0 +1,26 @@
+{
+  "stage_guard_r1": {
+    "returncode": 1,
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_53516b56be294e4cacf124bb312f8a66/script.py\", line 7, in <module>\n    assert not any('TorahInspectorKit-completion-note-view-lifetime-20261204/.build' in r and any(s in r for s in ['swift','xctest']) for r in rows),'private cache busy'\nAssertionError: private cache busy"
+  },
+  "stage_guard_r2": {
+    "returncode": 1,
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_5478e442726c45ea9399d2e72ad4f59a/script.py\", line 7, in <module>\n    assert not any('TorahInspectorKit-completion-note-view-lifetime-20261204/.build' in r and any(s in r for s in ['swift','xctest']) and 'python3' not in r for r in rows),'private cache busy'\nAssertionError: private cache busy"
+  },
+  "google_evidence_write_error": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_script_run`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+      }
+    ],
+    "isError": true
+  },
+  "reconcile_after_google_error": {
+    "ok": true,
+    "output": "{\"evidence_exists\": true, \"files\": [\"baseline-source-manifest.json\"], \"test_exists\": true, \"test_sha256\": \"6ce52baea99d8f17ec6ad271914a5beadefc73f11f1a94e35e5923afd404a81d\"}",
+    "duration": 0.4,
+    "returncode": 0
+  },
+  "interpretation": "Both staging guard failures preceded directory creation/compiler; own command-payload matches diagnosed; executable-based native-process preflight corrected. GCP uncertain write reconciled absent before successful exact copy. No source or test result changed."
+}

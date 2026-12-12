@@ -1,0 +1,23 @@
+{
+  "source_sha": "88add2d51614cb444f1a96e0714f4676a07f93c5",
+  "source_tree": "649b42380c5f6b8eca50281c8267f09aa911f33a",
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pro02-torah-20261202/TorahInspectorKit",
+    "--scratch-path",
+    "/Users/m1/builds/pro02-torah-20261202/.build-kit",
+    "--jobs",
+    "1",
+    "--filter",
+    "TorahCorpusAccessTests|TorahProviderRegistryTests|TorahCorpusFileLeaseTests|TorahInspectorAICapabilityTests"
+  ],
+  "started": "2026-12-02T02:07:44.884890+00:00",
+  "completed": "2026-12-02T02:08:31.755537+00:00",
+  "seconds": 46.870540292,
+  "exit": 0,
+  "source_unchanged": true,
+  "input_files": 44,
+  "log_sha256": "13dbeea0a2a34ffb4e57779dc1d23d51a985575e207da470e728683ab11f8038"
+}

@@ -1,0 +1,66 @@
+{
+  "actual_invocations": 9,
+  "actual_methods": 4,
+  "base": "172990b9eaea3760cbbe9fd0fa4e77efa85ebb4d",
+  "files": {
+    "README.md": {
+      "bytes": 7069,
+      "sha256": "fde3185985c60bdac451c3b6499746fa91b991bed2083e34d57a5b366c623c2d"
+    },
+    "baseline-source-manifest.json": {
+      "bytes": 71582,
+      "sha256": "b3b5aa85c73eec4ae670a401053f2389e4e09c460eb1abed1be730189d779e6d"
+    },
+    "contract-and-callers.json": {
+      "bytes": 16214,
+      "sha256": "ca96f485a481291039a397108a467cd7aecfe3797d125704e9effc48bc7527aa"
+    },
+    "diagnostics/red-r1-source-manifest.json": {
+      "bytes": 71582,
+      "sha256": "0e832d80faafe574420c7352d199dadf08b1c9cae7a149c76fd365936a82f8e2"
+    },
+    "diagnostics/red-r1-test.swift.txt": {
+      "bytes": 9301,
+      "sha256": "8aebff93d3ff29753335cedd2fdd57d8f428c89cdada6649d42a72d70c95e71e"
+    },
+    "logs/green-r1.log": {
+      "bytes": 2666,
+      "sha256": "2430898eef39c11c43919280f013db4c20fc2deb35686d11f816dabdd7563e3f"
+    },
+    "logs/red-r1.log": {
+      "bytes": 37383,
+      "sha256": "90ade23032dfd71a4c916ee29904f18f343fa43a070e934718debfe24fbd190f"
+    },
+    "logs/red-r2.log": {
+      "bytes": 27204,
+      "sha256": "52a95b1fbdc40eafb5aa62a9eb18f4cf1692641a3523210c07db45c8816eeb4c"
+    },
+    "native-runner.py": {
+      "bytes": 3173,
+      "sha256": "d94c2bfb2a47fb8be391f5e7361f9f62b165e6184dd85aaf43d682f227aa9b8e"
+    },
+    "receipts/green-r1.json": {
+      "bytes": 1680,
+      "sha256": "d630614da6c04efca228001becea70b7c8baff48c2fd7468ec26fa46c612473b"
+    },
+    "receipts/red-r1.json": {
+      "bytes": 1679,
+      "sha256": "d1ada492a57217465d0b0bd4dcc65a349b9a2b8c42f17a6cc2001955691c7d63"
+    },
+    "receipts/red-r2.json": {
+      "bytes": 1677,
+      "sha256": "f16c5456e58883670ad1ad89508ab8db927b5c5dbb8af91803e22eac797a4660"
+    },
+    "source-manifest.json": {
+      "bytes": 71582,
+      "sha256": "53dd6e243ad77ede175b2ae945016150c15a42337e42854cdcadb4cef2db4651"
+    }
+  },
+  "native_jobs": {
+    "green-r1": "job_2cae4cd8f07f",
+    "red-r1": "job_6f84647d164a",
+    "red-r2": "job_8328f4f1c2ed"
+  },
+  "scope": "Two original bound-source helpers; Detail excluded and unchanged",
+  "task": "1221156146452720"
+}

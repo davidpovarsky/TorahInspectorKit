@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_34366d2d986e",
+    "type": "job_result",
+    "source": "exec@host_4b47bdb65d00e49d",
+    "severity": "warning",
+    "tool": "exec",
+    "host": "host_4b47bdb65d00e49d",
+    "status": "failed",
+    "exit_code": 64,
+    "created_at": 1796177102.632807,
+    "started_at": "2026-12-02T02:05:02.696090+00:00",
+    "finished_at": "2026-12-02T02:05:04.582829+00:00",
+    "duration_s": 1.89,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 1200,
+    "read": true,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"managed_build\": {\"workspace\": \"/Users/m1/builds/pro02-torah-20261202\", \"workspace_lock_key\": \"3b18718ac056b233c1477a3a.workspace.lock\", \"project\": \"TorahInspectorKit\", \"profile\": \"swift-package\", \"job_key\": \"d12e79b1a54370668d09c8ed\", \"package_key\": \"35d24be04c4799d9f31384f7\", \"derived\": \"/Users/m1/caches/managed/derived/d12e79b1a54370668d09c8ed\", \"sources\": \"/Users/m1/caches/managed/sources/d12e79b1a54370668d09c8ed\", \"packages\": \"/Users/m1/caches/managed/packages/35d24be04c4799d9f31384f7\"}, \"available_bytes\": 42173026304}\n2026-12-02 03:05:03.065 xcodebuild[35471:44218365] Writing error result bundle to /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/ResultBundle_2026-02-12_03-05-0003.xcresult\nxcodebuild: error: The flag -scheme, -testProductsPath, or -xctestrun is required when specifying -derivedDataPath."
+  }
+}

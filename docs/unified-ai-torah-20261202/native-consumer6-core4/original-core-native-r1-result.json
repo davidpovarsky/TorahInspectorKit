@@ -1,0 +1,87 @@
+{
+  "source_sha": "bbe843cb024a63a52e17bc23b2107bd9c373bcf3",
+  "source_tree": "769e25749a417f1939ed03a952382dd316982bfa",
+  "core_tree": "65c2ba136a1d3ee9f436b028231762f7601287ec",
+  "expected_methods": [
+    "testNativeContributionUsesOriginalWorkPolicyAndActionBudget",
+    "testNativeContributionCannotLeakToNestedRequestOrOrdinaryReplay",
+    "testNativeContributionRejectsForeignReferencesAndOversizePayload",
+    "testNativeWorkerHandoffWaitsAfterCancellationReturned"
+  ],
+  "started": "2026-12-02T06:08:20.801609+00:00",
+  "scope": "Four NEW actual original ActionCore native-contribution methods only. Full original dependency-free package and tests compiled; only selected methods run. No app SDK, installed corpus, UI or device qualification.",
+  "phases": [
+    {
+      "phase": "new-original-core4",
+      "command": [
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/pro02-torah-20261202/MaktabahActions/Source/Otzaria/Actions",
+        "--scratch-path",
+        "/Users/m1/builds/pro02-torah-20261202/.build-maktabah-actions",
+        "--cache-path",
+        "/Users/m1/Library/Caches/org.swift.swiftpm",
+        "--jobs",
+        "1",
+        "-Xswiftc",
+        "-strict-concurrency=complete",
+        "--filter",
+        "ReadSectionActionTests/testNative"
+      ],
+      "started": "2026-12-02T06:08:49.131769+00:00",
+      "seconds": 30.360382375,
+      "exit": 0,
+      "log": "/Users/m1/builds/pro02-torah-20261202/original-core-native-r1-tests.log",
+      "log_sha256": "258dd7269f1a801536909f0e653fdc751cd140df865d6fb2d522912028425c3b",
+      "actual_passed": [
+        "testNativeContributionCannotLeakToNestedRequestOrOrdinaryReplay",
+        "testNativeContributionRejectsForeignReferencesAndOversizePayload",
+        "testNativeContributionUsesOriginalWorkPolicyAndActionBudget",
+        "testNativeWorkerHandoffWaitsAfterCancellationReturned"
+      ]
+    }
+  ],
+  "source_inputs": 63,
+  "plan": {
+    "workspace": "/Users/m1/builds/pro02-torah-20261202/MaktabahActions/Source/Otzaria/Actions",
+    "workspace_lock_key": "29611097684483c00aaff186.workspace.lock",
+    "project": "OtzariaActionCore",
+    "profile": "swiftpm-pro02",
+    "job_key": "951f5c2b788cc9389f7039d7",
+    "package_key": "178fe495039d16aa7e2041f6",
+    "derived": "/Users/m1/caches/managed/derived/951f5c2b788cc9389f7039d7",
+    "sources": "/Users/m1/caches/managed/sources/951f5c2b788cc9389f7039d7",
+    "packages": "/Users/m1/caches/managed/packages/178fe495039d16aa7e2041f6"
+  },
+  "free_bytes": 17315454976,
+  "incremental_estimate_bytes": 1073741824,
+  "margin_bytes": 2147483648,
+  "scratch_bytes_before": 0,
+  "other_native_processes": [],
+  "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 278846 \nPages purgeable: 896 \nPages purged: 107134243 \n\nSwap I/O:\nSwapins: 23852331 \nSwapouts: 27661807 \n\nPage Q counts:\nPages active: 167124 \nPages inactive: 189292 \nPages speculative: 165565 \nPages throttled: 0 \nPages wired down: 148775 \n\nCompressor Stats:\nPages used by compressor: 65446 \nPages decompressed: 1726798475 \nPages compressed: 2578841572 \n\nFile I/O:\nPageins: 1751996034 \nPageouts: 7877176 \n\nSystem-wide memory free percentage: 78%\n",
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pro02-torah-20261202/MaktabahActions/Source/Otzaria/Actions",
+    "--scratch-path",
+    "/Users/m1/builds/pro02-torah-20261202/.build-maktabah-actions",
+    "--cache-path",
+    "/Users/m1/Library/Caches/org.swift.swiftpm",
+    "--jobs",
+    "1",
+    "-Xswiftc",
+    "-strict-concurrency=complete",
+    "--filter",
+    "ReadSectionActionTests/testNative"
+  ],
+  "scratch_bytes_after": 163770368,
+  "source_inputs_unchanged": true,
+  "changed_inputs": [],
+  "completed": "2026-12-02T06:09:19.523818+00:00",
+  "exit": 0,
+  "free_bytes_after": 17148096512,
+  "own_marker_removed": true
+}

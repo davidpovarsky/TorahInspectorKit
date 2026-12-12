@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-04T08:27:22.158367+00:00",
+  "freeBytes": 91212394496,
+  "manifestSHA256": "a33890029511c256e3c6b98ee2314f83eaf9d97b8779abb8e894e9c11ad72ac4",
+  "nativeJobs": [
+    "86802 86611    00:34 /opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python /Users/m1/.local/share/mac-storage/mac_storage.py build --workspace /Users/m1/builds/cherri-rich-variables-67096aab/source --project Cherri --profile rich-variables-67096aab --need-gib 2 --margin-gib 8 -- xcodebuild test-without-building -project /Users/m1/builds/cherri-rich-variables-67096aab/source/ios/Cherri.xcodeproj -scheme CherriRichVariableAcceptance -configuration Debug -destination platform=iOS Simulator,id=CC29AA54-64FB-4838-BCBD-AFDD95237D8D -parallel-testing-enabled NO -jobs 1 CODE_SIGNING_ALLOWED=NO -testLanguage he -testRegion IL -resultBundlePath /Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/acceptance.xcresult -only-testing:CherriRichVariableAcceptanceTests/NativeRichVariableLocalizationUITests/testPreparedHebrewVariablePopoverPreservesSourceAndReference",
+    "86804 86802    00:33 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/m1/builds/cherri-rich-variables-67096aab/source/ios/Cherri.xcodeproj -scheme CherriRichVariableAcceptance -configuration Debug -destination platform=iOS Simulator,id=CC29AA54-64FB-4838-BCBD-AFDD95237D8D -parallel-testing-enabled NO -jobs 1 CODE_SIGNING_ALLOWED=NO -testLanguage he -testRegion IL -resultBundlePath /Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/acceptance.xcresult -only-testing:CherriRichVariableAcceptanceTests/NativeRichVariableLocalizationUITests/testPreparedHebrewVariablePopoverPreservesSourceAndReference -derivedDataPath /Users/m1/caches/managed/derived/101f1cfcc42132b953e691bd -clonedSourcePackagesDirPath /Users/m1/caches/managed/sources/101f1cfcc42132b953e691bd -packageCachePath /Users/m1/caches/managed/packages/8efceeea3f2f95a96be68be9"
+  ],
+  "onlyChanged": [
+    "Tests/TorahInspectorUITests/BoundReaderIdentityHostTests.swift"
+  ],
+  "source_files": 611,
+  "testSHA256": "c7da248feb48b0cfb5d927d4bf0f3dc6e9f405bfd72993ac9b640814bddcbe62"
+}

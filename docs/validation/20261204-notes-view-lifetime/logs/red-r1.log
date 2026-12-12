@@ -1,0 +1,22 @@
+Exact original full Package.swift graph; native NotesPanelHostTests only.
+Building for debugging...
+[1 / 4]
+Build complete! (0,27 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original native Notes panel refresh ownership" started.
+◇ Test retiredNativeNoteCallbackRefreshesCurrentFocusWithoutReadingOldFocus() started.
+NOTES_NATIVE_PRESS Genesis 1:1 SwiftUI.HostingScrollView.PlatformGroupContainer document (0.0, 0.0, 680.0, 106.0) windowPoint (340.0, 539.0) openActions 1 openedSource Genesis 1:1
+2026-12-04 05:28:31.189 swiftpm-testing-helper[80521:3035430] +[NSXPCSharedListener endpointForReply:withListenerName:replyErrorCode:]: an error occurred while attempting to obtain endpoint for listener 'ClientCallsAuxiliary': Connection interrupted
+✘ Test retiredNativeNoteCallbackRefreshesCurrentFocusWithoutReadingOldFocus() recorded an issue at NotesPanelHostTests.swift:247:9: Expectation failed: host.fixture.reads["Genesis 1:1"] == 1
+↳ A retired detail callback must not start a new old-focus read
+↳ host.fixture.reads["Genesis 1:1"] == 1 → false
+↳   host.fixture.reads["Genesis 1:1"] → 2
+↳     some → 2
+↳     some → 1
+✘ Test retiredNativeNoteCallbackRefreshesCurrentFocusWithoutReadingOldFocus() failed after 0.838 seconds with 1 issue.
+✘ Suite "Original native Notes panel refresh ownership" failed after 0.839 seconds with 1 issue.
+✘ Test run with 1 test in 1 suite failed after 0.839 seconds with 1 issue.
+Note: Some test targets reported failures:
+  - TorahInspectorUITests (Swift Testing)
