@@ -8,31 +8,31 @@ public struct TorahSegmentDetailView: View {
     public let actions: TorahInspectorHostActions
     public let chrome: TorahInspectorChrome
     public let configuration: TorahInspectorConfiguration
-    @Binding private var selectedTool: TorahStudyToolID
+    @Binding var selectedTool: TorahStudyToolID
     private var legacyInitializer = false
 
-    @State private var linksState = TorahPanelLoadState<TorahLinksSnapshot>.idle
-    @State private var topicsState = TorahPanelLoadState<[TorahLinkedTopic]>.idle
-    @State private var notesState = TorahPanelLoadState<[TorahInspectorNote]>.idle
-    @State private var relatedDocumentsState = TorahPanelLoadState<TorahRelatedDocumentsSnapshot>.idle
-    @State private var linksAllowsRetry = true
-    @State private var topicsAllowsRetry = true
-    @State private var notesAllowsRetry = true
-    @State private var loadedFocusID: String?
-    @State private var navigationLifetime = TorahInspectorNavigationLifetime()
-    @State private var selectorState = TorahToolSelectorStateMachine()
-    @State private var expandedSourceIDs: Set<TorahLinkedSource.ID> = []
-    @State private var expandedSourceText: [TorahLinkedSource.ID: String] = [:]
-    @State private var expandedSourceErrors: [TorahLinkedSource.ID: String] = [:]
-    @State private var loadingSourceIDs: Set<TorahLinkedSource.ID> = []
-    @State private var expandedSourceLoads = TorahDocumentLoadLifetime()
-    @State private var expandedCommentaryGroupIDs: Set<TorahSourceGroup.ID> = []
-    @State private var snippetGeneration = UUID()
-    @State private var snippetTexts: [TorahLinkedSource.ID: String] = [:]
-    @State private var loadingSnippetIDs: Set<TorahLinkedSource.ID> = []
-    @State private var unavailableSnippetIDs: Set<TorahLinkedSource.ID> = []
-    @State private var snippetErrors: [TorahLinkedSource.ID: String] = [:]
-    @Environment(\.locale) private var locale
+    @State var linksState = TorahPanelLoadState<TorahLinksSnapshot>.idle
+    @State var topicsState = TorahPanelLoadState<[TorahLinkedTopic]>.idle
+    @State var notesState = TorahPanelLoadState<[TorahInspectorNote]>.idle
+    @State var relatedDocumentsState = TorahPanelLoadState<TorahRelatedDocumentsSnapshot>.idle
+    @State var linksAllowsRetry = true
+    @State var topicsAllowsRetry = true
+    @State var notesAllowsRetry = true
+    @State var loadedFocusID: String?
+    @State var navigationLifetime = TorahInspectorNavigationLifetime()
+    @State var selectorState = TorahToolSelectorStateMachine()
+    @State var expandedSourceIDs: Set<TorahLinkedSource.ID> = []
+    @State var expandedSourceText: [TorahLinkedSource.ID: String] = [:]
+    @State var expandedSourceErrors: [TorahLinkedSource.ID: String] = [:]
+    @State var loadingSourceIDs: Set<TorahLinkedSource.ID> = []
+    @State var expandedSourceLoads = TorahDocumentLoadLifetime()
+    @State var expandedCommentaryGroupIDs: Set<TorahSourceGroup.ID> = []
+    @State var snippetGeneration = UUID()
+    @State var snippetTexts: [TorahLinkedSource.ID: String] = [:]
+    @State var loadingSnippetIDs: Set<TorahLinkedSource.ID> = []
+    @State var unavailableSnippetIDs: Set<TorahLinkedSource.ID> = []
+    @State var snippetErrors: [TorahLinkedSource.ID: String] = [:]
+    @Environment(\.locale) var locale
     @Environment(\.torahInspectorNavigationHooks) private var navigationHooks
     @Environment(\.torahInspectorNavigationScope) private var navigationScope
     @Environment(\.torahInspectorPresentationOptions) private var presentationOptions
@@ -118,23 +118,23 @@ public struct TorahSegmentDetailView: View {
         )
     }
 
-    private var selection: TorahInspectorSelection { focus.selection }
-    private var providerID: String { selection.providerID }
-    private var links: [TorahLinkedSource] { linksState.value?.sources ?? [] }
-    private var groups: TorahRelationshipGroups {
+    var selection: TorahInspectorSelection { focus.selection }
+    var providerID: String { selection.providerID }
+    var links: [TorahLinkedSource] { linksState.value?.sources ?? [] }
+    var groups: TorahRelationshipGroups {
         linksState.value?.groups ?? TorahRelationshipGroups(sources: [])
     }
-    private var topics: [TorahLinkedTopic] { topicsState.value ?? [] }
-    private var notes: [TorahInspectorNote] { notesState.value ?? [] }
-    private var relatedDocuments: TorahRelatedDocumentsSnapshot? { relatedDocumentsState.value }
-    private var linksError: String? { linksState.errorMessage }
-    private var topicsError: String? { topicsState.errorMessage }
-    private var notesError: String? { notesState.errorMessage }
-    private var relatedDocumentsError: String? { relatedDocumentsState.errorMessage }
-    private var loadingLinks: Bool { linksState.isLoadingWithoutValue }
-    private var loadingTopics: Bool { topicsState.isLoadingWithoutValue }
-    private var loadingNotes: Bool { notesState.isLoadingWithoutValue }
-    private var loadingRelatedDocuments: Bool { relatedDocumentsState.isLoadingWithoutValue }
+    var topics: [TorahLinkedTopic] { topicsState.value ?? [] }
+    var notes: [TorahInspectorNote] { notesState.value ?? [] }
+    var relatedDocuments: TorahRelatedDocumentsSnapshot? { relatedDocumentsState.value }
+    var linksError: String? { linksState.errorMessage }
+    var topicsError: String? { topicsState.errorMessage }
+    var notesError: String? { notesState.errorMessage }
+    var relatedDocumentsError: String? { relatedDocumentsState.errorMessage }
+    var loadingLinks: Bool { linksState.isLoadingWithoutValue }
+    var loadingTopics: Bool { topicsState.isLoadingWithoutValue }
+    var loadingNotes: Bool { notesState.isLoadingWithoutValue }
+    var loadingRelatedDocuments: Bool { relatedDocumentsState.isLoadingWithoutValue }
 
     @ViewBuilder
     public var body: some View {
@@ -237,13 +237,13 @@ public struct TorahSegmentDetailView: View {
     }
 
     @ViewBuilder
-    private func originalNavigationWitness(_ anchor: TorahInspectorNavigationAnchor) -> some View {
+    func originalNavigationWitness(_ anchor: TorahInspectorNavigationAnchor) -> some View {
         if let navigationHooks, navigationScope != nil {
             navigationHooks.witness(navigationLifetime.id, anchor)
         }
     }
 
-    private func originalGroupExpansion(_ id: String) -> Binding<Bool> {
+    func originalGroupExpansion(_ id: String) -> Binding<Bool> {
         Binding(get: { expandedCommentaryGroupIDs.contains(id) }, set: { isExpanded in
             navigationLifetime.expansionWillChange()
             if isExpanded {
@@ -254,7 +254,7 @@ public struct TorahSegmentDetailView: View {
         })
     }
 
-    private func originalContentWillPublish<Value: Sendable>(_ state: TorahPanelLoadState<Value>,
+    func originalContentWillPublish<Value: Sendable>(_ state: TorahPanelLoadState<Value>,
                                                   request: TorahPanelRequest) {
         guard case .loading(let current, _) = state, current == request else { return }
         navigationLifetime.contentWillChange()
@@ -470,612 +470,11 @@ public struct TorahSegmentDetailView: View {
         }
     }
 
-    private var sourceToolContent: some View {
-        ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
-                switch selectedTool {
-                case .commentaries:
-                    commentariesContent
-                case .links:
-                    linksContent
-                case .notes:
-                    notesContent
-                case .relatedDocuments:
-                    relatedDocumentsContent
-                default:
-                    emptyRow(TorahStrings.text("No results", locale: locale))
-                }
-            }
-            .padding(14)
-            .background {
-                GeometryReader { geometry in
-                    Color.clear.preference(
-                        key: TorahSelectorFallbackContentPreferenceKey.self,
-                        value: TorahSelectorFallbackContentInfo(
-                            offset: max(
-                                0,
-                                -geometry.frame(in: .named(torahSelectorScrollCoordinateSpace)).minY
-                            ),
-                            contentHeight: geometry.size.height
-                        )
-                    )
-                }
-            }
-        }
-        .coordinateSpace(name: torahSelectorScrollCoordinateSpace)
-        .modifier(TorahSelectorScrollObserver(state: $selectorState))
-    }
-
-    @ViewBuilder
-    private var commentariesContent: some View {
-        if loadingLinks {
-            loadingRow
-        } else if let linksError {
-            retryCard(linksError, allowsRetry: linksAllowsRetry) { Task { await loadLinks(force: true) } }
-        } else if groups.commentaryGroups.isEmpty && groups.quotingCommentaryGroups.isEmpty {
-            emptyRow(TorahStrings.text("No results", locale: locale))
-        } else {
-            if !groups.commentaryGroups.isEmpty {
-                ForEach(groups.commentaryGroups) { group in
-                    commentaryGroupCard(group)
-                        .accessibilityIdentifier("torah-inspector-commentary-group-\(group.id)")
-                }
-            }
-            if !groups.quotingCommentaryGroups.isEmpty {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(TorahStrings.text("Quoting Commentaries", locale: locale))
-                        .font(.headline)
-                        .padding(.top, groups.commentaryGroups.isEmpty ? 0 : 8)
-                    ForEach(groups.quotingCommentaryGroups) { group in
-                        commentaryGroupCard(group, quoting: true)
-                            .accessibilityIdentifier("torah-inspector-quoting-commentary-group-\(group.id)")
-                    }
-                }
-            }
-        }
-    }
-
-    private func commentaryGroupCard(_ group: TorahSourceGroup, quoting: Bool = false) -> some View {
-        DisclosureGroup(
-            isExpanded: originalGroupExpansion(group.id)
-        ) {
-            LazyVStack(alignment: .leading, spacing: 10) {
-                if group.works.count > 1 {
-                    ForEach(group.works) { work in
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(TorahInspectorPresentation.workTitle(work, locale: locale))
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(.secondary)
-                                .padding(.horizontal, 4)
-                            ForEach(work.entries) { source in
-                                expandableSourceRow(source, commentary: true, group: group, quoting: quoting)
-                            }
-                        }
-                    }
-                } else {
-                    ForEach(group.entries) { source in
-                        expandableSourceRow(source, commentary: true, group: group, quoting: quoting)
-                    }
-                }
-            }
-            .padding(.top, 10)
-        } label: {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(TorahInspectorPresentation.commentaryGroupTitle(group, locale: locale))
-                    .font(.headline)
-                    .lineLimit(2)
-                    .background { originalNavigationWitness(
-                        .commentaryGroup(id: group.id, quoting: quoting)) }
-                Spacer(minLength: 8)
-                Text(group.count, format: .number)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 3)
-                    .background(Color.primary.opacity(0.05), in: Capsule())
-            }
-        }
-        .padding(13)
-        .background(Color.torahSecondarySystemBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .accessibilityElement(children: .contain)
-        .id(TorahInspectorNavigationAnchor.commentaryGroup(id: group.id, quoting: quoting))
-    }
-
-    private func resolvedSnippet(for source: TorahLinkedSource) -> String? {
-        if let text = snippetTexts[source.id], !text.isEmpty {
-            return text
-        }
-        if let cached = repository.cachedSnippet(for: source.id), !cached.isEmpty {
-            return cached
-        }
-        return TorahInspectorPresentation.linkedText(source, locale: locale)
-    }
-
-    @ViewBuilder
-    private func sourceBodyContent(source: TorahLinkedSource, isCommentary: Bool) -> some View {
-        let isExpanded = expandedSourceIDs.contains(source.id)
-        if isExpanded {
-            if loadingSourceIDs.contains(source.id) {
-                HStack {
-                    Spacer()
-                    ProgressView()
-                        .padding(.vertical, 8)
-                    Spacer()
-                }
-            } else if let errorMsg = expandedSourceErrors[source.id] {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(errorMsg)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    Button(TorahStrings.text("Retry", locale: locale)) {
-                        scheduleFullSourceLoad(source)
-                    }
-                    .font(.caption.weight(.semibold))
-                }
-            } else if let fullText = expandedSourceText[source.id] {
-                Text(fullText)
-                    .font(isCommentary ? .system(size: 15) : .body)
-                    .lineSpacing(isCommentary ? 4 : 3)
-                    .textSelection(.enabled)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .environment(\.layoutDirection, TorahInspectorPresentation.layoutDirection(for: fullText))
-            } else if let snippet = resolvedSnippet(for: source) {
-                Text(snippet)
-                    .font(isCommentary ? .system(size: 15) : .caption)
-                    .lineSpacing(isCommentary ? 4 : 2)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-        } else if let snippet = resolvedSnippet(for: source) {
-            Text(snippet)
-                .font(isCommentary ? .system(size: 15) : .caption)
-                .lineSpacing(isCommentary ? 4 : 2)
-                .lineLimit(isCommentary ? 5 : 2)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .foregroundStyle(isCommentary ? .primary : .secondary)
-        } else if loadingSnippetIDs.contains(source.id) {
-            ProgressView()
-                .padding(.vertical, 4)
-        } else if let snippetError = snippetErrors[source.id] {
-            HStack(spacing: 6) {
-                Text(snippetError)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                Button(TorahStrings.retry) {
-                    Task { await loadSnippet(source) }
-                }
-                .font(.caption2.weight(.semibold))
-            }
-        }
-    }
-
-    private func commentaryCard(_ source: TorahLinkedSource, anchor: TorahInspectorNavigationAnchor) -> some View {
-        let isExpanded = expandedSourceIDs.contains(source.id)
-        return VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(displayReference(source))
-                    .font(.subheadline.weight(.semibold))
-                    .background { originalNavigationWitness(anchor) }
-                Spacer(minLength: 4)
-                expansionIndicator(source)
-            }
-            sourceBodyContent(source: source, isCommentary: true)
-            HStack {
-                Text(TorahInspectorPresentation.categoryTitle(source.semanticCategory, locale: locale))
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                Spacer()
-                if isExpanded, actions.onOpenInNewTab != nil {
-                    Button {
-                        openInReader(source)
-                    } label: {
-                        Label(TorahStrings.text("Open in new tab", locale: locale), systemImage: "arrow.up.right.square")
-                            .font(.caption2)
-                    }
-                    .buttonStyle(.borderless)
-                    .accessibilityIdentifier("torah-inspector-open-\(source.id)")
-                }
-            }
-        }
-        .padding(13)
-        .background(isExpanded ? Color.accentColor.opacity(0.08) : Color.torahSecondarySystemBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-    }
-
-    @ViewBuilder
-    private var linksContent: some View {
-        if loadingLinks && links.isEmpty {
-            loadingRow
-        } else {
-            if let linksError {
-                retryCard(linksError, allowsRetry: linksAllowsRetry) { Task { await loadLinks(force: true) } }
-            }
-            ForEach(groups.linkedSources) { source in
-                expandableSourceRow(source, commentary: false)
-            }
-            topicsContent
-            if groups.linkedSources.isEmpty,
-               topics.isEmpty,
-               !loadingTopics,
-               linksError == nil,
-               topicsError == nil {
-                emptyRow(TorahStrings.text("No results", locale: locale))
-            }
-        }
-    }
-
-    private func linkedSourceCard(_ source: TorahLinkedSource) -> some View {
-        let isExpanded = expandedSourceIDs.contains(source.id)
-        return HStack(alignment: .top, spacing: 11) {
-            Image(systemName: TorahInspectorAppearance.referenceSymbol)
-                .foregroundStyle(Color.accentColor)
-                .frame(width: 22)
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text(displayReference(source))
-                        .font(.subheadline.weight(.semibold))
-                        .background { originalNavigationWitness(.source(id: source.id, groupID: nil, quoting: false)) }
-                    Spacer(minLength: 4)
-                    expansionIndicator(source)
-                }
-                Text(TorahInspectorPresentation.categoryTitle(source.semanticCategory, locale: locale))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                sourceBodyContent(source: source, isCommentary: false)
-                if isExpanded {
-                    NavigationLink(value: TorahInspectorRoute.source(sourceSelection(source))) {
-                        Label(TorahStrings.text("View details", locale: locale), systemImage: "chevron.forward")
-                            .font(.caption2)
-                    }
-                    .buttonStyle(.borderless)
-                    .accessibilityIdentifier("torah-inspector-view-source-\(source.id)")
-                }
-                if isExpanded, actions.onOpenInNewTab != nil {
-                    Button {
-                        openInReader(source)
-                    } label: {
-                        Label(TorahStrings.text("Open in new tab", locale: locale), systemImage: "arrow.up.right.square")
-                            .font(.caption2)
-                    }
-                    .buttonStyle(.borderless)
-                    .padding(.top, 4)
-                    .accessibilityIdentifier("torah-inspector-open-\(source.id)")
-                }
-            }
-        }
-        .padding(13)
-        .background(isExpanded ? Color.accentColor.opacity(0.08) : Color.torahSecondarySystemBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-    }
-
-    private func expansionIndicator(_ source: TorahLinkedSource) -> some View {
-        Image(systemName: expandedSourceIDs.contains(source.id) ? "chevron.up" : "chevron.down")
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(.tertiary)
-    }
-
-    private func expandableSourceRow(_ source: TorahLinkedSource, commentary: Bool,
-                                     group: TorahSourceGroup? = nil, quoting: Bool = false) -> some View {
-        let anchor = TorahInspectorNavigationAnchor.source(id: source.id, groupID: group?.id, quoting: quoting)
-        let isExpanded = expandedSourceIDs.contains(source.id)
-        return VStack(alignment: .leading, spacing: 0) {
-            Group {
-                if commentary {
-                    commentaryCard(source, anchor: anchor)
-                } else {
-                    linkedSourceCard(source)
-                }
-            }
-            .contentShape(Rectangle())
-            .gesture(
-                TapGesture(count: 2)
-                    .exclusively(before: TapGesture(count: 1))
-                    .onEnded { value in
-                        switch value {
-                        case .first:
-                            if actions.onOpenInNewTab != nil {
-                                openInReader(source)
-                            } else {
-                                toggleExpansion(source)
-                            }
-                        case .second:
-                            toggleExpansion(source)
-                        }
-                    }
-            )
-            .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(.isButton)
-            .accessibilityIdentifier("torah-inspector-source-\(source.id)")
-            .accessibilityLabel("\(displayReference(source)), \(TorahInspectorPresentation.categoryTitle(source.semanticCategory, locale: locale))")
-            .accessibilityValue(TorahStrings.text(isExpanded ? "Expanded" : "Collapsed", locale: locale))
-            .accessibilityAction { toggleExpansion(source) }
-            .contextMenu {
-                if actions.onOpenInNewTab != nil {
-                    Button(TorahStrings.text("Open in new tab", locale: locale), systemImage: "arrow.up.right.square") {
-                        openInReader(source)
-                    }
-                }
-                #if canImport(UIKit)
-                Button(TorahStrings.text("Copy", locale: locale), systemImage: "doc.on.doc") {
-                    let textToCopy = expandedSourceText[source.id] ?? resolvedSnippet(for: source) ?? ""
-                    UIPasteboard.general.string = textToCopy
-                }
-                #endif
-            }
-
-            if isExpanded {
-                Color.clear
-                    .frame(height: 2)
-                    .accessibilityElement(children: .contain)
-                    .accessibilityIdentifier("torah-inspector-source-expanded-\(source.id)")
-            }
-        }
-        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .id(anchor)
-        .task(id: source.id) {
-            if resolvedSnippet(for: source) == nil,
-               !unavailableSnippetIDs.contains(source.id),
-               !loadingSnippetIDs.contains(source.id) {
-                await loadSnippet(source)
-            }
-        }
-    }
-
-    @MainActor
-    private func loadSnippet(_ source: TorahLinkedSource) async {
-        await hydrateInitialSnippets([source])
-    }
-
-    @MainActor
-    private func hydrateInitialSnippets(_ sources: [TorahLinkedSource]) async {
-        let generation = snippetGeneration
-        let unhydrated = sources.filter {
-            resolvedSnippet(for: $0) == nil &&
-            !unavailableSnippetIDs.contains($0.id) &&
-            !loadingSnippetIDs.contains($0.id)
-        }
-        guard !unhydrated.isEmpty, !Task.isCancelled else { return }
-        let ids = Set(unhydrated.map(\.id))
-        loadingSnippetIDs.formUnion(ids)
-        for id in ids { snippetErrors.removeValue(forKey: id) }
-        defer {
-            if snippetGeneration == generation { loadingSnippetIDs.subtract(ids) }
-        }
-        do {
-            let fetched = try await repository.fetchSnippets(for: unhydrated)
-            guard !Task.isCancelled, snippetGeneration == generation else { return }
-            for source in unhydrated {
-                if let text = fetched[source.id], !text.isEmpty {
-                    snippetTexts[source.id] = text
-                } else if resolvedSnippet(for: source) == nil {
-                    unavailableSnippetIDs.insert(source.id)
-                }
-            }
-        } catch is CancellationError {
-        } catch {
-            guard !Task.isCancelled, snippetGeneration == generation else { return }
-            for source in unhydrated where resolvedSnippet(for: source) == nil {
-                snippetErrors[source.id] = TorahStrings.text("Retry", locale: locale)
-            }
-        }
-    }
-
-    private func toggleExpansion(_ source: TorahLinkedSource) {
-        navigationLifetime.expansionWillChange()
-        if expandedSourceIDs.remove(source.id) != nil { return }
-        expandedSourceIDs.insert(source.id)
-        guard expandedSourceText[source.id] == nil,
-              !loadingSourceIDs.contains(source.id) else { return }
-        scheduleFullSourceLoad(source)
-    }
-
-    private func openInReader(_ source: TorahLinkedSource) {
-        navigationLifetime.identityWillChange()
-        actions.onOpenInNewTab?(sourceSelection(source))
-    }
-
-    private func sourceSelection(_ source: TorahLinkedSource) -> TorahInspectorSelection {
-        TorahInspectorSelection(
-            providerID: providerID,
-            canonicalRef: source.sourceRef,
-            preferredSegmentRef: source.sourceRef,
-            scope: .segment,
-            displayMetadata: TorahReferenceDisplayMetadata(
-                english: source.sourceRef,
-                hebrew: source.sourceHebrewRef
-            )
-        )
-    }
-
-    @MainActor
-    private func scheduleFullSourceLoad(_ source: TorahLinkedSource) {
-        guard let request = expandedSourceLoads.request(for: focus.id) else { return }
-        Task { await loadFullSource(source, request: request) }
-    }
-
-    @MainActor
-    private func loadFullSource(_ source: TorahLinkedSource, request: TorahDocumentLoadLifetime.Request) async {
-        guard expandedSourceLoads.isCurrent(request), !Task.isCancelled,
-              !loadingSourceIDs.contains(source.id) else { return }
-        loadingSourceIDs.insert(source.id)
-        expandedSourceErrors.removeValue(forKey: source.id)
-        defer { if expandedSourceLoads.isCurrent(request) { loadingSourceIDs.remove(source.id) } }
-        do {
-            let document = try await expandedSourceLoads.load(for: request) {
-                try await repository.document(
-                    for: source.sourceRef,
-                    providerID: providerID
-                )
-            }
-            guard expandedSourceLoads.isCurrent(request), !Task.isCancelled else { return }
-            guard let text = TorahInspectorSourceTextResolver.text(
-                in: document,
-                exactReference: source.sourceRef
-            ) else {
-                throw TorahError.noText
-            }
-            expandedSourceText[source.id] = text
-        } catch is CancellationError {
-        } catch {
-            guard expandedSourceLoads.isCurrent(request), !Task.isCancelled else { return }
-            expandedSourceErrors[source.id] = TorahStrings.message(for: error, locale: locale)
-        }
-    }
-
-    @ViewBuilder
-    private var topicsContent: some View {
-        if loadingTopics {
-            loadingRow
-        } else if let topicsError {
-            retryCard(topicsError, allowsRetry: topicsAllowsRetry) { Task { await loadTopics(force: true) } }
-        } else if !topics.isEmpty {
-            VStack(alignment: .leading, spacing: 9) {
-                Text(TorahStrings.text("Topics", locale: locale))
-                    .font(.headline)
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 110), spacing: 8)], alignment: .leading, spacing: 8) {
-                    ForEach(topics) { topic in
-                        Label(TorahInspectorPresentation.topicTitle(topic, locale: locale), systemImage: TorahInspectorAppearance.topicSymbol)
-                            .font(.caption)
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 7)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(Color.torahSecondarySystemBackground)
-                            .clipShape(Capsule())
-                    }
-                }
-            }
-            .padding(.top, 4)
-        }
-    }
-
-    @ViewBuilder
-    private var notesContent: some View {
-        if let onAddNote = actions.onAddNote {
-            Button {
-                navigationLifetime.identityWillChange()
-                onAddNote(selection, notesDidChange)
-            } label: {
-                Label(TorahStrings.text("Add Note", locale: locale), systemImage: "plus")
-                    .font(.body.weight(.medium))
-                    .padding(.horizontal, 18)
-                    .padding(.vertical, 14)
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.borderedProminent)
-            .buttonBorderShape(.capsule)
-            .tint(.accentColor)
-            .accessibilityIdentifier("torah-inspector-add-note")
-        }
-
-        if loadingNotes {
-            loadingRow
-        } else if let notesError {
-            retryCard(notesError, allowsRetry: notesAllowsRetry) { notesDidChange() }
-        } else if notes.isEmpty {
-            emptyRow(TorahStrings.text("No notes", locale: locale))
-        } else {
-            VStack(spacing: 0) {
-                ForEach(notes) { note in
-                    Button {
-                        navigationLifetime.identityWillChange()
-                        actions.onOpenNote?(note, selection, notesDidChange)
-                    } label: {
-                        TorahInspectorNoteRow(note: note)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("torah-inspector-note-\(note.id)")
-                    .id(TorahInspectorNavigationAnchor.note(id: note.id))
-                    .background { originalNavigationWitness(.note(id: note.id)) }
-                    .accessibilityLabel(note.note)
-                    .contextMenu {
-                        if actions.canDeleteNote(note) {
-                            Button(role: .destructive) {
-                                guard actions.canDeleteNote(note) else { return }
-                                navigationLifetime.identityWillChange()
-                                actions.performNoteDeletion(note, selection: selection, didChange: notesDidChange)
-                            } label: {
-                                Label(
-                                    TorahStrings.text(actions.noteActionUnlinksSource ? "Unlink source" : "Delete", locale: locale),
-                                    systemImage: actions.noteActionUnlinksSource ? "link.badge.minus" : "trash"
-                                )
-                            }
-                            .accessibilityIdentifier(actions.noteActionUnlinksSource
-                                ? "torah-inspector-note-unlink-\(note.id)"
-                                : "torah-inspector-note-delete-\(note.id)")
-                        }
-                    }
-                    if note.id != notes.last?.id {
-                        Divider().opacity(0.35)
-                    }
-                }
-            }
-            .background(Color.torahSecondarySystemBackground)
-            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-        }
-    }
-
-    @ViewBuilder
-    private var relatedDocumentsContent: some View {
-        if let onAddNote = actions.onAddNote {
-            Button { onAddNote(selection, relatedDocumentsDidChange) } label: {
-                Label(TorahStrings.text("Add note to source", locale: locale), systemImage: "plus")
-            }
-            .buttonStyle(.bordered)
-            .accessibilityIdentifier("torah-inspector-related-add-note")
-        }
-        if loadingRelatedDocuments {
-            loadingRow
-        } else {
-            if let relatedDocumentsError {
-                retryCard(relatedDocumentsError) { relatedDocumentsDidChange() }
-            }
-            if let snapshot = relatedDocuments {
-                if relatedDocumentsError != nil {
-                    relatedCoverageNotice("Showing previous results; refresh failed")
-                }
-                if case .loading = relatedDocumentsState {
-                    ProgressView().accessibilityLabel(TorahStrings.text("Refreshing related documents", locale: locale))
-                }
-                if snapshot.coverage == .currentDocumentOnly {
-                    relatedCoverageNotice("Space-wide backlinks are unavailable")
-                } else if snapshot.coverage == .indexedDocumentsOnly {
-                    relatedCoverageNotice("Indexed documents in this Space; results may be incomplete")
-                } else if snapshot.coverage == .indexedTargetsOnly {
-                    relatedCoverageNotice("Indexed documents and blocks in this Space; results may be incomplete")
-                }
-                ForEach(TorahInspectorPresentation.relatedLimitationKeys(snapshot.limitations), id: \.self) { key in
-                    relatedCoverageNotice(key)
-                }
-                if snapshot.documents.isEmpty {
-                    let partial = snapshot.coverage != .spaceWide || !snapshot.limitations.isEmpty
-                    emptyRow(TorahStrings.text(partial ? "No matches in available results" : "No related documents", locale: locale))
-                } else {
-                    ForEach(snapshot.documents) { document in
-                        TorahRelatedDocumentRow(
-                            document: document,
-                            selection: selection,
-                            theme: configuration.theme,
-                            actions: actions,
-                            didChange: relatedDocumentsDidChange
-                        )
-                    }
-                }
-            }
-        }
-    }
-
-    private func relatedCoverageNotice(_ key: String) -> some View {
-        Label(TorahStrings.text(key, locale: locale), systemImage: "info.circle")
-            .font(.caption).foregroundStyle(configuration.theme.secondaryText)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityIdentifier("torah-inspector-related-documents-unavailable")
-    }
-
-    private var loadingRow: some View {
+    var loadingRow: some View {
         ProgressView().frame(maxWidth: .infinity).padding(.vertical, 24)
     }
 
-    private func emptyRow(_ title: String) -> some View {
+    func emptyRow(_ title: String) -> some View {
         Text(title)
             .font(.subheadline)
             .foregroundStyle(.secondary)
@@ -1083,7 +482,7 @@ public struct TorahSegmentDetailView: View {
             .padding(.vertical, 24)
     }
 
-    private func retryCard(_ message: String, allowsRetry: Bool = true, action: @escaping () -> Void) -> some View {
+    func retryCard(_ message: String, allowsRetry: Bool = true, action: @escaping () -> Void) -> some View {
         VStack(spacing: 8) {
             Text(message).font(.caption).foregroundStyle(.secondary)
             if allowsRetry {
@@ -1096,7 +495,7 @@ public struct TorahSegmentDetailView: View {
         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 
-    private func isUnavailableCapability(_ error: Error) -> Bool {
+    func isUnavailableCapability(_ error: Error) -> Bool {
         guard let error = error as? TorahProviderError,
               case .capabilityUnavailable = error else { return false }
         return true
@@ -1110,220 +509,11 @@ public struct TorahSegmentDetailView: View {
         )
     }
 
-    private func displayReference(_ source: TorahLinkedSource) -> String {
+    func displayReference(_ source: TorahLinkedSource) -> String {
         TorahInspectorPresentation.reference(canonical: source.sourceRef, hebrew: source.sourceHebrewRef, locale: locale)
     }
 
     private var segmentLayoutDirection: LayoutDirection {
         TorahInspectorPresentation.layoutDirection(for: focus.text ?? focus.displayRef)
-    }
-
-    @MainActor
-    private func prepareForCurrentFocus() {
-        if expandedSourceLoads.request(for: focus.id) == nil {
-            expandedSourceLoads.activate(selectionID: focus.id)
-        }
-        guard loadedFocusID != focus.id else { return }
-        navigationLifetime.identityWillChange()
-        loadedFocusID = focus.id
-        snippetGeneration = UUID()
-        loadingSnippetIDs.removeAll()
-        unavailableSnippetIDs.removeAll()
-        snippetTexts.removeAll()
-        snippetErrors.removeAll()
-        linksState.reset()
-        topicsState.reset()
-        notesState.reset()
-        linksAllowsRetry = true
-        topicsAllowsRetry = true
-        notesAllowsRetry = true
-        relatedDocumentsState.reset()
-        expandedSourceIDs.removeAll()
-        expandedSourceText.removeAll()
-        expandedSourceErrors.removeAll()
-        loadingSourceIDs.removeAll()
-        expandedCommentaryGroupIDs.removeAll()
-    }
-
-    private func loadSelectedTool() async {
-        switch TorahPanelLoadDemand.demand(for: selectedTool) {
-        case .links:
-            await loadLinks()
-        case .linksAndTopics:
-            async let loadedLinks: Void = loadLinks()
-            async let loadedTopics: Void = loadTopics()
-            _ = await (loadedLinks, loadedTopics)
-        case .notes:
-            await loadNotes()
-        case .relatedDocuments:
-            await loadRelatedDocuments(force: true)
-        case .none:
-            break
-        }
-    }
-
-    @MainActor
-    private func loadLinks(force: Bool = false) async {
-        if !force, case .loaded = linksState { return }
-        navigationLifetime.contentWillChange()
-        let request = linksState.begin(focusID: focus.id)
-        linksAllowsRetry = true
-        do {
-            let fetched = try await repository.links(for: selection)
-            try Task.checkCancellation()
-            let snapshot = TorahLinksSnapshot(
-                sources: fetched,
-                groups: TorahRelationshipGroups(sources: fetched)
-            )
-            try Task.checkCancellation()
-            guard loadedFocusID == request.focusID,
-                  case .loading(let current, _) = linksState,
-                  current == request else { return }
-            originalContentWillPublish(linksState, request: request)
-            linksState.publish(snapshot, for: request)
-            await hydrateInitialSnippets(Array(fetched.prefix(15)))
-        } catch is CancellationError {
-            originalContentWillPublish(linksState, request: request)
-            linksState.cancel(request)
-        } catch {
-            guard !Task.isCancelled, loadedFocusID == request.focusID,
-                  case .loading(let current, _) = linksState,
-                  current == request else { return }
-            originalContentWillPublish(linksState, request: request)
-            linksAllowsRetry = !isUnavailableCapability(error)
-            let message = TorahStrings.message(for: error, locale: locale)
-            if linksAllowsRetry { linksState.fail(message, for: request) }
-            else { linksState.discardPreviousValue(message) }
-        }
-    }
-
-    @MainActor
-    private func loadTopics(force: Bool = false) async {
-        if !force, case .loaded = topicsState { return }
-        navigationLifetime.contentWillChange()
-        let request = topicsState.begin(focusID: focus.id)
-        topicsAllowsRetry = true
-        do {
-            let fetched = try await repository.topics(for: selection)
-            try Task.checkCancellation()
-            originalContentWillPublish(topicsState, request: request)
-            topicsState.publish(fetched, for: request)
-        } catch is CancellationError {
-            originalContentWillPublish(topicsState, request: request)
-            topicsState.cancel(request)
-        } catch {
-            guard !Task.isCancelled, loadedFocusID == request.focusID,
-                  case .loading(let current, _) = topicsState,
-                  current == request else { return }
-            originalContentWillPublish(topicsState, request: request)
-            topicsAllowsRetry = !isUnavailableCapability(error)
-            let message = TorahStrings.message(for: error, locale: locale)
-            if topicsAllowsRetry { topicsState.fail(message, for: request) }
-            else { topicsState.discardPreviousValue(message) }
-        }
-    }
-
-    @MainActor
-    private func loadNotes(
-        force: Bool = false,
-        admittedLifetime: TorahDocumentLoadLifetime.Request? = nil
-    ) async {
-        guard !Task.isCancelled,
-              let lifetime = admittedLifetime ?? expandedSourceLoads.request(for: focus.id),
-              expandedSourceLoads.isCurrent(lifetime) else { return }
-        if !force, case .loaded = notesState { return }
-        navigationLifetime.contentWillChange()
-        let request = notesState.begin(focusID: focus.id)
-        notesAllowsRetry = true
-        do {
-            let fetched = try await expandedSourceLoads.load(for: lifetime) {
-                try await repository.notes(for: selection)
-            }
-            try Task.checkCancellation()
-            guard expandedSourceLoads.isCurrent(lifetime),
-                  loadedFocusID == request.focusID else { return }
-            originalContentWillPublish(notesState, request: request)
-            notesState.publish(fetched, for: request)
-        } catch is CancellationError {
-            guard expandedSourceLoads.isCurrent(lifetime),
-                  loadedFocusID == request.focusID else { return }
-            originalContentWillPublish(notesState, request: request)
-            notesState.cancel(request)
-        } catch {
-            guard !Task.isCancelled, expandedSourceLoads.isCurrent(lifetime),
-                  loadedFocusID == request.focusID,
-                  case .loading(let current, _) = notesState,
-                  current == request else { return }
-            originalContentWillPublish(notesState, request: request)
-            notesAllowsRetry = !isUnavailableCapability(error)
-            let message = notesAllowsRetry
-                ? TorahStrings.message(for: error, locale: locale)
-                : TorahStrings.text("Notes are unavailable in this app.", locale: locale)
-            if notesAllowsRetry { notesState.fail(message, for: request) }
-            else { notesState.discardPreviousValue(message) }
-        }
-    }
-
-    private func notesDidChange() {
-        Task { @MainActor in
-            // The mutation still invalidates the original repository even if
-            // its initiating detail has retired. Its existing notification
-            // refreshes the currently mounted focus, rather than this old view.
-            repository.invalidateNotes(for: selection)
-        }
-    }
-
-    @MainActor
-    private func loadRelatedDocuments(
-        force: Bool = false,
-        admittedLifetime: TorahDocumentLoadLifetime.Request? = nil
-    ) async {
-        guard !Task.isCancelled,
-              let lifetime = admittedLifetime ?? expandedSourceLoads.request(for: focus.id),
-              expandedSourceLoads.isCurrent(lifetime) else { return }
-        if !force, case .loaded = relatedDocumentsState { return }
-        navigationLifetime.contentWillChange()
-        let request = relatedDocumentsState.begin(focusID: focus.id)
-        do {
-            let fetched = try await expandedSourceLoads.load(for: lifetime) {
-                try await repository.relatedDocuments(for: selection, forceRefresh: force)
-            }
-            try Task.checkCancellation()
-            guard expandedSourceLoads.isCurrent(lifetime),
-                  loadedFocusID == request.focusID else { return }
-            originalContentWillPublish(relatedDocumentsState, request: request)
-            relatedDocumentsState.publish(fetched, for: request)
-        } catch is CancellationError {
-            guard expandedSourceLoads.isCurrent(lifetime),
-                  loadedFocusID == request.focusID else { return }
-            originalContentWillPublish(relatedDocumentsState, request: request)
-            relatedDocumentsState.cancel(request)
-        } catch {
-            guard !Task.isCancelled, expandedSourceLoads.isCurrent(lifetime),
-                  loadedFocusID == request.focusID else { return }
-            originalContentWillPublish(relatedDocumentsState, request: request)
-            relatedDocumentsState.fail(
-                TorahStrings.text("Could not load related documents", locale: locale),
-                for: request,
-                underlyingError: error
-            )
-        }
-    }
-
-    private func relatedDocumentsDidChange() {
-        // Capture admission before queuing. The mutation still invalidates its
-        // original selection even when the initiating detail has retired.
-        let lifetime = expandedSourceLoads.request(for: focus.id)
-        Task { @MainActor in
-            repository.invalidateRelatedDocuments(for: selection)
-            guard let lifetime, expandedSourceLoads.isCurrent(lifetime) else { return }
-            await loadRelatedDocuments(force: true, admittedLifetime: lifetime)
-        }
-    }
-
-    private func ensureValidSelectedTool() {
-        guard !configuration.availableTools(actions: actions).contains(selectedTool),
-              let first = configuration.availableTools(actions: actions).first else { return }
-        selectedTool = first
     }
 }
