@@ -114,7 +114,7 @@ private final class NativeNotesPanelHost {
         )
         window.isReleasedWhenClosed = false
         window.contentView = view
-        window.orderBack(nil)
+        window.makeKeyAndOrderFront(nil)
         view.layoutSubtreeIfNeeded()
     }
 
@@ -160,6 +160,9 @@ private final class NativeNotesPanelHost {
     }
 
     func pressOriginalNote(_ reference: String) async throws {
+        try await waitUntil("note content laid out") { (self.notesDocumentView?.bounds.height ?? 0) > 80 }
+        try await Task.sleep(for: .milliseconds(250))
+        serviceNativeEvents()
         let previousActions = fixture.openActions
         if let button = noteButton(reference) {
             #expect(button.accessibilityPerformPress())
@@ -186,6 +189,7 @@ private final class NativeNotesPanelHost {
                 clickCount: 1, pressure: 0
             ))
             window.sendEvent(down)
+            serviceNativeEvents()
             window.sendEvent(up)
             print("NOTES_NATIVE_PRESS", reference, String(reflecting: type(of: target)),
                   "document", document.bounds, "windowPoint", location,
