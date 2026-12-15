@@ -110,8 +110,16 @@ final class TorahInspectorSearchModel {
     }
 
     func selection(for hit: TorahSearchHit) throws -> TorahInspectorSelection {
-        guard let request = current, hits.contains(hit) else { throw CancellationError() }
+        guard let request = current else { throw CancellationError() }
         try check(request)
+        // Match the exact published row, using the same identity as pagination.
+        // String equality alone also accepts a spelling from an unopened page.
+        let encoder = Self.hitEncoder()
+        let identity = try encoder.encode(hit)
+        guard try hits.contains(where: { candidate in
+            guard candidate.source == hit.source else { return false }
+            return try encoder.encode(candidate) == identity
+        }) else { throw CancellationError() }
         return TorahInspectorSelection(source: hit.source,
             displayMetadata: .init(english: hit.source.canonicalRef, hebrew: nil))
     }
@@ -202,13 +210,18 @@ final class TorahInspectorSearchModel {
         }
     }
 
+    private static func hitEncoder() -> JSONEncoder {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        return encoder
+    }
+
     private func appendUniqueHits(_ newHits: [TorahSearchHit]) throws {
         guard !newHits.isEmpty else { return }
         let incomingSources = Set(newHits.map(\.source))
         // Use the registry's byte-exact Codable comparison across pages too.
         // Swift String equality can conflate distinct original Unicode bytes.
-        let encoder = JSONEncoder()
-        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        let encoder = Self.hitEncoder()
         let previous = try Set(hits.lazy
             .filter { incomingSources.contains($0.source) }
             .map { try encoder.encode($0) })

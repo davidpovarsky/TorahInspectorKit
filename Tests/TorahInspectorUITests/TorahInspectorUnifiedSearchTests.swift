@@ -67,7 +67,11 @@ struct TorahInspectorUnifiedSearchTests {
         let model = TorahInspectorSearchModel(registry: registry, allowNetwork: false, corpus: nil, validate: {})
         await model.activate()?.value
         await model.setQuery("Book")?.value
+        // The second spelling is not published until its own page arrives.
+        #expect(throws: CancellationError.self) { try model.selection(for: decomposed) }
+        #expect(try model.selection(for: composed).expectedSource == composed.source)
         await model.loadMore()?.value
+        #expect(try model.selection(for: decomposed).expectedSource == decomposed.source)
         #expect(model.hits.map { Data($0.snippet.utf8) } == [repeated, composed, decomposed].map { Data($0.snippet.utf8) })
         #expect(model.nextCursors == ["zayit": "duplicates-only"])
         await model.loadMore()?.value
