@@ -121,10 +121,21 @@ struct RepositoryBoundaryTests {
             canonicalRef: "Genesis 1:1",
             preferredSegmentRef: "Genesis 1:1"
         )
-        let compatibleRepository = TorahInspectorRepository(textFetcher: { reference, _ in
+        // Retain the historical test selector. Only a supplied notes provider
+        // can confirm an empty result, including for a legacy selection.
+        let unavailable = TorahInspectorRepository(textFetcher: { reference, _ in
             makeDocument(reference: reference)
         })
+        await #expect(throws: TorahProviderError.capabilityUnavailable("fixture")) {
+            try await unavailable.notes(for: selection)
+        }
+        #expect(unavailable.cachedNotes(for: selection) == nil)
+        let compatibleRepository = TorahInspectorRepository(
+            textFetcher: { reference, _ in makeDocument(reference: reference) },
+            notesFetcher: { _ in [] }
+        )
         #expect(try await compatibleRepository.notes(for: selection).isEmpty)
+        #expect(compatibleRepository.cachedNotes(for: selection)?.isEmpty == true)
 
         let count = Counter()
         let repository = TorahInspectorRepository(
