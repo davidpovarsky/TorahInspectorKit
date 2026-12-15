@@ -23,25 +23,32 @@ public final class TorahInspectorRepository {
     public let relationshipCapacity: Int
     public let snippetCapacity: Int
 
-    private var documentCache: [String: TorahTextDocument] = [:]
-    private var documentLRU: [String] = []
-    private var canonicalAliases: [String: Set<String>] = [:]
-    private var inFlightDocuments: [String: Task<TorahTextDocument, Error>] = [:]
-    private var linksCache: [String: [TorahLinkedSource]] = [:]
-    private var linksLRU: [String] = []
-    private var inFlightLinks: [String: Task<[TorahLinkedSource], Error>] = [:]
-    private var topicsCache: [String: [TorahLinkedTopic]] = [:]
-    private var topicsLRU: [String] = []
-    private var inFlightTopics: [String: Task<[TorahLinkedTopic], Error>] = [:]
-    private var notesCache: [String: [TorahInspectorNote]] = [:]
-    private var notesGeneration: [String: UUID] = [:]
-    private var inFlightNotes: [String: (id: UUID, task: Task<[TorahInspectorNote], Error>)] = [:]
+    // Both fields may contain colons. Keep them separate even for in-flight requests.
+    private struct ReferenceKey: Hashable {
+        let providerID: String?
+        let reference: String
+    }
+
+    private var documentCache: [ReferenceKey: TorahTextDocument] = [:]
+    private var documentLRU: [ReferenceKey] = []
+    private var canonicalAliases: [ReferenceKey: Set<ReferenceKey>] = [:]
+    private var inFlightDocuments: [ReferenceKey: Task<TorahTextDocument, Error>] = [:]
+    private var linksCache: [ReferenceKey: [TorahLinkedSource]] = [:]
+    private var linksLRU: [ReferenceKey] = []
+    private var inFlightLinks: [ReferenceKey: Task<[TorahLinkedSource], Error>] = [:]
+    private var topicsCache: [ReferenceKey: [TorahLinkedTopic]] = [:]
+    private var topicsLRU: [ReferenceKey] = []
+    private var inFlightTopics: [ReferenceKey: Task<[TorahLinkedTopic], Error>] = [:]
+    // The legacy selection ID is a display-compatible string, not a unique tuple.
+    private var notesCache: [TorahInspectorSelection: [TorahInspectorNote]] = [:]
+    private var notesGeneration: [TorahInspectorSelection: UUID] = [:]
+    private var inFlightNotes: [TorahInspectorSelection: (id: UUID, task: Task<[TorahInspectorNote], Error>)] = [:]
     private var snippetsCache: [TorahLinkedSource.ID: String] = [:]
     private var snippetsLRU: [TorahLinkedSource.ID] = []
-    private var relatedDocumentsCache: [String: TorahRelatedDocumentsSnapshot] = [:]
+    private var relatedDocumentsCache: [TorahInspectorSelection: TorahRelatedDocumentsSnapshot] = [:]
     private var relatedDocumentsOwnerIsActive = true
-    private var relatedDocumentsGeneration: [String: UUID] = [:]
-    private var inFlightRelatedDocuments: [String: (id: UUID, task: Task<TorahRelatedDocumentsSnapshot, Error>)] = [:]
+    private var relatedDocumentsGeneration: [TorahInspectorSelection: UUID] = [:]
+    private var inFlightRelatedDocuments: [TorahInspectorSelection: (id: UUID, task: Task<TorahRelatedDocumentsSnapshot, Error>)] = [:]
 
     public init(
         documentCapacity: Int = 30,
@@ -101,21 +108,17 @@ public final class TorahInspectorRepository {
         )
     }
 
-    private func normalizedKey(providerID: String?, reference: String) -> String {
-        "\(providerID ?? ""):\(reference)"
-    }
-
     public func cachedDocument(for reference: String, providerID: String? = nil) -> TorahTextDocument? {
-        let key = normalizedKey(providerID: providerID, reference: reference)
+        let key = ReferenceKey(providerID: providerID, reference: reference)
         guard let document = documentCache[key] else { return nil }
-        touchDocument(canonicalKey: normalizedKey(providerID: document.providerID, reference: document.canonicalRef))
+        touchDocument(canonicalKey: ReferenceKey(providerID: document.providerID, reference: document.canonicalRef))
         return document
     }
 
     public func document(for reference: String, providerID: String? = nil) async throws -> TorahTextDocument {
         try Task.checkCancellation()
         if let cached = cachedDocument(for: reference, providerID: providerID) { return cached }
-        let key = normalizedKey(providerID: providerID, reference: reference)
+        let key = ReferenceKey(providerID: providerID, reference: reference)
         if let inFlight = inFlightDocuments[key] {
             let document = try await inFlight.value
             try Task.checkCancellation()
@@ -198,12 +201,12 @@ public final class TorahInspectorRepository {
 
     private func storeDocument(_ document: TorahTextDocument, requestedRef: String, providerID: String?) {
         let effectiveProviderID = providerID ?? document.providerID
-        let canonicalKey = normalizedKey(providerID: effectiveProviderID, reference: document.canonicalRef)
-        var aliases: Set<String> = [
+        let canonicalKey = ReferenceKey(providerID: effectiveProviderID, reference: document.canonicalRef)
+        var aliases: Set<ReferenceKey> = [
             canonicalKey,
-            normalizedKey(providerID: effectiveProviderID, reference: requestedRef),
-            normalizedKey(providerID: effectiveProviderID, reference: document.sectionRef),
-            normalizedKey(providerID: effectiveProviderID, reference: document.requestedRef)
+            ReferenceKey(providerID: effectiveProviderID, reference: requestedRef),
+            ReferenceKey(providerID: effectiveProviderID, reference: document.sectionRef),
+            ReferenceKey(providerID: effectiveProviderID, reference: document.requestedRef)
         ]
         if let existing = canonicalAliases[canonicalKey] { aliases.formUnion(existing) }
         canonicalAliases[canonicalKey] = aliases
@@ -217,17 +220,17 @@ public final class TorahInspectorRepository {
         }
     }
 
-    private func touchDocument(canonicalKey: String) {
+    private func touchDocument(canonicalKey: ReferenceKey) {
         documentLRU.removeAll { $0 == canonicalKey }
         documentLRU.append(canonicalKey)
     }
 
     public func cachedLinks(for reference: String, providerID: String? = nil) -> [TorahLinkedSource]? {
-        linksCache[normalizedKey(providerID: providerID, reference: reference)]
+        linksCache[ReferenceKey(providerID: providerID, reference: reference)]
     }
 
     public func links(for reference: String, providerID: String? = nil) async throws -> [TorahLinkedSource] {
-        let key = normalizedKey(providerID: providerID, reference: reference)
+        let key = ReferenceKey(providerID: providerID, reference: reference)
         if let cached = linksCache[key] { Self.touchRelationship(key, lru: &linksLRU); return cached }
         if let inFlight = inFlightLinks[key] { return try await inFlight.value }
         let fetcher = linksFetcher
@@ -247,11 +250,11 @@ public final class TorahInspectorRepository {
     }
 
     public func cachedTopics(for reference: String, providerID: String? = nil) -> [TorahLinkedTopic]? {
-        topicsCache[normalizedKey(providerID: providerID, reference: reference)]
+        topicsCache[ReferenceKey(providerID: providerID, reference: reference)]
     }
 
     public func topics(for reference: String, providerID: String? = nil) async throws -> [TorahLinkedTopic] {
-        let key = normalizedKey(providerID: providerID, reference: reference)
+        let key = ReferenceKey(providerID: providerID, reference: reference)
         if let cached = topicsCache[key] { Self.touchRelationship(key, lru: &topicsLRU); return cached }
         if let inFlight = inFlightTopics[key] { return try await inFlight.value }
         let fetcher = topicsFetcher
@@ -271,12 +274,12 @@ public final class TorahInspectorRepository {
     }
 
     public func cachedNotes(for selection: TorahInspectorSelection) -> [TorahInspectorNote]? {
-        notesCache[selection.id]
+        notesCache[selection]
     }
 
     public func notes(for selection: TorahInspectorSelection) async throws -> [TorahInspectorNote] {
         try Task.checkCancellation()
-        let key = selection.id
+        let key = selection
         if let cached = notesCache[key] { return cached }
         let flight: (id: UUID, task: Task<[TorahInspectorNote], Error>)
         if let existing = inFlightNotes[key] {
@@ -368,7 +371,7 @@ public final class TorahInspectorRepository {
         guard relatedDocumentsOwnerIsActive else {
             throw TorahRelatedDocumentsAccessError.invalidated
         }
-        let key = selection.id
+        let key = selection
         if forceRefresh { invalidateRelatedDocuments(for: selection) }
         if let cached = relatedDocumentsCache[key] { return cached }
         let flight: (id: UUID, task: Task<TorahRelatedDocumentsSnapshot, Error>)
@@ -441,9 +444,9 @@ public final class TorahInspectorRepository {
 
     public func invalidateRelatedDocuments(for selection: TorahInspectorSelection? = nil) {
         if let selection {
-            relatedDocumentsCache.removeValue(forKey: selection.id)
-            relatedDocumentsGeneration.removeValue(forKey: selection.id)
-            inFlightRelatedDocuments.removeValue(forKey: selection.id)?.task.cancel()
+            relatedDocumentsCache.removeValue(forKey: selection)
+            relatedDocumentsGeneration.removeValue(forKey: selection)
+            inFlightRelatedDocuments.removeValue(forKey: selection)?.task.cancel()
         } else {
             relatedDocumentsCache.removeAll()
             relatedDocumentsGeneration.removeAll()
@@ -452,12 +455,12 @@ public final class TorahInspectorRepository {
         }
     }
 
-    private static func touchRelationship(_ key: String, lru: inout [String]) {
+    private static func touchRelationship<Key: Equatable>(_ key: Key, lru: inout [Key]) {
         lru.removeAll { $0 == key }
         lru.append(key)
     }
 
-    private static func evictRelationships<Value>(cache: inout [String: Value], lru: inout [String], capacity: Int) {
+    private static func evictRelationships<Key: Hashable, Value>(cache: inout [Key: Value], lru: inout [Key], capacity: Int) {
         while lru.count > capacity {
             cache.removeValue(forKey: lru.removeFirst())
         }
