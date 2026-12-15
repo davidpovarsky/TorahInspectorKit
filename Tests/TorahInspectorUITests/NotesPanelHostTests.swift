@@ -10,6 +10,8 @@ import TorahInspectorCore
 @MainActor
 @Observable
 private final class NotesPanelFixture {
+    let lifetime = TorahInspectorNavigationLifetime()
+    @ObservationIgnored var mountedNotes: [String: UUID] = [:]
     var reference = "Genesis 1:1"
     private(set) var reads: [String: Int] = [:]
     private(set) var openActions = 0
@@ -82,6 +84,24 @@ private final class NotesPanelFixture {
     }
 }
 
+/// A scroll document exists while the provider is still loading. Observe the
+/// production row's actual navigation anchor before sending a mouse event.
+private struct MountedNoteWitness: View {
+    let fixture: NotesPanelFixture
+    let reference: String
+    @State private var token = UUID()
+
+    var body: some View {
+        Color.clear.allowsHitTesting(false)
+            .onAppear { fixture.mountedNotes[reference] = token }
+            .onDisappear {
+                if fixture.mountedNotes[reference] == token {
+                    fixture.mountedNotes.removeValue(forKey: reference)
+                }
+            }
+    }
+}
+
 /// The wrapper changes only the original public focus input. The rendered
 /// detail, note row, action and repository are the actual production types.
 private struct OriginalNotesPanelFixtureView: View {
@@ -95,6 +115,13 @@ private struct OriginalNotesPanelFixtureView: View {
             chrome: .embeddedSheet,
             actions: fixture.actions
         )
+        .environment(\.torahInspectorNavigationScope, TorahInspectorNavigationScope(
+            lifetime: fixture.lifetime, isCurrent: { $0 == fixture.focus }
+        ))
+        .torahInspectorNavigation(.init(panel: { _ in AnyView(EmptyView()) }, witness: { _, anchor in
+            guard case .note(let id) = anchor else { return AnyView(EmptyView()) }
+            return AnyView(MountedNoteWitness(fixture: fixture, reference: id).id(id))
+        }))
         .frame(width: 680, height: 760)
     }
 }
@@ -154,7 +181,8 @@ private final class NativeNotesPanelHost {
     func waitForNote(_ reference: String) async throws {
         try await waitUntil("original native note content \(reference)") {
             self.fixture.reads[reference, default: 0] > 0 &&
-            (self.noteButton(reference) != nil || self.notesDocumentView != nil)
+            (self.noteButton(reference) != nil ||
+             (self.fixture.mountedNotes[reference] != nil && self.notesDocumentView != nil))
         }
         serviceNativeEvents()
     }
