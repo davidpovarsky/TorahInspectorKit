@@ -1,0 +1,83 @@
+TorahInspectorKit--registry @ 2127287f537e78d3c01b062b8b46425b246274c2
+.agents/
+  agents/
+    dana.md
+    eitan.md
+    maya.md
+    noam.md
+    roni.md
+    tomer.md
+    yael.md
+  roles/
+    dana.md
+    eitan.md
+    maya.md
+    noam.md
+    roni.md
+    tomer.md
+    yael.md
+  rules/
+    ai-team-router.md
+  skills/
+    asana-team-coordination/
+      SKILL.md
+.codex/
+  agents/
+    dana.toml
+    eitan.toml
+    maya.toml
+    noam.toml
+    roni.toml
+    tomer.toml
+    yael.toml
+.github/
+  workflows/
+    ci.yml
+    live-activity-bridge.yml
+docs/
+  ai-team/
+    ASANA_POLICY.md
+    BRANCH_INTEGRATION.md
+    PLATFORMS.md
+    PROJECT_ASSIGNMENTS.md
+    TASK_HANDOFF_TEMPLATE.md
+    TEAM.md
+    VALIDATION.md
+scripts/
+  validate-project-board.sh
+Sources/
+  TorahInspectorCore/
+    Models.swift
+    ProviderProtocols.swift
+    TorahInspectorCoordinator.swift
+    TorahInspectorRepository.swift
+    TorahReaderScrollStateMachine.swift
+    TorahSourceTransfer.swift
+  TorahInspectorUI/
+    Resources/
+      en.lproj/
+        Localizable.strings
+      he.lproj/
+        Localizable.strings
+    TorahInspectorAppearance.swift
+    TorahInspectorHostActions.swift
+    TorahInspectorRoute.swift
+    TorahInspectorView.swift
+    TorahPlatformSupport.swift
+    TorahSegmentDetailView.swift
+    TorahSourceReaderView.swift
+    TorahStrings.swift
+Tests/
+  TorahInspectorCoreTests/
+    TorahInspectorCoreTests.swift
+  TorahInspectorUITests/
+    TorahInspectorHostActionsTests.swift
+tools/
+  ai-team/
+    ensure-team.ps1
+.gitignore
+AGENTS.md
+GEMINI.md
+Package.swift
+PROJECT_BOARD.md
+README.md
