@@ -1451,6 +1451,7 @@ public struct TorahSegmentDetailView: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("torah-inspector-more-\(parts[1])")
             .studySurface(first: item.isFirst, last: item.isLast, theme: configuration.theme)
         case .book(let title):
             Text(title)
@@ -1556,7 +1557,9 @@ public struct TorahSegmentDetailView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityElement(children: .combine)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(commentaryGroupTitle(group)), \(group.count)")
+            .accessibilityAddTraits(.isButton)
             .accessibilityValue(TorahStrings.text(isExpanded ? "Expanded" : "Collapsed", locale: locale))
             .accessibilityIdentifier("\(quoting ? "torah-inspector-quoting-commentary-group-" : "torah-inspector-commentary-group-")\(group.id)")
             if isExpanded {
@@ -1577,7 +1580,7 @@ public struct TorahSegmentDetailView: View {
                             if actions.onOpenInNewTab != nil { openInReader(source) }
                         })
                         .contextMenu { studyMenu(source) }
-                        .accessibilityElement(children: .combine)
+                        .accessibilityElement(children: .contain)
                         .accessibilityIdentifier("torah-inspector-source-\(source.id)")
                         .id(TorahInspectorNavigationAnchor.source(id: source.id, groupID: group.id, quoting: quoting))
                         .task(id: source.id) {
@@ -1600,6 +1603,7 @@ public struct TorahSegmentDetailView: View {
                                 .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
+                        .accessibilityIdentifier("torah-inspector-more-\(group.id)")
                     }
                     if let first { studyActions(first) }
                 }
@@ -1652,6 +1656,7 @@ public struct TorahSegmentDetailView: View {
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isButton)
             .accessibilityIdentifier("torah-inspector-source-\(source.id)")
+            .accessibilityLabel(displayReference(source))
             .accessibilityValue(TorahStrings.text(expandedSourceIDs.contains(source.id) ? "Expanded" : "Collapsed", locale: locale))
             .accessibilityAction { withAnimation(studyMotion) { toggleExpansion(source) } }
     }
