@@ -746,7 +746,8 @@ public struct TorahSegmentDetailView: View {
                         Spacer(minLength: 4)
                         expansionIndicator(source)
                     }
-                    Text(TorahInspectorPresentation.categoryTitle(source.semanticCategory, locale: locale))
+                    // The name of the heading this card stands under.
+                    Text(TorahInspectorPresentation.shelfTitle(source, locale: locale))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     sourceBodyContent(source: source, isCommentary: false)
@@ -799,7 +800,7 @@ public struct TorahSegmentDetailView: View {
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isButton)
             .accessibilityIdentifier("torah-inspector-source-\(source.id)")
-            .accessibilityLabel("\(displayReference(source)), \(TorahInspectorPresentation.categoryTitle(source.semanticCategory, locale: locale))")
+            .accessibilityLabel("\(displayReference(source)), \(TorahInspectorPresentation.shelfTitle(source, locale: locale))")
             .accessibilityValue(TorahStrings.text(expandedSourceIDs.contains(source.id) ? "Expanded" : "Collapsed", locale: locale))
             .accessibilityAction { toggleExpansion(source) }
     }
