@@ -610,7 +610,7 @@ public struct TorahSegmentDetailView: View {
             } else if let fullText = expandedSourceText[source.id] {
                 VStack(alignment: .leading, spacing: 6) {
                     ForEach(Array(TorahInspectorPresentation.directionRuns(in: fullText).enumerated()), id: \.offset) { _, run in
-                        Text(run.text)
+                        Text(TorahInspectorPresentation.directed(run.text))
                             .font(isCommentary ? .system(size: 15) : .body)
                             .lineSpacing(isCommentary ? 4 : 3)
                             .textSelection(.enabled)
@@ -619,14 +619,14 @@ public struct TorahSegmentDetailView: View {
                     }
                 }
             } else if let snippet = resolvedSnippet(for: source) {
-                Text(snippet)
+                Text(TorahInspectorPresentation.directed(snippet))
                     .font(isCommentary ? .system(size: 15) : .caption)
                     .lineSpacing(isCommentary ? 4 : 2)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .environment(\.layoutDirection, layoutDirection(for: snippet))
             }
         } else if let snippet = resolvedSnippet(for: source) {
-            Text(snippet)
+            Text(TorahInspectorPresentation.directed(snippet))
                 .font(isCommentary ? .system(size: 15) : .caption)
                 .lineSpacing(isCommentary ? 4 : 2)
                 .lineLimit(isCommentary ? 5 : 2)

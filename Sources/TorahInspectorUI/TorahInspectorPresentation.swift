@@ -101,6 +101,14 @@ enum TorahInspectorPresentation {
         return rightToLeft > leftToRight ? .rightToLeft : .leftToRight
     }
 
+    /// The layout direction only aligns a text. The order of its words follows its
+    /// first letter unless each paragraph starts with an invisible direction mark.
+    static func directed(_ text: String) -> String {
+        text.split(separator: "\n", omittingEmptySubsequences: false).map { paragraph in
+            (layoutDirection(for: String(paragraph)) == .rightToLeft ? "\u{200F}" : "\u{200E}") + paragraph
+        }.joined(separator: "\n")
+    }
+
     /// Paragraphs of one direction stay together, so they can be selected as one.
     static func directionRuns(in text: String) -> [(text: String, direction: LayoutDirection)] {
         var runs: [(text: String, direction: LayoutDirection)] = []
