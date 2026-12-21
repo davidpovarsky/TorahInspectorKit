@@ -1,5 +1,50 @@
 # TorahInspectorKit · עיון במקורות · ענף המרשם
 
+<!-- code-atlas-live-sync-20261221 -->
+## קטלוג חי לענף הנוכחי (`itorah02/inspector-cache-fb345a15`)
+
+- **מאגר:** `davidpovarsky/TorahInspectorKit` · **ענף:** `itorah02/inspector-cache-fb345a15` · **בסיס מסונכרן:** `49977f7bfa66` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `123` · **תיקיות קוד:** `9`
+- **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
+- **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
+
+### עץ ברמה העליונה (itorah02/inspector-cache-fb345a15)
+
+```text
+  .agents/  (16)
+  .codex/  (7)
+  .github/  (4)
+  .gitignore
+  AGENTS.md
+  CLAUDE.md
+  CODE_ATLAS.md
+  Demo/  (3)
+  EVIDENCE_ARCHIVE.md
+  GEMINI.md
+  PROJECT_BOARD.md
+  Package.swift
+  README.md
+  Sources/  (42)
+  Tests/  (23)
+  docs/  (16)
+  scripts/  (2)
+  tools/  (1)
+```
+
+### התפלגות נתיבים (itorah02/inspector-cache-fb345a15)
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| תיעוד | 38 | `.agents/agents/dana.md` · `.agents/agents/eitan.md` |
+| מסכים וממשק | 29 | `Demo/App/TorahInspectorSheetDemoApp.swift` · `Sources/TorahInspectorUI/Resources/en.lproj/Localizable.strings` |
+| בדיקות | 24 | `Demo/UITests/TorahInspectorSheetDemoUITests.swift` · `Tests/TorahInspectorCoreTests/DocumentConsumerCancellationTests.swift` |
+| בנייה וכלים | 13 | `.codex/agents/dana.toml` · `.codex/agents/eitan.toml` |
+| מימוש | 12 | `Sources/TorahInspectorCore/TorahCorpusAccess.swift` · `Sources/TorahInspectorCore/TorahCorpusFileLease.swift` |
+| משאבים ונכסים | 3 | `.gitignore` · `docs/validation/20261122-common-sdk/selection.json` |
+| שירותים וליבה | 3 | `Sources/TorahInspectorCore/ProviderProtocols.swift` · `Sources/TorahInspectorCore/TorahInspectorRepository.swift` |
+| מודלים וחוזים | 1 | `Sources/TorahInspectorCore/Models.swift` |
+<!-- /code-atlas-live-sync-20261221 -->
+
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
 
 **בחירת גרסה** · המדריך להלן מתייחס לענף ברירת המחדל `codex/shared-torah-inspector`. לפני עריכה השוו את ענף העבודה ואת מזהה הגרסה. המפה מתעדת את מבנה הפרויקט ואינה מעניקה הרשאות כתיבה.
