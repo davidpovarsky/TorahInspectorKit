@@ -83,16 +83,38 @@ enum TorahInspectorPresentation {
         return categoryTitle(source.semanticCategory, locale: locale)
     }
 
+    /// The language most of the text is in. The first letter is not enough: an
+    /// entry of an English dictionary such as Jastrow opens with a Hebrew word.
     static func layoutDirection(for text: String) -> LayoutDirection {
+        var rightToLeft = 0, leftToRight = 0
         for scalar in text.unicodeScalars {
             switch scalar.value {
-            case 0x0590...0x08FF, 0xFB1D...0xFDFF, 0xFE70...0xFEFF:
-                return .rightToLeft
+            case 0x05D0...0x05F2, 0x0620...0x064A, 0x0671...0x06D3, 0xFB1D...0xFDFF, 0xFE70...0xFEFC:
+                rightToLeft += 1
+            case 0x0590...0x08FF:
+                continue // vowel points and accents
             default:
-                if CharacterSet.letters.contains(scalar) { return .leftToRight }
+                if CharacterSet.letters.contains(scalar) { leftToRight += 1 }
+            }
+            if rightToLeft + leftToRight >= 400 { break }
+        }
+        return rightToLeft > leftToRight ? .rightToLeft : .leftToRight
+    }
+
+    /// Paragraphs of one direction stay together, so they can be selected as one.
+    static func directionRuns(in text: String) -> [(text: String, direction: LayoutDirection)] {
+        var runs: [(text: String, direction: LayoutDirection)] = []
+        for part in text.split(separator: "\n", omittingEmptySubsequences: false) {
+            let paragraph = String(part)
+            let isBlank = paragraph.allSatisfy(\.isWhitespace)
+            let direction = isBlank ? runs.last?.direction ?? .leftToRight : layoutDirection(for: paragraph)
+            if let last = runs.last, last.direction == direction {
+                runs[runs.count - 1].text += "\n" + paragraph
+            } else if !isBlank {
+                runs.append((paragraph, direction))
             }
         }
-        return .leftToRight
+        return runs
     }
 
     private static func firstNonempty(_ values: String?...) -> String {

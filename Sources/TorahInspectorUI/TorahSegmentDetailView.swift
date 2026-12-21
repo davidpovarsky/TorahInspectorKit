@@ -608,17 +608,22 @@ public struct TorahSegmentDetailView: View {
                     .font(.caption.weight(.semibold))
                 }
             } else if let fullText = expandedSourceText[source.id] {
-                Text(fullText)
-                    .font(isCommentary ? .system(size: 15) : .body)
-                    .lineSpacing(isCommentary ? 4 : 3)
-                    .textSelection(.enabled)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .environment(\.layoutDirection, layoutDirection(for: fullText))
+                VStack(alignment: .leading, spacing: 6) {
+                    ForEach(Array(TorahInspectorPresentation.directionRuns(in: fullText).enumerated()), id: \.offset) { _, run in
+                        Text(run.text)
+                            .font(isCommentary ? .system(size: 15) : .body)
+                            .lineSpacing(isCommentary ? 4 : 3)
+                            .textSelection(.enabled)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .environment(\.layoutDirection, run.direction)
+                    }
+                }
             } else if let snippet = resolvedSnippet(for: source) {
                 Text(snippet)
                     .font(isCommentary ? .system(size: 15) : .caption)
                     .lineSpacing(isCommentary ? 4 : 2)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    .environment(\.layoutDirection, layoutDirection(for: snippet))
             }
         } else if let snippet = resolvedSnippet(for: source) {
             Text(snippet)
@@ -626,6 +631,7 @@ public struct TorahSegmentDetailView: View {
                 .lineSpacing(isCommentary ? 4 : 2)
                 .lineLimit(isCommentary ? 5 : 2)
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .environment(\.layoutDirection, layoutDirection(for: snippet))
                 .foregroundStyle(isCommentary ? .primary : .secondary)
         } else if loadingSnippetIDs.contains(source.id) {
             ProgressView()
@@ -1224,15 +1230,7 @@ public struct TorahSegmentDetailView: View {
     }
 
     private func layoutDirection(for text: String) -> LayoutDirection {
-        for scalar in text.unicodeScalars {
-            switch scalar.value {
-            case 0x0590...0x08FF, 0xFB1D...0xFDFF, 0xFE70...0xFEFF:
-                return .rightToLeft
-            default:
-                if CharacterSet.letters.contains(scalar) { return .leftToRight }
-            }
-        }
-        return .leftToRight
+        TorahInspectorPresentation.layoutDirection(for: text)
     }
 
     @MainActor
