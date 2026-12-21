@@ -68,3 +68,76 @@ enum TorahInspectorAppearance {
     static let referenceSymbol = "book.closed"
     static let topicSymbol = "tag"
 }
+
+/// A bar as high as real text of `font`, for a list that is still loading.
+struct TorahPlaceholderBar: View {
+    let width: CGFloat
+    var font: Font = .body
+
+    var body: some View {
+        Text(verbatim: " ")
+            .font(font)
+            .hidden()
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .overlay {
+                GeometryReader { proxy in
+                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                        .fill(Color.primary.opacity(0.12))
+                        .frame(width: proxy.size.width * width, height: proxy.size.height * 0.6)
+                        .frame(maxHeight: .infinity)
+                }
+            }
+            .accessibilityHidden(true)
+    }
+}
+
+/// Shows its placeholder only when loading takes longer than 300 ms.
+struct TorahDelayedPlaceholder<Content: View>: View {
+    @ViewBuilder let content: Content
+    @State private var isShown = false
+
+    var body: some View {
+        content
+            .opacity(isShown ? 1 : 0)
+            .task {
+                try? await Task.sleep(for: .milliseconds(300))
+                guard !Task.isCancelled else { return }
+                withAnimation(.easeOut(duration: 0.2)) { isShown = true }
+            }
+    }
+}
+
+/// One light band sweeping over the bars in reading direction, 1.4 s a pass.
+private struct TorahShimmer: ViewModifier {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var isVisible = false
+
+    func body(content: Content) -> some View {
+        content
+            .overlay {
+                if !reduceMotion {
+                    TimelineView(.animation(paused: !isVisible || scenePhase != .active)) { context in
+                        let phase = context.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1.4) / 1.4
+                        GeometryReader { proxy in
+                            LinearGradient(colors: [.clear, .white.opacity(colorScheme == .dark ? 0.16 : 0.55), .clear],
+                                           startPoint: .leading, endPoint: .trailing)
+                                .offset(x: proxy.size.width * (phase * 2 - 1))
+                        }
+                    }
+                    .environment(\.layoutDirection, .leftToRight)
+                    .scaleEffect(x: layoutDirection == .rightToLeft ? -1 : 1)
+                    .mask { content }
+                    .allowsHitTesting(false)
+                }
+            }
+            .onAppear { isVisible = true }
+            .onDisappear { isVisible = false }
+    }
+}
+
+extension View {
+    func torahShimmer() -> some View { modifier(TorahShimmer()) }
+}

@@ -87,3 +87,13 @@
 "This provider is unavailable." = "This provider is unavailable.";
 "This source capability is unavailable." = "This source capability is unavailable.";
 "The local library could not be validated." = "The local library could not be validated.";
+"Open in Tab" = "Open in Tab";
+"Details" = "Details";
+"%lld more" = "%lld more";
+"Quoting" = "Quoting";
+"Try Again" = "Try Again";
+"Loading sources" = "Loading sources";
+"Choose another passage in the book." = "Choose another passage in the book.";
+"Could not load the sources" = "Could not load the sources";
+"No links for this passage" = "No links for this passage";
+"No commentaries for this passage" = "No commentaries for this passage";
