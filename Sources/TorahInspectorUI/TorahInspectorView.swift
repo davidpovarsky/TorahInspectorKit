@@ -212,13 +212,35 @@ private struct _InspectorNavigationDestinations: ViewModifier {
     let readerSession: TorahReaderSessionState
     let actions: TorahInspectorHostActions
     @Binding var path: [TorahInspectorRoute]
-    @Environment(\.torahInspectorNavigationStack) private var navigationStack
 
     func body(content: Content) -> some View {
         content.navigationDestination(for: TorahInspectorRoute.self) { route in
+            _InspectorDestination(route: route, selection: selection, repository: repository,
+                selectedTool: $selectedTool, chrome: chrome, configuration: configuration,
+                readerSession: readerSession, actions: actions, path: $path)
+        }
+    }
+}
+
+/// One page of the inspector, the same whether it is pushed or shown in place.
+private struct _InspectorDestination: View {
+    let route: TorahInspectorRoute
+    let selection: TorahInspectorSelection
+    let repository: TorahInspectorRepository
+    @Binding var selectedTool: TorahStudyToolID
+    let chrome: TorahInspectorChrome
+    let configuration: TorahInspectorConfiguration
+    let readerSession: TorahReaderSessionState
+    let actions: TorahInspectorHostActions
+    @Binding var path: [TorahInspectorRoute]
+    @Environment(\.torahInspectorNavigationStack) private var navigationStack
+
+    var body: some View {
             switch route {
             case .search:
                 if let search = actions.search {
+                  VStack(spacing: 0) {
+                    TorahInspectorPanelBackRow()
                     search.destination(navigation: TorahInspectorSearchNavigation { nextSelection in
                         TorahInspectorSearchRouteCoordinator.navigateToFullSource(
                             nextSelection,
@@ -227,6 +249,7 @@ private struct _InspectorNavigationDestinations: ViewModifier {
                     })
                     .navigationTitle(TorahStrings.text("Search Torah sources"))
                     .torahInlineNavigationTitle()
+                  }
                 }
             case .segment(let segment):
                 TorahSegmentDetailView(
@@ -259,13 +282,16 @@ private struct _InspectorNavigationDestinations: ViewModifier {
                 )
                 .environment(\.torahInspectorNavigationScope, originalNavigationScope(for: route))
             case .fullSource(let nextSelection):
-                TorahSourceReaderView(
-                    selection: nextSelection,
-                    repository: repository,
-                    actions: destinationActions,
-                    session: readerSession,
-                    theme: configuration.theme
-                )
+                VStack(spacing: 0) {
+                    TorahInspectorPanelBackRow()
+                    TorahSourceReaderView(
+                        selection: nextSelection,
+                        repository: repository,
+                        actions: destinationActions,
+                        session: readerSession,
+                        theme: configuration.theme
+                    )
+                }
                 .modifier(_InspectorNavigationDestinations(
                     selection: nextSelection,
                     repository: repository,
@@ -277,7 +303,6 @@ private struct _InspectorNavigationDestinations: ViewModifier {
                     path: $path
                 ))
             }
-        }
     }
 
     private func originalNavigationScope(for route: TorahInspectorRoute) -> TorahInspectorNavigationScope? {
@@ -344,16 +369,21 @@ private struct _InspectorLinkedSourceEntry: View {
                     actions: actions
                 )
                 .environment(\.torahInspectorNavigationScope, originalDocumentScope)
-            } else if let errorMessage {
-                ContentUnavailableView {
-                    Label(TorahStrings.text("No text available", locale: locale), systemImage: "exclamationmark.triangle")
-                } description: {
-                    Text(errorMessage)
-                } actions: {
-                    Button(TorahStrings.text("Retry", locale: locale), action: retrySegment)
-                }
             } else {
-                ProgressView()
+                VStack(spacing: 0) {
+                    TorahInspectorPanelBackRow()
+                    if let errorMessage {
+                        ContentUnavailableView {
+                            Label(TorahStrings.text("No text available", locale: locale), systemImage: "exclamationmark.triangle")
+                        } description: {
+                            Text(errorMessage)
+                        } actions: {
+                            Button(TorahStrings.text("Retry", locale: locale), action: retrySegment)
+                        }
+                    } else {
+                        ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+                    }
+                }
             }
         }
         .task(id: selection.id) {
@@ -569,6 +599,10 @@ private struct _InspectorRelationshipsEntry: View {
     let onSearchPresentationChanged: (Bool) -> Void
     let actions: TorahInspectorHostActions
     @State private var path: [TorahInspectorRoute] = []
+    /// Details shown in the panel's own place; empty when they are pushed.
+    @State private var panelPath: [TorahInspectorRoute] = []
+    @State private var panelID = UUID()
+    @Environment(\.torahInspectorPresentationOptions) private var presentationOptions
     @Environment(\.torahInspectorNavigationLifetime) private var navigationLifetime
     @State private var focus: TorahInspectorFocus?
     @State private var errorMessage: String?
@@ -599,6 +633,7 @@ private struct _InspectorRelationshipsEntry: View {
 
     var body: some View {
         NavigationStack(path: originalNavigationPath) {
+          ZStack {
             Group {
                 if let focus {
                     TorahSegmentDetailView(
@@ -622,6 +657,13 @@ private struct _InspectorRelationshipsEntry: View {
                     ProgressView()
                 }
             }
+            // It stays mounted: it holds the bar buttons and the place in the list.
+            .opacity(panelPath.isEmpty ? 1 : 0)
+            .allowsHitTesting(panelPath.isEmpty)
+            .accessibilityHidden(!panelPath.isEmpty)
+            if let route = panelPath.last { panelDetail(route) }
+          }
+            .environment(\.torahInspectorDrillDown, drillDown)
             .modifier(_InspectorNavigationDestinations(
                 selection: selection,
                 repository: repository,
@@ -664,6 +706,41 @@ private struct _InspectorRelationshipsEntry: View {
         .onChange(of: path) { oldPath, newPath in
             searchPathDidChange(from: oldPath, to: newPath)
         }
+        .onChange(of: selection.id) { _, _ in panelPath = [] }
+    }
+
+    private var drillDown: TorahInspectorDrillDown? {
+        guard presentationOptions.showsDetailsInPlace else { return nil }
+        return TorahInspectorDrillDown(owner: panelID) { route in
+            navigationLifetime?.identityWillChange()
+            panelPath.append(route)
+        }
+    }
+
+    private func panelDetail(_ route: TorahInspectorRoute) -> some View {
+        _InspectorDestination(route: route, selection: selection, repository: repository,
+            selectedTool: $selectedTool, chrome: chrome, configuration: configuration,
+            readerSession: readerSession, actions: actions, path: originalNavigationPath)
+            .id(route)
+            .environment(\.torahInspectorPanelBack, TorahInspectorPanelBack(owner: panelID, title: panelTitle(of: route)) {
+                guard !panelPath.isEmpty else { return }
+                navigationLifetime?.identityWillChange()
+                panelPath.removeLast()
+            })
+    }
+
+    private func panelTitle(of route: TorahInspectorRoute) -> String {
+        switch route {
+        case .source(let selection), .fullSource(let selection):
+            TorahInspectorPresentation.reference(selection: selection, locale: locale)
+        case .segment(let segment):
+            TorahInspectorPresentation.reference(canonical: segment.canonicalRef, hebrew: segment.hebrewRef, locale: locale)
+        case .resolvedSegment(let focus):
+            TorahInspectorPresentation.reference(canonical: focus.displayRef,
+                                                 hebrew: focus.hebrewDisplayRef, locale: locale)
+        case .search:
+            TorahStrings.text("Search Torah sources", locale: locale)
+        }
     }
 
     private var originalNavigationPath: Binding<[TorahInspectorRoute]> {
@@ -676,7 +753,7 @@ private struct _InspectorRelationshipsEntry: View {
     private var originalNavigationStack: TorahInspectorNavigationStackSource? {
         guard let navigationLifetime else { return nil }
         return TorahInspectorNavigationStackSource(lifetime: navigationLifetime) { route in
-            path.last == route
+            (panelPath.last ?? path.last) == route
         }
     }
 
@@ -684,7 +761,7 @@ private struct _InspectorRelationshipsEntry: View {
         guard let navigationLifetime,
               let request = documentLoads.request(for: selection.id) else { return nil }
         return TorahInspectorNavigationScope(lifetime: navigationLifetime) { candidate in
-            path.isEmpty && documentLoads.isCurrent(request) && focus == candidate
+            path.isEmpty && panelPath.isEmpty && documentLoads.isCurrent(request) && focus == candidate
         }
     }
 

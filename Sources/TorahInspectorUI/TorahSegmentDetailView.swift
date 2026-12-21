@@ -36,6 +36,7 @@ public struct TorahSegmentDetailView: View {
     @Environment(\.torahInspectorNavigationHooks) private var navigationHooks
     @Environment(\.torahInspectorNavigationScope) private var navigationScope
     @Environment(\.torahInspectorPresentationOptions) private var presentationOptions
+    @Environment(\.torahInspectorPanelBack) private var panelBack
     @Environment(\.torahInspectorUsesLegacyDetailLayout) private var inheritedLegacyDetailLayout
 
     private var usesLegacyDetailLayout: Bool { legacyInitializer || inheritedLegacyDetailLayout }
@@ -180,7 +181,7 @@ public struct TorahSegmentDetailView: View {
     private var panelContent: some View {
         ScrollViewReader { originalScroll in
             Group {
-                if usesLegacyDetailLayout {
+                if usesLegacyDetailLayout || panelBack != nil {
                     panelLayout
                 } else {
                     panelLayout
@@ -318,6 +319,7 @@ public struct TorahSegmentDetailView: View {
                 toolSelector
                 Divider().opacity(0.45)
             }
+            TorahInspectorPanelBackRow()
             toolContent
         }
     }
@@ -750,7 +752,7 @@ public struct TorahSegmentDetailView: View {
                     sourceBodyContent(source: source, isCommentary: false)
                 }
                 if isExpanded {
-                    NavigationLink(value: TorahInspectorRoute.source(sourceSelection(source))) {
+                    TorahInspectorRouteLink(route: .source(sourceSelection(source))) {
                         Label(TorahStrings.text("View details", locale: locale), systemImage: "chevron.forward")
                             .font(.caption2)
                     }
