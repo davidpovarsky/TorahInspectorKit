@@ -1,4 +1,4 @@
-# TorahInspectorKit · codex/shared-torah-inspector · bfe4c704b5 · 62 tracked paths (synced 2026-12-21)
+# TorahInspectorKit · codex/shared-torah-inspector · 642b445294 · 62 tracked paths (synced 2026-12-21)
 
 .agents/  (16)
   .agents/agents/  (7)

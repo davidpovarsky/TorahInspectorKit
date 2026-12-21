@@ -1,6 +1,6 @@
 # TorahInspectorKit · מפת תיקיות מימוש חיה (codex/shared-torah-inspector)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/shared-torah-inspector` · גרסה `bfe4c704b5` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/shared-torah-inspector` · גרסה `642b445294` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
