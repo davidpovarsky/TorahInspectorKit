@@ -163,6 +163,9 @@ public actor TorahCorpusAccess {
         struct Lexical: Decodable { let sha256: String; let bytes: Int64 }
     }
 
+    /// The schema the Zayit engine itself opens (INDEX_SCHEMA_VERSION).
+    private static let zayitIndexSchemaVersion = 3
+
     private struct IndexMetadata: Decodable {
         let schemaVersion: Int
         let databaseSHA256: String
@@ -199,8 +202,8 @@ public actor TorahCorpusAccess {
         } catch {
             throw TorahCorpusAccessError.corrupt("The shared corpus installation metadata is malformed.")
         }
-        guard index.manifestSchemaVersion == 1, index.engine.indexSchemaVersion == 2,
-              metadata.schemaVersion == 2, index.component == "zayitIndex" else {
+        guard index.manifestSchemaVersion == 1, index.engine.indexSchemaVersion == Self.zayitIndexSchemaVersion,
+              metadata.schemaVersion == Self.zayitIndexSchemaVersion, index.component == "zayitIndex" else {
             throw TorahCorpusAccessError.incompatible("Unsupported database/index schema.")
         }
         guard torahExact(database.profileID ?? "production", paths.profileID),

@@ -164,12 +164,12 @@ private struct CorpusFixture: Sendable {
             "artifactIdentity": "fixture-index-1", "component": "zayitIndex",
             "requiredDatabase": ["releaseTag": "fixture-release", "compressedAssetSHA256": compressed,
                                  "canonicalSHA256": databaseSHA, "bytes": 256],
-            "engine": ["indexSchemaVersion": 2], "counts": ["documents": 3],
+            "engine": ["indexSchemaVersion": 3], "counts": ["documents": 3],
             "stableBookIdentity": ["field": "stable_book_key", "fallback": "book_id"],
             "sharedLexicalDatabase": ["sha256": lexicalSHA, "bytes": 256]]
         try JSONSerialization.data(withJSONObject: db, options: [.sortedKeys]).write(to: paths.databaseManifestURL)
         try JSONSerialization.data(withJSONObject: index, options: [.sortedKeys]).write(to: paths.zayitManifestURL)
-        try JSONSerialization.data(withJSONObject: ["schema_version": 2, "database_sha256": databaseSHA,
+        try JSONSerialization.data(withJSONObject: ["schema_version": 3, "database_sha256": databaseSHA,
                                                     "index_documents": 3]).write(to: paths.zayitMetadataURL)
         try JSONSerialization.data(withJSONObject: ["schema": [["name": "text"]], "segments": [["segment_id": "fixture"]]])
             .write(to: paths.zayitIndexURL.appendingPathComponent("meta.json"))
