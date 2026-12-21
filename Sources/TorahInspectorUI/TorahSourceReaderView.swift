@@ -292,7 +292,7 @@ public struct TorahSourceReaderView: View {
             .resolvedSegment(TorahInspectorFocus(segment: segment,
                 providerID: section.providerID, sectionRef: section.sectionRef, sourceContext: $0))
         } ?? .segment(segment)
-        NavigationLink(value: route) {
+        TorahInspectorRouteLink(route: route) {
             theme.text(segment.text, role: .sourceBody)
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -325,7 +325,7 @@ public struct TorahSourceReaderView: View {
             Button { TorahPlatformClipboard.copy(segment.text) } label: {
                 Label(TorahStrings.text("Copy", locale: locale), systemImage: "doc.on.doc")
             }
-            NavigationLink(value: route) {
+            TorahInspectorRouteLink(route: route) {
                 Label(TorahStrings.text("View details", locale: locale), systemImage: "info.circle")
             }
         } preview: {

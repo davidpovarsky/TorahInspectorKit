@@ -43,6 +43,7 @@ public struct TorahSegmentDetailView: View {
     @Environment(\.torahInspectorNavigationHooks) private var navigationHooks
     @Environment(\.torahInspectorNavigationScope) private var navigationScope
     @Environment(\.torahInspectorPresentationOptions) private var presentationOptions
+    @Environment(\.torahInspectorPanelBack) private var panelBack
     @Environment(\.torahInspectorUsesLegacyDetailLayout) private var inheritedLegacyDetailLayout
 
     private var usesLegacyDetailLayout: Bool { legacyInitializer || inheritedLegacyDetailLayout }
@@ -187,7 +188,7 @@ public struct TorahSegmentDetailView: View {
     private var panelContent: some View {
         ScrollViewReader { originalScroll in
             Group {
-                if usesLegacyDetailLayout {
+                if usesLegacyDetailLayout || panelBack != nil {
                     panelLayout
                 } else {
                     panelLayout
@@ -325,7 +326,8 @@ public struct TorahSegmentDetailView: View {
                 toolSelector
                 Divider().opacity(0.45)
             }
-            if !usesLegacyDetailLayout, selectedTool == .links || selectedTool == .commentaries {
+            TorahInspectorPanelBackRow()
+            if !usesLegacyDetailLayout, panelBack == nil, selectedTool == .links || selectedTool == .commentaries {
                 // Stays when the tool selector hides on scroll.
                 if loadingLinks { studyPlaceholderShortcuts } else { studyShortcutRow }
             }
@@ -790,13 +792,14 @@ public struct TorahSegmentDetailView: View {
                         Spacer(minLength: 4)
                         expansionIndicator(source)
                     }
-                    Text(TorahInspectorPresentation.categoryTitle(source.semanticCategory, locale: locale))
+                    // The name of the heading this card stands under.
+                    Text(TorahInspectorPresentation.shelfTitle(source, locale: locale))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     sourceBodyContent(source: source, isCommentary: false)
                 }
                 if isExpanded {
-                    NavigationLink(value: TorahInspectorRoute.source(sourceSelection(source))) {
+                    TorahInspectorRouteLink(route: .source(sourceSelection(source))) {
                         Label(TorahStrings.text("View details", locale: locale), systemImage: "chevron.forward")
                             .font(.caption2)
                     }
@@ -843,7 +846,7 @@ public struct TorahSegmentDetailView: View {
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isButton)
             .accessibilityIdentifier("torah-inspector-source-\(source.id)")
-            .accessibilityLabel("\(displayReference(source)), \(TorahInspectorPresentation.categoryTitle(source.semanticCategory, locale: locale))")
+            .accessibilityLabel("\(displayReference(source)), \(TorahInspectorPresentation.shelfTitle(source, locale: locale))")
             .accessibilityValue(TorahStrings.text(expandedSourceIDs.contains(source.id) ? "Expanded" : "Collapsed", locale: locale))
             .accessibilityAction { toggleExpansion(source) }
     }
@@ -1656,7 +1659,8 @@ public struct TorahSegmentDetailView: View {
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isButton)
             .accessibilityIdentifier("torah-inspector-source-\(source.id)")
-            .accessibilityLabel(displayReference(source))
+            // The shelf heading shows the shelf; VoiceOver still names it on each row.
+            .accessibilityLabel("\(displayReference(source)), \(TorahInspectorPresentation.shelfTitle(source, locale: locale))")
             .accessibilityValue(TorahStrings.text(expandedSourceIDs.contains(source.id) ? "Expanded" : "Collapsed", locale: locale))
             .accessibilityAction { withAnimation(studyMotion) { toggleExpansion(source) } }
     }
@@ -1710,7 +1714,8 @@ public struct TorahSegmentDetailView: View {
                     .buttonStyle(TorahStudyCapsuleStyle(tint: configuration.theme.accent))
                     .accessibilityIdentifier("torah-inspector-open-\(source.id)")
             }
-            NavigationLink(value: TorahInspectorRoute.source(sourceSelection(source))) {
+            // Pushed, or shown in the panel's own place beside a reader.
+            TorahInspectorRouteLink(route: .source(sourceSelection(source))) {
                 Text(TorahStrings.text("Details", locale: locale))
             }
             .buttonStyle(TorahStudyCapsuleStyle(tint: configuration.theme.accent))

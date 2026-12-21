@@ -87,6 +87,7 @@
 "This provider is unavailable." = "הספק הזה אינו זמין.";
 "This source capability is unavailable." = "הפעולה הזאת אינה זמינה במקור הזה.";
 "The local library could not be validated." = "לא ניתן לאמת את הספרייה המקומית.";
+"Back" = "חזרה";
 "Open in Tab" = "פתיחה בכרטיסייה";
 "Details" = "פרטים";
 "%lld more" = "עוד %lld";
