@@ -225,6 +225,18 @@ private final class CorpusLeaseCounter: TorahCorpusLeaseProviding, @unchecked Se
 
 @Suite("PRO02 grouped producer admission", .serialized)
 struct TorahCorpusGroupedPublicationTests {
+    @Test func theIndexLockFileIsNotAChangedCorpus() async throws {
+        let fixture = try await CorpusFixture.make()
+        defer { fixture.remove() }
+        _ = try fixture.writePublication(phase: "committed")
+        let lock = fixture.paths.zayitIndexURL.appendingPathComponent(".tantivy-meta.lock")
+        let access = fixture.access(leases: CorpusLeaseCounter(), validator: { _ in
+            try Data().write(to: lock)
+        })
+        _ = try await access.withSnapshot { $0.generation }
+        _ = try await access.withSnapshot { $0.generation }
+    }
+
     @Test func publishingFencePrecedesPayloadOpenAndAlwaysReleasesLease() async throws {
         let fixture = try await CorpusFixture.make()
         defer { fixture.remove() }

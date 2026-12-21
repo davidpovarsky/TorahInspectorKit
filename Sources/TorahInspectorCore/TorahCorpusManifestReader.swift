@@ -341,7 +341,7 @@ public actor TorahCorpusAccess {
                                                             : FileAttributeType.typeRegular.rawValue),
                   member.incomingPayload.device == current.device,
                   member.incomingPayload.inode == current.inode,
-                  member.incomingPayload.size == current.bytes,
+                  directory || member.incomingPayload.size == current.bytes,
                   metadataIdentity.type == FileAttributeType.typeRegular.rawValue else {
                 throw TorahCorpusAccessError.staleGeneration
             }
@@ -371,6 +371,13 @@ public actor TorahCorpusAccess {
               let device = attributes[.systemNumber] as? NSNumber,
               let inode = attributes[.systemFileNumber] as? NSNumber else {
             throw TorahCorpusAccessError.corrupt("The shared corpus contains an invalid file.")
+        }
+        if directory {
+            // Opening the index leaves Tantivy's lock file inside, which changes the
+            // folder's date and size. A replaced index is another folder, and its
+            // manifests are compared byte for byte.
+            return .init(bytes: 0, device: device.uint64Value, inode: inode.uint64Value, modified: nil,
+                         created: attributes[.creationDate] as? Date)
         }
         return .init(bytes: size.uint64Value, device: device.uint64Value, inode: inode.uint64Value,
                      modified: attributes[.modificationDate] as? Date, created: attributes[.creationDate] as? Date)
