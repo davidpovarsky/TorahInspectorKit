@@ -1,0 +1,63 @@
+path	size	category
+.agents/agents/dana.md	860	תיעוד
+.agents/agents/eitan.md	860	תיעוד
+.agents/agents/maya.md	829	תיעוד
+.agents/agents/noam.md	838	תיעוד
+.agents/agents/roni.md	862	תיעוד
+.agents/agents/tomer.md	840	תיעוד
+.agents/agents/yael.md	829	תיעוד
+.agents/roles/dana.md	859	תיעוד
+.agents/roles/eitan.md	841	תיעוד
+.agents/roles/maya.md	844	תיעוד
+.agents/roles/noam.md	844	תיעוד
+.agents/roles/roni.md	868	תיעוד
+.agents/roles/tomer.md	837	תיעוד
+.agents/roles/yael.md	846	תיעוד
+.agents/rules/ai-team-router.md	2053	תיעוד
+.agents/skills/asana-team-coordination/SKILL.md	2196	תיעוד
+.codex/agents/dana.toml	749	בנייה וכלים
+.codex/agents/eitan.toml	766	בנייה וכלים
+.codex/agents/maya.toml	707	בנייה וכלים
+.codex/agents/noam.toml	728	בנייה וכלים
+.codex/agents/roni.toml	762	בנייה וכלים
+.codex/agents/tomer.toml	730	בנייה וכלים
+.codex/agents/yael.toml	737	בנייה וכלים
+.github/workflows/ci.yml	1198	בנייה וכלים
+.github/workflows/evidence-hygiene-guard.yml	3799	בנייה וכלים
+.github/workflows/live-activity-bridge.yml	1223	בנייה וכלים
+.gitignore	547	משאבים ונכסים
+AGENTS.md	6449	תיעוד
+CLAUDE.md	2953	תיעוד
+CODE_ATLAS.md	9481	תיעוד
+EVIDENCE_ARCHIVE.md	1264	תיעוד
+GEMINI.md	4432	תיעוד
+PROJECT_BOARD.md	1330	תיעוד
+Package.swift	841	בנייה וכלים
+README.md	269	תיעוד
+Sources/TorahInspectorCore/Models.swift	7253	מודלים וחוזים
+Sources/TorahInspectorCore/ProviderProtocols.swift	510	שירותים וליבה
+Sources/TorahInspectorCore/TorahInspectorCoordinator.swift	461	מימוש
+Sources/TorahInspectorCore/TorahInspectorRepository.swift	8477	שירותים וליבה
+Sources/TorahInspectorCore/TorahReaderScrollStateMachine.swift	3339	מימוש
+Sources/TorahInspectorCore/TorahSourceTransfer.swift	2982	מימוש
+Sources/TorahInspectorUI/Resources/en.lproj/Localizable.strings	808	מסכים וממשק
+Sources/TorahInspectorUI/Resources/he.lproj/Localizable.strings	978	מסכים וממשק
+Sources/TorahInspectorUI/TorahInspectorAppearance.swift	116	מסכים וממשק
+Sources/TorahInspectorUI/TorahInspectorHostActions.swift	567	מסכים וממשק
+Sources/TorahInspectorUI/TorahInspectorRoute.swift	591	מסכים וממשק
+Sources/TorahInspectorUI/TorahInspectorView.swift	5584	מסכים וממשק
+Sources/TorahInspectorUI/TorahPlatformSupport.swift	608	מסכים וממשק
+Sources/TorahInspectorUI/TorahSegmentDetailView.swift	7492	מסכים וממשק
+Sources/TorahInspectorUI/TorahSourceReaderView.swift	10816	מסכים וממשק
+Sources/TorahInspectorUI/TorahStrings.swift	1382	מסכים וממשק
+Tests/TorahInspectorCoreTests/TorahInspectorCoreTests.swift	7337	בדיקות
+Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift	2214	בדיקות
+docs/ai-team/ASANA_POLICY.md	6375	תיעוד
+docs/ai-team/BRANCH_INTEGRATION.md	747	תיעוד
+docs/ai-team/PLATFORMS.md	2134	תיעוד
+docs/ai-team/PROJECT_ASSIGNMENTS.md	2753	תיעוד
+docs/ai-team/TASK_HANDOFF_TEMPLATE.md	1418	תיעוד
+docs/ai-team/TEAM.md	6628	תיעוד
+docs/ai-team/VALIDATION.md	1828	תיעוד
+scripts/validate-project-board.sh	500	מימוש
+tools/ai-team/ensure-team.ps1	1732	משאבים ונכסים

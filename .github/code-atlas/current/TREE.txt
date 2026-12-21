@@ -1,0 +1,33 @@
+# TorahInspectorKit · codex/shared-torah-inspector · bfe4c704b5 · 62 tracked paths (synced 2026-12-21)
+
+.agents/  (16)
+  .agents/agents/  (7)
+  .agents/roles/  (7)
+  .agents/rules/  (1)
+  .agents/skills/  (1)
+    .agents/skills/asana-team-coordination/  (1)
+.codex/  (7)
+  .codex/agents/  (7)
+.github/  (3)
+  .github/workflows/  (3)
+.gitignore
+AGENTS.md
+CLAUDE.md
+CODE_ATLAS.md
+EVIDENCE_ARCHIVE.md
+GEMINI.md
+PROJECT_BOARD.md
+Package.swift
+README.md
+Sources/  (16)
+  Sources/TorahInspectorCore/  (6)
+  Sources/TorahInspectorUI/  (10)
+    Sources/TorahInspectorUI/Resources/  (2)
+Tests/  (2)
+  Tests/TorahInspectorCoreTests/  (1)
+  Tests/TorahInspectorUITests/  (1)
+docs/  (7)
+  docs/ai-team/  (7)
+scripts/  (1)
+tools/  (1)
+  tools/ai-team/  (1)
