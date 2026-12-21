@@ -1,0 +1,38 @@
+# TorahInspectorKit · codex/inspector-card-buttons-20261221 · 47fa5ef5d1 · 100 tracked paths (synced 2026-12-21)
+
+.agents/  (16)
+  .agents/agents/  (7)
+  .agents/roles/  (7)
+  .agents/rules/  (1)
+  .agents/skills/  (1)
+    .agents/skills/asana-team-coordination/  (1)
+.codex/  (7)
+  .codex/agents/  (7)
+.github/  (4)
+  .github/workflows/  (4)
+.gitignore
+AGENTS.md
+CLAUDE.md
+Demo/  (3)
+  Demo/App/  (1)
+  Demo/UITests/  (1)
+EVIDENCE_ARCHIVE.md
+GEMINI.md
+PROJECT_BOARD.md
+Package.swift
+README.md
+Sources/  (34)
+  Sources/TorahInspectorCore/  (14)
+  Sources/TorahInspectorUI/  (20)
+    Sources/TorahInspectorUI/Resources/  (2)
+Tests/  (13)
+  Tests/TorahInspectorCoreTests/  (8)
+  Tests/TorahInspectorUITests/  (5)
+docs/  (12)
+  docs/ai-team/  (7)
+  docs/validation/  (1)
+    docs/validation/20261122-common-sdk/  (1)
+scripts/  (2)
+  scripts/CI/  (1)
+tools/  (1)
+  tools/ai-team/  (1)
