@@ -1,0 +1,43 @@
+# TorahInspectorKit · sqc/torah-inspector-canonical-059263eb · ef5061b29b · 123 tracked paths (synced 2026-12-21)
+
+.agents/  (16)
+  .agents/agents/  (7)
+  .agents/roles/  (7)
+  .agents/rules/  (1)
+  .agents/skills/  (1)
+    .agents/skills/asana-team-coordination/  (1)
+.codex/  (7)
+  .codex/agents/  (7)
+.github/  (5)
+  .github/workflows/  (5)
+.gitignore
+AGENTS.md
+CLAUDE.md
+CODE_ATLAS.md
+Demo/  (3)
+  Demo/App/  (1)
+  Demo/UITests/  (1)
+EVIDENCE_ARCHIVE.md
+GEMINI.md
+PROJECT_BOARD.md
+Package.swift
+README.md
+Sources/  (42)
+  Sources/TorahInspectorCore/  (14)
+  Sources/TorahInspectorUI/  (28)
+    Sources/TorahInspectorUI/Resources/  (2)
+Tests/  (22)
+  Tests/TorahInspectorCoreTests/  (9)
+  Tests/TorahInspectorUITests/  (13)
+docs/  (16)
+  docs/ai-team/  (7)
+  docs/validation/  (5)
+    docs/validation/20261122-common-sdk/  (1)
+    docs/validation/20261204-reader-byte-identity/  (1)
+    docs/validation/20261204-reader-identity-baseline/  (1)
+    docs/validation/20261204-reader-pending-restore/  (1)
+    docs/validation/20261204-reader-section-identity/  (1)
+scripts/  (2)
+  scripts/CI/  (1)
+tools/  (1)
+  tools/ai-team/  (1)
