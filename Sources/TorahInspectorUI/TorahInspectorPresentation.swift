@@ -76,6 +76,13 @@ enum TorahInspectorPresentation {
         return TorahStrings.text(key, locale: locale)
     }
 
+    /// A provider may name a shelf the kit has no category for ("קבלה").
+    static func shelfTitle(_ source: TorahLinkedSource, locale: Locale) -> String {
+        if source.category == "Mishnah" { return TorahStrings.text("Mishnah", locale: locale) }
+        if source.semanticCategory == .other, !source.category.isEmpty, source.category != "Other" { return source.category }
+        return categoryTitle(source.semanticCategory, locale: locale)
+    }
+
     static func layoutDirection(for text: String) -> LayoutDirection {
         for scalar in text.unicodeScalars {
             switch scalar.value {

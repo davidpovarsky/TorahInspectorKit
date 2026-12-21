@@ -646,14 +646,16 @@ public struct TorahSegmentDetailView: View {
     private func commentaryCard(_ source: TorahLinkedSource, anchor: TorahInspectorNavigationAnchor) -> some View {
         let isExpanded = expandedSourceIDs.contains(source.id)
         return VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(displayReference(source))
-                    .font(.subheadline.weight(.semibold))
-                    .background { originalNavigationWitness(anchor) }
-                Spacer(minLength: 4)
-                expansionIndicator(source)
+            tapArea(source) {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text(displayReference(source))
+                        .font(.subheadline.weight(.semibold))
+                        .background { originalNavigationWitness(anchor) }
+                    Spacer(minLength: 4)
+                    expansionIndicator(source)
+                }
+                sourceBodyContent(source: source, isCommentary: true)
             }
-            sourceBodyContent(source: source, isCommentary: true)
             HStack {
                 Text(TorahInspectorPresentation.categoryTitle(source.semanticCategory, locale: locale))
                     .font(.caption2)
@@ -676,6 +678,18 @@ public struct TorahSegmentDetailView: View {
         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 
+    /// References by category, in the order the provider lists the categories.
+    private var linkedCategories: [(title: String, sources: [TorahLinkedSource])] {
+        var order: [String] = []
+        var sources: [String: [TorahLinkedSource]] = [:]
+        for source in groups.linkedSources {
+            let title = TorahInspectorPresentation.shelfTitle(source, locale: locale)
+            if sources[title] == nil { order.append(title) }
+            sources[title, default: []].append(source)
+        }
+        return order.map { (title: $0, sources: sources[$0] ?? []) }
+    }
+
     @ViewBuilder
     private var linksContent: some View {
         if loadingLinks && links.isEmpty {
@@ -684,8 +698,19 @@ public struct TorahSegmentDetailView: View {
             if let linksError {
                 retryCard(linksError, allowsRetry: linksAllowsRetry) { Task { await loadLinks(force: true) } }
             }
-            ForEach(groups.linkedSources) { source in
-                expandableSourceRow(source, commentary: false)
+            ForEach(linkedCategories, id: \.title) { category in
+                HStack(spacing: 8) {
+                    Text(category.title).font(.headline)
+                    Text(category.sources.count, format: .number)
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                }
+                .padding(.top, 8)
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isHeader)
+                ForEach(category.sources) { source in
+                    expandableSourceRow(source, commentary: false)
+                }
             }
             topicsContent
             if groups.linkedSources.isEmpty,
@@ -705,17 +730,19 @@ public struct TorahSegmentDetailView: View {
                 .foregroundStyle(Color.accentColor)
                 .frame(width: 22)
             VStack(alignment: .leading, spacing: 4) {
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text(displayReference(source))
-                        .font(.subheadline.weight(.semibold))
-                        .background { originalNavigationWitness(.source(id: source.id, groupID: nil, quoting: false)) }
-                    Spacer(minLength: 4)
-                    expansionIndicator(source)
+                tapArea(source) {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Text(displayReference(source))
+                            .font(.subheadline.weight(.semibold))
+                            .background { originalNavigationWitness(.source(id: source.id, groupID: nil, quoting: false)) }
+                        Spacer(minLength: 4)
+                        expansionIndicator(source)
+                    }
+                    Text(TorahInspectorPresentation.categoryTitle(source.semanticCategory, locale: locale))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    sourceBodyContent(source: source, isCommentary: false)
                 }
-                Text(TorahInspectorPresentation.categoryTitle(source.semanticCategory, locale: locale))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                sourceBodyContent(source: source, isCommentary: false)
                 if isExpanded {
                     NavigationLink(value: TorahInspectorRoute.source(sourceSelection(source))) {
                         Label(TorahStrings.text("View details", locale: locale), systemImage: "chevron.forward")
@@ -742,6 +769,33 @@ public struct TorahSegmentDetailView: View {
         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 
+    /// The part of a card that opens and closes it. The card's own buttons stay
+    /// outside: a tap gesture around them would take their taps, and combining
+    /// the card for VoiceOver would hide them.
+    private func tapArea<Content: View>(_ source: TorahLinkedSource,
+                                        @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 8, content: content)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+            .gesture(
+                TapGesture(count: 2)
+                    .exclusively(before: TapGesture(count: 1))
+                    .onEnded { value in
+                        if case .first = value, actions.onOpenInNewTab != nil {
+                            openInReader(source)
+                        } else {
+                            toggleExpansion(source)
+                        }
+                    }
+            )
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityIdentifier("torah-inspector-source-\(source.id)")
+            .accessibilityLabel("\(displayReference(source)), \(TorahInspectorPresentation.categoryTitle(source.semanticCategory, locale: locale))")
+            .accessibilityValue(TorahStrings.text(expandedSourceIDs.contains(source.id) ? "Expanded" : "Collapsed", locale: locale))
+            .accessibilityAction { toggleExpansion(source) }
+    }
+
     private func expansionIndicator(_ source: TorahLinkedSource) -> some View {
         Image(systemName: expandedSourceIDs.contains(source.id) ? "chevron.up" : "chevron.down")
             .font(.caption.weight(.semibold))
@@ -760,29 +814,6 @@ public struct TorahSegmentDetailView: View {
                     linkedSourceCard(source)
                 }
             }
-            .contentShape(Rectangle())
-            .gesture(
-                TapGesture(count: 2)
-                    .exclusively(before: TapGesture(count: 1))
-                    .onEnded { value in
-                        switch value {
-                        case .first:
-                            if actions.onOpenInNewTab != nil {
-                                openInReader(source)
-                            } else {
-                                toggleExpansion(source)
-                            }
-                        case .second:
-                            toggleExpansion(source)
-                        }
-                    }
-            )
-            .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(.isButton)
-            .accessibilityIdentifier("torah-inspector-source-\(source.id)")
-            .accessibilityLabel("\(displayReference(source)), \(TorahInspectorPresentation.categoryTitle(source.semanticCategory, locale: locale))")
-            .accessibilityValue(TorahStrings.text(isExpanded ? "Expanded" : "Collapsed", locale: locale))
-            .accessibilityAction { toggleExpansion(source) }
             .contextMenu {
                 if actions.onOpenInNewTab != nil {
                     Button(TorahStrings.text("Open in new tab", locale: locale), systemImage: "arrow.up.right.square") {
