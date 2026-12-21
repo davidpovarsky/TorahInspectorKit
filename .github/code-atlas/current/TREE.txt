@@ -1,0 +1,32 @@
+# TorahInspectorKit · fix/inspector-grouping-preview-2026-10-15 · 480734f2a6 · 61 tracked paths (synced 2026-12-21)
+
+.agents/  (16)
+  .agents/agents/  (7)
+  .agents/roles/  (7)
+  .agents/rules/  (1)
+  .agents/skills/  (1)
+    .agents/skills/asana-team-coordination/  (1)
+.codex/  (7)
+  .codex/agents/  (7)
+.github/  (2)
+  .github/workflows/  (2)
+.gitignore
+AGENTS.md
+CLAUDE.md
+EVIDENCE_ARCHIVE.md
+GEMINI.md
+PROJECT_BOARD.md
+Package.swift
+README.md
+Sources/  (17)
+  Sources/TorahInspectorCore/  (6)
+  Sources/TorahInspectorUI/  (11)
+    Sources/TorahInspectorUI/Resources/  (2)
+Tests/  (2)
+  Tests/TorahInspectorCoreTests/  (1)
+  Tests/TorahInspectorUITests/  (1)
+docs/  (7)
+  docs/ai-team/  (7)
+scripts/  (1)
+tools/  (1)
+  tools/ai-team/  (1)
