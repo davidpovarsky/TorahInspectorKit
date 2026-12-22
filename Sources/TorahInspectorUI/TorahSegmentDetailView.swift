@@ -1036,11 +1036,12 @@ public struct TorahSegmentDetailView: View {
                 onAddNote(selection, notesDidChange)
             } label: {
                 Label(TorahStrings.text("Add Note", locale: locale), systemImage: "plus")
-                    .frame(maxWidth: .infinity, minHeight: 32)
+                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.bordered)
-            .buttonBorderShape(.capsule)
-            .tint(configuration.theme.accent)
+            // A capsule like the panel's other buttons: the system's bordered
+            // button tints its fill with the accent, which on mid-grey paper
+            // left its label under 4.5:1 whatever the accent was.
+            .buttonStyle(TorahStudyCapsuleStyle(tint: configuration.theme.accent))
             .accessibilityIdentifier("torah-inspector-add-note")
         }
 
