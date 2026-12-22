@@ -1535,6 +1535,29 @@ public struct TorahSegmentDetailView: View {
         }
     }
 
+    private var prefersHebrew: Bool { TorahInspectorPresentation.prefersHebrew(locale) }
+
+    /// The entries a folded commentator may take its first words from.
+    private func previewEntries(_ group: TorahSourceGroup) -> [TorahLinkedSource] { Array(group.entries.prefix(3)) }
+
+    /// The first words of a commentator, kept as a line while they load.
+    @ViewBuilder
+    private func commentatorPreviewLine(_ group: TorahSourceGroup) -> some View {
+        let entries = previewEntries(group)
+        let preview = TorahStudyPreview.groupText(snippet: entries.first.flatMap { resolvedSnippet(for: $0) },
+                                                  loadedTexts: entries.map { expandedSourceText[$0.id] },
+                                                  prefersHebrew: prefersHebrew)
+        let loading = entries.contains { loadingSourceIDs.contains($0.id) || loadingSnippetIDs.contains($0.id) }
+        if preview != nil || loading {
+            Text(TorahInspectorPresentation.directed(preview ?? " "))
+                .font(.footnote)
+                .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
+                .foregroundStyle(configuration.theme.primaryText.opacity(0.7))
+                .environment(\.layoutDirection, layoutDirection(for: preview ?? ""))
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
     // MARK: Commentator row
 
     private func commentatorRow(_ group: TorahSourceGroup, quoting: Bool) -> some View {
@@ -1550,7 +1573,7 @@ public struct TorahSegmentDetailView: View {
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(configuration.theme.primaryText)
                             .background { originalNavigationWitness(.commentaryGroup(id: group.id, quoting: quoting)) }
-                        if !isExpanded, let first { studyPreviewLine(first) }
+                        if !isExpanded { commentatorPreviewLine(group) }
                     }
                     Spacer(minLength: 4)
                     if group.count > 1 {
@@ -1628,18 +1651,25 @@ public struct TorahSegmentDetailView: View {
                !loadingSnippetIDs.contains(first.id) {
                 await loadSnippet(first)
             }
-            // No snippet: load the first entry itself, but only for a row that
-            // stays on screen a moment, so scrolling past sends no requests.
-            // Awaited here, not detached, so a row that leaves the screen
-            // cancels its load; a source that failed once is not asked again
-            // by its preview (opening the commentator still offers a retry).
-            guard expandedSourceErrors[first.id] == nil,
-                  TorahStudyPreview.needsText(snippet: resolvedSnippet(for: first), loadedText: expandedSourceText[first.id],
-                                              isLoading: loadingSourceIDs.contains(first.id)),
-                  let request = expandedSourceLoads.request(for: focus.id) else { return }
+            // No snippet: load the entries themselves, one at a time and only
+            // for a row that stays on screen a moment, so scrolling past sends
+            // no requests. Awaited here, not detached, so a row that leaves the
+            // screen cancels its load; a source that failed once is not asked
+            // again by its preview (opening the commentator still offers a retry).
+            // A Hebrew interface goes on to the next of the first three entries
+            // while the ones loaded so far have no Hebrew.
             try? await Task.sleep(for: .milliseconds(400))
-            guard !Task.isCancelled else { return }
-            await loadFullSource(first, request: request)
+            let entries = previewEntries(group)
+            while !Task.isCancelled,
+                  let index = TorahStudyPreview.nextEntryToLoad(
+                      snippet: resolvedSnippet(for: first), loadedTexts: entries.map { expandedSourceText[$0.id] },
+                      failed: entries.map { expandedSourceErrors[$0.id] != nil }, prefersHebrew: prefersHebrew),
+                  !loadingSourceIDs.contains(entries[index].id),
+                  let request = expandedSourceLoads.request(for: focus.id) {
+                await loadFullSource(entries[index], request: request)
+                // A load that ended without text or error was superseded; stop.
+                guard expandedSourceText[entries[index].id] != nil || expandedSourceErrors[entries[index].id] != nil else { return }
+            }
         }
     }
 

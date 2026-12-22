@@ -43,4 +43,30 @@ private let rashi = TorahLinkedSource(sourceRef: "Rashi on Genesis 1:1:1", categ
         #expect(TorahStudyPreview.text(snippet: nil, loadedText: nil) == nil)
         #expect(!TorahStudyPreview.needsText(snippet: nil, loadedText: nil, isLoading: true))
     }
+
+    /// Baal HaTurim on Genesis 1:1: Sefaria's first comment has empty Hebrew and
+    /// comes back as its English translation; the second has Hebrew.
+    @Test func aHebrewInterfaceTakesTheFirstEntryWithHebrew() {
+        let english = "There is a midrash (Bereishit Rabbah 1), that the reason why"
+        let hebrew = "בראשית ברא. בגימטריא בראש השנה נברא"
+        // The first entry is loaded and English: keep looking, load the second.
+        #expect(TorahStudyPreview.groupText(snippet: nil, loadedTexts: [english, nil, nil], prefersHebrew: true) == nil)
+        #expect(TorahStudyPreview.nextEntryToLoad(snippet: nil, loadedTexts: [english, nil, nil],
+                                                  failed: [false, false, false], prefersHebrew: true) == 1)
+        // The second has Hebrew: it is the preview and nothing more loads.
+        #expect(TorahStudyPreview.groupText(snippet: nil, loadedTexts: [english, hebrew, nil], prefersHebrew: true) == hebrew)
+        #expect(TorahStudyPreview.nextEntryToLoad(snippet: nil, loadedTexts: [english, hebrew, nil],
+                                                  failed: [false, false, false], prefersHebrew: true) == nil)
+        // No entry has Hebrew: the translation is shown after all were tried.
+        #expect(TorahStudyPreview.groupText(snippet: nil, loadedTexts: [english, english], prefersHebrew: true) == english)
+        // A failed entry is skipped.
+        #expect(TorahStudyPreview.nextEntryToLoad(snippet: nil, loadedTexts: [english, nil, nil],
+                                                  failed: [false, true, false], prefersHebrew: true) == 2)
+        // An English interface takes the first entry as it is.
+        #expect(TorahStudyPreview.groupText(snippet: nil, loadedTexts: [english, hebrew], prefersHebrew: false) == english)
+        #expect(TorahStudyPreview.nextEntryToLoad(snippet: nil, loadedTexts: [english, nil],
+                                                  failed: [false, false], prefersHebrew: false) == nil)
+        // A text with both languages offers its Hebrew line.
+        #expect(TorahStudyPreview.groupText(snippet: nil, loadedTexts: [english + "\n" + hebrew], prefersHebrew: true) == hebrew)
+    }
 }
