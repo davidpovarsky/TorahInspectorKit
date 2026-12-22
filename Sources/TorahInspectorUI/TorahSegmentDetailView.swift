@@ -1367,7 +1367,7 @@ public struct TorahSegmentDetailView: View {
                                     .foregroundStyle(isCurrent ? configuration.theme.background : configuration.theme.primaryText)
                                     .padding(.horizontal, 12)
                                     .padding(.vertical, 6)
-                                    .background(isCurrent ? AnyShapeStyle(configuration.theme.accent)
+                                    .background(isCurrent ? AnyShapeStyle(TorahStudyTint(base: configuration.theme.accent))
                                                 : AnyShapeStyle(Color.primary.opacity(0.05)), in: .capsule)
                                     .frame(minHeight: 44)
                                     .contentShape(Rectangle())
@@ -1448,7 +1448,7 @@ public struct TorahSegmentDetailView: View {
             } label: {
                 Text(String(format: TorahStrings.text("%lld more", locale: locale), Int(parts[2]) ?? 0))
                     .font(.subheadline)
-                    .foregroundStyle(configuration.theme.accent)
+                    .foregroundStyle(TorahStudyTint(base: configuration.theme.accent))
                     .padding(.horizontal, 13)
                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                     .contentShape(Rectangle())
@@ -1487,12 +1487,7 @@ public struct TorahSegmentDetailView: View {
                             .font(place == nil ? .subheadline.weight(.semibold) : .subheadline)
                             .foregroundStyle(configuration.theme.primaryText)
                             .background { originalNavigationWitness(anchor) }
-                        if !isExpanded, let snippet = resolvedSnippet(for: source) {
-                            Text(TorahInspectorPresentation.directed(snippet))
-                                .font(.footnote)
-                                .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
-                                .foregroundStyle(configuration.theme.primaryText.opacity(0.7))
-                        }
+                        if !isExpanded { studyPreviewLine(source) }
                     }
                     Spacer(minLength: 4)
                     studyChevron(isExpanded)
@@ -1524,6 +1519,22 @@ public struct TorahSegmentDetailView: View {
         }
     }
 
+    /// The first words of a source. While they load, their line is kept, so
+    /// filling it in does not move the rows below; none at all means a
+    /// shorter row.
+    @ViewBuilder
+    private func studyPreviewLine(_ source: TorahLinkedSource) -> some View {
+        let snippet = resolvedSnippet(for: source)
+        if snippet != nil || loadingSnippetIDs.contains(source.id) {
+            Text(TorahInspectorPresentation.directed(snippet ?? " "))
+                .font(.footnote)
+                .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
+                .foregroundStyle(configuration.theme.primaryText.opacity(0.7))
+                .environment(\.layoutDirection, layoutDirection(for: snippet ?? ""))
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
     // MARK: Commentator row
 
     private func commentatorRow(_ group: TorahSourceGroup, quoting: Bool) -> some View {
@@ -1539,12 +1550,7 @@ public struct TorahSegmentDetailView: View {
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(configuration.theme.primaryText)
                             .background { originalNavigationWitness(.commentaryGroup(id: group.id, quoting: quoting)) }
-                        if !isExpanded, let first, let snippet = resolvedSnippet(for: first) {
-                            Text(TorahInspectorPresentation.directed(snippet))
-                                .font(.footnote)
-                                .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
-                                .foregroundStyle(configuration.theme.primaryText.opacity(0.7))
-                        }
+                        if !isExpanded, let first { studyPreviewLine(first) }
                     }
                     Spacer(minLength: 4)
                     if group.count > 1 {
@@ -1601,7 +1607,7 @@ public struct TorahSegmentDetailView: View {
                         } label: {
                             Text(String(format: TorahStrings.text("%lld more", locale: locale), group.entries.count - entries.count))
                                 .font(.subheadline)
-                                .foregroundStyle(configuration.theme.accent)
+                                .foregroundStyle(TorahStudyTint(base: configuration.theme.accent))
                                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                                 .contentShape(Rectangle())
                         }
@@ -1613,6 +1619,13 @@ public struct TorahSegmentDetailView: View {
                 .padding(.horizontal, 13)
                 .padding(.bottom, 12)
                 .transition(studyContentTransition)
+            }
+        }
+        .task(id: first?.id) {
+            // Only rows on screen ask, one request each.
+            if let first, resolvedSnippet(for: first) == nil, !unavailableSnippetIDs.contains(first.id),
+               !loadingSnippetIDs.contains(first.id) {
+                await loadSnippet(first)
             }
         }
     }
@@ -2153,11 +2166,23 @@ struct TorahStudyCapsuleStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.subheadline.weight(.semibold))
-            .foregroundStyle(tint)
+            .foregroundStyle(TorahStudyTint(base: tint))
             .padding(.horizontal, 13)
             .frame(minHeight: 44)
             .background(Color.primary.opacity(0.05), in: .capsule)
             .contentShape(.capsule)
             .opacity(configuration.isPressed ? 0.7 : 1)
+    }
+}
+
+/// The theme's tint, darkened in light mode so text on a light fill, and a
+/// light label on the tint, stay readable (above 4.5:1 for the app's brown).
+struct TorahStudyTint: ShapeStyle {
+    let base: Color
+
+    func resolve(in environment: EnvironmentValues) -> Color.Resolved {
+        let tint = base.resolve(in: environment)
+        guard environment.colorScheme != .dark else { return tint }
+        return Color.Resolved(red: tint.red * 0.7, green: tint.green * 0.7, blue: tint.blue * 0.7, opacity: tint.opacity)
     }
 }
