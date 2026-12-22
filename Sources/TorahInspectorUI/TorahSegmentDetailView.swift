@@ -1630,11 +1630,16 @@ public struct TorahSegmentDetailView: View {
             }
             // No snippet: load the first entry itself, but only for a row that
             // stays on screen a moment, so scrolling past sends no requests.
-            guard TorahStudyPreview.needsText(snippet: resolvedSnippet(for: first), loadedText: expandedSourceText[first.id],
-                                              isLoading: loadingSourceIDs.contains(first.id)) else { return }
+            // Awaited here, not detached, so a row that leaves the screen
+            // cancels its load; a source that failed once is not asked again
+            // by its preview (opening the commentator still offers a retry).
+            guard expandedSourceErrors[first.id] == nil,
+                  TorahStudyPreview.needsText(snippet: resolvedSnippet(for: first), loadedText: expandedSourceText[first.id],
+                                              isLoading: loadingSourceIDs.contains(first.id)),
+                  let request = expandedSourceLoads.request(for: focus.id) else { return }
             try? await Task.sleep(for: .milliseconds(400))
             guard !Task.isCancelled else { return }
-            scheduleFullSourceLoad(first)
+            await loadFullSource(first, request: request)
         }
     }
 
