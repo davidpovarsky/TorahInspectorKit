@@ -990,14 +990,11 @@ public struct TorahSegmentDetailView: View {
                 onAddNote(selection, notesDidChange)
             } label: {
                 Label(TorahStrings.text("Add Note", locale: locale), systemImage: "plus")
-                    .font(.body.weight(.medium))
-                    .padding(.horizontal, 18)
-                    .padding(.vertical, 14)
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: .infinity, minHeight: 32)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.bordered)
             .buttonBorderShape(.capsule)
-            .tint(.accentColor)
+            .tint(configuration.theme.accent)
             .accessibilityIdentifier("torah-inspector-add-note")
         }
 
@@ -1038,11 +1035,12 @@ public struct TorahSegmentDetailView: View {
                         }
                     }
                     if note.id != notes.last?.id {
-                        Divider().opacity(0.35)
+                        Divider().padding(.horizontal, 14)
                     }
                 }
             }
-            .background(Color.torahSecondarySystemBackground)
+            // A shade of the text colour sits on every paper: white, sepia, grey and black.
+            .background(Color.primary.opacity(0.05))
             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
     }
@@ -1149,13 +1147,14 @@ public struct TorahSegmentDetailView: View {
     }
 
     private func noteRow(_ note: TorahInspectorNote) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 6) {
             Text(note.selectedText)
-                .font(.caption)
-                .foregroundStyle(.secondary)
+                .font(.footnote)
+                .foregroundStyle(.primary.opacity(0.7))
                 .lineLimit(2)
             Text(note.note)
-                .font(.system(size: 18))
+                .font(.body)
+                .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
             if let tag = note.tag, !tag.isEmpty {
                 Text(tag)
@@ -1166,8 +1165,7 @@ public struct TorahSegmentDetailView: View {
                     .clipShape(Capsule())
             }
         }
-        .padding(.horizontal, 18)
-        .padding(.vertical, 18)
+        .padding(14)
         .contentShape(Rectangle())
     }
 
