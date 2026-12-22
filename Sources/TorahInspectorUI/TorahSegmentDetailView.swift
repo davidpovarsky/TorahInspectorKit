@@ -1524,7 +1524,7 @@ public struct TorahSegmentDetailView: View {
     private func studyPreviewLine(_ source: TorahLinkedSource) -> some View {
         // Commentaries usually have no snippet of their own; their loaded text
         // gives the first words instead.
-        let snippet = resolvedSnippet(for: source) ?? expandedSourceText[source.id].map(Self.firstLine)
+        let snippet = TorahStudyPreview.text(snippet: resolvedSnippet(for: source), loadedText: expandedSourceText[source.id])
         if snippet != nil || loadingSnippetIDs.contains(source.id) || loadingSourceIDs.contains(source.id) {
             Text(TorahInspectorPresentation.directed(snippet ?? " "))
                 .font(.footnote)
@@ -1533,10 +1533,6 @@ public struct TorahSegmentDetailView: View {
                 .environment(\.layoutDirection, layoutDirection(for: snippet ?? ""))
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
-    }
-
-    private static func firstLine(_ text: String) -> String {
-        text.split(whereSeparator: \.isNewline).first.map(String.init) ?? text
     }
 
     // MARK: Commentator row
@@ -1634,8 +1630,8 @@ public struct TorahSegmentDetailView: View {
             }
             // No snippet: load the first entry itself, but only for a row that
             // stays on screen a moment, so scrolling past sends no requests.
-            guard resolvedSnippet(for: first) == nil, expandedSourceText[first.id] == nil,
-                  !loadingSourceIDs.contains(first.id) else { return }
+            guard TorahStudyPreview.needsText(snippet: resolvedSnippet(for: first), loadedText: expandedSourceText[first.id],
+                                              isLoading: loadingSourceIDs.contains(first.id)) else { return }
             try? await Task.sleep(for: .milliseconds(400))
             guard !Task.isCancelled else { return }
             scheduleFullSourceLoad(first)
