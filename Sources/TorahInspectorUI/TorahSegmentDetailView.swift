@@ -1563,6 +1563,9 @@ public struct TorahSegmentDetailView: View {
             Text(TorahInspectorPresentation.directed(preview ?? " "))
                 .font(.footnote)
                 .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
+                // The host's secondary colour, as for all of the panel's
+                // secondary text: 70% of the primary, or the system's, fell
+                // under 4.5:1 on a host's grey or sepia paper.
                 .foregroundStyle(configuration.theme.secondaryText)
                 .environment(\.layoutDirection, layoutDirection(for: preview ?? ""))
                 .frame(maxWidth: .infinity, alignment: .leading)
