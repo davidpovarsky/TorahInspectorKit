@@ -115,7 +115,7 @@ struct RepositoryBoundaryTests {
         #expect(finalTopicsCount == 1)
     }
 
-    @Test @MainActor func optionalNotesProviderDefaultsToEmptyAndSupportsRefresh() async throws {
+    @Test @MainActor func missingNotesProviderIsUnavailableAndProvidedNotesRefresh() async throws {
         let selection = TorahInspectorSelection(
             providerID: "fixture",
             canonicalRef: "Genesis 1:1",
@@ -124,7 +124,11 @@ struct RepositoryBoundaryTests {
         let compatibleRepository = TorahInspectorRepository(textFetcher: { reference, _ in
             makeDocument(reference: reference)
         })
-        #expect(try await compatibleRepository.notes(for: selection).isEmpty)
+        // Without a notes provider the panel says notes are unavailable here,
+        // rather than showing an empty list (since 3fb9b70).
+        await #expect(throws: TorahProviderError.capabilityUnavailable("fixture")) {
+            try await compatibleRepository.notes(for: selection)
+        }
 
         let count = Counter()
         let repository = TorahInspectorRepository(
