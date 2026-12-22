@@ -32,6 +32,13 @@ public struct TorahSegmentDetailView: View {
     @State private var loadingSnippetIDs: Set<TorahLinkedSource.ID> = []
     @State private var unavailableSnippetIDs: Set<TorahLinkedSource.ID> = []
     @State private var snippetErrors: [TorahLinkedSource.ID: String] = [:]
+    /// Books and commentators whose places beyond the first three are shown.
+    @State private var unfoldedStudyBooks: Set<String> = []
+    @State private var currentStudyGroup: String?
+    @State private var studyScrollPosition: AnyHashable?
+    @State private var jumpRequest: AnyHashable?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.locale) private var locale
     @Environment(\.torahInspectorNavigationHooks) private var navigationHooks
     @Environment(\.torahInspectorNavigationScope) private var navigationScope
@@ -320,6 +327,10 @@ public struct TorahSegmentDetailView: View {
                 Divider().opacity(0.45)
             }
             TorahInspectorPanelBackRow()
+            if !usesLegacyDetailLayout, panelBack == nil, selectedTool == .links || selectedTool == .commentaries {
+                // Stays when the tool selector hides on scroll.
+                if loadingLinks { studyPlaceholderShortcuts } else { studyShortcutRow }
+            }
             toolContent
         }
     }
@@ -467,8 +478,9 @@ public struct TorahSegmentDetailView: View {
     }
 
     private var sourceToolContent: some View {
+        ScrollViewReader { studyScroll in
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: usesStudyCards ? 0 : 14) {
                 switch selectedTool {
                 case .commentaries:
                     commentariesContent
@@ -497,14 +509,36 @@ public struct TorahSegmentDetailView: View {
                     )
                 }
             }
+            .scrollTargetLayout()
+        }
+        .scrollPosition(id: $studyScrollPosition, anchor: .top)
+        .onChange(of: jumpRequest) { _, target in
+            guard let target else { return }
+            withAnimation(studyMotion) { studyScroll.scrollTo(target, anchor: .top) }
+            jumpRequest = nil
+        }
         }
         .coordinateSpace(name: torahSelectorScrollCoordinateSpace)
         .modifier(TorahSelectorScrollObserver(state: $selectorState))
     }
 
+    private var usesStudyCards: Bool {
+        !usesLegacyDetailLayout && (selectedTool == .links || selectedTool == .commentaries)
+    }
+
     @ViewBuilder
     private var commentariesContent: some View {
-        if loadingLinks {
+        if usesStudyCards {
+            if loadingLinks {
+                studyPlaceholder
+            } else if linksError != nil {
+                studyError(linksAllowsRetry) { Task { await loadLinks(force: true) } }
+            } else if groups.commentaryGroups.isEmpty && groups.quotingCommentaryGroups.isEmpty {
+                studyEmpty(TorahStrings.text("No commentaries for this passage", locale: locale))
+            } else {
+                studyCardsContent
+            }
+        } else if loadingLinks {
             loadingRow
         } else if let linksError {
             retryCard(linksError, allowsRetry: linksAllowsRetry) { Task { await loadLinks(force: true) } }
@@ -700,7 +734,19 @@ public struct TorahSegmentDetailView: View {
 
     @ViewBuilder
     private var linksContent: some View {
-        if loadingLinks && links.isEmpty {
+        if usesStudyCards {
+            if loadingLinks && links.isEmpty {
+                studyPlaceholder
+            } else if linksError != nil, groups.linkedSources.isEmpty {
+                studyError(linksAllowsRetry) { Task { await loadLinks(force: true) } }
+            } else {
+                studyCardsContent
+                topicsContent.padding(.top, 14)
+                if groups.linkedSources.isEmpty, topics.isEmpty, !loadingTopics, topicsError == nil {
+                    studyEmpty(TorahStrings.text("No links for this passage", locale: locale))
+                }
+            }
+        } else if loadingLinks && links.isEmpty {
             loadingRow
         } else {
             if let linksError {
@@ -948,7 +994,7 @@ public struct TorahSegmentDetailView: View {
             ) else {
                 throw TorahError.noText
             }
-            expandedSourceText[source.id] = text
+            withAnimation(studyMotion) { expandedSourceText[source.id] = text }
         } catch is CancellationError {
         } catch {
             guard expandedSourceLoads.isCurrent(request), !Task.isCancelled else { return }
@@ -973,7 +1019,7 @@ public struct TorahSegmentDetailView: View {
                             .padding(.horizontal, 10)
                             .padding(.vertical, 7)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(Color.torahSecondarySystemBackground)
+                            .background(configuration.theme.elevatedSurface)
                             .clipShape(Capsule())
                     }
                 }
@@ -1192,6 +1238,577 @@ public struct TorahSegmentDetailView: View {
         .padding(16)
         .background(Color.torahSecondarySystemBackground)
         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+
+    // MARK: - Study cards: shelves, commentators and the shortcut row
+
+    /// One line of the links or commentaries list. Each is its own child of the
+    /// lazy stack, so a long list stays lazy; together they draw one surface per
+    /// shelf, or one for all commentators.
+    private struct StudyItem: Identifiable {
+        enum Kind {
+            case heading(title: String, count: Int)
+            case book(title: String)
+            case link(TorahLinkedSource, place: String?)
+            case commentator(TorahSourceGroup, quoting: Bool)
+            case quotingHeading
+        }
+
+        let id: AnyHashable
+        let group: String
+        let kind: Kind
+        var isFirst = false
+        var isLast = false
+    }
+
+    private struct StudyShortcut: Identifiable {
+        let id: String
+        let title: String
+        let count: Int
+        let target: AnyHashable
+    }
+
+    private var studyMotion: Animation? { reduceMotion ? nil : .snappy(duration: 0.30, extraBounce: 0) }
+
+    /// Shelves in provider order, each with its books in provider order.
+    private var linkItems: [StudyItem] {
+        var items: [StudyItem] = []
+        for category in linkedCategories {
+            let shelf = "shelf-\(category.title)"
+            items.append(StudyItem(id: shelf, group: shelf, kind: .heading(title: category.title, count: category.sources.count)))
+            var order: [String] = []
+            var books: [String: [TorahLinkedSource]] = [:]
+            for source in category.sources {
+                if books[source.canonicalBookID] == nil { order.append(source.canonicalBookID) }
+                books[source.canonicalBookID, default: []].append(source)
+            }
+            var surface: [StudyItem] = []
+            for key in order {
+                let sources = books[key] ?? []
+                if sources.count == 1, let source = sources.first {
+                    surface.append(StudyItem(id: TorahInspectorNavigationAnchor.source(id: source.id, groupID: nil, quoting: false),
+                                             group: shelf, kind: .link(source, place: nil)))
+                    continue
+                }
+                let title = commentaryTitle(sources[0])
+                surface.append(StudyItem(id: "book-\(shelf)-\(key)", group: shelf, kind: .book(title: title)))
+                let shown = sources.count > 4 && !unfoldedStudyBooks.contains(key) ? Array(sources.prefix(3)) : sources
+                for source in shown {
+                    surface.append(StudyItem(id: TorahInspectorNavigationAnchor.source(id: source.id, groupID: nil, quoting: false),
+                                             group: shelf, kind: .link(source, place: place(of: source, in: title))))
+                }
+                if shown.count < sources.count {
+                    surface.append(StudyItem(id: "more-\(key)", group: shelf,
+                                             kind: .book(title: "\u{0}more:\(key):\(sources.count - shown.count)")))
+                }
+            }
+            if !surface.isEmpty { surface[0].isFirst = true; surface[surface.count - 1].isLast = true }
+            items += surface
+        }
+        return items
+    }
+
+    private var commentaryItems: [StudyItem] {
+        var items: [StudyItem] = []
+        for (groups, quoting) in [(groups.commentaryGroups, false), (groups.quotingCommentaryGroups, true)] where !groups.isEmpty {
+            if quoting {
+                items.append(StudyItem(id: "quoting-heading", group: "quoting-heading", kind: .quotingHeading))
+            }
+            var surface = groups.map { group in
+                StudyItem(id: TorahInspectorNavigationAnchor.commentaryGroup(id: group.id, quoting: quoting),
+                          group: "\(quoting ? "q" : "c")-\(group.id)", kind: .commentator(group, quoting: quoting))
+            }
+            surface[0].isFirst = true; surface[surface.count - 1].isLast = true
+            items += surface
+        }
+        return items
+    }
+
+    private var studyShortcuts: [StudyShortcut] {
+        switch selectedTool {
+        case .links:
+            linkedCategories.map { StudyShortcut(id: "shelf-\($0.title)", title: $0.title, count: $0.sources.count,
+                                                target: AnyHashable("shelf-\($0.title)")) }
+        case .commentaries:
+            groups.commentaryGroups.map {
+                StudyShortcut(id: "c-\($0.id)", title: commentaryGroupTitle($0), count: $0.count,
+                              target: TorahInspectorNavigationAnchor.commentaryGroup(id: $0.id, quoting: false))
+            } + (groups.quotingCommentaryGroups.isEmpty ? [] : [StudyShortcut(
+                id: "quoting-heading", title: TorahStrings.text("Quoting", locale: locale),
+                count: groups.quotingCommentaryGroups.reduce(0) { $0 + $1.count }, target: AnyHashable("quoting-heading"))])
+        default:
+            []
+        }
+    }
+
+    private func place(of source: TorahLinkedSource, in book: String) -> String {
+        let reference = displayReference(source)
+        guard reference.hasPrefix(book) else { return reference }
+        let rest = reference.dropFirst(book.count).trimmingCharacters(in: .whitespaces.union(CharacterSet(charactersIn: ",")))
+        return rest.isEmpty ? reference : rest
+    }
+
+    /// Jumps, never filters. The current one follows scrolling.
+    @ViewBuilder
+    private var studyShortcutRow: some View {
+        let shortcuts = studyShortcuts
+        if shortcuts.count >= 2, !loadingLinks, linksError == nil {
+            ScrollViewReader { chips in
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        ForEach(shortcuts) { shortcut in
+                            let isCurrent = shortcut.id == (currentStudyGroup ?? shortcuts.first?.id)
+                            Button { jump(to: shortcut) } label: {
+                                Text("\(shortcut.title) \(shortcut.count, format: .number)")
+                                    .font(isCurrent ? .subheadline.weight(.semibold) : .subheadline)
+                                    .lineLimit(1)
+                                    .foregroundStyle(isCurrent ? configuration.theme.background : configuration.theme.primaryText)
+                                    .padding(.horizontal, 12)
+                                    .padding(.vertical, 6)
+                                    .background(isCurrent ? AnyShapeStyle(TorahStudyTint(base: configuration.theme.accent))
+                                                : AnyShapeStyle(Color.primary.opacity(0.05)), in: .capsule)
+                                    .frame(minHeight: 44)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .id(shortcut.id)
+                            .accessibilityLabel("\(shortcut.title), \(shortcut.count)")
+                            .accessibilityAddTraits(isCurrent ? .isSelected : [])
+                            .accessibilityIdentifier("torah-inspector-jump-\(shortcut.id)")
+                        }
+                    }
+                    .padding(.horizontal, 14)
+                }
+                .onChange(of: currentStudyGroup) { _, current in
+                    guard let current else { return }
+                    withAnimation(studyMotion) { chips.scrollTo(current, anchor: .center) }
+                }
+            }
+            .padding(.vertical, 4)
+            .overlay(alignment: .bottom) { Divider().opacity(0.45) }
+        }
+    }
+
+    private func jump(to shortcut: StudyShortcut) {
+        jumpRequest = shortcut.target
+        currentStudyGroup = shortcut.id
+        if selectedTool == .commentaries, case let anchor as TorahInspectorNavigationAnchor = shortcut.target.base,
+           case .commentaryGroup(let id, let quoting) = anchor,
+           let group = (quoting ? groups.quotingCommentaryGroups : groups.commentaryGroups).first(where: { $0.id == id }),
+           !expandedCommentaryGroupIDs.contains(id) {
+            toggleCommentator(group)
+        }
+        AccessibilityNotification.LayoutChanged(nil).post()
+    }
+
+    @ViewBuilder
+    private var studyCardsContent: some View {
+        let items = selectedTool == .links ? linkItems : commentaryItems
+        ForEach(items) { item in
+            studyItemView(item)
+                .id(item.id)
+        }
+        .onChange(of: studyScrollPosition) { _, position in
+            guard let position, let item = items.first(where: { $0.id == position }) else { return }
+            currentStudyGroup = item.group
+        }
+    }
+
+    @ViewBuilder
+    private func studyItemView(_ item: StudyItem) -> some View {
+        switch item.kind {
+        case .heading(let title, let count):
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(title).font(.headline)
+                Text(count, format: .number).font(.footnote).foregroundStyle(configuration.theme.primaryText.opacity(0.7))
+            }
+            .foregroundStyle(configuration.theme.primaryText)
+            .padding(.horizontal, 4)
+            .padding(.top, 14)
+            .padding(.bottom, 8)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
+        case .quotingHeading:
+            Text(TorahStrings.text("Quoting Commentaries", locale: locale))
+                .font(.headline)
+                .foregroundStyle(configuration.theme.primaryText)
+                .padding(.horizontal, 4)
+                .padding(.top, 14)
+                .padding(.bottom, 8)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityAddTraits(.isHeader)
+        case .book(let title) where title.hasPrefix("\u{0}more:"):
+            let parts = title.split(separator: ":")
+            Button {
+                navigationLifetime.expansionWillChange()
+                withAnimation(studyMotion) { _ = unfoldedStudyBooks.insert(String(parts[1])) }
+            } label: {
+                Text(String(format: TorahStrings.text("%lld more", locale: locale), Int(parts[2]) ?? 0))
+                    .font(.subheadline)
+                    .foregroundStyle(TorahStudyTint(base: configuration.theme.accent))
+                    .padding(.horizontal, 13)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("torah-inspector-more-\(parts[1])")
+            .studySurface(first: item.isFirst, last: item.isLast, theme: configuration.theme)
+        case .book(let title):
+            Text(title)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(configuration.theme.primaryText)
+                .padding(.horizontal, 13)
+                .padding(.top, 11)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityAddTraits(.isHeader)
+                .studySurface(first: item.isFirst, last: item.isLast, theme: configuration.theme)
+        case .link(let source, let place):
+            linkRow(source, place: place)
+                .studySurface(first: item.isFirst, last: item.isLast, theme: configuration.theme)
+        case .commentator(let group, let quoting):
+            commentatorRow(group, quoting: quoting)
+                .studySurface(first: item.isFirst, last: item.isLast, theme: configuration.theme)
+        }
+    }
+
+    // MARK: Link row
+
+    private func linkRow(_ source: TorahLinkedSource, place: String?) -> some View {
+        let isExpanded = expandedSourceIDs.contains(source.id)
+        let anchor = TorahInspectorNavigationAnchor.source(id: source.id, groupID: nil, quoting: false)
+        return VStack(alignment: .leading, spacing: 0) {
+            studyTapArea(source) {
+                HStack(alignment: .center, spacing: 4) {
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(place ?? displayReference(source))
+                            .font(place == nil ? .subheadline.weight(.semibold) : .subheadline)
+                            .foregroundStyle(configuration.theme.primaryText)
+                            .background { originalNavigationWitness(anchor) }
+                        if !isExpanded { studyPreviewLine(source) }
+                    }
+                    Spacer(minLength: 4)
+                    studyChevron(isExpanded)
+                }
+                .padding(.horizontal, 13)
+                .padding(.vertical, 6)
+                .frame(minHeight: place == nil ? 50 : 44)
+            }
+            if isExpanded {
+                VStack(alignment: .leading, spacing: 6) {
+                    studySourceText(source)
+                    studyActions(source)
+                }
+                .padding(.horizontal, 13)
+                .padding(.bottom, 12)
+                .transition(studyContentTransition)
+                Color.clear
+                    .frame(height: 1)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("torah-inspector-source-expanded-\(source.id)")
+            }
+        }
+        .contextMenu { studyMenu(source) }
+        .task(id: source.id) {
+            if resolvedSnippet(for: source) == nil, !unavailableSnippetIDs.contains(source.id),
+               !loadingSnippetIDs.contains(source.id) {
+                await loadSnippet(source)
+            }
+        }
+    }
+
+    /// The first words of a source. While they load, their line is kept, so
+    /// filling it in does not move the rows below; none at all means a
+    /// shorter row.
+    @ViewBuilder
+    private func studyPreviewLine(_ source: TorahLinkedSource) -> some View {
+        let snippet = resolvedSnippet(for: source)
+        if snippet != nil || loadingSnippetIDs.contains(source.id) {
+            Text(TorahInspectorPresentation.directed(snippet ?? " "))
+                .font(.footnote)
+                .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
+                .foregroundStyle(configuration.theme.primaryText.opacity(0.7))
+                .environment(\.layoutDirection, layoutDirection(for: snippet ?? ""))
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    // MARK: Commentator row
+
+    private func commentatorRow(_ group: TorahSourceGroup, quoting: Bool) -> some View {
+        let isExpanded = expandedCommentaryGroupIDs.contains(group.id)
+        let first = group.entries.first
+        let entries = group.entries.count > 4 && !unfoldedStudyBooks.contains(group.id)
+            ? Array(group.entries.prefix(3)) : group.entries
+        return VStack(alignment: .leading, spacing: 0) {
+            Button { toggleCommentator(group) } label: {
+                HStack(alignment: .center, spacing: 4) {
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(commentaryGroupTitle(group))
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(configuration.theme.primaryText)
+                            .background { originalNavigationWitness(.commentaryGroup(id: group.id, quoting: quoting)) }
+                        if !isExpanded, let first { studyPreviewLine(first) }
+                    }
+                    Spacer(minLength: 4)
+                    if group.count > 1 {
+                        Text(group.count, format: .number)
+                            .font(.footnote)
+                            .foregroundStyle(configuration.theme.primaryText.opacity(0.7))
+                    }
+                    studyChevron(isExpanded)
+                }
+                .padding(.horizontal, 13)
+                .padding(.vertical, 6)
+                .frame(minHeight: 50)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(commentaryGroupTitle(group)), \(group.count)")
+            .accessibilityAddTraits(.isButton)
+            .accessibilityValue(TorahStrings.text(isExpanded ? "Expanded" : "Collapsed", locale: locale))
+            .accessibilityIdentifier("\(quoting ? "torah-inspector-quoting-commentary-group-" : "torah-inspector-commentary-group-")\(group.id)")
+            if isExpanded {
+                VStack(alignment: .leading, spacing: 9) {
+                    ForEach(Array(entries.enumerated()), id: \.element.id) { index, source in
+                        if index > 0 { Divider().opacity(0.6) }
+                        VStack(alignment: .leading, spacing: 3) {
+                            if group.count > 1 {
+                                Text(displayReference(source))
+                                    .font(.footnote)
+                                    .foregroundStyle(configuration.theme.primaryText.opacity(0.7))
+                                    .background { originalNavigationWitness(.source(id: source.id, groupID: group.id, quoting: quoting)) }
+                            }
+                            studySourceText(source)
+                        }
+                        .contentShape(Rectangle())
+                        .simultaneousGesture(TapGesture(count: 2).onEnded {
+                            if actions.onOpenInNewTab != nil { openInReader(source) }
+                        })
+                        .contextMenu { studyMenu(source) }
+                        .accessibilityElement(children: .contain)
+                        .accessibilityIdentifier("torah-inspector-source-\(source.id)")
+                        .id(TorahInspectorNavigationAnchor.source(id: source.id, groupID: group.id, quoting: quoting))
+                        .task(id: source.id) {
+                            // Entries shown after "more" load as they appear.
+                            if !expandedSourceIDs.contains(source.id) {
+                                expandedSourceIDs.insert(source.id)
+                                scheduleFullSourceLoad(source)
+                            }
+                        }
+                    }
+                    if entries.count < group.entries.count {
+                        Button {
+                            navigationLifetime.expansionWillChange()
+                            withAnimation(studyMotion) { _ = unfoldedStudyBooks.insert(group.id) }
+                        } label: {
+                            Text(String(format: TorahStrings.text("%lld more", locale: locale), group.entries.count - entries.count))
+                                .font(.subheadline)
+                                .foregroundStyle(TorahStudyTint(base: configuration.theme.accent))
+                                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("torah-inspector-more-\(group.id)")
+                    }
+                    if let first { studyActions(first) }
+                }
+                .padding(.horizontal, 13)
+                .padding(.bottom, 12)
+                .transition(studyContentTransition)
+            }
+        }
+        .task(id: first?.id) {
+            // Only rows on screen ask, one request each.
+            if let first, resolvedSnippet(for: first) == nil, !unavailableSnippetIDs.contains(first.id),
+               !loadingSnippetIDs.contains(first.id) {
+                await loadSnippet(first)
+            }
+        }
+    }
+
+    /// Opening a commentator shows its text: the first three entries load at
+    /// once, each a request of its own online.
+    private func toggleCommentator(_ group: TorahSourceGroup) {
+        navigationLifetime.expansionWillChange()
+        withAnimation(studyMotion) {
+            if expandedCommentaryGroupIDs.remove(group.id) == nil {
+                expandedCommentaryGroupIDs.insert(group.id)
+            }
+        }
+    }
+
+    // MARK: Shared parts
+
+    private var studyContentTransition: AnyTransition {
+        .asymmetric(
+            insertion: .opacity.animation(reduceMotion ? .easeOut(duration: 0.2) : .easeOut(duration: 0.18).delay(0.06)),
+            removal: .opacity.animation(.easeOut(duration: 0.12)))
+    }
+
+    private func studyChevron(_ isExpanded: Bool) -> some View {
+        Image(systemName: "chevron.down")
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(configuration.theme.accent)
+            .rotationEffect(.degrees(isExpanded ? 180 : 0))
+            .frame(width: 32, height: 32)
+            .accessibilityHidden(true)
+    }
+
+    /// A single tap opens or closes at once; a double tap still opens the
+    /// source in a new tab, as before.
+    private func studyTapArea<Content: View>(_ source: TorahLinkedSource,
+                                             @ViewBuilder content: () -> Content) -> some View {
+        content()
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+            .onTapGesture { withAnimation(studyMotion) { toggleExpansion(source) } }
+            .simultaneousGesture(TapGesture(count: 2).onEnded {
+                if actions.onOpenInNewTab != nil { openInReader(source) }
+            })
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityIdentifier("torah-inspector-source-\(source.id)")
+            // The shelf heading shows the shelf; VoiceOver still names it on each row.
+            .accessibilityLabel("\(displayReference(source)), \(TorahInspectorPresentation.shelfTitle(source, locale: locale))")
+            .accessibilityValue(TorahStrings.text(expandedSourceIDs.contains(source.id) ? "Expanded" : "Collapsed", locale: locale))
+            .accessibilityAction { withAnimation(studyMotion) { toggleExpansion(source) } }
+    }
+
+    @ViewBuilder
+    private func studySourceText(_ source: TorahLinkedSource) -> some View {
+        if let fullText = expandedSourceText[source.id] {
+            VStack(alignment: .leading, spacing: 6) {
+                ForEach(Array(TorahInspectorPresentation.directionRuns(in: fullText).enumerated()), id: \.offset) { _, run in
+                    Text(TorahInspectorPresentation.directed(run.text))
+                        .font(.callout)
+                        .lineSpacing(4)
+                        .foregroundStyle(configuration.theme.primaryText)
+                        .textSelection(.enabled)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .environment(\.layoutDirection, run.direction)
+                }
+            }
+        } else if let error = expandedSourceErrors[source.id] {
+            HStack(spacing: 8) {
+                Text(error).font(.footnote).foregroundStyle(configuration.theme.primaryText.opacity(0.7))
+                Button(TorahStrings.text("Try Again", locale: locale)) { scheduleFullSourceLoad(source) }
+                    .font(.footnote.weight(.semibold))
+                    .frame(minHeight: 44)
+            }
+        } else if loadingSourceIDs.contains(source.id) {
+            TorahDelayedPlaceholder {
+                VStack(alignment: .leading, spacing: 4) {
+                    TorahPlaceholderBar(width: 0.94, font: .callout)
+                    TorahPlaceholderBar(width: 0.58, font: .callout)
+                }
+                .torahShimmer()
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(TorahStrings.text("Loading sources", locale: locale))
+        } else if let snippet = resolvedSnippet(for: source) {
+            Text(TorahInspectorPresentation.directed(snippet))
+                .font(.callout)
+                .lineSpacing(4)
+                .foregroundStyle(configuration.theme.primaryText)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .environment(\.layoutDirection, layoutDirection(for: snippet))
+        }
+    }
+
+    @ViewBuilder
+    private func studyActions(_ source: TorahLinkedSource) -> some View {
+        HStack(spacing: 8) {
+            if actions.onOpenInNewTab != nil {
+                Button(TorahStrings.text("Open in Tab", locale: locale)) { openInReader(source) }
+                    .buttonStyle(TorahStudyCapsuleStyle(tint: configuration.theme.accent))
+                    .accessibilityIdentifier("torah-inspector-open-\(source.id)")
+            }
+            // Pushed, or shown in the panel's own place beside a reader.
+            TorahInspectorRouteLink(route: .source(sourceSelection(source))) {
+                Text(TorahStrings.text("Details", locale: locale))
+            }
+            .buttonStyle(TorahStudyCapsuleStyle(tint: configuration.theme.accent))
+            .accessibilityIdentifier("torah-inspector-view-source-\(source.id)")
+        }
+        .padding(.top, 6)
+    }
+
+    @ViewBuilder
+    private func studyMenu(_ source: TorahLinkedSource) -> some View {
+        if actions.onOpenInNewTab != nil {
+            Button(TorahStrings.text("Open in new tab", locale: locale), systemImage: "arrow.up.right.square") {
+                openInReader(source)
+            }
+        }
+        #if canImport(UIKit)
+        Button(TorahStrings.text("Copy", locale: locale), systemImage: "doc.on.doc") {
+            UIPasteboard.general.string = expandedSourceText[source.id] ?? resolvedSnippet(for: source) ?? ""
+        }
+        #endif
+    }
+
+    /// Shortcuts, then two shelves, in the shape of the coming list.
+    private var studyPlaceholder: some View {
+        TorahDelayedPlaceholder {
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach([[0.52, 0.40, 0.64, 0.46, 0.58], [0.48, 0.62, 0.40, 0.55]], id: \.self) { widths in
+                    TorahPlaceholderBar(width: 0.3, font: .headline)
+                        .padding(.horizontal, 4)
+                        .padding(.top, 14)
+                        .padding(.bottom, 8)
+                    VStack(spacing: 0) {
+                        ForEach(widths.indices, id: \.self) { index in
+                            TorahPlaceholderBar(width: widths[index], font: .subheadline)
+                                .padding(.horizontal, 13)
+                                .frame(minHeight: 50)
+                            if index < widths.count - 1 { Divider().padding(.horizontal, 13) }
+                        }
+                    }
+                    .background(configuration.theme.elevatedSurface, in: .rect(cornerRadius: 14, style: .continuous))
+                }
+            }
+            .torahShimmer()
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(TorahStrings.text("Loading sources", locale: locale))
+    }
+
+    private var studyPlaceholderShortcuts: some View {
+        TorahDelayedPlaceholder {
+            HStack(spacing: 6) {
+                ForEach([70.0, 74, 66, 70], id: \.self) { width in
+                    Capsule().fill(Color.primary.opacity(0.12)).frame(width: width, height: 32)
+                }
+                Spacer(minLength: 0)
+            }
+            .torahShimmer()
+            .padding(.horizontal, 14)
+            .frame(minHeight: 52)
+        }
+        .accessibilityHidden(true)
+    }
+
+    private func studyEmpty(_ title: String) -> some View {
+        ContentUnavailableView {
+            Label(title, systemImage: "book.closed")
+        } description: {
+            Text(TorahStrings.text("Choose another passage in the book.", locale: locale))
+        }
+        .padding(.top, 24)
+    }
+
+    private func studyError(_ allowsRetry: Bool, retry: @escaping () -> Void) -> some View {
+        ContentUnavailableView {
+            Label(TorahStrings.text("Could not load the sources", locale: locale), systemImage: "exclamationmark.triangle")
+        } actions: {
+            if allowsRetry {
+                Button(TorahStrings.text("Try Again", locale: locale), action: retry)
+                    .buttonStyle(TorahStudyCapsuleStyle(tint: configuration.theme.accent))
+            }
+        }
+        .padding(.top, 24)
     }
 
     private func isUnavailableCapability(_ error: Error) -> Bool {
@@ -1513,5 +2130,57 @@ enum TorahInspectorSourceTextResolver {
         guard documentMatches else { return nil }
         let text = document.segments.map(\.text).filter { !$0.isEmpty }.joined(separator: "\n")
         return text.isEmpty ? nil : text
+    }
+}
+
+/// One surface per shelf: rounded only at its ends, hairlines between rows.
+private struct TorahStudySurface: ViewModifier {
+    let isFirst: Bool
+    let isLast: Bool
+    let showsSeparator: Bool
+    let fill: Color
+
+    func body(content: Content) -> some View {
+        content
+            .clipped()
+            .background(fill, in: UnevenRoundedRectangle(
+                topLeadingRadius: isFirst ? 14 : 0, bottomLeadingRadius: isLast ? 14 : 0,
+                bottomTrailingRadius: isLast ? 14 : 0, topTrailingRadius: isFirst ? 14 : 0, style: .continuous))
+            .overlay(alignment: .top) {
+                if showsSeparator { Divider().padding(.horizontal, 13) }
+            }
+    }
+}
+
+private extension View {
+    func studySurface(first: Bool, last: Bool, theme: TorahInspectorTheme) -> some View {
+        modifier(TorahStudySurface(isFirst: first, isLast: last, showsSeparator: !first, fill: theme.elevatedSurface))
+    }
+}
+/// The capsule actions of an open source.
+struct TorahStudyCapsuleStyle: ButtonStyle {
+    let tint: Color
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(TorahStudyTint(base: tint))
+            .padding(.horizontal, 13)
+            .frame(minHeight: 44)
+            .background(Color.primary.opacity(0.05), in: .capsule)
+            .contentShape(.capsule)
+            .opacity(configuration.isPressed ? 0.7 : 1)
+    }
+}
+
+/// The theme's tint, darkened in light mode so text on a light fill, and a
+/// light label on the tint, stay readable (above 4.5:1 for the app's brown).
+struct TorahStudyTint: ShapeStyle {
+    let base: Color
+
+    func resolve(in environment: EnvironmentValues) -> Color.Resolved {
+        let tint = base.resolve(in: environment)
+        guard environment.colorScheme != .dark else { return tint }
+        return Color.Resolved(red: tint.red * 0.7, green: tint.green * 0.7, blue: tint.blue * 0.7, opacity: tint.opacity)
     }
 }
