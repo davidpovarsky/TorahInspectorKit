@@ -1193,15 +1193,25 @@ public struct TorahSegmentDetailView: View {
     }
 
     private func noteRow(_ note: TorahInspectorNote) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(note.selectedText)
-                .font(.footnote)
-                .foregroundStyle(.primary.opacity(0.7))
-                .lineLimit(2)
+        // Each line starts on its own reading side, as in the app's notes list: an
+        // English note in a Hebrew panel starts on the left.
+        let quote = note.selectedText.trimmingCharacters(in: .whitespacesAndNewlines)
+        return VStack(alignment: .leading, spacing: 6) {
+            // No empty line when a note has no marked words.
+            if !quote.isEmpty {
+                Text(quote)
+                    .font(.footnote)
+                    .foregroundStyle(.primary.opacity(0.7))
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .environment(\.layoutDirection, layoutDirection(for: quote))
+            }
             Text(note.note)
                 .font(.body)
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .environment(\.layoutDirection, layoutDirection(for: note.note))
             if let tag = note.tag, !tag.isEmpty {
                 Text(tag)
                     .font(.caption2)
