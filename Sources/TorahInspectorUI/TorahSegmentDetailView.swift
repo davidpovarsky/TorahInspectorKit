@@ -345,7 +345,7 @@ public struct TorahSegmentDetailView: View {
                     }
                     Text(segmentDisplayRef)
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(configuration.theme.secondaryText)
                         .lineLimit(1)
                 }
                 Spacer(minLength: 8)
@@ -355,7 +355,7 @@ public struct TorahSegmentDetailView: View {
                         onClose()
                     } label: {
                         Image(systemName: "xmark")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(configuration.theme.secondaryText)
                             .frame(width: 30, height: 30)
                             .contentShape(Rectangle())
                     }
@@ -385,7 +385,7 @@ public struct TorahSegmentDetailView: View {
             if presentationOptions.showsSelectedSegmentTitle {
                 Text(TorahStrings.selectedSegment)
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(configuration.theme.secondaryText)
             }
             if let text = focus.text, !text.isEmpty {
                 Text(text)
@@ -396,7 +396,7 @@ public struct TorahSegmentDetailView: View {
             }
             Text(segmentDisplayRef)
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(configuration.theme.secondaryText)
         }
         .environment(\.layoutDirection, segmentLayoutDirection)
         .padding(12)
@@ -456,7 +456,7 @@ public struct TorahSegmentDetailView: View {
                 onClose()
             } label: {
                 Image(systemName: "xmark")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(configuration.theme.secondaryText)
                     .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
@@ -575,7 +575,7 @@ public struct TorahSegmentDetailView: View {
                         VStack(alignment: .leading, spacing: 6) {
                             Text(TorahInspectorPresentation.workTitle(work, locale: locale))
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(configuration.theme.secondaryText)
                                 .padding(.horizontal, 4)
                             ForEach(work.entries) { source in
                                 expandableSourceRow(source, commentary: true, group: group, quoting: quoting)
@@ -599,7 +599,7 @@ public struct TorahSegmentDetailView: View {
                 Spacer(minLength: 8)
                 Text(group.count, format: .number)
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(configuration.theme.secondaryText)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 3)
                     .background(Color.primary.opacity(0.05), in: Capsule())
@@ -637,7 +637,7 @@ public struct TorahSegmentDetailView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(errorMsg)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(configuration.theme.secondaryText)
                     Button(TorahStrings.text("Retry", locale: locale)) {
                         scheduleFullSourceLoad(source)
                     }
@@ -668,7 +668,7 @@ public struct TorahSegmentDetailView: View {
                 .lineLimit(isCommentary ? 5 : 2)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .environment(\.layoutDirection, layoutDirection(for: snippet))
-                .foregroundStyle(isCommentary ? .primary : .secondary)
+                .foregroundStyle(isCommentary ? configuration.theme.primaryText : configuration.theme.secondaryText)
         } else if loadingSnippetIDs.contains(source.id) {
             ProgressView()
                 .padding(.vertical, 4)
@@ -676,7 +676,7 @@ public struct TorahSegmentDetailView: View {
             HStack(spacing: 6) {
                 Text(snippetError)
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(configuration.theme.secondaryText)
                 Button(TorahStrings.retry) {
                     Task { await loadSnippet(source) }
                 }
@@ -701,7 +701,7 @@ public struct TorahSegmentDetailView: View {
             HStack {
                 Text(TorahInspectorPresentation.categoryTitle(source.semanticCategory, locale: locale))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(configuration.theme.secondaryText)
                 Spacer()
                 if isExpanded, actions.onOpenInNewTab != nil {
                     Button {
@@ -757,7 +757,7 @@ public struct TorahSegmentDetailView: View {
                     Text(category.title).font(.headline)
                     Text(category.sources.count, format: .number)
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(configuration.theme.secondaryText)
                 }
                 .padding(.top, 8)
                 .accessibilityElement(children: .combine)
@@ -795,7 +795,7 @@ public struct TorahSegmentDetailView: View {
                     // The name of the heading this card stands under.
                     Text(TorahInspectorPresentation.shelfTitle(source, locale: locale))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(configuration.theme.secondaryText)
                     sourceBodyContent(source: source, isCommentary: false)
                 }
                 if isExpanded {
@@ -1233,14 +1233,14 @@ public struct TorahSegmentDetailView: View {
     private func emptyRow(_ title: String) -> some View {
         Text(title)
             .font(.subheadline)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(configuration.theme.secondaryText)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 24)
     }
 
     private func retryCard(_ message: String, allowsRetry: Bool = true, action: @escaping () -> Void) -> some View {
         VStack(spacing: 8) {
-            Text(message).font(.caption).foregroundStyle(.secondary)
+            Text(message).font(.caption).foregroundStyle(configuration.theme.secondaryText)
             if allowsRetry {
                 Button(TorahStrings.text("Retry", locale: locale), action: action)
             }
@@ -1431,7 +1431,7 @@ public struct TorahSegmentDetailView: View {
         case .heading(let title, let count):
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(title).font(.headline)
-                Text(count, format: .number).font(.footnote).foregroundStyle(configuration.theme.primaryText.opacity(0.7))
+                Text(count, format: .number).font(.footnote).foregroundStyle(configuration.theme.secondaryText)
             }
             .foregroundStyle(configuration.theme.primaryText)
             .padding(.horizontal, 4)
@@ -1540,7 +1540,7 @@ public struct TorahSegmentDetailView: View {
             Text(TorahInspectorPresentation.directed(snippet ?? " "))
                 .font(.footnote)
                 .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
-                .foregroundStyle(configuration.theme.primaryText.opacity(0.7))
+                .foregroundStyle(configuration.theme.secondaryText)
                 .environment(\.layoutDirection, layoutDirection(for: snippet ?? ""))
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -1563,7 +1563,7 @@ public struct TorahSegmentDetailView: View {
             Text(TorahInspectorPresentation.directed(preview ?? " "))
                 .font(.footnote)
                 .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
-                .foregroundStyle(configuration.theme.primaryText.opacity(0.7))
+                .foregroundStyle(configuration.theme.secondaryText)
                 .environment(\.layoutDirection, layoutDirection(for: preview ?? ""))
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -1590,7 +1590,7 @@ public struct TorahSegmentDetailView: View {
                     if group.count > 1 {
                         Text(group.count, format: .number)
                             .font(.footnote)
-                            .foregroundStyle(configuration.theme.primaryText.opacity(0.7))
+                            .foregroundStyle(configuration.theme.secondaryText)
                     }
                     studyChevron(isExpanded)
                 }
@@ -1613,7 +1613,7 @@ public struct TorahSegmentDetailView: View {
                             if group.count > 1 {
                                 Text(displayReference(source))
                                     .font(.footnote)
-                                    .foregroundStyle(configuration.theme.primaryText.opacity(0.7))
+                                    .foregroundStyle(configuration.theme.secondaryText)
                                     .background { originalNavigationWitness(.source(id: source.id, groupID: group.id, quoting: quoting)) }
                             }
                             studySourceText(source)
@@ -1748,7 +1748,7 @@ public struct TorahSegmentDetailView: View {
             }
         } else if let error = expandedSourceErrors[source.id] {
             HStack(spacing: 8) {
-                Text(error).font(.footnote).foregroundStyle(configuration.theme.primaryText.opacity(0.7))
+                Text(error).font(.footnote).foregroundStyle(configuration.theme.secondaryText)
                 Button(TorahStrings.text("Try Again", locale: locale)) { scheduleFullSourceLoad(source) }
                     .font(.footnote.weight(.semibold))
                     .frame(minHeight: 44)
