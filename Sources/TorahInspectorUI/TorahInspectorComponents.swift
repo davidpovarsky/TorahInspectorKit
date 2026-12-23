@@ -268,7 +268,10 @@ extension TorahInspectorTheme {
         case .onAccent:
             AnyView(base.foregroundStyle(background))
         case .quote:
-            AnyView(base.foregroundStyle(primaryText.opacity(0.7)))
+            // Hierarchical natively: over the legacy material it is softer than `Color.primary`.
+            primaryText == .primary
+                ? AnyView(base.foregroundStyle(.primary.opacity(0.7)))
+                : AnyView(base.foregroundStyle(primaryText.opacity(0.7)))
         }
     }
 

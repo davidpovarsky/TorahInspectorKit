@@ -1778,8 +1778,9 @@ public struct TorahSegmentDetailView: View {
                 let retry: @MainActor () -> Void = { scheduleFullSourceLoad(source) }
                 theme.button(title, action: retry) {
                     Button(action: retry) {
-                        theme.text(title, style: .captionStrong, tone: .action, systemFont: .footnote.weight(.semibold))
+                        theme.text(title, style: .captionStrong, tone: .action, systemFont: nil)
                     }
+                    .font(.footnote.weight(.semibold))
                     .frame(minHeight: 44)
                 }
             }
