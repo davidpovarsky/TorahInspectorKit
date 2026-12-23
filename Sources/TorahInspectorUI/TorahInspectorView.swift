@@ -212,13 +212,22 @@ private struct _InspectorNavigationDestinations: ViewModifier {
     let readerSession: TorahReaderSessionState
     let actions: TorahInspectorHostActions
     @Binding var path: [TorahInspectorRoute]
+    @State private var pushID = UUID()
 
     func body(content: Content) -> some View {
-        content.navigationDestination(for: TorahInspectorRoute.self) { route in
-            _InspectorDestination(route: route, selection: selection, repository: repository,
-                selectedTool: $selectedTool, chrome: chrome, configuration: configuration,
-                readerSession: readerSession, actions: actions, path: $path)
-        }
+        content
+            .environment(\.torahInspectorPush, push)
+            .navigationDestination(for: TorahInspectorRoute.self) { route in
+                _InspectorDestination(route: route, selection: selection, repository: repository,
+                    selectedTool: $selectedTool, chrome: chrome, configuration: configuration,
+                    readerSession: readerSession, actions: actions, path: $path)
+                    // A destination does not inherit the environment of the page below it.
+                    .environment(\.torahInspectorPush, push)
+            }
+    }
+
+    private var push: TorahInspectorDrillDown {
+        TorahInspectorDrillDown(owner: pushID) { path.append($0) }
     }
 }
 
@@ -240,15 +249,14 @@ private struct _InspectorDestination: View {
             case .search:
                 if let search = actions.search {
                   VStack(spacing: 0) {
-                    TorahInspectorPanelBackRow()
+                    TorahInspectorPanelBackRow(theme: configuration.theme)
                     search.destination(navigation: TorahInspectorSearchNavigation { nextSelection in
                         TorahInspectorSearchRouteCoordinator.navigateToFullSource(
                             nextSelection,
                             path: &path
                         )
                     })
-                    .navigationTitle(TorahStrings.text("Search Torah sources"))
-                    .torahInlineNavigationTitle()
+                    .torahNavigationTitle(TorahStrings.text("Search Torah sources"), theme: configuration.theme)
                   }
                 }
             case .segment(let segment):
@@ -283,7 +291,7 @@ private struct _InspectorDestination: View {
                 .environment(\.torahInspectorNavigationScope, originalNavigationScope(for: route))
             case .fullSource(let nextSelection):
                 VStack(spacing: 0) {
-                    TorahInspectorPanelBackRow()
+                    TorahInspectorPanelBackRow(theme: configuration.theme)
                     TorahSourceReaderView(
                         selection: nextSelection,
                         repository: repository,
@@ -371,15 +379,11 @@ private struct _InspectorLinkedSourceEntry: View {
                 .environment(\.torahInspectorNavigationScope, originalDocumentScope)
             } else {
                 VStack(spacing: 0) {
-                    TorahInspectorPanelBackRow()
+                    TorahInspectorPanelBackRow(theme: configuration.theme)
                     if let errorMessage {
-                        ContentUnavailableView {
-                            Label(TorahStrings.text("No text available", locale: locale), systemImage: "exclamationmark.triangle")
-                        } description: {
-                            Text(errorMessage)
-                        } actions: {
-                            Button(TorahStrings.text("Retry", locale: locale), action: retrySegment)
-                        }
+                        TorahInspectorUnavailableView(
+                            theme: configuration.theme, message: errorMessage, retry: retrySegment
+                        )
                     } else {
                         ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
                     }
@@ -464,6 +468,7 @@ private struct _InspectorSourceReaderEntry: View {
                     session: readerSession,
                     theme: configuration.theme
                 )
+                .environment(\.torahInspectorHidesTitle, showsRootAI)
                 .opacity(showsRootAI ? 0 : 1)
                 .allowsHitTesting(!showsRootAI)
                 .accessibilityHidden(showsRootAI)
@@ -646,13 +651,9 @@ private struct _InspectorRelationshipsEntry: View {
                     )
                     .environment(\.torahInspectorNavigationScope, originalRootScope)
                 } else if let errorMessage {
-                    ContentUnavailableView {
-                        Label(TorahStrings.text("No text available", locale: locale), systemImage: "exclamationmark.triangle")
-                    } description: {
-                        Text(errorMessage)
-                    } actions: {
-                        Button(TorahStrings.text("Retry", locale: locale), action: retrySegment)
-                    }
+                    TorahInspectorUnavailableView(
+                        theme: configuration.theme, message: errorMessage, retry: retrySegment
+                    )
                 } else {
                     ProgressView()
                 }
@@ -801,7 +802,7 @@ private struct _InspectorRelationshipsEntry: View {
             navigationLifetime?.identityWillChange()
             path.append(.fullSource(selection))
         } label: {
-            Image(systemName: "book.closed")
+            configuration.theme.icon(.fullSource)
                 .frame(width: 44, height: 44)
         }
         .accessibilityLabel(TorahStrings.text("Open full source", locale: locale))

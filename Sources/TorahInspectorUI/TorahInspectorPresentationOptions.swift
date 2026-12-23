@@ -56,6 +56,10 @@ private struct TorahInspectorDrillDownKey: EnvironmentKey {
     static let defaultValue: TorahInspectorDrillDown? = nil
 }
 
+private struct TorahInspectorPushKey: EnvironmentKey {
+    static let defaultValue: TorahInspectorDrillDown? = nil
+}
+
 /// The way back from a detail shown in the panel's own place.
 struct TorahInspectorPanelBack: Equatable {
     let owner: UUID
@@ -74,6 +78,11 @@ extension EnvironmentValues {
         get { self[TorahInspectorDrillDownKey.self] }
         set { self[TorahInspectorDrillDownKey.self] = newValue }
     }
+    /// Pushes a route on the inspector's own stack, for buttons a host draws.
+    var torahInspectorPush: TorahInspectorDrillDown? {
+        get { self[TorahInspectorPushKey.self] }
+        set { self[TorahInspectorPushKey.self] = newValue }
+    }
     /// Set only inside a detail; the panel's root keeps the bar buttons meanwhile.
     var torahInspectorPanelBack: TorahInspectorPanelBack? {
         get { self[TorahInspectorPanelBackKey.self] }
@@ -83,6 +92,7 @@ extension EnvironmentValues {
 
 /// Stands under the study tools, so that they stay where they were.
 struct TorahInspectorPanelBackRow: View {
+    let theme: TorahInspectorTheme
     @Environment(\.torahInspectorPanelBack) private var back
     @Environment(\.locale) private var locale
 
@@ -91,7 +101,8 @@ struct TorahInspectorPanelBackRow: View {
             Button(action: back.action) {
                 HStack(spacing: 6) {
                     Image(systemName: "chevron.backward").font(.body.weight(.semibold))
-                    Text(back.title).font(.headline).lineLimit(1)
+                        .foregroundStyle(theme.primaryText)
+                    theme.text(back.title, style: .heading, systemFont: .headline).lineLimit(1)
                     Spacer(minLength: 0)
                 }
                 .padding(.horizontal, 16)

@@ -48,12 +48,9 @@ private struct TorahInspectorUnifiedSearchView: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            TextField(TorahStrings.text("Search Torah sources", locale: locale),
-                text: Binding(get: { model.query }, set: { model.setQuery($0); navigationError = nil }))
-                .textFieldStyle(.roundedBorder)
+            searchField
                 .submitLabel(.search)
                 .onSubmit { model.reload() }
-                .accessibilityIdentifier("torah-unified-search-query")
             Picker(TorahStrings.text("Source provider", locale: locale),
                 selection: Binding(get: { model.scope }, set: { model.setScope($0); navigationError = nil })) {
                 Text(TorahStrings.text("All sources", locale: locale)).tag(TorahInspectorSearchScope.all)
@@ -68,37 +65,40 @@ private struct TorahInspectorUnifiedSearchView: View {
             .pickerStyle(.menu)
             .accessibilityIdentifier("torah-unified-search-provider")
             if !model.allowNetwork {
-                Text(TorahStrings.text("Only local sources are searched.", locale: locale))
-                    .font(.caption).foregroundStyle(theme.secondaryText)
+                theme.text(TorahStrings.text("Only local sources are searched.", locale: locale),
+                    style: .caption, tone: .secondary)
             }
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 12) {
+                LazyVStack(alignment: .leading, spacing: theme.rowSpacing(12)) {
                     if model.corpus != nil { corpusStatus }
                     if let navigationError { warning(navigationError) }
                     if let error = model.error { warning(TorahStrings.message(for: error, locale: locale)) }
                     ForEach(Array(model.failures.enumerated()), id: \.offset) { _, failure in
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(providerName(failure.providerID)).font(.subheadline.weight(.semibold))
+                            theme.text(providerName(failure.providerID), style: .rowTitle)
                             warning(TorahStrings.message(for: failure.error, locale: locale))
                         }
+                        .padding(.vertical, theme.looseRowPadding(12))
                     }
                     ForEach(Array(model.hits.enumerated()), id: \.offset) { _, hit in
                         Button {
                             do { navigation.navigateToFullSource(try model.selection(for: hit)) }
                             catch { navigationError = TorahStrings.message(for: error, locale: locale) }
                         } label: {
-                            VStack(alignment: .leading, spacing: 6) {
-                                theme.text(hit.title, role: .heading)
-                                Text(hit.source.canonicalRef).font(.caption).foregroundStyle(theme.secondaryText)
-                                theme.text(hit.snippet, role: .body).lineLimit(3)
-                                HStack {
-                                    Text(providerName(hit.searchProviderID))
-                                    if let edition = hit.editionDisplayName { Text(edition) }
-                                }.font(.caption).foregroundStyle(theme.secondaryText)
+                            theme.container(.searchResult, padding: 12, cornerRadius: 10) {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    theme.text(hit.title, style: .heading)
+                                    theme.text(hit.source.canonicalRef, style: .caption, tone: .secondary)
+                                    theme.text(hit.snippet, style: .body).lineLimit(3)
+                                    HStack {
+                                        theme.text(providerName(hit.searchProviderID), style: .caption, tone: .secondary)
+                                        if let edition = hit.editionDisplayName {
+                                            theme.text(edition, style: .caption, tone: .secondary)
+                                        }
+                                    }
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
                             }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(12)
-                            .background(theme.elevatedSurface, in: RoundedRectangle(cornerRadius: 10))
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
@@ -108,17 +108,19 @@ private struct TorahInspectorUnifiedSearchView: View {
                     }
                     if model.isLoading { ProgressView().frame(maxWidth: .infinity) }
                     else if model.hasSearched, model.hits.isEmpty, model.failures.isEmpty {
-                        Text(TorahStrings.text(model.descriptors.contains(where: { $0.capabilities.contains(.search) })
-                            ? "No results" : "Search is unavailable.", locale: locale))
-                            .foregroundStyle(theme.secondaryText)
+                        theme.text(TorahStrings.text(model.descriptors.contains(where: { $0.capabilities.contains(.search) })
+                            ? "No results" : "Search is unavailable.", locale: locale), style: .body, tone: .secondary)
+                            .padding(.vertical, theme.looseRowPadding(12))
                     }
                     if !model.nextCursors.isEmpty {
-                        Button(TorahStrings.text("More results", locale: locale)) { model.loadMore() }
+                        theme.textButton(TorahStrings.text("More results", locale: locale)) { model.loadMore() }
+                            .padding(.vertical, theme.looseRowPadding(12))
                             .disabled(model.isLoading)
                             .accessibilityIdentifier("torah-unified-search-more")
                     }
                     if model.error != nil || !model.failures.isEmpty {
-                        Button(TorahStrings.text("Retry search", locale: locale)) { model.reload() }
+                        theme.textButton(TorahStrings.text("Retry search", locale: locale)) { model.reload() }
+                            .padding(.vertical, theme.looseRowPadding(12))
                             .disabled(model.isLoading)
                     }
                 }
@@ -138,32 +140,47 @@ private struct TorahInspectorUnifiedSearchView: View {
         .onDisappear { isVisible = false; model.retire() }
     }
 
-    private var corpusStatus: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(TorahStrings.text("Local library", locale: locale)).font(.headline)
-            if let status = model.corpusStatus {
-                Label(TorahStrings.corpusStatus(status, locale: locale), systemImage: status == .ready
-                    ? "checkmark.circle" : "books.vertical")
-            } else if let error = model.corpusError {
-                warning(TorahStrings.message(for: error, locale: locale))
-            } else { ProgressView() }
-            if model.canOpenLibrary {
-                Button(TorahStrings.text("Open library settings", locale: locale)) {
-                    do { try model.openLibrary() }
-                    catch { navigationError = TorahStrings.message(for: error, locale: locale) }
-                }
-                .accessibilityIdentifier("torah-shared-library-settings")
-            }
+    @ViewBuilder
+    private var searchField: some View {
+        let placeholder = TorahStrings.text("Search Torah sources", locale: locale)
+        let query = Binding(get: { model.query }, set: { model.setQuery($0); navigationError = nil })
+        let identifier = "torah-unified-search-query"
+        if let field = theme.components.searchField {
+            field(TorahInspectorSearchFieldContext(
+                text: query, placeholder: placeholder, accessibilityIdentifier: identifier
+            ))
+        } else {
+            TextField(placeholder, text: query)
+                .textFieldStyle(.roundedBorder)
+                .accessibilityIdentifier(identifier)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(12)
-        .background(theme.elevatedSurface, in: RoundedRectangle(cornerRadius: 10))
+    }
+
+    private var corpusStatus: some View {
+        theme.container(.notice, padding: 12, cornerRadius: 10) {
+            VStack(alignment: .leading, spacing: 6) {
+                theme.text(TorahStrings.text("Local library", locale: locale), style: .heading)
+                if let status = model.corpusStatus {
+                    theme.label(TorahStrings.corpusStatus(status, locale: locale),
+                        icon: status == .ready ? .libraryReady : .library, style: .body, tone: .primary)
+                } else if let error = model.corpusError {
+                    warning(TorahStrings.message(for: error, locale: locale))
+                } else { ProgressView() }
+                if model.canOpenLibrary {
+                    theme.textButton(TorahStrings.text("Open library settings", locale: locale)) {
+                        do { try model.openLibrary() }
+                        catch { navigationError = TorahStrings.message(for: error, locale: locale) }
+                    }
+                    .accessibilityIdentifier("torah-shared-library-settings")
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
         .accessibilityElement(children: .contain)
     }
 
     private func warning(_ message: String) -> some View {
-        Label(message, systemImage: "exclamationmark.circle")
-            .font(.callout).foregroundStyle(theme.secondaryText)
+        theme.label(message, icon: .warning, style: .notice, tone: .secondary)
     }
 
     private func providerName(_ id: String) -> String {

@@ -250,7 +250,7 @@ private struct TorahInspectorSheetPeekView: View {
             HStack(alignment: .center, spacing: 10) {
                 configuration.theme.text(
                     TorahInspectorPresentation.reference(selection: selection, locale: locale),
-                    role: .heading
+                    style: .heading
                 )
                     .lineLimit(1)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -258,7 +258,7 @@ private struct TorahInspectorSheetPeekView: View {
                 Button {
                     selectedDetent = .medium
                 } label: {
-                    Image(systemName: "arrow.up.left.and.arrow.down.right")
+                    configuration.theme.icon(.enlarge)
                         .frame(width: 44, height: 44)
                 }
                 .buttonStyle(.plain)
@@ -268,12 +268,13 @@ private struct TorahInspectorSheetPeekView: View {
                 if actions.search != nil {
                     TorahInspectorSearchButton(
                         actions: peekSearchActions,
-                        accessibilityIdentifier: "torah-inspector-search-entry-peek"
+                        accessibilityIdentifier: "torah-inspector-search-entry-peek",
+                        theme: configuration.theme
                     )
                 }
                 if let onClose = actions.onClose {
                     Button(action: onClose) {
-                        Image(systemName: "xmark")
+                        configuration.theme.icon(.close)
                             .frame(width: 44, height: 44)
                     }
                     .buttonStyle(.plain)
@@ -282,15 +283,15 @@ private struct TorahInspectorSheetPeekView: View {
                 }
             }
 
-            Picker(TorahStrings.text("Study Tools", locale: locale), selection: $selectedTool) {
-                ForEach(configuration.availableTools(actions: actions)) { tool in
-                    Text(tool.localizedTitle(locale: locale)).tag(tool)
-                }
-            }
-            .pickerStyle(.segmented)
+            TorahInspectorToolTabs(
+                theme: configuration.theme,
+                title: TorahStrings.text("Study Tools", locale: locale),
+                tools: configuration.availableTools(actions: actions),
+                selection: $selectedTool,
+                accessibilityIdentifier: "torah-inspector-peek-tools"
+            )
             .onChange(of: selectedTool) { _, _ in selectedDetent = .medium }
             .simultaneousGesture(TapGesture().onEnded { selectedDetent = .medium })
-            .accessibilityIdentifier("torah-inspector-peek-tools")
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
