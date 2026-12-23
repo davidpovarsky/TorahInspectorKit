@@ -7,3 +7,7 @@ Owner request: 2026-11-04 Codex chat, executing `ChavrusaText_Faithful_UI_Rebuil
 This branch is a separate additive API change. It does not change other consumers or their pins. Source parsing alone is not runtime evidence; package CI and consuming-app screenshots are required before publishing the new app pin.
 
 The existing manual package workflow uses the verified `xcode-27` runner for this branch. The first attempt on `macos-15` ended cancelled without a runner assignment or test steps (`41855537940`); that run provides no package verification. Workflow triggers are unchanged.
+
+## Host design-system components (2026-12-23)
+
+`TorahInspectorTheme.components` lets a host draw the inspector with its own design system: text, icons, tool tabs, buttons, row containers and the search field, plus row spacing and content insets. Every nil value keeps the native look; behaviour, gestures and accessibility identifiers stay in the package. `TorahInspectorTextStyle` is separate from `TorahInspectorTextRole` because hosts switch over the role exhaustively, so adding cases to it would break them. Text color is passed to the text component, rather than applied outside it, because a design-system label may set its own default color.

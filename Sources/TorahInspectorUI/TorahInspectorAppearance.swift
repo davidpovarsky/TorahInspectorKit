@@ -16,6 +16,11 @@ public struct TorahInspectorTheme {
     public var background: Color
     public var elevatedSurface: Color
     public var divider: Color
+    /// Optional host components; the default keeps the native look.
+    public var components: TorahInspectorComponents
+    /// Only the native theme draws `TorahInspectorTextStyle` with system fonts.
+    /// Other themes without a text component fall back to their own renderer.
+    private(set) var usesSystemText = false
     private let textRenderer: (String, TorahInspectorTextRole) -> AnyView
 
     public init(
@@ -25,6 +30,7 @@ public struct TorahInspectorTheme {
         background: Color,
         elevatedSurface: Color,
         divider: Color,
+        components: TorahInspectorComponents = TorahInspectorComponents(),
         textRenderer: @escaping (String, TorahInspectorTextRole) -> AnyView
     ) {
         self.primaryText = primaryText
@@ -33,6 +39,7 @@ public struct TorahInspectorTheme {
         self.background = background
         self.elevatedSurface = elevatedSurface
         self.divider = divider
+        self.components = components
         self.textRenderer = textRenderer
     }
 
@@ -40,16 +47,22 @@ public struct TorahInspectorTheme {
         textRenderer(value, role)
     }
 
-    public static let native = TorahInspectorTheme(
-        primaryText: .primary,
-        secondaryText: .secondary,
-        accent: .accentColor,
-        background: .torahSystemBackground,
-        elevatedSurface: .torahSecondarySystemBackground,
-        divider: .secondary.opacity(0.25)
-    ) { value, role in
-        AnyView(Text(value).font(role.font))
-    }
+    static let nativeDivider = Color.secondary.opacity(0.25)
+
+    public static let native: TorahInspectorTheme = {
+        var theme = TorahInspectorTheme(
+            primaryText: .primary,
+            secondaryText: .secondary,
+            accent: .accentColor,
+            background: .torahSystemBackground,
+            elevatedSurface: .torahSecondarySystemBackground,
+            divider: nativeDivider
+        ) { value, role in
+            AnyView(Text(value).font(role.font))
+        }
+        theme.usesSystemText = true
+        return theme
+    }()
 }
 
 private extension TorahInspectorTextRole {
