@@ -38,6 +38,7 @@ public struct TorahSegmentDetailView: View {
     @Environment(\.torahInspectorPresentationOptions) private var presentationOptions
     @Environment(\.torahInspectorUsesLegacyDetailLayout) private var inheritedLegacyDetailLayout
 
+    private var theme: TorahInspectorTheme { configuration.theme }
     private var usesLegacyDetailLayout: Bool { legacyInitializer || inheritedLegacyDetailLayout }
 
     public init(
@@ -152,7 +153,7 @@ public struct TorahSegmentDetailView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
                     .overlay {
                         RoundedRectangle(cornerRadius: 22, style: .continuous)
-                            .strokeBorder(Color.primary.opacity(0.07), lineWidth: 1)
+                            .strokeBorder(theme.primaryText.opacity(0.07), lineWidth: 1)
                     }
                     .shadow(color: .black.opacity(0.035), radius: 7, x: 0, y: 2)
                     .padding(8)
@@ -161,15 +162,15 @@ public struct TorahSegmentDetailView: View {
             switch chrome {
             case .embeddedSheet:
                 panelContent
-                    .background(configuration.theme.background)
+                    .background(theme.background)
             case .floatingPanel:
                 panelContent
-                    .background(configuration.theme.background)
+                    .background(theme.background)
                     .compositingGroup()
                     .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
                     .overlay {
                         RoundedRectangle(cornerRadius: 22, style: .continuous)
-                            .strokeBorder(Color.primary.opacity(0.07), lineWidth: 1)
+                            .strokeBorder(theme.primaryText.opacity(0.07), lineWidth: 1)
                     }
                     .shadow(color: .black.opacity(0.035), radius: 7, x: 0, y: 2)
                     .padding(8)
@@ -184,8 +185,7 @@ public struct TorahSegmentDetailView: View {
                     panelLayout
                 } else {
                     panelLayout
-                        .navigationTitle(segmentDisplayRef)
-                        .torahInlineNavigationTitle()
+                        .torahNavigationTitle(segmentDisplayRef, theme: theme)
                         .toolbar { detailToolbar }
                 }
             }
@@ -313,10 +313,10 @@ public struct TorahSegmentDetailView: View {
         VStack(spacing: 0) {
             if usesLegacyDetailLayout {
                 panelHeader
-                Divider().opacity(0.45)
+                TorahInspectorDivider(theme: theme, nativeOpacity: 0.45)
             } else if selectedTool == .ai || selectorState.visibility == .visible {
                 toolSelector
-                Divider().opacity(0.45)
+                TorahInspectorDivider(theme: theme, nativeOpacity: 0.45)
             }
             toolContent
         }
@@ -327,12 +327,9 @@ public struct TorahSegmentDetailView: View {
             HStack(alignment: .firstTextBaseline, spacing: 12) {
                 VStack(alignment: .leading, spacing: 2) {
                     if presentationOptions.showsStudyToolsTitle {
-                        Text(TorahStrings.studyTools)
-                            .font(.title3.weight(.semibold))
+                        theme.text(TorahStrings.studyTools, style: .panelTitle)
                     }
-                    Text(segmentDisplayRef)
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
+                    theme.text(segmentDisplayRef, style: .footnote, tone: .secondary)
                         .lineLimit(1)
                 }
                 Spacer(minLength: 8)
@@ -341,8 +338,8 @@ public struct TorahSegmentDetailView: View {
                         navigationLifetime.identityWillChange()
                         onClose()
                     } label: {
-                        Image(systemName: "xmark")
-                            .foregroundStyle(.secondary)
+                        theme.icon(.close)
+                            .foregroundStyle(theme.secondaryStyle)
                             .frame(width: 30, height: 30)
                             .contentShape(Rectangle())
                     }
@@ -354,13 +351,7 @@ public struct TorahSegmentDetailView: View {
 
             selectedSegmentCard
 
-            Picker(TorahStrings.studyTools, selection: $selectedTool) {
-                ForEach(configuration.availableTools(actions: actions)) { tool in
-                    Text(tool.localizedTitle(locale: locale)).tag(tool)
-                }
-            }
-            .pickerStyle(.segmented)
-            .accessibilityIdentifier("torah-inspector-tools")
+            toolTabs(title: TorahStrings.studyTools)
             .background { originalNavigationWitness(.tool(selectedTool)) }
         }
         .padding(.horizontal, 16)
@@ -368,42 +359,43 @@ public struct TorahSegmentDetailView: View {
     }
 
     private var selectedSegmentCard: some View {
-        VStack(alignment: .leading, spacing: 7) {
-            if presentationOptions.showsSelectedSegmentTitle {
-                Text(TorahStrings.selectedSegment)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
+        theme.container(.selectedSegment, fill: theme.accent.opacity(0.06), padding: 12, cornerRadius: 12) {
+            VStack(alignment: .leading, spacing: 7) {
+                if presentationOptions.showsSelectedSegmentTitle {
+                    theme.text(TorahStrings.selectedSegment, style: .captionStrong, tone: .secondary)
+                }
+                if let text = focus.text, !text.isEmpty {
+                    theme.text(text, style: .message)
+                        .lineLimit(2)
+                        .lineSpacing(3)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                theme.text(segmentDisplayRef, style: .footnote, tone: .secondary)
             }
-            if let text = focus.text, !text.isEmpty {
-                Text(text)
-                    .font(.subheadline)
-                    .lineLimit(2)
-                    .lineSpacing(3)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            Text(segmentDisplayRef)
-                .font(.caption2)
-                .foregroundStyle(.secondary)
         }
         .environment(\.layoutDirection, segmentLayoutDirection)
-        .padding(12)
-        .background(Color.accentColor.opacity(0.06))
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("torah-inspector-selected-segment")
     }
 
+    private func toolTabs(title: String) -> some View {
+        TorahInspectorToolTabs(
+            theme: theme,
+            title: title,
+            tools: configuration.availableTools(actions: actions),
+            selection: $selectedTool,
+            accessibilityIdentifier: "torah-inspector-tools"
+        )
+        .torahTint(theme)
+    }
+
     private var toolSelector: some View {
-        Picker(TorahStrings.text("Study Tools", locale: locale), selection: $selectedTool) {
-            ForEach(configuration.availableTools(actions: actions)) { tool in
-                Text(tool.localizedTitle(locale: locale)).tag(tool)
-            }
-        }
-        .pickerStyle(.segmented)
-        .accessibilityIdentifier("torah-inspector-tools")
-        .background { originalNavigationWitness(.tool(selectedTool)) }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
+        // Host tabs own their insets, since a scrolling strip must reach the edges.
+        let isNative = theme.components.toolTabs == nil
+        return toolTabs(title: TorahStrings.text("Study Tools", locale: locale))
+            .background { originalNavigationWitness(.tool(selectedTool)) }
+            .padding(.horizontal, isNative ? 16 : 0)
+            .padding(.vertical, isNative ? 10 : 0)
     }
 
     @ToolbarContentBuilder
@@ -425,7 +417,7 @@ public struct TorahSegmentDetailView: View {
             Button {
                 selectorState.revealManually()
             } label: {
-                Image(systemName: "slider.horizontal.3")
+                theme.icon(.showTools)
                     .frame(width: 44, height: 44)
             }
             .accessibilityLabel(TorahStrings.text("Study Tools", locale: locale))
@@ -434,7 +426,8 @@ public struct TorahSegmentDetailView: View {
         if actions.onRequestSearch != nil {
             TorahInspectorSearchButton(
                 actions: actions,
-                accessibilityIdentifier: "torah-inspector-search-entry"
+                accessibilityIdentifier: "torah-inspector-search-entry",
+                theme: theme
             )
         }
         if actions.showsCloseButton, let onClose = actions.onClose {
@@ -442,8 +435,8 @@ public struct TorahSegmentDetailView: View {
                 navigationLifetime.identityWillChange()
                 onClose()
             } label: {
-                Image(systemName: "xmark")
-                    .foregroundStyle(.secondary)
+                theme.icon(.close)
+                    .foregroundStyle(theme.secondaryStyle)
                     .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
@@ -457,16 +450,16 @@ public struct TorahSegmentDetailView: View {
         if selectedTool == .ai, let capability = actions.ai {
             TorahInspectorAISurface(
                 capability: capability, focus: focus, repository: repository,
-                theme: configuration.theme, selectedTool: $selectedTool
+                theme: theme, selectedTool: $selectedTool
             )
         } else {
-            sourceToolContent
+            sourceToolContent.torahTint(theme)
         }
     }
 
     private var sourceToolContent: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: theme.rowSpacing(14)) {
                 switch selectedTool {
                 case .commentaries:
                     commentariesContent
@@ -480,7 +473,7 @@ public struct TorahSegmentDetailView: View {
                     emptyRow(TorahStrings.text("No results", locale: locale))
                 }
             }
-            .padding(14)
+            .padding(theme.contentInsets(14))
             .background {
                 GeometryReader { geometry in
                     Color.clear.preference(
@@ -516,10 +509,10 @@ public struct TorahSegmentDetailView: View {
                 }
             }
             if !groups.quotingCommentaryGroups.isEmpty {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(TorahStrings.text("Quoting Commentaries", locale: locale))
-                        .font(.headline)
+                VStack(alignment: .leading, spacing: theme.rowSpacing(8)) {
+                    theme.text(TorahStrings.text("Quoting Commentaries", locale: locale), style: .heading)
                         .padding(.top, groups.commentaryGroups.isEmpty ? 0 : 8)
+                        .padding(.vertical, theme.looseRowPadding(14))
                     ForEach(groups.quotingCommentaryGroups) { group in
                         commentaryGroupCard(group, quoting: true)
                             .accessibilityIdentifier("torah-inspector-quoting-commentary-group-\(group.id)")
@@ -530,48 +523,45 @@ public struct TorahSegmentDetailView: View {
     }
 
     private func commentaryGroupCard(_ group: TorahSourceGroup, quoting: Bool = false) -> some View {
-        DisclosureGroup(
-            isExpanded: originalGroupExpansion(group.id)
-        ) {
-            LazyVStack(alignment: .leading, spacing: 10) {
-                if group.works.count > 1 {
-                    ForEach(group.works) { work in
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(TorahInspectorPresentation.workTitle(work, locale: locale))
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(.secondary)
-                                .padding(.horizontal, 4)
-                            ForEach(work.entries) { source in
-                                expandableSourceRow(source, commentary: true, group: group, quoting: quoting)
+        theme.container(.commentaryGroup, padding: 13, cornerRadius: 14) {
+            DisclosureGroup(
+                isExpanded: originalGroupExpansion(group.id)
+            ) {
+                LazyVStack(alignment: .leading, spacing: theme.rowSpacing(10)) {
+                    if group.works.count > 1 {
+                        ForEach(group.works) { work in
+                            VStack(alignment: .leading, spacing: theme.rowSpacing(6)) {
+                                theme.text(TorahInspectorPresentation.workTitle(work, locale: locale),
+                                           style: .captionStrong, tone: .secondary)
+                                    .padding(.horizontal, 4)
+                                    .padding(.vertical, theme.looseRowPadding(6))
+                                ForEach(work.entries) { source in
+                                    expandableSourceRow(source, commentary: true, group: group, quoting: quoting)
+                                }
                             }
                         }
-                    }
-                } else {
-                    ForEach(group.entries) { source in
-                        expandableSourceRow(source, commentary: true, group: group, quoting: quoting)
+                    } else {
+                        ForEach(group.entries) { source in
+                            expandableSourceRow(source, commentary: true, group: group, quoting: quoting)
+                        }
                     }
                 }
+                .padding(.top, 10)
+            } label: {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    theme.text(commentaryGroupTitle(group), style: .heading)
+                        .lineLimit(2)
+                        .background { originalNavigationWitness(
+                            .commentaryGroup(id: group.id, quoting: quoting)) }
+                    Spacer(minLength: 8)
+                    theme.text(group.count.formatted(.number.locale(locale)), style: .captionStrong, tone: .secondary)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(theme.primaryText.opacity(0.05), in: Capsule())
+                }
             }
-            .padding(.top, 10)
-        } label: {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(commentaryGroupTitle(group))
-                    .font(.headline)
-                    .lineLimit(2)
-                    .background { originalNavigationWitness(
-                        .commentaryGroup(id: group.id, quoting: quoting)) }
-                Spacer(minLength: 8)
-                Text(group.count, format: .number)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 3)
-                    .background(Color.primary.opacity(0.05), in: Capsule())
-            }
+            .torahDisclosureStyle(theme, locale: locale)
         }
-        .padding(13)
-        .background(Color.torahSecondarySystemBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         .accessibilityElement(children: .contain)
         .id(TorahInspectorNavigationAnchor.commentaryGroup(id: group.id, quoting: quoting))
     }
@@ -599,81 +589,72 @@ public struct TorahSegmentDetailView: View {
                 }
             } else if let errorMsg = expandedSourceErrors[source.id] {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(errorMsg)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    Button(TorahStrings.text("Retry", locale: locale)) {
+                    theme.text(errorMsg, style: .caption, tone: .secondary)
+                    theme.textButton(TorahStrings.text("Retry", locale: locale), style: .captionStrong) {
                         scheduleFullSourceLoad(source)
                     }
-                    .font(.caption.weight(.semibold))
                 }
             } else if let fullText = expandedSourceText[source.id] {
-                Text(fullText)
-                    .font(isCommentary ? .system(size: 15) : .body)
+                theme.text(fullText, style: isCommentary ? .commentary : .expandedSource)
                     .lineSpacing(isCommentary ? 4 : 3)
                     .textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .environment(\.layoutDirection, layoutDirection(for: fullText))
             } else if let snippet = resolvedSnippet(for: source) {
-                Text(snippet)
-                    .font(isCommentary ? .system(size: 15) : .caption)
+                theme.text(snippet, style: isCommentary ? .commentary : .caption)
                     .lineSpacing(isCommentary ? 4 : 2)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
         } else if let snippet = resolvedSnippet(for: source) {
-            Text(snippet)
-                .font(isCommentary ? .system(size: 15) : .caption)
+            theme.text(snippet, style: isCommentary ? .commentary : .caption, tone: isCommentary ? .primary : .secondary)
                 .lineSpacing(isCommentary ? 4 : 2)
                 .lineLimit(isCommentary ? 5 : 2)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .foregroundStyle(isCommentary ? .primary : .secondary)
         } else if loadingSnippetIDs.contains(source.id) {
             ProgressView()
                 .padding(.vertical, 4)
         } else if let snippetError = snippetErrors[source.id] {
             HStack(spacing: 6) {
-                Text(snippetError)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                Button(TorahStrings.retry) {
+                theme.text(snippetError, style: .footnote, tone: .secondary)
+                theme.textButton(TorahStrings.retry, style: .footnoteStrong) {
                     Task { await loadSnippet(source) }
                 }
-                .font(.caption2.weight(.semibold))
             }
         }
     }
 
     private func commentaryCard(_ source: TorahLinkedSource, anchor: TorahInspectorNavigationAnchor) -> some View {
         let isExpanded = expandedSourceIDs.contains(source.id)
-        return VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(displayReference(source))
-                    .font(.subheadline.weight(.semibold))
-                    .background { originalNavigationWitness(anchor) }
-                Spacer(minLength: 4)
-                expansionIndicator(source)
-            }
-            sourceBodyContent(source: source, isCommentary: true)
-            HStack {
-                Text(TorahInspectorPresentation.categoryTitle(source.semanticCategory, locale: locale))
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                Spacer()
-                if isExpanded, actions.onOpenInNewTab != nil {
-                    Button {
-                        openInReader(source)
-                    } label: {
-                        Label(TorahStrings.text("Open in new tab", locale: locale), systemImage: "arrow.up.right.square")
-                            .font(.caption2)
+        return theme.container(.source, isHighlighted: isExpanded, isNested: true, padding: 13, cornerRadius: 14) {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    theme.text(displayReference(source), style: .rowTitle)
+                        .background { originalNavigationWitness(anchor) }
+                    Spacer(minLength: 4)
+                    expansionIndicator(source)
+                }
+                sourceBodyContent(source: source, isCommentary: true)
+                HStack {
+                    theme.text(TorahInspectorPresentation.categoryTitle(source.semanticCategory, locale: locale),
+                               style: .footnote, tone: .secondary)
+                    Spacer()
+                    if isExpanded, actions.onOpenInNewTab != nil {
+                        openInNewTabButton(source)
                     }
-                    .buttonStyle(.borderless)
-                    .accessibilityIdentifier("torah-inspector-open-\(source.id)")
                 }
             }
         }
-        .padding(13)
-        .background(isExpanded ? Color.accentColor.opacity(0.08) : Color.torahSecondarySystemBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+
+    private func openInNewTabButton(_ source: TorahLinkedSource) -> some View {
+        Button {
+            openInReader(source)
+        } label: {
+            theme.label(TorahStrings.text("Open in new tab", locale: locale), icon: .openInNewTab,
+                        style: .footnote, tone: .action)
+        }
+        .buttonStyle(.borderless)
+        .accessibilityIdentifier("torah-inspector-open-\(source.id)")
     }
 
     @ViewBuilder
@@ -700,52 +681,42 @@ public struct TorahSegmentDetailView: View {
 
     private func linkedSourceCard(_ source: TorahLinkedSource) -> some View {
         let isExpanded = expandedSourceIDs.contains(source.id)
-        return HStack(alignment: .top, spacing: 11) {
-            Image(systemName: TorahInspectorAppearance.referenceSymbol)
-                .foregroundStyle(Color.accentColor)
-                .frame(width: 22)
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text(displayReference(source))
-                        .font(.subheadline.weight(.semibold))
-                        .background { originalNavigationWitness(.source(id: source.id, groupID: nil, quoting: false)) }
-                    Spacer(minLength: 4)
-                    expansionIndicator(source)
-                }
-                Text(TorahInspectorPresentation.categoryTitle(source.semanticCategory, locale: locale))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                sourceBodyContent(source: source, isCommentary: false)
-                if isExpanded {
-                    NavigationLink(value: TorahInspectorRoute.source(sourceSelection(source))) {
-                        Label(TorahStrings.text("View details", locale: locale), systemImage: "chevron.forward")
-                            .font(.caption2)
+        return theme.container(.source, isHighlighted: isExpanded, padding: 13, cornerRadius: 14) {
+            HStack(alignment: .top, spacing: 11) {
+                theme.icon(.reference)
+                    .foregroundStyle(theme.accent)
+                    .frame(width: 22)
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        theme.text(displayReference(source), style: .rowTitle)
+                            .background { originalNavigationWitness(.source(id: source.id, groupID: nil, quoting: false)) }
+                        Spacer(minLength: 4)
+                        expansionIndicator(source)
                     }
-                    .buttonStyle(.borderless)
-                    .accessibilityIdentifier("torah-inspector-view-source-\(source.id)")
-                }
-                if isExpanded, actions.onOpenInNewTab != nil {
-                    Button {
-                        openInReader(source)
-                    } label: {
-                        Label(TorahStrings.text("Open in new tab", locale: locale), systemImage: "arrow.up.right.square")
-                            .font(.caption2)
+                    theme.text(TorahInspectorPresentation.categoryTitle(source.semanticCategory, locale: locale),
+                               style: .caption, tone: .secondary)
+                    sourceBodyContent(source: source, isCommentary: false)
+                    if isExpanded {
+                        NavigationLink(value: TorahInspectorRoute.source(sourceSelection(source))) {
+                            theme.label(TorahStrings.text("View details", locale: locale), icon: .viewDetails,
+                                        style: .footnote, tone: .action)
+                        }
+                        .buttonStyle(.borderless)
+                        .accessibilityIdentifier("torah-inspector-view-source-\(source.id)")
                     }
-                    .buttonStyle(.borderless)
-                    .padding(.top, 4)
-                    .accessibilityIdentifier("torah-inspector-open-\(source.id)")
+                    if isExpanded, actions.onOpenInNewTab != nil {
+                        openInNewTabButton(source)
+                            .padding(.top, 4)
+                    }
                 }
             }
         }
-        .padding(13)
-        .background(isExpanded ? Color.accentColor.opacity(0.08) : Color.torahSecondarySystemBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 
     private func expansionIndicator(_ source: TorahLinkedSource) -> some View {
-        Image(systemName: expandedSourceIDs.contains(source.id) ? "chevron.up" : "chevron.down")
+        theme.icon(expandedSourceIDs.contains(source.id) ? .collapse : .expand)
             .font(.caption.weight(.semibold))
-            .foregroundStyle(.tertiary)
+            .foregroundStyle(theme.tertiaryStyle)
     }
 
     private func expandableSourceRow(_ source: TorahLinkedSource, commentary: Bool,
@@ -804,7 +775,8 @@ public struct TorahSegmentDetailView: View {
                     .accessibilityIdentifier("torah-inspector-source-expanded-\(source.id)")
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        // Rounded corners would cut the ends of a host's flat row divider.
+        .clipShape(RoundedRectangle(cornerRadius: theme.components.container == nil ? 14 : 0, style: .continuous))
         .id(anchor)
         .task(id: source.id) {
             if resolvedSnippet(for: source) == nil,
@@ -924,40 +896,49 @@ public struct TorahSegmentDetailView: View {
             retryCard(topicsError, allowsRetry: topicsAllowsRetry) { Task { await loadTopics(force: true) } }
         } else if !topics.isEmpty {
             VStack(alignment: .leading, spacing: 9) {
-                Text(TorahStrings.text("Topics", locale: locale))
-                    .font(.headline)
+                theme.text(TorahStrings.text("Topics", locale: locale), style: .heading)
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 110), spacing: 8)], alignment: .leading, spacing: 8) {
                     ForEach(topics) { topic in
-                        Label(TorahInspectorPresentation.topicTitle(topic, locale: locale), systemImage: TorahInspectorAppearance.topicSymbol)
-                            .font(.caption)
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 7)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(Color.torahSecondarySystemBackground)
-                            .clipShape(Capsule())
+                        theme.container(
+                            .topic,
+                            insets: EdgeInsets(top: 7, leading: 10, bottom: 7, trailing: 10),
+                            shape: AnyShape(Capsule())
+                        ) {
+                            theme.label(TorahInspectorPresentation.topicTitle(topic, locale: locale), icon: .topic,
+                                        style: .caption, tone: .primary)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
                     }
                 }
             }
             .padding(.top, 4)
+            .padding(.vertical, theme.looseRowPadding(14))
         }
     }
 
     @ViewBuilder
     private var notesContent: some View {
         if let onAddNote = actions.onAddNote {
-            Button {
+            let title = TorahStrings.text("Add Note", locale: locale)
+            let addNote: @MainActor () -> Void = {
                 navigationLifetime.identityWillChange()
                 onAddNote(selection, notesDidChange)
-            } label: {
-                Label(TorahStrings.text("Add Note", locale: locale), systemImage: "plus")
-                    .font(.body.weight(.medium))
-                    .padding(.horizontal, 18)
-                    .padding(.vertical, 14)
-                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
-            .buttonBorderShape(.capsule)
-            .tint(.accentColor)
+            theme.button(title, icon: .add, prominence: .primary, action: addNote) {
+                Button(action: addNote) {
+                    // The prominent style picks a readable label color itself, so
+                    // no theme color is forced on top of the accent fill.
+                    Label { theme.text(title, role: .button) } icon: { theme.icon(.add) }
+                        .font(TorahInspectorTextStyle.button.nativeFont)
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 14)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .buttonBorderShape(.capsule)
+                .tint(theme.accent)
+            }
+            .padding(.vertical, theme.looseRowPadding(14))
             .accessibilityIdentifier("torah-inspector-add-note")
         }
 
@@ -997,23 +978,29 @@ public struct TorahSegmentDetailView: View {
                                 : "torah-inspector-note-delete-\(note.id)")
                         }
                     }
-                    if note.id != notes.last?.id {
-                        Divider().opacity(0.35)
+                    // Host rows draw their own divider.
+                    if note.id != notes.last?.id, theme.components.container == nil {
+                        TorahInspectorDivider(theme: theme, nativeOpacity: 0.35)
                     }
                 }
             }
-            .background(Color.torahSecondarySystemBackground)
-            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .background(theme.components.container == nil ? theme.elevatedSurface : .clear)
+            .clipShape(RoundedRectangle(cornerRadius: theme.components.container == nil ? 14 : 0, style: .continuous))
         }
     }
 
     @ViewBuilder
     private var relatedDocumentsContent: some View {
         if let onAddNote = actions.onAddNote {
-            Button { onAddNote(selection, relatedDocumentsDidChange) } label: {
-                Label(TorahStrings.text("Add note to source", locale: locale), systemImage: "plus")
+            let title = TorahStrings.text("Add note to source", locale: locale)
+            let addNote: @MainActor () -> Void = { onAddNote(selection, relatedDocumentsDidChange) }
+            theme.button(title, icon: .add, action: addNote) {
+                Button(action: addNote) {
+                    theme.label(title, icon: .add, style: .action, tone: .action)
+                }
+                .buttonStyle(.bordered)
             }
-            .buttonStyle(.bordered)
+            .padding(.vertical, theme.looseRowPadding(14))
             .accessibilityIdentifier("torah-inspector-related-add-note")
         }
         if loadingRelatedDocuments {
@@ -1045,32 +1032,7 @@ public struct TorahSegmentDetailView: View {
                 } else {
                     ForEach(snapshot.documents) { document in
                         Button { actions.onOpenRelatedDocument?(document) } label: {
-                            HStack(alignment: .top, spacing: 10) {
-                                if let emoji = document.iconEmoji, !emoji.isEmpty {
-                                    Text(emoji).accessibilityHidden(true)
-                                } else {
-                                    Image(systemName: document.iconName ?? (document.kind == .note ? "note.text" : "doc.text"))
-                                        .accessibilityHidden(true)
-                                }
-                                VStack(alignment: .leading, spacing: 4) {
-                                    configuration.theme.text(document.title, role: .body)
-                                        .lineLimit(2)
-                                        .accessibilityLabel(Text(verbatim: document.title))
-                                    if let snippet = document.snippet, !snippet.isEmpty {
-                                        configuration.theme.text(snippet, role: .caption)
-                                            .foregroundStyle(configuration.theme.secondaryText).lineLimit(2)
-                                    }
-                                    if let date = document.updatedAt {
-                                        Text(date, style: .date).font(.caption)
-                                            .foregroundStyle(configuration.theme.secondaryText)
-                                    }
-                                }
-                                Spacer(minLength: 0)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(13)
-                            .background(configuration.theme.elevatedSurface)
-                            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            relatedDocumentRow(document)
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("torah-inspector-related-row-\(document.id)")
@@ -1091,10 +1053,43 @@ public struct TorahSegmentDetailView: View {
         }
     }
 
-    private func relatedCoverageNotice(_ key: String) -> some View {
-        Label(TorahStrings.text(key, locale: locale), systemImage: "info.circle")
-            .font(.caption).foregroundStyle(configuration.theme.secondaryText)
+    private func relatedDocumentRow(_ document: TorahRelatedDocument) -> some View {
+        theme.container(.relatedDocument, padding: 13, cornerRadius: 12) {
+            HStack(alignment: .top, spacing: 10) {
+                if let emoji = document.iconEmoji, !emoji.isEmpty {
+                    Text(emoji).accessibilityHidden(true)
+                } else {
+                    theme.icon(.document(document))
+                        .accessibilityHidden(true)
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    theme.text(document.title, style: .body)
+                        .lineLimit(2)
+                        .accessibilityLabel(Text(verbatim: document.title))
+                    if let snippet = document.snippet, !snippet.isEmpty {
+                        theme.text(snippet, style: .caption, tone: .secondary).lineLimit(2)
+                    }
+                    if let date = document.updatedAt {
+                        if theme.components.text == nil {
+                            Text(date, style: .date).font(.caption).foregroundStyle(theme.secondaryText)
+                        } else {
+                            theme.text(
+                                date.formatted(Date.FormatStyle(date: .long, time: .omitted, locale: locale)),
+                                style: .caption, tone: .secondary
+                            )
+                        }
+                    }
+                }
+                Spacer(minLength: 0)
+            }
             .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private func relatedCoverageNotice(_ key: String) -> some View {
+        theme.label(TorahStrings.text(key, locale: locale), icon: .info, style: .caption, tone: .secondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, theme.looseRowPadding(14))
             .accessibilityIdentifier("torah-inspector-related-documents-unavailable")
     }
 
@@ -1109,25 +1104,25 @@ public struct TorahSegmentDetailView: View {
     }
 
     private func noteRow(_ note: TorahInspectorNote) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(note.selectedText)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .lineLimit(2)
-            Text(note.note)
-                .font(.system(size: 18))
-                .frame(maxWidth: .infinity, alignment: .leading)
-            if let tag = note.tag, !tag.isEmpty {
-                Text(tag)
-                    .font(.caption2)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(Color.primary.opacity(0.045))
-                    .clipShape(Capsule())
+        // The native fill and shape belong to the whole list, not to one note.
+        theme.container(
+            .note, fill: .clear,
+            insets: EdgeInsets(top: 18, leading: 18, bottom: 18, trailing: 18), shape: AnyShape(Rectangle())
+        ) {
+            VStack(alignment: .leading, spacing: 8) {
+                theme.text(note.selectedText, style: .caption, tone: .secondary)
+                    .lineLimit(2)
+                theme.text(note.note, style: .sourceBody)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                if let tag = note.tag, !tag.isEmpty {
+                    theme.text(tag, style: .footnote)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(theme.primaryText.opacity(0.045))
+                        .clipShape(Capsule())
+                }
             }
         }
-        .padding(.horizontal, 18)
-        .padding(.vertical, 18)
         .contentShape(Rectangle())
     }
 
@@ -1136,24 +1131,21 @@ public struct TorahSegmentDetailView: View {
     }
 
     private func emptyRow(_ title: String) -> some View {
-        Text(title)
-            .font(.subheadline)
-            .foregroundStyle(.secondary)
+        theme.text(title, style: .message, tone: .secondary)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 24)
     }
 
-    private func retryCard(_ message: String, allowsRetry: Bool = true, action: @escaping () -> Void) -> some View {
-        VStack(spacing: 8) {
-            Text(message).font(.caption).foregroundStyle(.secondary)
-            if allowsRetry {
-                Button(TorahStrings.text("Retry", locale: locale), action: action)
+    private func retryCard(_ message: String, allowsRetry: Bool = true, action: @escaping @MainActor () -> Void) -> some View {
+        theme.container(.notice, padding: 16, cornerRadius: 14) {
+            VStack(spacing: 8) {
+                theme.text(message, style: .caption, tone: .secondary)
+                if allowsRetry {
+                    theme.textButton(TorahStrings.text("Retry", locale: locale), action: action)
+                }
             }
+            .frame(maxWidth: .infinity)
         }
-        .frame(maxWidth: .infinity)
-        .padding(16)
-        .background(Color.torahSecondarySystemBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 
     private func isUnavailableCapability(_ error: Error) -> Bool {

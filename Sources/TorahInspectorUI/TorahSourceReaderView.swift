@@ -23,9 +23,8 @@ public struct TorahSegmentPreviewCard: View {
                 canonical: segment.canonicalRef,
                 hebrew: segment.hebrewRef,
                 locale: locale
-            ), role: .heading)
-                .foregroundStyle(theme.secondaryText)
-            theme.text(segment.text, role: .sourceBody)
+            ), style: .heading, tone: .secondary)
+            theme.text(segment.text, style: .sourceBody)
                 .multilineTextAlignment(.leading)
         }
         .padding()
@@ -51,8 +50,8 @@ public struct TorahDragPreview: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            theme.text(title, role: .caption).foregroundStyle(theme.secondaryText)
-            theme.text(text, role: .body).lineLimit(2).multilineTextAlignment(.leading)
+            theme.text(title, style: .caption, tone: .secondary)
+            theme.text(text, style: .body).lineLimit(2).multilineTextAlignment(.leading)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
@@ -138,31 +137,25 @@ public struct TorahSourceReaderView: View {
             if isLoading && sections.isEmpty {
                 ProgressView()
             } else if let error = errorMessage, sections.isEmpty {
-                ContentUnavailableView {
-                    Label(TorahStrings.text("No text available", locale: locale), systemImage: "exclamationmark.triangle")
-                } description: {
-                    Text(error)
-                } actions: {
-                    Button(TorahStrings.text("Retry", locale: locale), action: retryInitialLoad)
-                }
+                TorahInspectorUnavailableView(theme: theme, message: error, retry: retryInitialLoad)
             } else {
                 readerContent
             }
         }
-        .navigationTitle(displayTitle)
-        .torahInlineNavigationTitle()
+        .torahNavigationTitle(displayTitle, theme: theme)
         .toolbar {
             if actions.onRequestSearch != nil {
                 ToolbarItem {
                     TorahInspectorSearchButton(
                         actions: actions,
-                        accessibilityIdentifier: "torah-inspector-search-entry"
+                        accessibilityIdentifier: "torah-inspector-search-entry",
+                        theme: theme
                     )
                 }
             }
             if actions.showsCloseButton, let onClose = actions.onClose {
                 ToolbarItem {
-                    Button(action: onClose) { Image(systemName: "xmark").foregroundStyle(.secondary) }
+                    Button(action: onClose) { theme.icon(.close).foregroundStyle(theme.secondaryStyle) }
                         .accessibilityLabel(TorahStrings.text("Close", locale: locale))
                         .accessibilityIdentifier("torah-inspector-close")
                 }
@@ -254,8 +247,7 @@ public struct TorahSourceReaderView: View {
                             canonical: section.sectionRef,
                             hebrew: section.hebrewSectionRef,
                             locale: locale
-                        ), role: .heading)
-                            .foregroundStyle(theme.secondaryText)
+                        ), style: .heading, tone: .secondary)
                     }
                 }
                 if loadingNext { ProgressView().frame(maxWidth: .infinity) }
@@ -293,7 +285,7 @@ public struct TorahSourceReaderView: View {
                 providerID: section.providerID, sectionRef: section.sectionRef, sourceContext: $0))
         } ?? .segment(segment)
         NavigationLink(value: route) {
-            theme.text(segment.text, role: .sourceBody)
+            theme.text(segment.text, style: .sourceBody)
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, 7)

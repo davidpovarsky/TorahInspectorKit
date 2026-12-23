@@ -88,13 +88,14 @@ public struct TorahInspectorHostActions {
 struct TorahInspectorSearchButton: View {
     let actions: TorahInspectorHostActions
     let accessibilityIdentifier: String
+    let theme: TorahInspectorTheme
     @Environment(\.locale) private var locale
 
     var body: some View {
         Button {
             actions.onRequestSearch?()
         } label: {
-            Image(systemName: "magnifyingglass")
+            theme.icon(.search)
                 .frame(width: 44, height: 44)
                 .contentShape(Rectangle())
         }
