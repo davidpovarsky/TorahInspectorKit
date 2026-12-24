@@ -170,7 +170,19 @@ public extension View {
     }
 }
 
-private struct TorahInspectorSheetContent: View {
+private struct TorahInspectorHasActionBarKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    /// The Mac's sheet has search and Close in a bar of its own, so the pages don't add theirs.
+    var torahInspectorHasActionBar: Bool {
+        get { self[TorahInspectorHasActionBarKey.self] }
+        set { self[TorahInspectorHasActionBarKey.self] = newValue }
+    }
+}
+
+struct TorahInspectorSheetContent: View {
     let selection: TorahInspectorSelection
     let repository: TorahInspectorRepository
     let entryMode: TorahInspectorEntryMode
@@ -181,8 +193,55 @@ private struct TorahInspectorSheetContent: View {
     @State private var hasExpanded = false
     @State private var pendingSearchRequest = false
     @State private var searchDetentState = TorahInspectorSearchDetentState()
+    @Environment(\.locale) private var locale
 
     var body: some View {
+        #if os(macOS)
+        VStack(spacing: 0) {
+            inspector
+            configuration.theme.divider.frame(height: 1)
+            actionBar
+        }
+        .background(configuration.theme.background)
+        #else
+        inspector
+        #endif
+    }
+
+    #if os(macOS)
+    /// One bar under every page. The Mac shows a sheet's toolbar at the bottom of the first page alone, so on a pushed
+    /// one there was nothing to close the panel or to search with, and a sheet there can't be dragged away.
+    private var actionBar: some View {
+        HStack(spacing: 8) {
+            if actions.search != nil {
+                Button { pendingSearchRequest = true } label: {
+                    Label { Text(TorahStrings.text("Search Torah sources", locale: locale)) } icon: {
+                        configuration.theme.icon(.search)
+                    }
+                }
+                .accessibilityIdentifier("torah-inspector-search-entry")
+            }
+            Spacer(minLength: 8)
+            if let onClose = actions.onClose {
+                Button(TorahStrings.text("Close", locale: locale), action: onClose)
+                    .keyboardShortcut(.cancelAction)
+                    .accessibilityIdentifier("torah-inspector-close")
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+    }
+
+    private var pageActions: TorahInspectorHostActions {
+        var pageActions = actions
+        pageActions.showsCloseButton = false
+        return pageActions
+    }
+    #else
+    private var pageActions: TorahInspectorHostActions { actions }
+    #endif
+
+    private var inspector: some View {
         ZStack {
             if hasExpanded || selectedDetent != .peek {
                 TorahInspectorView(
@@ -192,11 +251,14 @@ private struct TorahInspectorSheetContent: View {
                     chrome: .embeddedSheet,
                     selectedTool: $selectedTool,
                     configuration: configuration,
-                    actions: actions,
+                    actions: pageActions,
                     pendingSearchRequest: $pendingSearchRequest,
                     onSearchPresentationChanged: searchPresentationChanged
                 )
                 .environment(\.torahInspectorAIVisible, selectedDetent != .peek)
+                #if os(macOS)
+                .environment(\.torahInspectorHasActionBar, true)
+                #endif
                 .opacity(selectedDetent == .peek ? 0 : 1)
                 .allowsHitTesting(selectedDetent != .peek)
                 .accessibilityHidden(selectedDetent == .peek)

@@ -455,6 +455,7 @@ private struct _InspectorSourceReaderEntry: View {
     let actions: TorahInspectorHostActions
     @State private var path: [TorahInspectorRoute] = []
     @Environment(\.torahInspectorNavigationLifetime) private var navigationLifetime
+    @Environment(\.torahInspectorHasActionBar) private var hasActionBar
 
     var body: some View {
         NavigationStack(path: originalNavigationPath) {
@@ -559,7 +560,7 @@ private struct _InspectorSourceReaderEntry: View {
 
     private var rootActions: TorahInspectorHostActions {
         var rootActions = actions
-        if actions.search != nil {
+        if actions.search != nil, !hasActionBar {
             rootActions.onRequestSearch = requestSearch
         }
         return rootActions
@@ -609,6 +610,7 @@ private struct _InspectorRelationshipsEntry: View {
     @State private var panelID = UUID()
     @Environment(\.torahInspectorPresentationOptions) private var presentationOptions
     @Environment(\.torahInspectorNavigationLifetime) private var navigationLifetime
+    @Environment(\.torahInspectorHasActionBar) private var hasActionBar
     @State private var focus: TorahInspectorFocus?
     @State private var errorMessage: String?
     @State private var documentLoads = TorahDocumentLoadLifetime()
@@ -768,7 +770,7 @@ private struct _InspectorRelationshipsEntry: View {
 
     private var rootActions: TorahInspectorHostActions {
         var rootActions = actions
-        if actions.search != nil {
+        if actions.search != nil, !hasActionBar {
             rootActions.onRequestSearch = requestSearch
         }
         return rootActions

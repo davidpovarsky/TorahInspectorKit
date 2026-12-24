@@ -1,5 +1,7 @@
 import Foundation
 import Testing
+import TorahInspectorCore
+@testable import TorahInspectorUI
 
 /// A key written twice in a strings file shows only one of its values, and
 /// which one is not something to rely on ("Commentary" once had two Hebrew words).
@@ -15,6 +17,17 @@ struct TorahStringsDuplicateKeyTests {
     @Test func bothLanguagesHaveTheSameKeys() throws {
         let missing = Set(try keys("en")).symmetricDifference(try keys("he"))
         #expect(missing.isEmpty, "Keys in only one language: \(missing.sorted())")
+    }
+
+    /// Sefaria sends the names of its shelves in English alone.
+    @Test func shelvesAreNamedInHebrew() {
+        func title(_ shelf: String) -> String {
+            TorahInspectorPresentation.shelfTitle(TorahLinkedSource(sourceRef: "A 1", category: shelf, type: "",
+                semanticCategory: .other), locale: Locale(identifier: "he_IL"))
+        }
+        #expect(title("Jewish Thought") == "מחשבת ישראל")
+        #expect(title("Chasidut") == "חסידות")
+        #expect(title("A shelf of a host") == "A shelf of a host")
     }
 
     private func keys(_ language: String) throws -> [String] {

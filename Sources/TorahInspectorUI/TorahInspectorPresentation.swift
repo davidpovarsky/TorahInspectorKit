@@ -79,7 +79,10 @@ enum TorahInspectorPresentation {
     /// A provider may name a shelf the kit has no category for ("קבלה").
     static func shelfTitle(_ source: TorahLinkedSource, locale: Locale) -> String {
         if source.category == "Mishnah" { return TorahStrings.text("Mishnah", locale: locale) }
-        if source.semanticCategory == .other, !source.category.isEmpty, source.category != "Other" { return source.category }
+        if source.semanticCategory == .other, !source.category.isEmpty, source.category != "Other" {
+            // Sefaria names its shelves in English only. A name without a translation is shown as it is.
+            return TorahStrings.text(source.category, locale: locale)
+        }
         return categoryTitle(source.semanticCategory, locale: locale)
     }
 
