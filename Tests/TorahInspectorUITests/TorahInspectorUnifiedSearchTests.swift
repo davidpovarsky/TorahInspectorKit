@@ -26,6 +26,23 @@ struct TorahInspectorUnifiedSearchTests {
         model.retire()
     }
 
+    @Test func localHitIsNamedByItsTitleAndNotByItsAddress() async throws {
+        let registry = TorahProviderRegistry()
+        try await registry.register(searchTextRegistration())
+        let hit = searchHit(provider: "zayit", reference: "otzaria:v1:1:0")
+        try await registry.register(.init(descriptor: .init(id: "zayit", displayName: "Zayit",
+            connectivity: .local, capabilities: [.search], attribution: .init(title: "Fixture"), corpusID: "otzaria"),
+            search: { _ in .init(hits: [hit]) }))
+        let model = TorahInspectorSearchModel(registry: registry, allowNetwork: false, corpus: nil, validate: {})
+        await model.activate()?.value
+        await model.setQuery("Book")?.value
+        #expect(TorahInspectorPresentation.reference(hit: hit) == nil)
+        #expect(TorahInspectorPresentation.reference(hit: searchHit(provider: "sefaria", reference: "Genesis 1:1")) == "Genesis 1:1")
+        let metadata = try model.selection(for: hit).displayMetadata
+        #expect(metadata?.english == hit.title && metadata?.hebrew == hit.title)
+        model.retire()
+    }
+
     @Test func continuedPageUsesOnlyOriginalNonexhaustedCursor() async throws {
         let fixture = InspectorSearchFixture()
         let registry = try await fixture.registry()

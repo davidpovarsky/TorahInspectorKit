@@ -112,8 +112,9 @@ final class TorahInspectorSearchModel {
     func selection(for hit: TorahSearchHit) throws -> TorahInspectorSelection {
         guard let request = current, hits.contains(hit) else { throw CancellationError() }
         try check(request)
+        let reference = TorahInspectorPresentation.reference(hit: hit)
         return TorahInspectorSelection(source: hit.source,
-            displayMetadata: .init(english: hit.source.canonicalRef, hebrew: nil))
+            displayMetadata: .init(english: reference ?? hit.title, hebrew: reference == nil ? hit.title : nil))
     }
 
     func openLibrary() throws {

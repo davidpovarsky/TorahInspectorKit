@@ -90,7 +90,9 @@ private struct TorahInspectorUnifiedSearchView: View {
                             theme.container(.searchResult, padding: 12, cornerRadius: 10) {
                                 VStack(alignment: .leading, spacing: 6) {
                                     theme.text(hit.title, style: .heading)
-                                    theme.text(hit.source.canonicalRef, style: .caption, tone: .secondary)
+                                    if let reference = TorahInspectorPresentation.reference(hit: hit) {
+                                        theme.text(reference, style: .caption, tone: .secondary)
+                                    }
                                     theme.text(hit.snippet, style: .body).lineLimit(3)
                                     HStack {
                                         theme.text(providerName(hit.searchProviderID), style: .caption, tone: .secondary)

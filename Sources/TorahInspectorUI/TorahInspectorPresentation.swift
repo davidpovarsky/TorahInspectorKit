@@ -22,6 +22,12 @@ enum TorahInspectorPresentation {
         return prefersHebrew(locale) ? (hebrew ?? canonical) : canonical
     }
 
+    /// The reference under a search hit's title; nil for the shared Otzaria library, whose references are internal
+    /// addresses ("otzaria:v1:1:0") and whose titles already say the place.
+    static func reference(hit: TorahSearchHit) -> String? {
+        hit.source.canonicalRef.hasPrefix("otzaria:") ? nil : hit.source.canonicalRef
+    }
+
     /// Resolves an immediately displayable route title without exposing the
     /// canonical English identifier while a Hebrew document is still loading.
     static func reference(
