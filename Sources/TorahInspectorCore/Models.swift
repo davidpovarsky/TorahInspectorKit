@@ -148,6 +148,9 @@ public struct TorahLinkedSource: Identifiable, Hashable, Codable, Sendable {
     public let license: String?
     public let canonicalBookID: String
     public let anchorRefs: [String]
+    /// Every reference of a comment that spans several, in reading order. nil
+    /// means that `sourceRef` alone is the whole comment.
+    public let passageRefs: [String]?
     public let relationshipKind: TorahRelationshipKind
     public let semanticCategory: TorahSourceCategory
     public let rawProviderPayload: String
@@ -181,6 +184,7 @@ public struct TorahLinkedSource: Identifiable, Hashable, Codable, Sendable {
         license: String? = nil,
         canonicalBookID: String? = nil,
         anchorRefs: [String] = [],
+        passageRefs: [String]? = nil,
         relationshipKind: TorahRelationshipKind? = nil,
         semanticCategory: TorahSourceCategory? = nil,
         rawProviderPayload: String = "{}"
@@ -204,6 +208,7 @@ public struct TorahLinkedSource: Identifiable, Hashable, Codable, Sendable {
         self.canonicalBookID = canonicalBookID
             ?? Self.fallbackBookIdentity(sourceRef: sourceRef, collectiveTitle: collectiveTitle)
         self.anchorRefs = anchorRefs
+        self.passageRefs = passageRefs
         self.relationshipKind = relationshipKind
             ?? Self.inferRelationshipKind(category: category, type: type)
         self.semanticCategory = semanticCategory
