@@ -31,7 +31,7 @@ public enum TorahCorpusAccessError: Error, LocalizedError, Codable, Equatable, S
 /// OtzariaProfileStorage path contract. Resolving paths never downloads,
 /// creates an installation, mutates a manifest, or falls back to private data.
 public struct TorahCorpusPaths: Hashable, Sendable {
-    public static let appGroupIdentifier = "group.com.davidpovarsky.itorah"
+    public static let appGroupIdentifier = "group.com.itorah.shared"
     public let rootURL: URL
     public let profileID: String
     public let profileVersion: Int

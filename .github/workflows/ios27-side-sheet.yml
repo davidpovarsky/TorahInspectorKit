@@ -142,7 +142,7 @@ jobs:
             xcrun simctl bootstatus "$DEVICE_ID" -b
             xcrun simctl install "$DEVICE_ID" "$APP_PATH"
             xcrun simctl launch --terminate-running-process "$DEVICE_ID" \
-              com.davidpovarsky.TorahInspectorSheetDemo --detent "$DETENT"
+              com.itorah.TorahInspectorSheetDemo --detent "$DETENT"
             sleep 3
             xcrun simctl io "$DEVICE_ID" screenshot "screenshots/torah-inspector-${DETENT}-hebrew-rtl.png"
           done

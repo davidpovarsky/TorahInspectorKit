@@ -21,7 +21,7 @@ targets:
         CODE_SIGNING_ALLOWED: NO
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Torah Inspector
-        PRODUCT_BUNDLE_IDENTIFIER: com.davidpovarsky.TorahInspectorSheetDemo
+        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.TorahInspectorSheetDemo
         SWIFT_VERSION: 6.0
         TARGETED_DEVICE_FAMILY: "2"
   TorahInspectorSheetDemoUITests:
@@ -35,5 +35,5 @@ targets:
       base:
         CODE_SIGNING_ALLOWED: NO
         GENERATE_INFOPLIST_FILE: YES
-        PRODUCT_BUNDLE_IDENTIFIER: com.davidpovarsky.TorahInspectorSheetDemoUITests
+        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.TorahInspectorSheetDemoUITests
         SWIFT_VERSION: 6.0
