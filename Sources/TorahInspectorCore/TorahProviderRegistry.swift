@@ -3,7 +3,7 @@ import Foundation
 /// One per host. Every asynchronous publication is fenced to the registration
 /// that started it; replacing a provider cannot publish a stale result.
 public actor TorahProviderRegistry {
-    private struct Entry: Sendable {
+    struct Entry: Sendable {
         let token: UUID
         let registration: TorahProviderRegistration
     }
@@ -14,7 +14,7 @@ public actor TorahProviderRegistry {
         let descriptor = registration.descriptor
         guard Self.isValidProviderID(descriptor.id),
               !descriptor.displayName.isEmpty, descriptor.displayName.utf8.count <= 512,
-              descriptor.capabilities.rawValue & ~UInt64(31) == 0 else {
+              descriptor.capabilities.isSubset(of: .known) else {
             throw TorahProviderError.invalidRegistration("Invalid provider identity or capabilities.")
         }
         guard entries[descriptor.id] == nil else { throw TorahProviderError.duplicateProvider(descriptor.id) }
@@ -24,7 +24,9 @@ public actor TorahProviderRegistry {
               caps.contains(.links) == (registration.links != nil),
               caps.contains(.topics) == (registration.topics != nil),
               caps.contains(.search) == (registration.search != nil),
-              !caps.contains(.commentaries) || caps.contains(.links) else {
+              !caps.contains(.commentaries) || caps.contains(.links),
+              caps.intersection(.library) == registration.library.capabilities,
+              registration.searchOptions.isEmpty || caps.contains(.search) else {
             throw TorahProviderError.invalidRegistration("Capabilities must match the supplied original adapters.")
         }
         entries[descriptor.id] = Entry(token: UUID(), registration: registration)
@@ -34,6 +36,11 @@ public actor TorahProviderRegistry {
 
     public func descriptors() -> [TorahProviderDescriptor] {
         entries.values.map(\.registration.descriptor).sorted { $0.id < $1.id }
+    }
+
+    /// The search choices to offer for a provider; empty when it has none.
+    public func searchOptions(providerID: String) -> TorahSearchOptionSupport {
+        entries[providerID]?.registration.searchOptions ?? []
     }
 
     public func read(_ request: TorahReadRequest, providerID: String,
@@ -168,6 +175,8 @@ public actor TorahProviderRegistry {
               request.query.utf8.count <= 4_096, !request.query.contains("\0"),
               (1...100).contains(request.limitPerProvider),
               request.cursors.count <= 16,
+              request.options.works.count <= 200,
+              request.options.wordDistance.map({ request.options.mode == .near && (0...100).contains($0) }) ?? true,
               request.cursors.keys.allSatisfy(Self.isValidProviderID),
               request.cursors.values.allSatisfy({ !$0.isEmpty && $0.utf8.count <= 2_048 && !$0.contains("\0") }) else {
             throw TorahProviderError.invalidRequest("Invalid or oversized search request.")
@@ -185,8 +194,14 @@ public actor TorahProviderRegistry {
         var failures: [TorahProviderFailure] = []
         var admittedEntries: [Entry] = []
         for id in requestedIDs.sorted() {
-            do { admittedEntries.append(try admitted(id, capability: .search, allowNetwork: request.allowNetwork)) }
-            catch let error as TorahProviderError { failures.append(.init(providerID: id, error: error)) }
+            do {
+                let entry = try admitted(id, capability: .search, allowNetwork: request.allowNetwork)
+                guard entry.registration.searchOptions.isSuperset(of: request.options.required),
+                      request.options.works.isEmpty || !scopedWorks(request, for: entry).isEmpty else {
+                    throw TorahProviderError.capabilityUnavailable(id)
+                }
+                admittedEntries.append(entry)
+            } catch let error as TorahProviderError { failures.append(.init(providerID: id, error: error)) }
         }
         struct Outcome: Sendable {
             let entry: Entry
@@ -195,6 +210,9 @@ public actor TorahProviderRegistry {
         }
         let outcomes = try await withThrowingTaskGroup(of: Outcome.self) { group in
             for entry in admittedEntries {
+                var options = request.options
+                options.works = scopedWorks(request, for: entry)
+                let scopedOptions = options
                 group.addTask {
                     try Task.checkCancellation()
                     let id = entry.registration.descriptor.id
@@ -203,7 +221,8 @@ public actor TorahProviderRegistry {
                     }
                     do {
                         let page = try await search(.init(query: request.query, limit: request.limitPerProvider,
-                                                         cursor: request.cursors[id]))
+                                                         cursor: request.cursors[id],
+                                                         options: scopedOptions))
                         try Task.checkCancellation()
                         return Outcome(entry: entry, page: page, error: nil)
                     } catch is CancellationError {
@@ -274,7 +293,19 @@ public actor TorahProviderRegistry {
                      exhaustedProviderIDs: exhausted.sorted())
     }
 
-    private func admitted(_ providerID: String, capability: TorahProviderCapabilities,
+    /// A search engine without its own texts, such as Zayit, takes the works of
+    /// the provider that shares its corpus.
+    private func scopedWorks(_ request: TorahSearchRequest, for entry: Entry) -> [TorahWorkReference] {
+        let descriptor = entry.registration.descriptor
+        return request.options.works.filter { work in
+            if torahExact(work.providerID, descriptor.id) { return true }
+            guard let corpusID = descriptor.corpusID,
+                  let owner = entries[work.providerID]?.registration.descriptor.corpusID else { return false }
+            return torahExact(corpusID, owner)
+        }
+    }
+
+    func admitted(_ providerID: String, capability: TorahProviderCapabilities,
                           allowNetwork: Bool) throws -> Entry {
         try Task.checkCancellation()
         guard Self.isValidProviderID(providerID) else {
@@ -297,7 +328,7 @@ public actor TorahProviderRegistry {
         }
     }
 
-    private func requireCurrent(_ entry: Entry) throws {
+    func requireCurrent(_ entry: Entry) throws {
         try Task.checkCancellation()
         let id = entry.registration.descriptor.id
         guard entries[id]?.token == entry.token else { throw TorahProviderError.staleProvider(id) }
