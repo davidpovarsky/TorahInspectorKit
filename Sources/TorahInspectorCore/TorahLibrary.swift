@@ -148,9 +148,12 @@ public struct TorahEditionMetadata: Codable, Hashable, Sendable {
     public let sourceURL: URL?
     public let notes: String?
     public let isPrimary: Bool
+    /// The provider's `TorahSourceReference.editionID` for this edition. nil when
+    /// the provider reads only its own current edition.
+    public let editionID: String?
 
     public init(title: String, language: String, actualLanguage: String? = nil, license: String? = nil,
-                sourceURL: URL? = nil, notes: String? = nil, isPrimary: Bool = false) {
+                sourceURL: URL? = nil, notes: String? = nil, isPrimary: Bool = false, editionID: String? = nil) {
         self.title = title
         self.language = language
         self.actualLanguage = actualLanguage
@@ -158,6 +161,7 @@ public struct TorahEditionMetadata: Codable, Hashable, Sendable {
         self.sourceURL = sourceURL
         self.notes = notes
         self.isPrimary = isPrimary
+        self.editionID = editionID
     }
 }
 

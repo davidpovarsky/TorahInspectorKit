@@ -49,6 +49,9 @@ public struct TorahRelatedTextEntry: Codable, Equatable, Sendable {
     /// Where `text` begins inside the whole comment.
     public let characterOffset: Int
     public let totalCharacters: Int
+    /// The exact source that was read, ready for `citation`. nil when the text
+    /// came with the link, or when the comment spans several references.
+    public let source: TorahSourceReference?
     /// Set when the provider lists this source but its text could not be read.
     /// It is never reported as an empty comment.
     public let failure: TorahProviderError?
@@ -101,13 +104,13 @@ extension TorahProviderRegistry {
 
         while position.index < matches.count, entries.count < request.limit, remaining > 0 {
             let link = matches[position.index]
-            let text: String
+            let (text, source): (String, TorahSourceReference?)
             do {
-                text = try await wholeText(of: link, request: request)
+                (text, source) = try await wholeText(of: link, request: request)
             } catch is CancellationError {
                 throw CancellationError()
             } catch {
-                entries.append(link.entry(text: "", offset: 0, total: 0,
+                entries.append(link.entry(text: "", offset: 0, total: 0, source: nil,
                     failure: error as? TorahProviderError ?? .providerFailure(request.source.providerID)))
                 position = .init(index: position.index + 1, offset: 0)
                 continue
@@ -119,7 +122,8 @@ extension TorahProviderRegistry {
             // A comment that fits on a page of its own is not cut to fill this one.
             if rest > remaining, !entries.isEmpty { break }
             let part = String(text.dropFirst(position.offset).prefix(remaining))
-            entries.append(link.entry(text: part, offset: position.offset, total: total, failure: nil))
+            entries.append(link.entry(text: part, offset: position.offset, total: total,
+                                      source: source, failure: nil))
             remaining -= part.count
             position = part.count == rest
                 ? .init(index: position.index + 1, offset: 0)
@@ -129,15 +133,19 @@ extension TorahProviderRegistry {
                      nextCursor: position.index < matches.count ? position.cursor(fingerprint: fingerprint) : nil)
     }
 
-    private func wholeText(of link: TorahLinkedSource, request: TorahRelatedTextRequest) async throws -> String {
+    private func wholeText(of link: TorahLinkedSource, request: TorahRelatedTextRequest)
+        async throws -> (String, TorahSourceReference?) {
         let supplied = request.prefersTranslation
             ? [link.englishText, link.hebrewText] : [link.hebrewText, link.englishText]
-        if let text = supplied.compactMap({ $0 }).first(where: \.hasVisibleText) { return text }
+        if let text = supplied.compactMap({ $0 }).first(where: \.hasVisibleText) { return (text, nil) }
         // Local libraries list links without their text.
         var parts: [String] = []
+        var sources: [TorahSourceReference] = []
         for reference in link.passageRefs ?? [link.sourceRef] {
-            let document = try await read(.init(reference: reference), providerID: request.source.providerID,
-                                          allowNetwork: request.allowNetwork).document
+            let result = try await read(.init(reference: reference), providerID: request.source.providerID,
+                                        allowNetwork: request.allowNetwork)
+            let document = result.document
+            sources.append(result.source)
             let exact = document.segments.filter { torahExact($0.canonicalRef, reference) }
             parts += (exact.isEmpty ? document.segments : exact).map(\.text)
         }
@@ -145,7 +153,7 @@ extension TorahProviderRegistry {
         guard !text.isEmpty else {
             throw TorahProviderError.invalidResponse("No text is available for this source.")
         }
-        return text
+        return (text, sources.count == 1 ? sources.first : nil)
     }
 
     private struct Position {
@@ -200,9 +208,10 @@ private extension TorahLinkedSource {
         }
     }
 
-    func entry(text: String, offset: Int, total: Int, failure: TorahProviderError?) -> TorahRelatedTextEntry {
+    func entry(text: String, offset: Int, total: Int, source: TorahSourceReference?,
+               failure: TorahProviderError?) -> TorahRelatedTextEntry {
         .init(reference: sourceRef, hebrewReference: sourceHebrewRef, groupID: canonicalCommentatorID,
               title: groupTitle, hebrewTitle: groupHebrewTitle, kind: relationshipKind,
-              text: text, characterOffset: offset, totalCharacters: total, failure: failure)
+              text: text, characterOffset: offset, totalCharacters: total, source: source, failure: failure)
     }
 }

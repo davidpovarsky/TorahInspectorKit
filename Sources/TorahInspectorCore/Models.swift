@@ -150,7 +150,7 @@ public struct TorahLinkedSource: Identifiable, Hashable, Codable, Sendable {
     public let anchorRefs: [String]
     /// Every reference of a comment that spans several, in reading order. nil
     /// means that `sourceRef` alone is the whole comment.
-    public let passageRefs: [String]?
+    public var passageRefs: [String]?
     public let relationshipKind: TorahRelationshipKind
     public let semanticCategory: TorahSourceCategory
     public let rawProviderPayload: String

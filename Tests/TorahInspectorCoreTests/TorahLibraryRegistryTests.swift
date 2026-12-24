@@ -78,6 +78,7 @@ struct TorahLibraryRegistryTests {
                                                texts: ["r:0": "ראשונה", "r:1": "שנייה"])
         let page = try await registry.relatedText(.init(source: Self.verse))
         #expect(page.entries.map(\.text) == ["ראשונה\nשנייה"])
+        #expect(page.entries.first?.source == nil)
     }
 
     @Test func unreadableCommentIsReportedAndDoesNotHideTheOthers() async throws {
@@ -88,6 +89,8 @@ struct TorahLibraryRegistryTests {
         #expect(page.entries.map { $0.failure == nil } == [false, false, true])
         #expect(page.entries.map(\.reachesEnd) == [false, false, true])
         #expect(page.entries.first?.failure == .staleSource)
+        let source = try #require(page.entries.last?.source)
+        #expect(try await registry.citation(for: source).text == "טקסט")
     }
 
     @Test func commentatorsAreChosenByNameAsTyped() async throws {
