@@ -396,6 +396,7 @@ public struct TorahSegmentDetailView: View {
             theme: theme,
             title: title,
             tools: configuration.availableTools(actions: actions),
+            actions: actions,
             selection: $selectedTool,
             accessibilityIdentifier: "torah-inspector-tools"
         )

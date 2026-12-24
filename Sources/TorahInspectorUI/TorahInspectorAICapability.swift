@@ -46,15 +46,19 @@ public enum TorahInspectorAIContextError: Error, Equatable, Sendable {
 @MainActor
 public struct TorahInspectorAICapability {
     public let id: String
+    /// What the host calls its assistant, for the tool's tab. Nil is the kit's own "AI".
+    public let title: String?
     private let contentFactory: (TorahInspectorAIContext) -> AnyView
     let onContextRetired: (UUID) -> Void
 
     public init<Content: View>(
         id: String,
+        title: String? = nil,
         onContextRetired: @escaping (UUID) -> Void = { _ in },
         @ViewBuilder content: @escaping (TorahInspectorAIContext) -> Content
     ) {
         self.id = id
+        self.title = title
         self.onContextRetired = onContextRetired
         contentFactory = { AnyView(content($0)) }
     }
@@ -112,6 +116,12 @@ extension TorahInspectorConfiguration {
 }
 
 extension TorahInspectorHostActions {
+    /// A tool's name as shown: the assistant goes by its host's name for it.
+    func title(of tool: TorahStudyToolID, locale: Locale) -> String {
+        if tool == .ai, let title = ai?.title { return title }
+        return tool.localizedTitle(locale: locale)
+    }
+
     /// The closed legacy enum cannot hold the new optional tool. Preserve that
     /// API's original behavior; AI hosts use the extensible TorahStudyToolID.
     var legacyToolActions: Self {

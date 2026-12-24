@@ -349,6 +349,7 @@ private struct TorahInspectorSheetPeekView: View {
                 theme: configuration.theme,
                 title: TorahStrings.text("Study Tools", locale: locale),
                 tools: configuration.availableTools(actions: actions),
+                actions: actions,
                 selection: $selectedTool,
                 accessibilityIdentifier: "torah-inspector-peek-tools"
             )

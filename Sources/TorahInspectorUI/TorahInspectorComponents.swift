@@ -397,6 +397,7 @@ struct TorahInspectorToolTabs: View {
     let theme: TorahInspectorTheme
     let title: String
     let tools: [TorahStudyToolID]
+    let actions: TorahInspectorHostActions
     @Binding var selection: TorahStudyToolID
     let accessibilityIdentifier: String
     @Environment(\.locale) private var locale
@@ -404,7 +405,7 @@ struct TorahInspectorToolTabs: View {
     var body: some View {
         if let toolTabs = theme.components.toolTabs {
             toolTabs(TorahInspectorToolTabsContext(
-                items: tools.map { .init(id: $0, title: $0.localizedTitle(locale: locale)) },
+                items: tools.map { .init(id: $0, title: actions.title(of: $0, locale: locale)) },
                 selection: $selection
             ))
             .accessibilityElement(children: .contain)
@@ -413,7 +414,7 @@ struct TorahInspectorToolTabs: View {
         } else {
             Picker(title, selection: $selection) {
                 ForEach(tools) { tool in
-                    Text(tool.localizedTitle(locale: locale)).tag(tool)
+                    Text(actions.title(of: tool, locale: locale)).tag(tool)
                 }
             }
             .pickerStyle(.segmented)

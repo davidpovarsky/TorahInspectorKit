@@ -145,6 +145,15 @@ struct TorahInspectorAICapabilityTests {
         #expect(TorahStudyToolID.ai.localizedTitle(locale: Locale(identifier: "he")) == "בינה")
     }
 
+    @Test func theAssistantGoesByItsHostsName() {
+        let locale = Locale(identifier: "he")
+        let named = TorahInspectorHostActions(ai: TorahInspectorAICapability(id: "host", title: "נבון") { _ in Text("Host") })
+        let unnamed = TorahInspectorHostActions(ai: TorahInspectorAICapability(id: "host") { _ in Text("Host") })
+        #expect(named.title(of: .ai, locale: locale) == "נבון")
+        #expect(unnamed.title(of: .ai, locale: locale) == "בינה")
+        #expect(named.title(of: .notes, locale: locale) == "הערות")
+    }
+
     private func makeContext(_ lifetime: TorahInspectorAIContextLifetime) -> TorahInspectorAIContext {
         TorahInspectorAIContext(
             focus: .init(
