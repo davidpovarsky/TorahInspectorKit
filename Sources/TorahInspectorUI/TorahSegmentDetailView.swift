@@ -1158,11 +1158,12 @@ public struct TorahSegmentDetailView: View {
                         theme.text(snippet, style: .caption, tone: .secondary).lineLimit(2)
                     }
                     if let date = document.updatedAt {
-                        if theme.components.text == nil {
+                        if theme.components.text == nil, theme.components.date == nil {
                             Text(date, style: .date).font(.caption).foregroundStyle(theme.secondaryText)
                         } else {
                             theme.text(
-                                date.formatted(Date.FormatStyle(date: .long, time: .omitted, locale: locale)),
+                                theme.components.date?(date)
+                                    ?? date.formatted(Date.FormatStyle(date: .long, time: .omitted, locale: locale)),
                                 style: .caption, tone: .secondary
                             )
                         }

@@ -167,6 +167,8 @@ public struct TorahInspectorComponents {
     public var button: ((TorahInspectorButtonContext) -> AnyView)?
     public var container: ((TorahInspectorContainerContext) -> AnyView)?
     public var searchField: ((TorahInspectorSearchFieldContext) -> AnyView)?
+    /// The words for a document's date, for a host with a calendar setting of its own.
+    public var date: ((Date) -> String)?
     /// Distance between rows. Flat rows with their own divider use zero.
     public var rowSpacing: CGFloat?
     /// Insets around the scrolling list of rows.
@@ -179,6 +181,7 @@ public struct TorahInspectorComponents {
         button: ((TorahInspectorButtonContext) -> AnyView)? = nil,
         container: ((TorahInspectorContainerContext) -> AnyView)? = nil,
         searchField: ((TorahInspectorSearchFieldContext) -> AnyView)? = nil,
+        date: ((Date) -> String)? = nil,
         rowSpacing: CGFloat? = nil,
         contentInsets: EdgeInsets? = nil
     ) {
@@ -188,6 +191,7 @@ public struct TorahInspectorComponents {
         self.button = button
         self.container = container
         self.searchField = searchField
+        self.date = date
         self.rowSpacing = rowSpacing
         self.contentInsets = contentInsets
     }
