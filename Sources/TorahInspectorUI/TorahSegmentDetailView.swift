@@ -1938,7 +1938,7 @@ public struct TorahSegmentDetailView: View {
         let prefersHebrew = TorahInspectorPresentation.prefersHebrew(locale)
         let preferred = prefersHebrew ? source.hebrewCollectiveTitle : source.collectiveTitle
         let fallback = prefersHebrew ? source.collectiveTitle : source.hebrewCollectiveTitle
-        return preferred ?? fallback ?? displayReference(source)
+        return preferred ?? fallback ?? source.workTitle ?? displayReference(source)
     }
 
     private func commentaryGroupTitle(_ group: TorahSourceGroup) -> String {

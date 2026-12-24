@@ -253,6 +253,18 @@ struct InspectorIdentityTests {
         #expect(groups.commentaryGroups.count == 2)
     }
 
+    /// As the shared Otzaria library gives them: the book's name, and an internal address for a reference.
+    @Test func groupsWithoutACommentatorAreNamedByTheirBook() {
+        let groups = TorahRelationshipGroups(sources: [
+            TorahLinkedSource(sourceRef: "otzaria:v1:2:0", sourceHebrewRef: "רש״י על בראשית א, א", category: "Commentary",
+                              type: "COMMENTARY", workTitle: "רש״י על בראשית", canonicalBookID: "rashi.txt"),
+            TorahLinkedSource(sourceRef: "otzaria:v1:3:0", category: "Midrash", type: "OTHER",
+                              workTitle: "בראשית רבה", canonicalBookID: "raba.txt", relationshipKind: .link)
+        ])
+        #expect(groups.commentaryGroups.map(\.title) == ["רש״י על בראשית"])
+        #expect(groups.linkedSourceGroups.map(\.title) == ["בראשית רבה"])
+    }
+
     @Test func commentaryGroupingSeparatesQuotingCommentaryIntoDistinctGroup() {
         let sources = [
             TorahLinkedSource(

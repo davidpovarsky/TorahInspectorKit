@@ -659,8 +659,9 @@ public struct TorahRelationshipGroups: Equatable, Sendable {
 
         return commentatorOrder.compactMap { id in
             guard let entries = entriesByCommentator[id], let first = entries.first else { return nil }
-            let title = first.commentatorName ?? first.collectiveTitle ?? first.sourceRef
-            let hebrewTitle = first.hebrewCommentatorName ?? first.hebrewCollectiveTitle
+            // The shared Otzaria library names the book only; its reference is an internal address ("otzaria:v1:2:0").
+            let title = first.commentatorName ?? first.collectiveTitle ?? first.workTitle ?? first.sourceRef
+            let hebrewTitle = first.hebrewCommentatorName ?? first.hebrewCollectiveTitle ?? first.hebrewWorkTitle
             return TorahSourceGroup(
                 id: id,
                 title: title,
@@ -684,8 +685,8 @@ public struct TorahRelationshipGroups: Equatable, Sendable {
             guard let entries = entriesByBook[id], let first = entries.first else { return nil }
             return TorahSourceGroup(
                 id: id,
-                title: first.collectiveTitle ?? first.sourceRef,
-                hebrewTitle: first.hebrewCollectiveTitle,
+                title: first.collectiveTitle ?? first.workTitle ?? first.sourceRef,
+                hebrewTitle: first.hebrewCollectiveTitle ?? first.hebrewWorkTitle,
                 category: first.semanticCategory,
                 entries: entries
             )
