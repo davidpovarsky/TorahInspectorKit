@@ -449,6 +449,9 @@ public struct TorahSegmentDetailView: View {
                 actions: actions,
                 accessibilityIdentifier: "torah-inspector-search-entry"
             )
+            // The panel's own tint: in the plain text colour it stood out beside the
+            // host reader's search button as if it belonged to neither.
+            .foregroundStyle(configuration.theme.accent)
         }
         if actions.showsCloseButton, let onClose = actions.onClose {
             Button {
