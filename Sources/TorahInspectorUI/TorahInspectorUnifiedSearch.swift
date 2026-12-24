@@ -73,7 +73,9 @@ private struct TorahInspectorUnifiedSearchView: View {
                     if model.corpus != nil { corpusStatus }
                     if let navigationError { warning(navigationError) }
                     if let error = model.error { warning(TorahStrings.message(for: error, locale: locale)) }
-                    ForEach(Array(model.failures.enumerated()), id: \.offset) { _, failure in
+                    // Not by offset: the hits below are, and a lazy stack that is given one ID twice leaves a row out. The first
+                    // local hit was missing whenever Sefaria was off.
+                    ForEach(model.failures, id: \.providerID) { failure in
                         VStack(alignment: .leading, spacing: 4) {
                             theme.text(providerName(failure.providerID), style: .rowTitle)
                             warning(TorahStrings.message(for: failure.error, locale: locale))
